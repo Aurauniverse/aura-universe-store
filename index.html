@@ -1,1 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA UNIVERSE | Enter the World of AURA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  :root {
+    --bg-dark: #05070d;
+    --bg-panel: #0c1120;
+    --blue-glow: #3b82f6;
+    --blue-bright: #60a5fa;
+    --text-white: #f5f7fa;
+    --text-dim: #9aa4b8;
+  }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(59,130,246,0.25), transparent 60%),
+      linear-gradient(180deg, #05070d 0%, #05070d 70%, #0c1120 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 60%);
+    top: -20%;
+    left: -20%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+
+  .brand-tag {
+    letter-spacing: 4px;
+    font-size: 13px;
+    color: var(--blue-bright);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    z-index: 2;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    text-shadow: 0 0 25px rgba(59,130,246,0.6);
+    z-index: 2;
+    max-width: 90%;
+  }
+
+  .hero p {
+    margin-top: 18px;
+    max-width: 340px;
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.6;
+    z-index: 2;
+  }
+
+  .hero-buttons {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 300px;
+    z-index: 2;
+  }
+
+  .btn {
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue-glow), #1d4ed8);
+    color: #fff;
+    box-shadow: 0 0 25px rgba(59,130,246,0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-white);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  section {
+    padding: 60px 20px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--blue-bright);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 26px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .section-text {
+    color: var(--text-dim);
+    text-align: center;
+    max-width: 420px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .story {
+    background: var(--bg-panel);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .manga-card {
+    margin: 30px auto 0;
+    max-width: 340px;
+    background: linear-gradient(180deg, #0f1626, #0a0e1a);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+
+  .manga-card-cover {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .manga-card-body {
+    padding: 20px;
+  }
+
+  .manga-card-body h3 {
+    font-size: 19px;
+    margin-bottom: 6px;
+  }
+
+  .manga-card-body .meta {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+  }
+
+  .manga-card-body .price {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--blue-bright);
+    margin-bottom: 16px;
+  }
+
+  .why-grid {
+    max-width: 420px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .why-item {
+    background: var(--bg-panel);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .why-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: radial-gradient(circle, rgba(59,130,246,0.35), rgba(59,130,246,0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .why-item h4 {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .why-item p {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .shipping-flow {
+    max-width: 420px;
+    margin: 30px auto 0;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .shipping-step {
+    flex: 1;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .shipping-step .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--blue-glow);
+    margin: 0 auto 8px;
+    box-shadow: 0 0 12px rgba(59,130,246,0.7);
+  }
+
+  footer {
+    background: #030509;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer .foot-brand {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  footer p {
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="brand-tag">AURA UNIVERSE</div>
+    <h1>ENTER THE WORLD<br>OF AURA</h1>
+    <p>A dark fantasy manga born from shadow and power. Original story. Original art. Made in India.</p>
+    <div class="hero-buttons">
+      <a href="#manga" class="btn btn-primary">BUY MANGA</a>
+      <a href="#story" class="btn btn-secondary">EXPLORE UNIVERSE</a>
+    </div>
+  </div>
+
+  <section class="story" id="story">
+    <div class="section-label">The Story</div>
+    <div class="section-title">Power of Shadow</div>
+    <p class="section-text">
+      In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
+      As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
+    </p>
+  </section>
+
+  <section id="manga">
+    <div class="section-label">Featured Release</div>
+    <div class="section-title">Chapter 1</div>
+    <div class="manga-card">
+      <div class="manga-card-cover">COVER IMAGE</div>
+      <div class="manga-card-body">
+        <h3>AURA: Power of Shadow — Ch. 1</h3>
+        <div class="meta">60 Pages · Physical Edition · English</div>
+        <div class="price">₹499</div>
+        <a href="#" class="btn btn-primary">BUY NOW</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Why AURA</div>
+    <div class="section-title">Built Different</div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div>
+          <h4>Original Indian Manga</h4>
+          <p>Created, written and drawn from scratch.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🎨</div>
+        <div>
+          <h4>Original Artwork</h4>
+          <p>Every panel hand-crafted for this universe.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📖</div>
+        <div>
+          <h4>Physical Printed Edition</h4>
+          <p>A real book, made to be collected.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🖤</div>
+        <div>
+          <h4>Collector-Style Experience</h4>
+          <p>Premium presentation, made for fans.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Shipping</div>
+    <div class="section-title">Order to Doorstep</div>
+    <div class="shipping-flow">
+      <div class="shipping-step"><div class="dot"></div>Order</div>
+      <div class="shipping-step"><div class="dot"></div>Packed</div>
+      <div class="shipping-step"><div class="dot"></div>Shipped</div>
+      <div class="shipping-step"><div class="dot"></div>Delivered</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-brand">AURA UNIVERSE</div>
+    <p>An independent manga brand.<br>© 2026 AURA UNIVERSE. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
