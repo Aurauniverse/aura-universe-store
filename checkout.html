@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -328,10 +329,17 @@
   </div>
 
 <script>
+  // ---------- SUPABASE SETUP ----------
   const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
   const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  // ---------- EMAILJS SETUP ----------
+  emailjs.init("TGw12IqRT0rI-KQ5I");
+  const EMAILJS_SERVICE_ID = "service_l9g3gl6";
+  const EMAILJS_TEMPLATE_ID = "template_0hepld8";
+
+  // ---------- PRICING ----------
   const MANGA_PRICE = 499;
   const SHIPPING_CHARGE = 49;
   let quantity = 1;
@@ -360,12 +368,14 @@
     updateTotals();
   });
 
+  // ---------- ORDER ID GENERATOR ----------
   function generateOrderId() {
     const year = new Date().getFullYear();
     const random = Math.floor(1000 + Math.random() * 9000);
     return `AU-${year}-${random}`;
   }
 
+  // ---------- FORM SUBMIT ----------
   const form = document.getElementById('orderForm');
   const submitBtn = document.getElementById('submitBtn');
   const errorMsg = document.getElementById('errorMsg');
@@ -410,6 +420,21 @@
     document.getElementById('checkoutView').style.display = 'none';
     document.getElementById('successView').style.display = 'block';
     document.getElementById('orderIdDisplay').textContent = orderId;
+
+    // Send confirmation email (does not block success screen if it fails)
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email: orderData.email,
+      to_name: orderData.customer_name,
+      order_id: orderId,
+      quantity: orderData.quantity,
+      total_amount: orderData.total_amount,
+      address: orderData.address,
+      city: orderData.city,
+      state: orderData.state,
+      pincode: orderData.pincode
+    }).catch((err) => {
+      console.error('Email send failed:', err);
+    });
   });
 
   updateTotals();
