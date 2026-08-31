@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA: Power of Shadow — Chapter 1 | AURA UNIVERSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-alt: #111111;
+    --line: rgba(255,255,255,0.14);
+    --line-soft: rgba(255,255,255,0.07);
+    --white: #f4f4f2;
+    --dim: #9a9a94;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+  }
+
+  .nav {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .nav a {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .nav .brand {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+
+  .cover-wrap {
+    padding: 32px 24px 0;
+  }
+
+  .cover {
+    max-width: 320px;
+    margin: 0 auto;
+    aspect-ratio: 3/4;
+    background: repeating-linear-gradient(135deg, #161616, #161616 10px, #131313 10px, #131313 20px);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dim);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .title-block {
+    text-align: center;
+    padding: 28px 24px 0;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .product-title {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .price-row {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 18px;
+  }
+
+  .stock-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--dim);
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    padding: 5px 14px;
+  }
+
+  .cta-wrap {
+    padding: 28px 24px 0;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .btn-buy {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: var(--white);
+    color: #0a0a0a;
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .specs {
+    max-width: 420px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+  }
+
+  .specs-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-soft);
+    font-size: 14px;
+  }
+
+  .spec-row:last-child {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .spec-label {
+    color: var(--dim);
+  }
+
+  .spec-value {
+    font-weight: 500;
+  }
+
+  .description {
+    max-width: 440px;
+    margin: 44px auto 0;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .description .specs-title {
+    margin-bottom: 20px;
+  }
+
+  .description p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--dim);
+  }
+
+  .sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #050505;
+    border-top: 1px solid var(--line);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .sticky-bar .price {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .sticky-bar a {
+    background: var(--white);
+    color: #0a0a0a;
+    text-decoration: none;
+    padding: 12px 26px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  body {
+    padding-bottom: 90px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="nav">
+    <div class="brand">Aura Universe</div>
+    <a href="index.html">← Home</a>
+  </div>
+
+  <div class="cover-wrap">
+    <div class="cover">Cover Artwork</div>
+  </div>
+
+  <div class="title-block">
+    <div class="eyebrow">Chapter One · Physical Edition</div>
+    <h1 class="product-title">AURA: Power of Shadow</h1>
+    <div class="price-row">₹499</div>
+    <div class="stock-tag">In Stock</div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="checkout.html" class="btn-buy">Buy Now</a>
+  </div>
+
+  <div class="specs">
+    <div class="specs-title">Product Details</div>
+    <div class="spec-row">
+      <span class="spec-label">Chapter</span>
+      <span class="spec-value">Volume 1, Chapter 1</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Pages</span>
+      <span class="spec-value">60 Pages</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Language</span>
+      <span class="spec-value">English</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Format</span>
+      <span class="spec-value">Saddle-Stitch Print</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Edition</span>
+      <span class="spec-value">First Print Run</span>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Availability</span>
+      <span class="spec-value">In Stock</span>
+    </div>
+  </div>
+
+  <div class="description">
+    <div class="specs-title">The Story</div>
+    <p>
+      In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
+      As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
+      A dark fantasy manga forged in shadow — an original story, an original world, made in India.
+    </p>
+  </div>
+
+  <div class="sticky-bar">
+    <span class="price">₹499</span>
+    <a href="checkout.html">Buy Now</a>
+  </div>
+
+</body>
+</html>
