@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | AURA UNIVERSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-alt: #111111;
+    --line: rgba(255,255,255,0.14);
+    --line-soft: rgba(255,255,255,0.07);
+    --white: #f4f4f2;
+    --dim: #9a9a94;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .navbar .nav-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-toggle {
+    background: none;
+    border: 1px solid var(--line);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    width: 16px;
+    height: 1px;
+    background: var(--white);
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 78%;
+    max-width: 320px;
+    height: 100vh;
+    background: #0d0d0d;
+    border-left: 1px solid var(--line);
+    z-index: 200;
+    transition: right 0.3s ease;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-menu.open { right: 0; }
+
+  .nav-menu-close {
+    align-self: flex-end;
+    background: none;
+    border: 1px solid var(--line);
+    width: 34px;
+    height: 34px;
+    color: var(--white);
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 40px;
+  }
+
+  .nav-menu a {
+    display: block;
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 150;
+    display: none;
+  }
+
+  .nav-overlay.open { display: block; }
+
+  .page-header {
+    text-align: center;
+    padding: 48px 24px 36px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .page-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .page-title {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .page-header p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--dim);
+    font-size: 16px;
+    max-width: 320px;
+    margin: 16px auto 0;
+    line-height: 1.7;
+  }
+
+  .contact-list {
+    max-width: 420px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    border-top: 1px solid var(--line-soft);
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .contact-item:last-child {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .contact-label {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .contact-value {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .contact-arrow {
+    color: var(--dim);
+    font-size: 14px;
+  }
+
+  .note {
+    max-width: 420px;
+    margin: 44px auto 0;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--dim);
+  }
+
+  footer {
+    background: #050505;
+    padding: 50px 24px;
+    text-align: center;
+    border-top: 1px solid var(--line-soft);
+    margin-top: 60px;
+  }
+
+  footer .foot-brand {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+  }
+
+  footer p {
+    color: var(--dim);
+    font-size: 12px;
+    line-height: 1.7;
+    letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html" class="nav-brand">Aura Universe</a>
+    <button class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+  <div class="nav-menu" id="navMenu">
+    <button class="nav-menu-close" id="navClose">✕</button>
+    <a href="index.html">Home</a>
+    <a href="catalogue.html">Shop</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="page-header">
+    <div class="page-eyebrow">Aura Universe</div>
+    <div class="page-title">Get In Touch</div>
+    <p>Questions about your order, collaborations, or the world of Aura — reach out through any of the channels below.</p>
+  </div>
+
+  <div class="contact-list">
+    <a href="mailto:aurapowerofshadow@gmail.com" class="contact-item">
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">aurapowerofshadow@gmail.com</div>
+      </div>
+      <div class="contact-arrow">→</div>
+    </a>
+
+    <a href="https://instagram.com/auraindiananime" target="_blank" class="contact-item">
+      <div>
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value">@auraindiananime</div>
+      </div>
+      <div class="contact-arrow">→</div>
+    </a>
+
+    <a href="#" class="contact-item">
+      <div>
+        <div class="contact-label">Discord</div>
+        <div class="contact-value">Join the Community</div>
+      </div>
+      <div class="contact-arrow">→</div>
+    </a>
+  </div>
+
+  <div class="note">
+    <p>For order-related queries, please keep your Order ID ready — it helps us assist you faster.</p>
+  </div>
+
+  <footer>
+    <div class="foot-brand">AURA UNIVERSE</div>
+    <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
+  </footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navClose = document.getElementById('navClose');
+  const navMenu = document.getElementById('navMenu');
+  const navOverlay = document.getElementById('navOverlay');
+
+  function openMenu() {
+    navMenu.classList.add('open');
+    navOverlay.classList.add('open');
+  }
+  function closeMenu() {
+    navMenu.classList.remove('open');
+    navOverlay.classList.remove('open');
+  }
+
+  navToggle.addEventListener('click', openMenu);
+  navClose.addEventListener('click', closeMenu);
+  navOverlay.addEventListener('click', closeMenu);
+</script>
+
+</body>
+</html>
