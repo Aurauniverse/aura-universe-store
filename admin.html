@@ -684,7 +684,7 @@
               <input type="checkbox" class="custom-checkbox" id="check-${o.id}" ${isChecked ? 'checked' : ''} onchange="toggleSelectOrder(${o.id}, this.checked)">
               <span class="order-id-tag">${o.order_id || 'AU-2026-XXXX'}</span>
             </div>
-            <button class="btn-single-delete" title="Delete Fake/Test Order" onclick="deleteSingleOrder(${o.id}, '${o.order_id}')">🗑</button>
+            <button class="btn-single-delete" title="Delete Order" onclick="deleteSingleOrder(${o.id}, '${o.order_id}')">🗑</button>
           </div>
 
           <div class="order-detail-script">
@@ -771,14 +771,14 @@
     });
   }
 
-  // Single Order Permanent Deletion
+  // Permanent Delete in Supabase
   window.deleteSingleOrder = async function(id, orderCode) {
     if (!confirm(`Are you sure you want to permanently delete order ${orderCode}?`)) return;
 
     try {
       const { error } = await supabaseClient.from('orders').delete().eq('id', id);
       if (error) {
-        alert('Deletion Failed: ' + error.message);
+        alert('Supabase Deletion Failed: ' + error.message);
         return;
       }
       allLoadedOrders = allLoadedOrders.filter(o => o.id !== id);
@@ -792,7 +792,7 @@
     }
   };
 
-  // Batch Permanent Deletion
+  // Batch Permanent Delete in Supabase
   window.deleteSelectedOrders = async function() {
     const count = selectedOrderIds.size;
     if (count === 0) return;
@@ -814,13 +814,12 @@
       renderDashboardStats(allLoadedOrders);
       renderStatePills(allLoadedOrders);
       renderStateSections(allLoadedOrders, currentActiveFilter);
-      alert(`Successfully deleted ${count} order(s).`);
     } catch (err) {
       alert('Network error during batch deletion.');
     }
   };
 
-  // Status Change + Automated EmailJS Trigger
+  // Status Change + Customer Email via EmailJS
   window.saveOrderStatus = async function(orderRowId, btnElement) {
     const selectEl = document.getElementById(`select-${orderRowId}`);
     const selectedStatus = selectEl.value;
@@ -845,15 +844,17 @@
       if (targetOrder) {
         targetOrder.order_status = selectedStatus;
 
-        // Auto Email Dispatch to Customer via EmailJS
+        // Auto Email Dispatch via EmailJS
         if (targetOrder.email) {
-          emailjs.send('service_h77mlqf', 'template_ijdal4m', {
+          emailjs.send('service_q7g4hrc', 'template_5252v5i', {
             to_email: targetOrder.email,
             email: targetOrder.email,
             name: targetOrder.full_name || targetOrder.customer_name || 'Customer',
             customer_name: targetOrder.full_name || targetOrder.customer_name || 'Customer',
             order_id: targetOrder.order_id,
-            order_status: selectedStatus
+            order_status: selectedStatus,
+            quantity: targetOrder.quantity || 1,
+            total_amount: targetOrder.total_amount || 239
           }).catch(err => console.error('EmailJS status mail error:', err));
         }
       }
