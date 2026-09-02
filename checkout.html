@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pre-Order Checkout | AURA UNIVERSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -19,7 +20,6 @@
     --white: #f4f4f2;
     --dim: #9a9a94;
     --red: #ef4444;
-    --red-dark: #991b1b;
     --green: #22c55e;
   }
 
@@ -31,7 +31,7 @@
     padding-bottom: 60px;
   }
 
-  h1, h2, h3, .brand-tag, .btn { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand-tag, .btn-submit { font-family: 'Cinzel', serif; }
 
   .navbar {
     position: sticky;
@@ -60,9 +60,7 @@
     text-decoration: none;
     font-size: 13px;
     letter-spacing: 0.5px;
-    transition: color 0.2s;
   }
-  .nav-back:hover { color: var(--white); }
 
   .checkout-container {
     max-width: 520px;
@@ -97,7 +95,6 @@
     align-items: center;
     margin-bottom: 28px;
     border-radius: 4px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.6);
   }
 
   .summary-thumb {
@@ -220,7 +217,6 @@
     background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
     color: #ffffff;
     border: 1px solid rgba(255, 120, 120, 0.5);
-    font-family: 'Cinzel', serif;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -229,11 +225,8 @@
     margin-top: 14px;
     border-radius: 3px;
     box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
-    transition: all 0.25s ease;
   }
-
-  .btn-submit:hover { box-shadow: 0 0 30px rgba(239, 68, 68, 0.9); }
-  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .error-banner {
     display: none;
@@ -269,16 +262,10 @@
     padding: 32px 24px;
     text-align: center;
     border-radius: 4px;
-    animation: popIn 0.3s ease;
-  }
-
-  @keyframes popIn {
-    0% { transform: scale(0.9); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
   }
 
   .success-icon { font-size: 38px; margin-bottom: 12px; }
-  .success-title { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .success-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
   .success-p { font-size: 13px; color: var(--dim); line-height: 1.6; margin-bottom: 20px; }
   .order-badge-id {
     background: #18181f;
@@ -368,7 +355,7 @@
         Confirm Pre-Order (₹239)
       </button>
       <div class="helper-text" style="text-align: center; margin-top: 10px;">
-        🔒 Cash On Delivery / Pre-Order Confirmation with Instant Live Tracking ID.
+        🔒 Cash On Delivery / Pre-Order Confirmation with Live Tracking ID.
       </div>
     </form>
   </div>
@@ -378,9 +365,7 @@
       <div class="success-icon">🔥</div>
       <h2 class="success-title">Pre-Order Confirmed!</h2>
       <p class="success-p">Your copy of <strong>AURA: Chapter 1</strong> has been reserved in First Print Run Batch.</p>
-      
       <div class="order-badge-id" id="displayOrderId">AU-2026-0000</div>
-      
       <a href="track.html" class="btn-submit" style="display: block; text-decoration: none; margin-bottom: 12px;">Track Your Order</a>
       <a href="index.html" style="color: var(--dim); font-size: 12px; text-decoration: none;">← Return to Home</a>
     </div>
@@ -390,6 +375,9 @@
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Initialize EmailJS
+    emailjs.init('BStQOzAowRiDybYpSX8Zt');
 
     const pincodeInput = document.getElementById('pincode');
     const pincodeStatus = document.getElementById('pincodeStatus');
@@ -408,7 +396,7 @@
       });
     });
 
-    // Pincode Auto-Detect + Manual Edit Support
+    // Pincode Auto-Detect
     let lastFetchedPin = "";
     pincodeInput.addEventListener('input', async () => {
       const pin = pincodeInput.value.trim();
@@ -428,16 +416,15 @@
             const postOffice = data[0].PostOffice[0];
             cityInput.value = postOffice.District || postOffice.Block || postOffice.Name;
             stateInput.value = postOffice.State;
-            
             pincodeStatus.className = 'pincode-status success';
-            pincodeStatus.textContent = `✓ Auto-filled: ${cityInput.value}, ${stateInput.value} (You can edit if needed)`;
+            pincodeStatus.textContent = `✓ Auto-filled: ${cityInput.value}, ${stateInput.value}`;
           } else {
             pincodeStatus.className = 'pincode-status error';
-            pincodeStatus.textContent = '⚠️ Pincode not recognized. Please fill City & State manually.';
+            pincodeStatus.textContent = '⚠️ Pincode not found. Enter City & State manually.';
           }
         } catch (err) {
           pincodeStatus.className = 'pincode-status error';
-          pincodeStatus.textContent = 'Network error. Please fill City & State manually.';
+          pincodeStatus.textContent = 'Network error. Enter City & State manually.';
         }
       } else {
         lastFetchedPin = "";
@@ -448,7 +435,6 @@
 
     function validateInputs() {
       errorBanner.style.display = 'none';
-
       const name = document.getElementById('fullName').value.trim();
       const mobile = mobileInput.value.trim();
       const email = document.getElementById('emailAddress').value.trim();
@@ -461,34 +447,28 @@
         showError('Please enter a valid full name.');
         return false;
       }
-
       const phoneRegex = /^(?!(\d)\1{9})[6-9]\d{9}$/;
       if (!phoneRegex.test(mobile)) {
-        showError('Please enter a valid 10-digit Indian mobile number (e.g. 9876543210).');
+        showError('Please enter a valid 10-digit Indian mobile number.');
         return false;
       }
-
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
         showError('Please enter a valid email address.');
         return false;
       }
-
       if (pin.length !== 6) {
         showError('Pincode must be exactly 6 digits.');
         return false;
       }
-
       if (!city || !state) {
-        showError('City and State are required. Please check your pincode.');
+        showError('City and State are required.');
         return false;
       }
-
       if (address.length < 10) {
-        showError('Please enter a complete delivery address (House number, Street, Landmark).');
+        showError('Please enter a complete delivery address.');
         return false;
       }
-
       return true;
     }
 
@@ -498,27 +478,24 @@
       errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // Background Email Trigger Helper
+    // Auto-Send Customer Email using EmailJS
     async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus) {
       if (!toEmail) return;
       try {
-        await supabaseClient.functions.invoke('send-order-email', {
-          body: {
-            toEmail: toEmail,
-            customerName: customerName,
-            orderId: orderId,
-            orderStatus: orderStatus
-          }
+        await emailjs.send('service_h77mlqf', 'template_ijdal4m', {
+          to_email: toEmail,
+          customer_name: customerName,
+          order_id: orderId,
+          order_status: orderStatus
         });
-        console.log('Confirmation email sent successfully.');
+        console.log('Confirmation email sent successfully via EmailJS');
       } catch (err) {
-        console.error('Email trigger error:', err);
+        console.error('EmailJS error:', err);
       }
     }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
       if (!validateInputs()) return;
 
       submitBtn.disabled = true;
@@ -536,7 +513,7 @@
       const address = document.getElementById('fullAddress').value.trim();
 
       try {
-        const { data, error } = await supabaseClient
+        const { error } = await supabaseClient
           .from('orders')
           .insert([{
             order_id: generatedId,
@@ -560,7 +537,7 @@
           return;
         }
 
-        // Trigger Auto Email Notification
+        // Send Email via EmailJS
         triggerOrderEmail(email, name, generatedId, 'Order Confirmed');
 
         displayOrderId.textContent = generatedId;
@@ -575,6 +552,5 @@
       }
     });
   </script>
-  <script src="secrets.js"></script>
 </body>
 </html>
