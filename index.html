@@ -891,4 +891,215 @@
   <script src="secrets.js"></script>
 
 </body>
+ <!-- Hamburger Slide Drawer Overlay -->
+<div class="drawer-overlay" id="globalDrawerOverlay" onclick="toggleGlobalMenu()"></div>
+
+<!-- Slide-in Drawer -->
+<div class="global-drawer" id="globalDrawer">
+  <div class="drawer-header">
+    <div class="drawer-brand">AURA UNIVERSE</div>
+    <button class="drawer-close-btn" onclick="toggleGlobalMenu()">✕</button>
+  </div>
+
+  <div class="drawer-content">
+    <a href="index.html" class="drawer-item">📖 Home / Read Manga</a>
+    <a href="checkout.html" class="drawer-item">⚡ Pre-Order Chapter 1</a>
+    <a href="track.html" class="drawer-item">📍 Track Your Order</a>
+
+    <!-- Creator & Fan Hub Dropdown Accordion -->
+    <div class="drawer-group">
+      <div class="drawer-group-title" onclick="toggleSubMenu('creatorSubMenu')">
+        <span>👑 CREATOR & FAN HUB</span>
+        <span id="creatorArrow">▼</span>
+      </div>
+      <div class="drawer-sub-items" id="creatorSubMenu">
+        <a href="community.html#reels" class="drawer-sub-item">📱 Shorts & Reels</a>
+        <a href="community.html#fullVideos" class="drawer-sub-item">🎬 Full Video Reviews</a>
+        <a href="community.html#fanReviews" class="drawer-sub-item">⭐ Fan Reviews & Ratings</a>
+        <a href="community.html#submitReview" class="drawer-sub-item highlight-sub">📤 Submit Your Reel / Review</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Global Top Navbar -->
+<nav class="main-navbar">
+  <a href="index.html" class="nav-brand-title">AURA UNIVERSE</a>
+  <button class="menu-toggle-btn" onclick="toggleGlobalMenu()" aria-label="Open Menu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- CSS Styling -->
+<style>
+  .main-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    background: rgba(10, 10, 12, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  /* Hamburger 3-Line Button */
+  .menu-toggle-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px;
+  }
+  .menu-toggle-btn .bar {
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* Drawer Overlay */
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .drawer-overlay.active { opacity: 1; pointer-events: auto; }
+
+  /* Slide-In Drawer */
+  .global-drawer {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 300px;
+    height: 100%;
+    background: #0f0f14;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 999;
+    padding: 22px 18px;
+    transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+  }
+  .global-drawer.active { right: 0; }
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 18px;
+  }
+  .drawer-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+  .drawer-close-btn {
+    background: none;
+    border: none;
+    color: #a1a1aa;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .drawer-content { display: flex; flex-direction: column; gap: 8px; }
+
+  .drawer-item {
+    color: #d4d4d8;
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .drawer-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+
+  /* Sub-Menu Styling */
+  .drawer-group {
+    margin-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 12px;
+  }
+  .drawer-group-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ef4444;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .drawer-group-title:hover { background: rgba(239, 68, 68, 0.1); }
+
+  .drawer-sub-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 10px;
+    margin-top: 4px;
+  }
+  .drawer-sub-item {
+    color: #a1a1aa;
+    text-decoration: none;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .drawer-sub-item:hover {
+    color: #fff;
+    background: rgba(239, 68, 68, 0.15);
+    border-left: 2px solid #ef4444;
+  }
+  .highlight-sub { color: #f87171; font-weight: 600; }
+</style>
+
+<!-- Toggle Script -->
+<script>
+  function toggleGlobalMenu() {
+    document.getElementById('globalDrawer').classList.toggle('active');
+    document.getElementById('globalDrawerOverlay').classList.toggle('active');
+  }
+
+  function toggleSubMenu(menuId) {
+    const subMenu = document.getElementById(menuId);
+    const arrow = document.getElementById('creatorArrow');
+    if (subMenu.style.display === 'none') {
+      subMenu.style.display = 'flex';
+      arrow.textContent = '▲';
+    } else {
+      subMenu.style.display = 'none';
+      arrow.textContent = '▼';
+    }
+  }
+</script>
+
 </html>
