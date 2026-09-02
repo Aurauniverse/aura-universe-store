@@ -17,6 +17,9 @@
     --white: #f4f4f2;
     --dim: #9a9a94;
     --silver: #c9c9c2;
+    --red-flame: #ef4444;
+    --red-dark: #991b1b;
+    --purple-flame: #a855f7;
   }
 
   body {
@@ -42,6 +45,7 @@
     opacity: 0;
   }
 
+  /* Navbar */
   .navbar {
     position: sticky;
     top: 0;
@@ -140,6 +144,7 @@
     display: block;
   }
 
+  /* ================= HERO SECTION WITH LIVING FLAME TITLE ================= */
   .hero {
     min-height: 88svh;
     display: flex;
@@ -150,7 +155,8 @@
     padding: 32px 24px;
     position: relative;
     background:
-      radial-gradient(ellipse at 50% 15%, rgba(255,255,255,0.06), transparent 55%),
+      radial-gradient(ellipse at 50% 20%, rgba(220,38,38,0.12), transparent 60%),
+      radial-gradient(ellipse at 50% 10%, rgba(168,85,247,0.08), transparent 50%),
       var(--bg);
   }
 
@@ -171,21 +177,57 @@
     z-index: 2;
   }
 
+  /* LIVING MOVING FLAME TITLE */
   .hero h1 {
     font-size: 38px;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: 1px;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: 2px;
     z-index: 2;
     max-width: 92%;
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #ff4d4d 20%,
+      #ff9900 40%,
+      #c084fc 60%,
+      #ef4444 80%,
+      #ffffff 100%
+    );
+    background-size: 250% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: fireGradientMove 4s linear infinite, flameFlicker 2.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes fireGradientMove {
+    0% { background-position: 0% center; }
+    100% { background-position: 250% center; }
+  }
+
+  @keyframes flameFlicker {
+    0% {
+      filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6)) drop-shadow(0 0 20px rgba(168, 85, 247, 0.3));
+      transform: scale(0.995);
+    }
+    50% {
+      filter: drop-shadow(0 0 18px rgba(255, 77, 77, 0.95)) drop-shadow(0 0 35px rgba(239, 68, 68, 0.75));
+      transform: scale(1.008);
+    }
+    100% {
+      filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.7)) drop-shadow(0 0 25px rgba(220, 38, 38, 0.5));
+      transform: scale(1);
+    }
   }
 
   .hero-rule {
     width: 60px;
     height: 1px;
-    background: var(--line);
+    background: linear-gradient(90deg, transparent, #ef4444, transparent);
     margin: 24px 0;
     z-index: 2;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
   }
 
   .hero p {
@@ -217,20 +259,43 @@
     text-decoration: none;
     text-transform: uppercase;
     display: block;
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
+    border-radius: 2px;
   }
 
   .btn:active { transform: scale(0.97); }
 
+  /* GLOWING RED PRE-ORDER BUTTON */
   .btn-primary {
-    background: var(--white);
-    color: #0a0a0a;
+    background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 120, 120, 0.5);
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    animation: buttonFlamePulse 2.4s infinite alternate ease-in-out;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #f43f5e 0%, #ef4444 50%, #b91c1c 100%);
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 180, 180, 0.9);
+  }
+
+  @keyframes buttonFlamePulse {
+    0% {
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.4), inset 0 0 6px rgba(255, 255, 255, 0.1);
+    }
+    100% {
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.8), 0 0 45px rgba(168, 85, 247, 0.3), inset 0 0 12px rgba(255, 255, 255, 0.3);
+    }
   }
 
   .btn-secondary {
     background: transparent;
     color: var(--white);
     border: 1px solid var(--line);
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.4);
   }
 
   section {
@@ -409,7 +474,6 @@
     line-height: 1.6;
   }
 
-  /* Fixed Glowing Shipping Step Dots */
   .shipping-flow {
     max-width: 420px;
     margin: 32px auto 0;
@@ -439,10 +503,10 @@
     box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
   }
 
-  /* Footer with Extra Bottom Padding for Clear Scrolling */
+  /* Footer with Extra Bottom Padding */
   footer {
     background: #050505;
-    padding: 50px 24px 150px 24px; /* Extra 150px space so no text gets hidden */
+    padding: 50px 24px 150px 24px;
     text-align: center;
     border-top: 1px solid var(--line-soft);
   }
@@ -462,7 +526,7 @@
     letter-spacing: 0.3px;
   }
 
-  /* Sticky Buy Bar Styling */
+  /* Sticky Buy Bar */
   .sticky-buy-bar {
     position: fixed;
     bottom: -100px;
@@ -530,7 +594,7 @@
     letter-spacing: 1.5px;
   }
 
-  /* Floating Theme Audio Player */
+  /* Ambient Audio Player Button */
   .ambient-player-btn {
     position: fixed;
     bottom: 24px;
@@ -601,14 +665,14 @@
     .sticky-btn { padding: 8px 14px; font-size: 10px; }
 
     .ambient-player-btn {
-      bottom: 70px; /* Sticky bar ke theek upar float karega */
+      bottom: 70px;
       left: 14px;
       padding: 7px 12px;
       font-size: 10px;
     }
 
     footer {
-      padding: 40px 20px 140px 20px; /* Clear space for mobile view */
+      padding: 40px 20px 140px 20px;
     }
   }
 </style>
@@ -661,7 +725,7 @@
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
       
-      <!-- Full Cover & Dark Shadow Aura Section -->
+      <!-- Manga Card with Dark Aura -->
       <div class="manga-card">
         <div class="manga-card-cover">
           <div class="aura-glow-layer"></div>
@@ -711,7 +775,7 @@
       </div>
     </section>
 
-    <!-- Shipping Section (With Fixed Glowing Dots) -->
+    <!-- Shipping Section -->
     <section class="tone-a">
       <div class="section-eyebrow">Shipping</div>
       <div class="section-title">Order to Doorstep</div>
@@ -723,7 +787,7 @@
       </div>
     </section>
 
-    <!-- Footer with Clear Space -->
+    <!-- Footer -->
     <footer>
       <div class="foot-brand">AURA UNIVERSE</div>
       <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
