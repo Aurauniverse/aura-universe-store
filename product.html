@@ -16,6 +16,7 @@
     --line-soft: rgba(255,255,255,0.07);
     --white: #f4f4f2;
     --dim: #9a9a94;
+    --silver: #c9c9c2;
   }
 
   body {
@@ -23,7 +24,7 @@
     color: var(--white);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
-    padding-bottom: 40px;
+    padding-bottom: 90px;
   }
 
   .nav {
@@ -32,6 +33,11 @@
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--line-soft);
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(6px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
 
   .nav a {
@@ -39,7 +45,9 @@
     text-decoration: none;
     font-size: 13px;
     letter-spacing: 0.5px;
+    transition: color 0.2s ease;
   }
+  .nav a:hover { color: var(--white); }
 
   .nav .brand {
     font-family: 'Cinzel', serif;
@@ -49,25 +57,127 @@
     color: var(--white);
   }
 
-  .cover-wrap {
-    padding: 32px 24px 0;
+  /* ================= HORIZONTAL COVER SWIPER ================= */
+  .cover-carousel-wrap {
+    max-width: 360px;
+    margin: 24px auto 0;
+    padding: 0 16px;
+    position: relative;
   }
 
-  .cover {
-    max-width: 320px;
-    margin: 0 auto;
-    aspect-ratio: 3/4;
-    background: repeating-linear-gradient(135deg, #161616, #161616 10px, #131313 10px, #131313 20px);
-    border: 1px solid var(--line);
+  /* Smooth Side-Scroll Track */
+  .cover-track {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--dim);
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    gap: 20px;
+    padding: 10px 4px 18px;
+  }
+  .cover-track::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
   }
 
+  .cover-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Dark Aura Behind Cover */
+  .aura-glow-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 86%;
+    height: 90%;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.65) 0%, rgba(147, 51, 234, 0.55) 45%, rgba(0, 0, 0, 0) 75%);
+    filter: blur(24px);
+    z-index: 1;
+    pointer-events: none;
+    animation: auraRadiate 3s ease-in-out infinite alternate;
+  }
+
+  /* Full Image Contain & Pulsing Shadow */
+  .manga-cover-img {
+    width: 100%;
+    height: auto;
+    max-height: 72vh;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    animation: auraBreathe 3.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes auraBreathe {
+    0% {
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.35), 0 0 35px rgba(220, 38, 38, 0.25);
+      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.4));
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(220, 38, 38, 0.7), 0 0 60px rgba(147, 51, 234, 0.6), 0 0 90px rgba(239, 68, 68, 0.3);
+      filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.8));
+    }
+    100% {
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.45), 0 0 45px rgba(220, 38, 38, 0.4);
+      filter: drop-shadow(0 0 8px rgba(147, 51, 234, 0.5));
+    }
+  }
+
+  @keyframes auraRadiate {
+    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
+    100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.95; filter: blur(32px); }
+  }
+
+  /* Slide Indicator (Dots / Badge) */
+  .slider-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .slide-badge {
+    background: transparent;
+    border: 1px solid var(--line-soft);
+    color: var(--dim);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .slide-badge.active {
+    background: var(--white);
+    color: #0a0a0a;
+    border-color: var(--white);
+    font-weight: 700;
+  }
+
+  .swipe-hint {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-top: 8px;
+    opacity: 0.7;
+  }
+
+  /* ================= PRODUCT DETAILS ================= */
   .title-block {
     text-align: center;
     padding: 28px 24px 0;
@@ -129,7 +239,9 @@
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
+    transition: transform 0.2s ease;
   }
+  .btn-buy:active { transform: scale(0.98); }
 
   .specs {
     max-width: 420px;
@@ -159,13 +271,8 @@
     border-bottom: 1px solid var(--line-soft);
   }
 
-  .spec-label {
-    color: var(--dim);
-  }
-
-  .spec-value {
-    font-weight: 500;
-  }
+  .spec-label { color: var(--dim); }
+  .spec-value { font-weight: 500; }
 
   .description {
     max-width: 440px;
@@ -174,9 +281,7 @@
     text-align: center;
   }
 
-  .description .specs-title {
-    margin-bottom: 20px;
-  }
+  .description .specs-title { margin-bottom: 20px; }
 
   .description p {
     font-family: 'Cormorant Garamond', serif;
@@ -191,13 +296,15 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: #050505;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(8px);
     border-top: 1px solid var(--line);
     padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    z-index: 99;
   }
 
   .sticky-bar .price {
@@ -217,10 +324,6 @@
     letter-spacing: 1.5px;
     text-transform: uppercase;
   }
-
-  body {
-    padding-bottom: 90px;
-  }
 </style>
 </head>
 <body>
@@ -230,14 +333,30 @@
     <a href="index.html">← Home</a>
   </div>
 
-  <div class="cover-wrap">
-    <div class="cover" style="background:none; padding:0;">
-  <img src="cover.jpg" alt="AURA Front Cover" style="width:100%; height:100%; object-fit:cover;">
-</div>
+  <!-- Horizontal Swipeable Covers -->
+  <div class="cover-carousel-wrap">
+    <div class="cover-track" id="coverTrack">
+      
+      <!-- Slide 1: Front Cover -->
+      <div class="cover-slide" id="slideFront">
+        <div class="aura-glow-layer"></div>
+        <img src="cover.jpg" alt="AURA Front Cover" class="manga-cover-img">
+      </div>
 
-<div class="cover" style="background:none; padding:0; margin-top:16px;">
-  <img src="back-cover.jpg" alt="AURA Back Cover" style="width:100%; height:100%; object-fit:cover;">
-</div>
+      <!-- Slide 2: Back Cover -->
+      <div class="cover-slide" id="slideBack">
+        <div class="aura-glow-layer"></div>
+        <img src="back-cover.jpg" alt="AURA Back Cover" class="manga-cover-img">
+      </div>
+
+    </div>
+
+    <!-- Switcher Indicators -->
+    <div class="slider-indicator">
+      <button class="slide-badge active" id="badgeFront">Front Cover</button>
+      <button class="slide-badge" id="badgeBack">Back Cover</button>
+    </div>
+    <div class="swipe-hint">← Swipe to view back →</div>
   </div>
 
   <div class="title-block">
@@ -292,7 +411,38 @@
     <span class="price">₹239</span>
     <a href="checkout.html">Pre-Order Now</a>
   </div>
-<script src="secrets.js"></script>
- 
+
+  <script>
+    // Cover Swipe & Indicator Sync
+    const track = document.getElementById('coverTrack');
+    const badgeFront = document.getElementById('badgeFront');
+    const badgeBack = document.getElementById('badgeBack');
+    const slideFront = document.getElementById('slideFront');
+    const slideBack = document.getElementById('slideBack');
+
+    // Click indicator to scroll smoothly
+    badgeFront.addEventListener('click', () => {
+      slideFront.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+    });
+
+    badgeBack.addEventListener('click', () => {
+      slideBack.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+    });
+
+    // Auto-update active badge when user finger-swipes
+    track.addEventListener('scroll', () => {
+      const scrollPos = track.scrollLeft;
+      const slideWidth = track.clientWidth;
+
+      if (scrollPos > slideWidth / 2) {
+        badgeBack.classList.add('active');
+        badgeFront.classList.remove('active');
+      } else {
+        badgeFront.classList.add('active');
+        badgeBack.classList.remove('active');
+      }
+    });
+  </script>
+  <script src="secrets.js"></script>
 </body>
 </html>
