@@ -100,16 +100,18 @@
   #dashboardView { display: none; }
 
   .topbar {
-    padding: 18px 24px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--line-soft);
-    background: rgba(10,10,12,0.9);
+    background: rgba(10,10,12,0.95);
     position: sticky;
     top: 0;
     z-index: 100;
     backdrop-filter: blur(8px);
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .topbar .brand {
@@ -121,14 +123,16 @@
 
   .topbar-actions {
     display: flex;
-    gap: 10px;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
   }
 
   .btn-action {
     background: var(--bg-alt);
     border: 1px solid var(--line);
     color: var(--dim);
-    padding: 8px 14px;
+    padding: 8px 12px;
     font-size: 11px;
     letter-spacing: 1px;
     cursor: pointer;
@@ -137,6 +141,21 @@
     transition: all 0.2s;
   }
   .btn-action:hover { color: #fff; border-color: #fff; }
+
+  /* 1-Click Green Export Button */
+  .btn-export {
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    color: #ffffff;
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    font-weight: 600;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.3);
+  }
+  .btn-export:hover {
+    background: #22c55e;
+    color: #000;
+    border-color: #22c55e;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.6);
+  }
 
   /* Stats Cards */
   .stats {
@@ -309,7 +328,7 @@
     font-weight: 500;
   }
 
-  /* Status Controls & Save Button */
+  /* Status Controls */
   .status-control-box {
     display: flex;
     gap: 8px;
@@ -349,7 +368,6 @@
   .btn-save-status:hover {
     background: #ef4444;
     border-color: #ef4444;
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
   }
 
   .btn-save-status.saved-success {
@@ -383,6 +401,9 @@
     <div class="topbar">
       <div class="brand">AURA · Logistics Hub</div>
       <div class="topbar-actions">
+        <button class="btn-action btn-export" id="exportBtn" onclick="exportOrdersToCSV()">
+          📥 Export Shipping CSV
+        </button>
         <button class="btn-action" id="refreshBtn">↻ Refresh</button>
         <button class="btn-action" id="logoutBtn">Logout</button>
       </div>
@@ -410,7 +431,7 @@
 
     <!-- State Quick Filter Navigation -->
     <div class="state-filter-wrapper">
-      <div class="filter-title">Filter by Shipping State:</div>
+      <div class="filter-title">Filter & Export by Shipping State:</div>
       <div class="state-pills" id="statePills">
         <button class="state-pill active" onclick="filterByState('ALL')">All States</button>
       </div>
@@ -539,7 +560,6 @@
   function renderStateSections(orders, filterState) {
     const container = document.getElementById('stateSectionsContainer');
     
-    // Group orders by State
     const grouped = {};
     orders.forEach(o => {
       const state = (o.state || 'Unassigned / Other').trim();
@@ -612,7 +632,6 @@
           </div>
         </div>
 
-        <!-- Status Selector + Dedicated Save Button -->
         <div class="status-control-box">
           <select class="status-select" id="select-${o.id}">
             <option value="Pending" ${currentStatus.toLowerCase() === 'pending' ? 'selected' : ''}>Pending</option>
@@ -631,7 +650,7 @@
     `;
   }
 
-  // Update Status to Supabase & Give Visual Feedback
+  // Update Status to Supabase
   window.saveOrderStatus = async function(orderRowId, btnElement) {
     const selectEl = document.getElementById(`select-${orderRowId}`);
     const selectedStatus = selectEl.value;
@@ -646,20 +665,17 @@
         .eq('id', orderRowId);
 
       if (error) {
-        alert('Supabase Update Error: ' + error.message + '\n\nMake sure UPDATE RLS policy is enabled in Supabase SQL Editor.');
+        alert('Supabase Update Error: ' + error.message);
         btnElement.disabled = false;
         btnElement.textContent = 'Save Status';
         return;
       }
 
-      // Update in Local Array
       const targetOrder = allLoadedOrders.find(o => o.id === orderRowId);
       if (targetOrder) targetOrder.order_status = selectedStatus;
 
-      // Visual Success Confirmation
       btnElement.textContent = 'Saved ✓';
       btnElement.classList.add('saved-success');
-
       renderDashboardStats(allLoadedOrders);
 
       setTimeout(() => {
@@ -674,6 +690,79 @@
       btnElement.disabled = false;
       btnElement.textContent = 'Save Status';
     }
+  };
+
+  // 1-CLICK SHIPPING CSV EXPORT FUNCTION
+  window.exportOrdersToCSV = function() {
+    if (!allLoadedOrders || allLoadedOrders.length === 0) {
+      alert('No orders available to export.');
+      return;
+    }
+
+    // Determine target orders (Filtered state or All)
+    const targetOrders = (currentActiveFilter === 'ALL')
+      ? allLoadedOrders
+      : allLoadedOrders.filter(o => (o.state || 'Unassigned / Other').trim() === currentActiveFilter);
+
+    if (targetOrders.length === 0) {
+      alert('No orders found for ' + currentActiveFilter);
+      return;
+    }
+
+    // Courier-Standard CSV Headers
+    const headers = [
+      "Order ID",
+      "Customer Name",
+      "Mobile Number",
+      "Email Address",
+      "Delivery Address",
+      "City / District",
+      "State",
+      "Pincode",
+      "Item Quantity",
+      "Total Amount (INR)",
+      "Payment Status",
+      "Order Status",
+      "Order Date"
+    ];
+
+    // Build CSV Row Content (Escaped for Excel commas)
+    const rows = targetOrders.map(o => {
+      const escape = (str) => `"${String(str || '').replace(/"/g, '""')}"`;
+      const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : '';
+
+      return [
+        escape(o.order_id || ''),
+        escape(o.full_name || o.customer_name || ''),
+        escape(o.mobile_number || o.phone || ''),
+        escape(o.email || ''),
+        escape(o.shipping_address || o.address || ''),
+        escape(o.city || ''),
+        escape(o.state || ''),
+        escape(o.pincode || ''),
+        escape(o.quantity || 1),
+        escape(o.total_amount || 239),
+        escape(o.payment_status || 'Pre-Order'),
+        escape(o.order_status || 'Pending'),
+        escape(dateStr)
+      ].join(',');
+    });
+
+    const csvContent = "\uFEFF" + [headers.join(','), ...rows].join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    
+    // Auto Trigger Download
+    const downloadLink = document.createElement('a');
+    const today = new Date().toISOString().slice(0, 10);
+    const filterTag = currentActiveFilter === 'ALL' ? 'ALL_INDIA' : currentActiveFilter.replace(/\s+/g, '_');
+    
+    downloadLink.href = url;
+    downloadLink.setAttribute('download', `Aura_Shipping_${filterTag}_${today}.csv`);
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+    URL.revokeObjectURL(url);
   };
 </script>
 <script src="secrets.js"></script>
