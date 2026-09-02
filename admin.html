@@ -501,8 +501,8 @@
   const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // Initialize EmailJS
-  emailjs.init('BStQOzAowRiDybYpSX8Zt');
+  // Initialize EmailJS with Verified Public Key
+  emailjs.init('TGw12lqRT0rI-KQ5I');
 
   const ADMIN_PASSWORD = "aura2026admin";
 
@@ -771,6 +771,7 @@
     });
   }
 
+  // Single Order Permanent Deletion
   window.deleteSingleOrder = async function(id, orderCode) {
     if (!confirm(`Are you sure you want to permanently delete order ${orderCode}?`)) return;
 
@@ -791,6 +792,7 @@
     }
   };
 
+  // Batch Permanent Deletion
   window.deleteSelectedOrders = async function() {
     const count = selectedOrderIds.size;
     if (count === 0) return;
