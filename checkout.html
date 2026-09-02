@@ -376,7 +376,7 @@
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Initialize EmailJS with Verified Public Key
+    // Initialize EmailJS
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
     const pincodeInput = document.getElementById('pincode');
@@ -478,19 +478,21 @@
       errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // Auto-Email Trigger via EmailJS
+    // Auto-Send Customer Email using EmailJS
     async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus) {
       if (!toEmail) return;
       try {
-        await emailjs.send('service_h77mlqf', 'template_ijdal4m', {
+        const res = await emailjs.send('service_h77mlqf', 'template_ijdal4m', {
           to_email: toEmail,
+          email: toEmail,
+          name: customerName,
           customer_name: customerName,
           order_id: orderId,
           order_status: orderStatus
         });
-        console.log('Customer Email dispatched successfully via EmailJS');
+        console.log('Confirmation email sent successfully via EmailJS:', res.status, res.text);
       } catch (err) {
-        console.error('EmailJS Send Error:', err);
+        console.error('EmailJS error:', err);
       }
     }
 
@@ -537,8 +539,8 @@
           return;
         }
 
-        // Trigger Auto Email Notification
-        triggerOrderEmail(email, name, generatedId, 'Order Confirmed');
+        // Wait for Email Dispatch
+        await triggerOrderEmail(email, name, generatedId, 'Order Confirmed');
 
         displayOrderId.textContent = generatedId;
         successModal.classList.add('active');
