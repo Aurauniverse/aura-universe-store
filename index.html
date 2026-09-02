@@ -164,7 +164,7 @@
   }
   .nav-overlay.open { display: block; }
 
-  /* ================= HERO SECTION WITH CUSTOM VIDEO BACKGROUND ================= */
+  /* ================= HERO SECTION WITH ADJUSTED SIZE & INCREASED BRIGHTNESS ================= */
   .hero {
     min-height: 88svh;
     display: flex;
@@ -178,27 +178,26 @@
     background: var(--bg);
   }
 
-  /* Custom Background Video Layer */
+  /* Custom Background Video Layer - Compact Size & Higher Brightness */
   .hero-video-bg {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
     z-index: 1;
-    opacity: 0.45; /* Dark cinematic blend */
+    opacity: 0.85; /* Increased brightness/visibility */
+    filter: brightness(1.35) contrast(1.1); /* Boosted brightness filter */
     pointer-events: none;
   }
 
-  /* Dark Vignette Overlay for Text Readability */
+  /* Lighter Vignette Overlay so video shines through clearly */
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.88) 90%);
+    background: radial-gradient(circle at center, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.75) 90%);
     z-index: 2;
     pointer-events: none;
   }
