@@ -300,7 +300,7 @@
         <div class="summary-meta">Chapter 1 · 60 Pages Physical Book</div>
         <div class="summary-price-row">
           <span class="summary-price">₹239</span>
-          <span class="free-delivery-tag">Free Shipping</span>
+          <span class="free-delivery-tag">Delivery Included</span>
         </div>
       </div>
     </div>
@@ -478,17 +478,19 @@
       errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // Auto-Send Customer Email using EmailJS
-    async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus) {
+    // Auto-Send Customer Email with Dynamic Parameters
+    async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus, qty, totalAmt) {
       if (!toEmail) return;
       try {
-        const res = await emailjs.send('service_h77mlqf', 'template_ijdal4m', {
+        const res = await emailjs.send('service_q7g4hrc', 'template_5252v5i', {
           to_email: toEmail,
           email: toEmail,
           name: customerName,
           customer_name: customerName,
           order_id: orderId,
-          order_status: orderStatus
+          order_status: orderStatus,
+          quantity: qty,
+          total_amount: totalAmt
         });
         console.log('Confirmation email sent successfully via EmailJS:', res.status, res.text);
       } catch (err) {
@@ -514,6 +516,9 @@
       const state = stateInput.value.trim();
       const address = document.getElementById('fullAddress').value.trim();
 
+      const orderQty = 1;
+      const orderTotal = 239;
+
       try {
         const { error } = await supabaseClient
           .from('orders')
@@ -526,8 +531,8 @@
             pincode: pin,
             city: city,
             state: state,
-            quantity: 1,
-            total_amount: 239,
+            quantity: orderQty,
+            total_amount: orderTotal,
             order_status: 'Pending',
             payment_status: 'Pre-Order Confirmed'
           }]);
@@ -539,8 +544,8 @@
           return;
         }
 
-        // Wait for Email Dispatch
-        await triggerOrderEmail(email, name, generatedId, 'Order Confirmed');
+        // Send Email via EmailJS
+        await triggerOrderEmail(email, name, generatedId, 'Order Confirmed', orderQty, orderTotal);
 
         displayOrderId.textContent = generatedId;
         successModal.classList.add('active');
