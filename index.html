@@ -164,7 +164,7 @@
   }
   .nav-overlay.open { display: block; }
 
-  /* ================= HERO SECTION WITH HIGH BRIGHTNESS VIDEO ================= */
+  /* ================= HERO SECTION (Restored Original Video Style & Brightness) ================= */
   .hero {
     min-height: 88svh;
     display: flex;
@@ -178,26 +178,28 @@
     background: var(--bg);
   }
 
-  /* Custom Background Video Layer - High Brightness & Compact Fit */
+  /* Custom Background Video Layer - Restored Original Proportions & Smooth Brightness */
   .hero-video-bg {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 100%;
-    height: 100%;
-    object-fit: contain; 
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover;
     z-index: 1;
-    opacity: 0.95; 
-    filter: brightness(1.6) contrast(1.15); /* Boosted brightness */
+    opacity: 0.65; 
+    filter: brightness(1.2) contrast(1.1);
     pointer-events: none;
   }
 
-  /* Light Vignette Overlay */
+  /* Dark Vignette Overlay for Text Readability */
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.65) 90%);
+    background: radial-gradient(circle at center, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.82) 90%);
     z-index: 2;
     pointer-events: none;
   }
@@ -683,7 +685,7 @@
 
   <!-- Dynamic Swup Container -->
   <main id="swup">
-    <!-- Hero Section with High Brightness Custom Background Video -->
+    <!-- Hero Section with Custom Background Video -->
     <div class="hero">
       <video class="hero-video-bg" autoplay muted loop playsinline>
         <source src="aura-bg.mp4" type="video/mp4">
