@@ -3,445 +3,446 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creator & Fan Hub | AURA UNIVERSE</title>
+<title>AURA UNIVERSE | Community & Creator Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --bg: #09090b;
-    --card: #141419;
-    --card-border: rgba(255, 255, 255, 0.12);
-    --white: #f4f4f5;
+    --bg: #08080a;
+    --surface: #101014;
+    --card: #15151c;
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.25);
+    --white: #f5f5f5;
     --dim: #a1a1aa;
     --red: #ef4444;
-    --red-glow: rgba(239, 68, 68, 0.35);
     --gold: #f59e0b;
+    --font-script: 'Courier Prime', 'Courier New', Courier, monospace;
+    --font-cinematic: 'Cinzel', serif;
   }
 
   body {
     background: var(--bg);
     color: var(--white);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-script);
     min-height: 100vh;
-    padding-bottom: 70px;
+    padding-bottom: 90px;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; }
-
-  /* Top Bar & Hamburger */
-  .navbar {
+  /* Navbar */
+  .studio-navbar {
     position: sticky;
     top: 0;
-    z-index: 200;
-    background: rgba(9, 9, 11, 0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--card-border);
-    padding: 14px 20px;
+    z-index: 500;
+    height: 74px;
+    background: rgba(8, 8, 10, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 0 36px;
   }
 
-  .nav-brand {
-    font-size: 15px;
-    letter-spacing: 3px;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  .hamburger-btn {
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-size: 22px;
-    cursor: pointer;
-    padding: 6px;
+  .nav-brand-group {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 16px;
+    text-decoration: none;
   }
 
-  /* Slide-in Menu Drawer */
+  .nav-insignia {
+    font-family: var(--font-script);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 4px 10px;
+    letter-spacing: 2px;
+    background: rgba(239, 68, 68, 0.05);
+  }
+
+  .nav-title {
+    font-family: var(--font-cinematic);
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  /* Drawer Overlay & Menu */
   .drawer-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.8);
-    z-index: 300;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 998;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.35s ease;
   }
   .drawer-overlay.active { opacity: 1; pointer-events: auto; }
 
-  .drawer {
+  .studio-drawer {
     position: fixed;
     top: 0;
-    right: -320px;
-    width: 300px;
+    right: -420px;
+    width: 380px;
     height: 100%;
-    background: #0f0f14;
-    border-left: 1px solid var(--card-border);
-    z-index: 301;
-    padding: 24px 20px;
-    transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--surface);
+    border-left: 2px solid var(--border-strong);
+    z-index: 999;
+    padding: 34px 28px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -25px 0 60px rgba(0,0,0,0.95);
   }
-  .drawer.active { right: 0; }
+  .studio-drawer.active { right: 0; }
 
-  .drawer-header {
+  .drawer-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--card-border);
-    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
   }
-
-  .drawer-close {
-    background: none;
-    border: none;
+  .drawer-title-script {
+    font-family: var(--font-script);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
     color: var(--dim);
-    font-size: 24px;
+    text-transform: uppercase;
+  }
+  .drawer-close-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: var(--font-script);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 12px;
     cursor: pointer;
   }
 
-  .drawer-nav-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-  .drawer-link {
-    color: var(--dim);
+  .drawer-nav-list {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .drawer-btn-link {
+    font-family: var(--font-script);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
     text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 1px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 8px 10px;
-    border-radius: 4px;
-    transition: all 0.2s;
+    justify-content: space-between;
+    transition: all 0.2s ease;
   }
-  .drawer-link:hover, .drawer-link.active-link {
-    color: #fff;
-    background: rgba(239, 68, 68, 0.15);
-    border-left: 3px solid var(--red);
+  .drawer-btn-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--border-strong);
   }
 
-  /* Container & Header */
+  .screenplay-hamburger {
+    background: transparent;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 12px 14px;
+  }
+  .screenplay-hamburger .line { width: 26px; height: 2px; background: var(--white); }
+  .screenplay-hamburger .line.short { width: 16px; }
+
+  /* Hub Container & Separated Sections */
   .hub-container {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 30px 20px;
+    padding: 60px 24px;
   }
 
-  .hub-header { text-align: center; margin-bottom: 30px; }
-  .hub-eyebrow {
-    font-size: 11px;
+  .hub-header { text-align: center; margin-bottom: 70px; }
+  .hub-slug {
+    font-family: var(--font-script);
+    font-size: 11.5px;
     letter-spacing: 4px;
     color: var(--red);
     text-transform: uppercase;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .hub-title {
+    font-family: var(--font-cinematic);
+    font-size: clamp(28px, 4.5vw, 42px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* Section Dividers */
+  .hub-section {
+    margin-bottom: 80px;
+    border-top: 1px solid var(--border);
+    padding-top: 50px;
+  }
+  .hub-section-title {
+    font-family: var(--font-cinematic);
+    font-size: 22px;
     font-weight: 700;
-  }
-  .hub-title { font-size: 28px; letter-spacing: 1px; }
-
-  /* Tabs Switcher */
-  .tabs-wrapper {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
     display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 35px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .hub-section-title span {
+    font-family: var(--font-script);
+    font-size: 12px;
+    color: var(--red);
+    letter-spacing: 3px;
   }
 
-  .tab-btn {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    color: var(--dim);
-    padding: 10px 18px;
-    font-size: 13px;
-    font-weight: 600;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .tab-btn.active {
-    background: var(--red);
-    color: #fff;
-    border-color: var(--red);
-    box-shadow: 0 0 15px var(--red-glow);
-  }
-
-  /* Sections */
-  .content-section { display: none; }
-  .content-section.active { display: block; }
-
-  /* Shorts & Reels Grid (9:16 Aspect) */
+  /* Grids */
   .reels-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
-  }
-
-  .reel-card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .reel-player-container {
-    position: relative;
-    width: 100%;
-    padding-top: 177.77%; /* 9:16 Aspect Ratio */
-    background: #000;
-  }
-
-  .reel-player-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
-
-  .video-card-meta {
-    padding: 12px 14px;
-    border-top: 1px solid var(--card-border);
-  }
-  .creator-tag { font-size: 13px; font-weight: 700; color: #fff; }
-  .channel-subtext { font-size: 11px; color: var(--dim); }
-
-  /* Full Videos Grid (16:9 Aspect) */
-  .full-videos-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     gap: 24px;
   }
-
-  .full-video-card {
+  .reel-card {
     background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
+    border: 1px solid var(--border);
     overflow: hidden;
   }
-
-  .full-player-container {
+  .reel-player {
     position: relative;
     width: 100%;
-    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    padding-top: 177.77%;
     background: #000;
   }
-
-  .full-player-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
+  .reel-player iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
   }
 
-  /* Fan Reviews Grid */
-  .fan-reviews-grid {
+  .full-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .full-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .full-player {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    background: #000;
+  }
+  .full-player iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+  }
+
+  .meta-bar { padding: 16px; border-top: 1px solid var(--border); }
+  .meta-author { font-family: var(--font-cinematic); font-size: 13px; font-weight: 700; color: #fff; }
+  .meta-sub { font-family: var(--font-script); font-size: 11px; color: var(--dim); margin-top: 4px; }
+
+  /* Fan Reviews */
+  .fan-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 18px;
+    gap: 20px;
   }
-
-  .fan-card {
+  .fan-box {
     background: var(--card);
-    border: 1px solid var(--card-border);
-    padding: 18px;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
+  .fan-score { font-size: 11px; letter-spacing: 2px; color: var(--gold); margin-bottom: 12px; }
+  .fan-quote { font-size: 13.5px; color: #e4e4e7; line-height: 1.7; margin-bottom: 18px; }
+  .fan-name { font-family: var(--font-cinematic); font-size: 12px; font-weight: 700; color: #fff; }
 
-  .star-row { color: var(--gold); font-size: 14px; margin-bottom: 8px; }
-  .review-body { font-size: 13px; color: #e4e4e7; line-height: 1.6; margin-bottom: 14px; }
-  .fan-author { font-size: 12px; font-weight: 700; color: #fff; }
-  .verified-badge { font-size: 10px; color: #4ade80; margin-left: 6px; }
-
-  /* Submission Form Card */
-  .form-card-box {
-    max-width: 580px;
+  /* Submission Form Box */
+  .form-box {
+    max-width: 640px;
     margin: 0 auto;
     background: var(--card);
-    border: 1px solid var(--card-border);
-    padding: 28px;
-    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    padding: 40px;
   }
-
-  .form-group { margin-bottom: 16px; }
+  .form-group { margin-bottom: 20px; }
   .form-group label {
     display: block;
     font-size: 11px;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--dim);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
-
   .form-group input, .form-group select, .form-group textarea {
     width: 100%;
-    background: #0b0b0e;
-    border: 1px solid var(--card-border);
+    background: var(--bg);
+    border: 1px solid var(--border);
     color: #fff;
-    padding: 12px;
+    padding: 14px;
+    font-family: var(--font-script);
     font-size: 14px;
-    border-radius: 4px;
-    font-family: inherit;
   }
-
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
     outline: none;
     border-color: var(--red);
   }
-
-  .btn-submit-form {
+  .btn-submit {
     width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg, #e11d48, #dc2626);
+    padding: 16px;
+    background: var(--red);
     color: #fff;
-    border: none;
+    border: 1px solid var(--red);
+    font-family: var(--font-script);
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     cursor: pointer;
-    border-radius: 4px;
-    margin-top: 10px;
+    transition: background 0.2s;
   }
+  .btn-submit:hover { background: #dc2626; }
 
-  .empty-placeholder {
-    text-align: center;
-    color: var(--dim);
-    padding: 50px 20px;
-    font-size: 13px;
-  }
+  .empty-note { text-align: center; color: var(--dim); padding: 40px; font-size: 13px; }
 </style>
 </head>
 <body>
 
-  <!-- Slide-Over Drawer Overlay -->
+  <!-- Drawer Overlay & Menu -->
   <div class="drawer-overlay" id="drawerOverlay" onclick="toggleMenu()"></div>
-
-  <!-- Slide-Over Drawer -->
-  <div class="drawer" id="drawer">
-    <div class="drawer-header">
-      <div class="brand-font" style="font-size: 14px; font-weight: 700;">AURA UNIVERSE</div>
-      <button class="drawer-close" onclick="toggleMenu()">✕</button>
+  <aside class="studio-drawer" id="studioDrawer">
+    <div>
+      <div class="drawer-head">
+        <div class="drawer-title-script">AURA STUDIO // NAVIGATION</div>
+        <button class="drawer-close-btn" onclick="toggleMenu()">[CLOSE / X]</button>
+      </div>
+      <nav class="drawer-nav-list">
+        <a href="index.html" class="drawer-btn-link"><span>[01] HOME</span></a>
+        <a href="checkout.html" class="drawer-btn-link"><span>[02] PRODUCT</span></a>
+        <a href="track.html" class="drawer-btn-link"><span>[03] TRACK ORDER</span></a>
+        <a href="community.html" class="drawer-btn-link" style="color: var(--red);"><span>[04] COMMUNITY</span></a>
+        <a href="index.html#contactSection" class="drawer-btn-link"><span>[05] CONTACT</span></a>
+      </nav>
     </div>
-    <ul class="drawer-nav-list">
-      <li><a href="index.html" class="drawer-link"><span>📖</span> Read Manga</a></li>
-      <li><a href="checkout.html" class="drawer-link"><span>⚡</span> Pre-Order Chapter 1</a></li>
-      <li><a href="track.html" class="drawer-link"><span>📍</span> Track Your Order</a></li>
-      <li style="margin-top: 10px; font-size: 10px; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; padding-left: 10px;">COMMUNITY & PR</li>
-      <li><a href="#" class="drawer-link active-link" onclick="switchTab('reels'); toggleMenu();"><span>📱</span> Shorts & Reels</a></li>
-      <li><a href="#" class="drawer-link" onclick="switchTab('fullVideos'); toggleMenu();"><span>🎬</span> Full Video Reviews</a></li>
-      <li><a href="#" class="drawer-link" onclick="switchTab('fanReviews'); toggleMenu();"><span>⭐</span> Fan Reviews</a></li>
-      <li><a href="#" class="drawer-link" onclick="switchTab('submitReview'); toggleMenu();"><span>📤</span> Submit Reel / Review</a></li>
-    </ul>
-  </div>
+    <div style="border-top: 1px solid var(--border); padding-top: 20px; font-size: 10px; color: var(--dim); letter-spacing: 2px;">
+      AURA UNIVERSE // 2026 ARCHIVE
+    </div>
+  </aside>
 
   <!-- Navbar -->
-  <div class="navbar">
-    <a href="index.html" class="nav-brand brand-font">AURA UNIVERSE</a>
-    <button class="hamburger-btn" onclick="toggleMenu()">☰</button>
-  </div>
+  <header class="studio-navbar">
+    <a href="index.html" class="nav-brand-group">
+      <div class="nav-insignia">AU</div>
+      <div class="nav-title">AURA UNIVERSE</div>
+    </a>
+    <button class="screenplay-hamburger" onclick="toggleMenu()" aria-label="Open Navigation">
+      <span class="line"></span>
+      <span class="line short"></span>
+      <span class="line"></span>
+    </button>
+  </header>
 
   <div class="hub-container">
     <div class="hub-header">
-      <div class="hub-eyebrow">AURA Community & Creator Network</div>
-      <h1 class="hub-title brand-font">Watch, React & Review</h1>
+      <div class="hub-slug">COMMUNICATIONS &amp; CREATOR NETWORK</div>
+      <h1 class="hub-title">Watch, React &amp; Review</h1>
     </div>
 
-    <!-- Switcher Buttons -->
-    <div class="tabs-wrapper">
-      <button class="tab-btn active" onclick="switchTab('reels')">📱 Shorts & Reels</button>
-      <button class="tab-btn" onclick="switchTab('fullVideos')">🎬 Full Reviews</button>
-      <button class="tab-btn" onclick="switchTab('fanReviews')">⭐ Fan Reviews</button>
-      <button class="tab-btn" onclick="switchTab('submitReview')">📤 Submit Your Review</button>
-    </div>
-
-    <!-- 1. Shorts & Reels Feed -->
-    <div id="reels" class="content-section active">
+    <!-- SECTION 1: SHORTS & REELS -->
+    <div class="hub-section" id="reels">
+      <div class="hub-section-title">Shorts &amp; Reels <span>[01]</span></div>
       <div class="reels-grid" id="reelsContainer">
-        <div class="empty-placeholder">Loading live creator reels...</div>
+        <div class="empty-note">AWAITING APPROVED CREATOR REELS...</div>
       </div>
     </div>
 
-    <!-- 2. Full Videos Feed -->
-    <div id="fullVideos" class="content-section">
-      <div class="full-videos-grid" id="fullVideosContainer">
-        <div class="empty-placeholder">Loading in-depth unboxing and reviews...</div>
+    <!-- SECTION 2: FULL VIDEO REVIEWS -->
+    <div class="hub-section" id="fullVideos">
+      <div class="hub-section-title">Full Video Reviews <span>[02]</span></div>
+      <div class="full-grid" id="fullVideosContainer">
+        <div class="empty-note">AWAITING APPROVED IN-DEPTH VIDEO REVIEWS...</div>
       </div>
     </div>
 
-    <!-- 3. Fan Reviews -->
-    <div id="fanReviews" class="content-section">
-      <div class="fan-reviews-grid" id="fanReviewsContainer">
-        <div class="empty-placeholder">Loading verified fan ratings...</div>
+    <!-- SECTION 3: FAN REVIEWS -->
+    <div class="hub-section" id="fanReviews">
+      <div class="hub-section-title">Fan Reviews &amp; Ratings <span>[03]</span></div>
+      <div class="fan-grid" id="fanReviewsContainer">
+        <div class="empty-note">AWAITING VERIFIED READER REVIEWS...</div>
       </div>
     </div>
 
-    <!-- 4. Submit Review & Video Form -->
-    <div id="submitReview" class="content-section">
-      <div class="form-card-box">
-        <h3 class="brand-font" style="font-size: 18px; margin-bottom: 6px;">Submit Review or Creator Reel</h3>
-        <p style="font-size: 12px; color: var(--dim); margin-bottom: 20px;">
-          Creators & Readers: Paste your video link or write a review. Once verified by our studio, your content will go live on this hub!
-        </p>
-
+    <!-- SECTION 4: SUBMISSION DESK -->
+    <div class="hub-section" id="submitReview">
+      <div class="hub-section-title">Submit Reel or Review <span>[04]</span></div>
+      <div class="form-box">
         <form id="submissionForm">
           <div class="form-group">
-            <label>Submission Category *</label>
-            <select id="subType" required onchange="toggleFormInputs()">
-              <option value="reel_short">YouTube Short / Instagram Reel (Vertical Video)</option>
-              <option value="full_video">YouTube Full Review / Unboxing (Horizontal Video)</option>
-              <option value="fan_review">Reader Text Review & Star Rating</option>
+            <label>SUBMISSION CATEGORY</label>
+            <select id="subType" required onchange="toggleFields()">
+              <option value="reel_short">YOUTUBE SHORT / INSTAGRAM REEL (9:16)</option>
+              <option value="full_video">FULL REVIEW VIDEO / UNBOXING (16:9)</option>
+              <option value="fan_review">READER TEXT REVIEW &amp; RATING</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label>Your Name / Channel Title *</label>
-            <input type="text" id="subAuthor" placeholder="e.g. Anime Pulse / Rahul" required>
+            <label>YOUR NAME / CHANNEL TITLE</label>
+            <input type="text" id="subAuthor" placeholder="e.g. Anime Pulse" required>
           </div>
 
           <div class="form-group" id="handleGroup">
-            <label>Social Handle (Optional)</label>
-            <input type="text" id="subHandle" placeholder="e.g. @anime_reviewer_in">
+            <label>SOCIAL HANDLE</label>
+            <input type="text" id="subHandle" placeholder="e.g. @anime_reviewer">
           </div>
 
           <div class="form-group" id="urlGroup">
-            <label>Video URL (YouTube or Instagram) *</label>
-            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... or instagram.com/reel/...">
+            <label>VIDEO URL (YOUTUBE / INSTAGRAM)</label>
+            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/...">
           </div>
 
           <div class="form-group" id="ratingGroup" style="display: none;">
-            <label>Star Rating</label>
+            <label>STAR RATING</label>
             <select id="subRating">
-              <option value="5">★★★★★ (5/5) Masterpiece</option>
-              <option value="4">★★★★☆ (4/5) Very Good</option>
-              <option value="3">★★★☆☆ (3/5) Decent</option>
+              <option value="5">RATING: 5 / 5 [MASTERPIECE]</option>
+              <option value="4">RATING: 4 / 5 [VERY GOOD]</option>
+              <option value="3">RATING: 3 / 5 [DECENT]</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label>Short Review / Caption</label>
+            <label>REVIEW TRANSCRIPT / CAPTION</label>
             <textarea id="subText" rows="3" placeholder="What did you think of the art style, shadows, and print quality?"></textarea>
           </div>
 
-          <button type="submit" class="btn-submit-form" id="submitReviewBtn">Submit to Studio for Approval</button>
+          <button type="submit" class="btn-submit" id="submitBtn">TRANSMIT TO STUDIO FOR APPROVAL</button>
         </form>
       </div>
     </div>
@@ -452,22 +453,12 @@
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Drawer Toggle Logic
     function toggleMenu() {
-      document.getElementById('drawer').classList.toggle('active');
+      document.getElementById('studioDrawer').classList.toggle('active');
       document.getElementById('drawerOverlay').classList.toggle('active');
     }
 
-    // Tabs Switcher Logic
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
-
-      event?.target?.classList?.add('active');
-      document.getElementById(tabId).classList.add('active');
-    }
-
-    function toggleFormInputs() {
+    function toggleFields() {
       const type = document.getElementById('subType').value;
       const urlGroup = document.getElementById('urlGroup');
       const subUrl = document.getElementById('subUrl');
@@ -484,46 +475,27 @@
       }
     }
 
-    // Embed Converter: YouTube & Instagram
-    function generateEmbedPlayerHTML(url, type) {
+    function buildEmbed(url, type) {
       if (!url) return '';
-
-      // YouTube Shorts & Standard YouTube Videos
       if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        let videoId = '';
-        if (url.includes('/shorts/')) {
-          videoId = url.split('/shorts/')[1]?.split('?')[0];
-        } else if (url.includes('v=')) {
-          videoId = url.split('v=')[1]?.split('&')[0];
-        } else if (url.includes('youtu.be/')) {
-          videoId = url.split('youtu.be/')[1]?.split('?')[0];
-        }
+        let vid = '';
+        if (url.includes('/shorts/')) vid = url.split('/shorts/')[1]?.split('?')[0];
+        else if (url.includes('v=')) vid = url.split('v=')[1]?.split('&')[0];
+        else if (url.includes('youtu.be/')) vid = url.split('youtu.be/')[1]?.split('?')[0];
 
-        if (videoId) {
-          const aspectClass = type === 'reel_short' ? 'reel-player-container' : 'full-player-container';
-          return `
-            <div class="${aspectClass}">
-              <iframe src="https://www.youtube.com/embed/${videoId}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          `;
+        if (vid) {
+          const pClass = (type === 'reel_short') ? 'reel-player' : 'full-player';
+          return `<div class="${pClass}"><iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe></div>`;
         }
       }
-
-      // Instagram Reels Embed
       if (url.includes('instagram.com/reel/') || url.includes('instagram.com/p/')) {
-        let cleanUrl = url.split('?')[0];
-        if (!cleanUrl.endsWith('/')) cleanUrl += '/';
-        return `
-          <div class="reel-player-container">
-            <iframe src="${cleanUrl}embed/" allowtransparency="true" allowfullscreen="true" frameborder="0" scrolling="no"></iframe>
-          </div>
-        `;
+        let clean = url.split('?')[0];
+        if (!clean.endsWith('/')) clean += '/';
+        return `<div class="reel-player"><iframe src="${clean}embed/" frameborder="0"></iframe></div>`;
       }
-
-      return `<div style="padding: 20px; text-align: center; color: var(--dim); font-size: 12px;">Preview Unavailable</div>`;
+      return '';
     }
 
-    // Load Approved Content Only from Database
     async function loadCommunityContent() {
       const { data, error } = await supabaseClient
         .from('reviews_and_videos')
@@ -531,73 +503,58 @@
         .eq('status', 'Approved')
         .order('created_at', { ascending: false });
 
-      if (error) {
-        console.error('Error fetching reviews:', error);
-        return;
-      }
-
-      const reelsContainer = document.getElementById('reelsContainer');
-      const fullVideosContainer = document.getElementById('fullVideosContainer');
-      const fanReviewsContainer = document.getElementById('fanReviewsContainer');
+      if (error || !data) return;
 
       const reels = data.filter(d => d.submission_type === 'reel_short');
-      const fullVideos = data.filter(d => d.submission_type === 'full_video');
+      const fulls = data.filter(d => d.submission_type === 'full_video');
       const fans = data.filter(d => d.submission_type === 'fan_review');
 
-      // 1. Render Reels
-      if (reels.length === 0) {
-        reelsContainer.innerHTML = '<div class="empty-placeholder">No creator reels approved yet. Be the first to submit!</div>';
-      } else {
-        reelsContainer.innerHTML = reels.map(r => `
+      const reelsBox = document.getElementById('reelsContainer');
+      const fullsBox = document.getElementById('fullVideosContainer');
+      const fansBox = document.getElementById('fanReviewsContainer');
+
+      if (reels.length > 0) {
+        reelsBox.innerHTML = reels.map(r => `
           <div class="reel-card">
-            ${generateEmbedPlayerHTML(r.video_url, 'reel_short')}
-            <div class="video-card-meta">
-              <div class="creator-tag">${r.author_name}</div>
-              <div class="channel-subtext">${r.channel_handle || 'Verified Creator'} · ${r.review_text || ''}</div>
+            ${buildEmbed(r.video_url, 'reel_short')}
+            <div class="meta-bar">
+              <div class="meta-author">${r.author_name}</div>
+              <div class="meta-sub">${r.channel_handle || 'VERIFIED CREATOR'}</div>
             </div>
           </div>
         `).join('');
       }
 
-      // 2. Render Full Reviews
-      if (fullVideos.length === 0) {
-        fullVideosContainer.innerHTML = '<div class="empty-placeholder">No full review videos published yet.</div>';
-      } else {
-        fullVideosContainer.innerHTML = fullVideos.map(v => `
-          <div class="full-video-card">
-            ${generateEmbedPlayerHTML(v.video_url, 'full_video')}
-            <div class="video-card-meta">
-              <div class="creator-tag">${v.author_name}</div>
-              <div class="channel-subtext">${v.channel_handle || 'Manga Reviewer'} · ${v.review_text || ''}</div>
+      if (fulls.length > 0) {
+        fullsBox.innerHTML = fulls.map(f => `
+          <div class="full-card">
+            ${buildEmbed(f.video_url, 'full_video')}
+            <div class="meta-bar">
+              <div class="meta-author">${f.author_name}</div>
+              <div class="meta-sub">${f.channel_handle || 'VERIFIED REVIEW'}</div>
             </div>
           </div>
         `).join('');
       }
 
-      // 3. Render Fan Reviews
-      if (fans.length === 0) {
-        fanReviewsContainer.innerHTML = '<div class="empty-placeholder">No fan reviews yet. Drop yours in the Submit tab!</div>';
-      } else {
-        fanReviewsContainer.innerHTML = fans.map(f => `
-          <div class="fan-card">
+      if (fans.length > 0) {
+        fansBox.innerHTML = fans.map(f => `
+          <div class="fan-box">
             <div>
-              <div class="star-row">${'★'.repeat(f.rating || 5)}${'☆'.repeat(5 - (f.rating || 5))}</div>
-              <p class="review-body">"${f.review_text}"</p>
+              <div class="fan-score">SCORE: ${f.rating || 5} / 5 [VERIFIED READER]</div>
+              <div class="fan-quote">"${f.review_text}"</div>
             </div>
-            <div class="fan-author">
-              ${f.author_name} <span class="verified-badge">✓ Verified Reader</span>
-            </div>
+            <div class="fan-name">— ${f.author_name}</div>
           </div>
         `).join('');
       }
     }
 
-    // Submit Review Handler (Goes to Pending State)
     document.getElementById('submissionForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const submitBtn = document.getElementById('submitReviewBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting to Studio...';
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'TRANSMITTING...';
 
       const type = document.getElementById('subType').value;
       const author = document.getElementById('subAuthor').value.trim();
@@ -624,15 +581,13 @@
         }]);
 
       if (error) {
-        alert('Submission failed: ' + error.message);
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit to Studio for Approval';
+        alert('TRANSMISSION FAILED: ' + error.message);
       } else {
-        alert('Submission Received! 🔥 Once verified by our studio, your content will go live on the site.');
+        alert('TRANSMISSION CONFIRMED. PENDING STUDIO VERIFICATION.');
         document.getElementById('submissionForm').reset();
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit to Studio for Approval';
       }
+      btn.disabled = false;
+      btn.textContent = 'TRANSMIT TO STUDIO FOR APPROVAL';
     });
 
     loadCommunityContent();
