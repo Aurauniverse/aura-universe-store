@@ -523,6 +523,120 @@
   navClose.addEventListener('click', closeMenu);
   navOverlay.addEventListener('click', closeMenu);
 </script>
+<!-- ================= STICKY BUY BAR START ================= -->
+<style>
+  .sticky-buy-bar {
+    position: fixed;
+    bottom: -100px;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 12px 20px;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+    z-index: 99;
+    transition: bottom 0.35s ease-in-out;
+    box-sizing: border-box;
+  }
 
+  .sticky-buy-bar.visible {
+    bottom: 0;
+  }
+
+  .sticky-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .sticky-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sticky-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+
+  .sticky-meta {
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.5px;
+  }
+
+  .sticky-action {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .sticky-price {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .sticky-btn {
+    padding: 10px 18px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  @media (max-width: 600px) {
+    .sticky-buy-bar {
+      padding: 10px 16px;
+    }
+    .sticky-title {
+      font-size: 11px;
+    }
+    .sticky-meta {
+      display: none; /* Mobile par clean layout ke liye meta hide */
+    }
+    .sticky-price {
+      font-size: 15px;
+    }
+    .sticky-btn {
+      padding: 8px 14px;
+      font-size: 10px;
+    }
+  }
+</style>
+
+<div id="stickyBuyBar" class="sticky-buy-bar">
+  <div class="sticky-container">
+    <div class="sticky-details">
+      <span class="sticky-title">AURA: Power of Shadow</span>
+      <span class="sticky-meta">Chapter 1 &nbsp;·&nbsp; Physical Edition</span>
+    </div>
+    <div class="sticky-action">
+      <span class="sticky-price">₹239</span>
+      <a href="product.html" class="btn btn-primary sticky-btn">Buy Now</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const bar = document.getElementById('stickyBuyBar');
+    // Jab user 280px se zyada scroll karega tab ye dikhega
+    if (window.scrollY > 280) {
+      bar.classList.add('visible');
+    } else {
+      bar.classList.remove('visible');
+    }
+  });
+</script>
+<!-- ================= STICKY BUY BAR END ================= -->
+ 
 </body>
 </html>
