@@ -73,7 +73,7 @@
     display: block;
   }
 
-  /* Exact Matching Drawer Menu */
+  /* Drawer Menu */
   .nav-menu {
     position: fixed;
     top: 0;
@@ -91,9 +91,7 @@
     overflow-y: auto;
   }
 
-  .nav-menu.open {
-    right: 0;
-  }
+  .nav-menu.open { right: 0; }
 
   .nav-menu-close {
     align-self: flex-end;
@@ -120,24 +118,10 @@
     transition: color 0.2s ease;
   }
 
-  .nav-menu a:hover, .menu-item-toggle:hover {
-    color: var(--red-flame);
-  }
+  .nav-menu a:hover, .menu-item-toggle:hover { color: var(--red-flame); }
 
-  /* Community Dropdown In Drawer */
-  .community-menu-block {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .menu-item-toggle {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    user-select: none;
-  }
-
+  .community-menu-block { display: flex; flex-direction: column; }
+  .menu-item-toggle { cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; }
   .community-sub-menu {
     display: none;
     flex-direction: column;
@@ -146,11 +130,7 @@
     margin: 6px 0 10px 4px;
     gap: 4px;
   }
-
-  .community-sub-menu.open {
-    display: flex;
-  }
-
+  .community-sub-menu.open { display: flex; }
   .community-sub-menu a {
     font-size: 12px;
     letter-spacing: 1.5px;
@@ -158,15 +138,8 @@
     padding: 10px 0;
     border-bottom: none;
   }
-
-  .community-sub-menu a:hover {
-    color: var(--white);
-    padding-left: 4px;
-  }
-
-  .community-sub-menu a.highlight {
-    color: var(--red-flame);
-  }
+  .community-sub-menu a:hover { color: var(--white); padding-left: 4px; }
+  .community-sub-menu a.highlight { color: var(--red-flame); }
 
   .nav-overlay {
     position: fixed;
@@ -177,7 +150,7 @@
   }
   .nav-overlay.open { display: block; }
 
-  /* Hub Container & Separated Sections */
+  /* Hub Container */
   .hub-container {
     max-width: 1050px;
     margin: 0 auto;
@@ -200,7 +173,7 @@
     text-transform: uppercase;
   }
 
-  /* Section Dividers */
+  /* Separated Sections */
   .hub-section {
     margin-bottom: 70px;
     border-top: 1px solid var(--line-soft);
@@ -222,48 +195,69 @@
     letter-spacing: 2px;
   }
 
-  /* Grids */
-  .reels-grid {
+  /* Cards with Smoke/Glow Effect & No White Space */
+  .video-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 24px;
   }
-  .reel-card {
+
+  .video-card {
     background: var(--bg-alt);
     border: 1px solid var(--line);
     overflow: hidden;
-  }
-  .reel-player {
     position: relative;
-    width: 100%;
-    padding-top: 177.77%;
-    background: #000;
-  }
-  .reel-player iframe {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9), 0 0 15px rgba(239, 68, 68, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .full-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 24px;
+  .video-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.95), 0 0 25px rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.4);
   }
-  .full-card {
+
+  /* Smoke / Glow Background Overlay behind player */
+  .video-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(239, 68, 68, 0.12) 0%, rgba(168, 85, 247, 0.05) 50%, transparent 80%);
+    pointer-events: none;
+    z-index: 1;
+    filter: blur(10px);
+  }
+
+  .player-wrapper {
+    position: relative;
+    width: 100%;
+    background: #000;
+    z-index: 2;
+  }
+
+  .player-wrapper.vertical {
+    padding-top: 177.77%; /* 9:16 for Reels/Shorts */
+  }
+
+  .player-wrapper.horizontal {
+    padding-top: 56.25%; /* 16:9 for Full Videos */
+  }
+
+  .player-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+    background: #0a0a0a;
+  }
+
+  .meta-bar {
+    padding: 16px;
+    border-top: 1px solid var(--line-soft);
     background: var(--bg-alt);
-    border: 1px solid var(--line);
-    overflow: hidden;
-  }
-  .full-player {
     position: relative;
-    width: 100%;
-    padding-top: 56.25%;
-    background: #000;
+    z-index: 2;
   }
-  .full-player iframe {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
-  }
-
-  .meta-bar { padding: 16px; border-top: 1px solid var(--line-soft); }
   .meta-author { font-size: 13px; font-weight: 700; color: #fff; }
   .meta-sub { font-size: 11px; color: var(--dim); margin-top: 4px; letter-spacing: 1px; }
 
@@ -280,6 +274,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
   }
   .fan-score { font-size: 11px; letter-spacing: 2px; color: var(--red-flame); margin-bottom: 12px; }
   .fan-quote { font-size: 14px; color: #e4e4e7; line-height: 1.7; margin-bottom: 18px; }
@@ -292,6 +287,7 @@
     background: var(--bg-alt);
     border: 1px solid var(--line);
     padding: 36px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.9);
   }
   .form-group { margin-bottom: 20px; }
   .form-group label {
@@ -336,7 +332,6 @@
 </head>
 <body>
 
-  <!-- Static Navbar -->
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
@@ -348,21 +343,19 @@
 
   <div class="nav-overlay" id="navOverlay"></div>
   
-  <!-- Slide Drawer Menu (Exact Cinzel Font Match) -->
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html">Home</a>
     <a href="catalogue.html">Shop</a>
     <a href="track.html">Track Order</a>
     
-    <!-- Expandable Community Hub Menu -->
     <div class="community-menu-block">
       <div class="menu-item-toggle" onclick="toggleCommunityMenu()">
         <span>Community</span>
         <span id="commIcon" style="font-size: 11px;">+</span>
       </div>
       <div class="community-sub-menu" id="communitySubMenu">
-        <a href="#reels">Reels</a>
+        <a href="#reels">Instagram Reels</a>
         <a href="#shorts">YouTube Shorts</a>
         <a href="#fullVideos">Video Reviews</a>
         <a href="#fanReviews">Fan Reviews</a>
@@ -379,31 +372,27 @@
       <h1 class="hub-title">Watch, React &amp; Review</h1>
     </div>
 
-    <!-- SECTION 1: SHORTS & REELS -->
     <div class="hub-section" id="reels">
-      <div class="hub-section-title">Shorts &amp; Reels <span>[SECTION 01]</span></div>
-      <div class="reels-grid" id="reelsContainer">
-        <div class="empty-note">Awaiting approved creator reels...</div>
+      <div class="hub-section-title">Instagram Reels <span>[SECTION 01]</span></div>
+      <div class="video-grid" id="reelsContainer">
+        <div class="empty-note">Awaiting approved Instagram reels...</div>
       </div>
     </div>
 
-    <!-- SECTION 2: YOUTUBE SHORTS -->
     <div class="hub-section" id="shorts">
       <div class="hub-section-title">YouTube Shorts <span>[SECTION 02]</span></div>
-      <div class="reels-grid" id="shortsContainer">
+      <div class="video-grid" id="shortsContainer">
         <div class="empty-note">Awaiting approved YouTube shorts...</div>
       </div>
     </div>
 
-    <!-- SECTION 3: FULL VIDEO REVIEWS -->
     <div class="hub-section" id="fullVideos">
-      <div class="hub-section-title">Video Reviews <span>[SECTION 03]</span></div>
-      <div class="full-grid" id="fullVideosContainer">
-        <div class="empty-note">Awaiting approved in-depth video reviews...</div>
+      <div class="hub-section-title">YouTube Video Reviews <span>[SECTION 03]</span></div>
+      <div class="video-grid" id="fullVideosContainer">
+        <div class="empty-note">Awaiting approved full video reviews...</div>
       </div>
     </div>
 
-    <!-- SECTION 4: FAN REVIEWS -->
     <div class="hub-section" id="fanReviews">
       <div class="hub-section-title">Fan Reviews <span>[SECTION 04]</span></div>
       <div class="fan-grid" id="fanReviewsContainer">
@@ -411,7 +400,6 @@
       </div>
     </div>
 
-    <!-- SECTION 5: SUBMISSION DESK -->
     <div class="hub-section" id="submitReview">
       <div class="hub-section-title">Submit Video / Review <span>[SECTION 05]</span></div>
       <div class="form-box">
@@ -419,8 +407,9 @@
           <div class="form-group">
             <label>Submission Category</label>
             <select id="subType" required onchange="toggleFields()">
-              <option value="reel_short">Reel / YouTube Short (9:16)</option>
-              <option value="full_video">Full Review Video (16:9)</option>
+              <option value="instagram_reel">Instagram Reel (Vertical 9:16)</option>
+              <option value="youtube_short">YouTube Short (Vertical 9:16)</option>
+              <option value="full_video">YouTube Full Review (Horizontal 16:9)</option>
               <option value="fan_review">Reader Text Review &amp; Rating</option>
             </select>
           </div>
@@ -437,7 +426,7 @@
 
           <div class="form-group" id="urlGroup">
             <label>Video URL (YouTube / Instagram)</label>
-            <input type="url" id="subUrl" placeholder="https://youtube.com/...">
+            <input type="url" id="subUrl" placeholder="https://youtube.com/... or instagram.com/reel/...">
           </div>
 
           <div class="form-group" id="ratingGroup" style="display: none;">
@@ -488,11 +477,7 @@
       const subMenu = document.getElementById('communitySubMenu');
       const icon = document.getElementById('commIcon');
       subMenu.classList.toggle('open');
-      if (subMenu.classList.contains('open')) {
-        icon.textContent = '—';
-      } else {
-        icon.textContent = '+';
-      }
+      icon.textContent = subMenu.classList.contains('open') ? '—' : '+';
     }
 
     function toggleFields() {
@@ -514,6 +499,8 @@
 
     function buildEmbed(url, type) {
       if (!url) return '';
+      
+      // YouTube Embed
       if (url.includes('youtube.com') || url.includes('youtu.be')) {
         let vid = '';
         if (url.includes('/shorts/')) vid = url.split('/shorts/')[1]?.split('?')[0];
@@ -521,14 +508,17 @@
         else if (url.includes('youtu.be/')) vid = url.split('youtu.be/')[1]?.split('?')[0];
 
         if (vid) {
-          const pClass = (type === 'reel_short') ? 'reel-player' : 'full-player';
+          const isVert = (type === 'youtube_short' || type === 'reel_short');
+          const pClass = isVert ? 'player-wrapper vertical' : 'player-wrapper horizontal';
           return `<div class="${pClass}"><iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe></div>`;
         }
       }
+      
+      // Instagram Embed
       if (url.includes('instagram.com/reel/') || url.includes('instagram.com/p/')) {
         let clean = url.split('?')[0];
         if (!clean.endsWith('/')) clean += '/';
-        return `<div class="reel-player"><iframe src="${clean}embed/" frameborder="0"></iframe></div>`;
+        return `<div class="player-wrapper vertical"><iframe src="${clean}embed/" frameborder="0" scrolling="no" allowtransparency="true"></iframe></div>`;
       }
       return '';
     }
@@ -542,7 +532,8 @@
 
       if (error || !data) return;
 
-      const reels = data.filter(d => d.submission_type === 'reel_short');
+      const igReels = data.filter(d => d.submission_type === 'instagram_reel' || (d.submission_type === 'reel_short' && d.video_url?.includes('instagram.com')));
+      const ytShorts = data.filter(d => d.submission_type === 'youtube_short' || (d.submission_type === 'reel_short' && d.video_url?.includes('youtu')));
       const fulls = data.filter(d => d.submission_type === 'full_video');
       const fans = data.filter(d => d.submission_type === 'fan_review');
 
@@ -551,10 +542,10 @@
       const fullsBox = document.getElementById('fullVideosContainer');
       const fansBox = document.getElementById('fanReviewsContainer');
 
-      if (reels.length > 0) {
-        reelsBox.innerHTML = reels.map(r => `
-          <div class="reel-card">
-            ${buildEmbed(r.video_url, 'reel_short')}
+      if (igReels.length > 0) {
+        reelsBox.innerHTML = igReels.map(r => `
+          <div class="video-card">
+            ${buildEmbed(r.video_url, 'instagram_reel')}
             <div class="meta-bar">
               <div class="meta-author">${r.author_name}</div>
               <div class="meta-sub">${r.channel_handle || 'VERIFIED CREATOR'}</div>
@@ -563,13 +554,13 @@
         `).join('');
       }
 
-      if (reels.length > 0) {
-        shortsBox.innerHTML = reels.map(r => `
-          <div class="reel-card">
-            ${buildEmbed(r.video_url, 'reel_short')}
+      if (ytShorts.length > 0) {
+        shortsBox.innerHTML = ytShorts.map(s => `
+          <div class="video-card">
+            ${buildEmbed(s.video_url, 'youtube_short')}
             <div class="meta-bar">
-              <div class="meta-author">${r.author_name}</div>
-              <div class="meta-sub">${r.channel_handle || 'VERIFIED CREATOR'}</div>
+              <div class="meta-author">${s.author_name}</div>
+              <div class="meta-sub">${s.channel_handle || 'VERIFIED CREATOR'}</div>
             </div>
           </div>
         `).join('');
@@ -577,7 +568,7 @@
 
       if (fulls.length > 0) {
         fullsBox.innerHTML = fulls.map(f => `
-          <div class="full-card">
+          <div class="video-card">
             ${buildEmbed(f.video_url, 'full_video')}
             <div class="meta-bar">
               <div class="meta-author">${f.author_name}</div>
