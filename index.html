@@ -273,29 +273,95 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
+  /* Manga Card Container */
   .manga-card {
     margin: 34px auto 0;
     max-width: 340px;
     background: #0d0d0d;
     border: 1px solid var(--line);
+    overflow: visible;
   }
 
+  /* Dark Aura Manga Cover Wrapper */
   .manga-card-cover {
+    position: relative;
     width: 100%;
-    aspect-ratio: 3/4;
-    background: repeating-linear-gradient(135deg, #161616, #161616 10px, #131313 10px, #131313 20px);
+    padding: 16px 16px 8px 16px;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--dim);
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  /* Behind-the-cover Glowing Aura */
+  .aura-glow-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 86%;
+    height: 90%;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.6) 0%, rgba(147, 51, 234, 0.5) 45%, rgba(0, 0, 0, 0) 75%);
+    filter: blur(24px);
+    z-index: 1;
+    pointer-events: none;
+    animation: auraRadiate 3s ease-in-out infinite alternate;
+  }
+
+  /* Cover Image Fit & Breathing Shadow Animation */
+  .manga-cover-img {
+    width: 100%;
+    height: auto;
+    max-height: 72vh;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    animation: auraBreathe 3.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes auraBreathe {
+    0% {
+      box-shadow: 
+        0 0 15px rgba(168, 85, 247, 0.35),
+        0 0 35px rgba(220, 38, 38, 0.25);
+      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.4));
+    }
+    50% {
+      box-shadow: 
+        0 0 30px rgba(220, 38, 38, 0.7),
+        0 0 60px rgba(147, 51, 234, 0.6),
+        0 0 90px rgba(239, 68, 68, 0.3);
+      filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.8));
+    }
+    100% {
+      box-shadow: 
+        0 0 20px rgba(168, 85, 247, 0.45),
+        0 0 45px rgba(220, 38, 38, 0.4);
+      filter: drop-shadow(0 0 8px rgba(147, 51, 234, 0.5));
+    }
+  }
+
+  @keyframes auraRadiate {
+    0% {
+      transform: translate(-50%, -50%) scale(0.92);
+      opacity: 0.55;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.08);
+      opacity: 0.95;
+      filter: blur(32px);
+    }
   }
 
   .manga-card-body {
     padding: 24px 20px;
+    position: relative;
+    z-index: 3;
+    background: #0d0d0d;
   }
 
   .manga-card-body h3 {
@@ -573,7 +639,7 @@
     <a href="contact.html">Contact</a>
   </div>
 
-  <!-- Dynamic Swup Container (Content updates without reload) -->
+  <!-- Dynamic Swup Container -->
   <main id="swup">
     <div class="hero">
       <div class="hero-frame"></div>
@@ -599,10 +665,13 @@
     <section class="tone-a" id="manga">
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
+      
+      <!-- Full Cover & Dark Shadow Aura Section -->
       <div class="manga-card">
-        <div class="manga-card-cover" style="padding:0; background:none;">
-  <img src="cover.jpg" alt="AURA Chapter 1 Cover" style="width:100%; height:100%; object-fit:cover;">
-</div>
+        <div class="manga-card-cover">
+          <div class="aura-glow-layer"></div>
+          <img src="cover.jpg" alt="AURA: Power of Shadow Chapter 1 Cover" class="manga-cover-img">
+        </div>
         <div class="manga-card-body">
           <h3>AURA: Power of Shadow — Chapter 1</h3>
           <div class="meta">60 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
@@ -751,14 +820,4 @@
       }
     });
 
-    // Initialize Seamless Page Navigation
-    const swup = new Swup();
-    swup.hooks.on('page:view', () => {
-      closeMenu();
-      window.scrollTo(0, 0);
-    });
-  </script>
-<script src="secrets.js"></script>
-
-</body>
-</html>
+    // Initialize Seamless Page N
