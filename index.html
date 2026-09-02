@@ -141,7 +141,7 @@
   }
 
   .hero {
-    min-height: 90svh;
+    min-height: 88svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -172,7 +172,7 @@
   }
 
   .hero h1 {
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 700;
     line-height: 1.3;
     letter-spacing: 1px;
@@ -184,7 +184,7 @@
     width: 60px;
     height: 1px;
     background: var(--line);
-    margin: 26px 0;
+    margin: 24px 0;
     z-index: 2;
   }
 
@@ -199,7 +199,7 @@
   }
 
   .hero-buttons {
-    margin-top: 36px;
+    margin-top: 32px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -234,7 +234,7 @@
   }
 
   section {
-    padding: 70px 24px;
+    padding: 60px 24px;
     position: relative;
   }
 
@@ -275,14 +275,13 @@
 
   /* Manga Card Container */
   .manga-card {
-    margin: 34px auto 0;
+    margin: 30px auto 0;
     max-width: 340px;
     background: #0d0d0d;
     border: 1px solid var(--line);
     overflow: visible;
   }
 
-  /* Dark Aura Manga Cover Wrapper */
   .manga-card-cover {
     position: relative;
     width: 100%;
@@ -294,7 +293,6 @@
     border-bottom: 1px solid var(--line-soft);
   }
 
-  /* Behind-the-cover Glowing Aura */
   .aura-glow-layer {
     position: absolute;
     top: 50%;
@@ -309,11 +307,10 @@
     animation: auraRadiate 3s ease-in-out infinite alternate;
   }
 
-  /* Cover Image Fit & Breathing Shadow Animation */
   .manga-cover-img {
     width: 100%;
     height: auto;
-    max-height: 72vh;
+    max-height: 70vh;
     object-fit: contain;
     display: block;
     position: relative;
@@ -325,36 +322,22 @@
 
   @keyframes auraBreathe {
     0% {
-      box-shadow: 
-        0 0 15px rgba(168, 85, 247, 0.35),
-        0 0 35px rgba(220, 38, 38, 0.25);
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.35), 0 0 35px rgba(220, 38, 38, 0.25);
       filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.4));
     }
     50% {
-      box-shadow: 
-        0 0 30px rgba(220, 38, 38, 0.7),
-        0 0 60px rgba(147, 51, 234, 0.6),
-        0 0 90px rgba(239, 68, 68, 0.3);
+      box-shadow: 0 0 30px rgba(220, 38, 38, 0.7), 0 0 60px rgba(147, 51, 234, 0.6), 0 0 90px rgba(239, 68, 68, 0.3);
       filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.8));
     }
     100% {
-      box-shadow: 
-        0 0 20px rgba(168, 85, 247, 0.45),
-        0 0 45px rgba(220, 38, 38, 0.4);
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.45), 0 0 45px rgba(220, 38, 38, 0.4);
       filter: drop-shadow(0 0 8px rgba(147, 51, 234, 0.5));
     }
   }
 
   @keyframes auraRadiate {
-    0% {
-      transform: translate(-50%, -50%) scale(0.92);
-      opacity: 0.55;
-    }
-    100% {
-      transform: translate(-50%, -50%) scale(1.08);
-      opacity: 0.95;
-      filter: blur(32px);
-    }
+    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
+    100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.95; filter: blur(32px); }
   }
 
   .manga-card-body {
@@ -389,13 +372,13 @@
 
   .why-grid {
     max-width: 440px;
-    margin: 34px auto 0;
+    margin: 28px auto 0;
     display: flex;
     flex-direction: column;
   }
 
   .why-item {
-    padding: 22px 4px;
+    padding: 20px 4px;
     border-top: 1px solid var(--line-soft);
     display: flex;
     align-items: flex-start;
@@ -426,9 +409,10 @@
     line-height: 1.6;
   }
 
+  /* Fixed Glowing Shipping Step Dots */
   .shipping-flow {
     max-width: 420px;
-    margin: 36px auto 0;
+    margin: 32px auto 0;
     display: flex;
     justify-content: space-between;
     text-align: center;
@@ -440,18 +424,25 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--dim);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
-  .shipping-step .dot {
-    width: 8px;
-    height: 8px;
-    border: 1px solid var(--white);
-    margin: 0 auto 12px;
+  .shipping-step .step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #222;
+    border: 1.5px solid var(--white);
+    margin-bottom: 12px;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
   }
 
+  /* Footer with Extra Bottom Padding for Clear Scrolling */
   footer {
     background: #050505;
-    padding: 50px 24px;
+    padding: 50px 24px 150px 24px; /* Extra 150px space so no text gets hidden */
     text-align: center;
     border-top: 1px solid var(--line-soft);
   }
@@ -477,11 +468,11 @@
     bottom: -100px;
     left: 0;
     width: 100%;
-    background: rgba(10, 10, 10, 0.95);
-    backdrop-filter: blur(8px);
+    background: rgba(10, 10, 10, 0.96);
+    backdrop-filter: blur(10px);
     border-top: 1px solid var(--line);
     padding: 12px 20px;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
     z-index: 99;
     transition: bottom 0.35s ease-in-out;
     box-sizing: border-box;
@@ -539,7 +530,7 @@
     letter-spacing: 1.5px;
   }
 
-  /* Ambient Player Styling */
+  /* Floating Theme Audio Player */
   .ambient-player-btn {
     position: fixed;
     bottom: 24px;
@@ -610,17 +601,21 @@
     .sticky-btn { padding: 8px 14px; font-size: 10px; }
 
     .ambient-player-btn {
-      bottom: 75px;
+      bottom: 70px; /* Sticky bar ke theek upar float karega */
       left: 14px;
       padding: 7px 12px;
       font-size: 10px;
+    }
+
+    footer {
+      padding: 40px 20px 140px 20px; /* Clear space for mobile view */
     }
   }
 </style>
 </head>
 <body>
 
-  <!-- Static Navbar (Outside Swup) -->
+  <!-- Static Navbar -->
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
     <button class="nav-toggle" id="navToggle">
@@ -655,7 +650,7 @@
 
     <section class="tone-b" id="story">
       <div class="section-eyebrow">The Story</div>
-      <div class="section-title"> Aura Power of Shadow</div>
+      <div class="section-title">Aura Power of Shadow</div>
       <p class="section-text story-body">
         In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
         As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
@@ -716,17 +711,19 @@
       </div>
     </section>
 
+    <!-- Shipping Section (With Fixed Glowing Dots) -->
     <section class="tone-a">
       <div class="section-eyebrow">Shipping</div>
       <div class="section-title">Order to Doorstep</div>
       <div class="shipping-flow">
-        <div class="shipping-step"><div class="dot"></div>Order</div>
-        <div class="shipping-step"><div class="dot"></div>Packed</div>
-        <div class="shipping-step"><div class="dot"></div>Shipped</div>
-        <div class="shipping-step"><div class="dot"></div>Delivered</div>
+        <div class="shipping-step"><span class="step-dot"></span>Order</div>
+        <div class="shipping-step"><span class="step-dot"></span>Packed</div>
+        <div class="shipping-step"><span class="step-dot"></span>Shipped</div>
+        <div class="shipping-step"><span class="step-dot"></span>Delivered</div>
       </div>
     </section>
 
+    <!-- Footer with Clear Space -->
     <footer>
       <div class="foot-brand">AURA UNIVERSE</div>
       <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
