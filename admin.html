@@ -501,7 +501,7 @@
   const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // Initialize EmailJS with Verified Public Key
+  // Initialize EmailJS
   emailjs.init('TGw12lqRT0rI-KQ5I');
 
   const ADMIN_PASSWORD = "aura2026admin";
@@ -849,6 +849,8 @@
         if (targetOrder.email) {
           emailjs.send('service_h77mlqf', 'template_ijdal4m', {
             to_email: targetOrder.email,
+            email: targetOrder.email,
+            name: targetOrder.full_name || targetOrder.customer_name || 'Customer',
             customer_name: targetOrder.full_name || targetOrder.customer_name || 'Customer',
             order_id: targetOrder.order_id,
             order_status: selectedStatus
