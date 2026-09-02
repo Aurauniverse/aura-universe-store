@@ -1,447 +1,1772 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA UNIVERSE | Official Manga Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA UNIVERSE | Official Dark Fantasy Manga Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       STUDIO CORE DESIGN SYSTEM & VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-void: #050507;
+      --bg-surface: #0b0b10;
+      --bg-elevated: #12121a;
+      --bg-card: #161622;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-medium: rgba(255, 255, 255, 0.12);
+      --border-accent: rgba(239, 68, 68, 0.4);
+      --crimson: #ef4444;
+      --crimson-dark: #991b1b;
+      --crimson-glow: rgba(239, 68, 68, 0.25);
+      --gold: #d97706;
+      --gold-light: #fbbf24;
+      --text-white: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --font-title: 'Cinzel', serif;
+      --font-mono: 'Courier Prime', monospace;
+      --font-body: 'Inter', sans-serif;
+      --nav-height: 70px;
+    }
 
-  :root {
-    --bg: #09090b;
-    --card: #121217;
-    --line: rgba(255, 255, 255, 0.12);
-    --line-soft: rgba(255, 255, 255, 0.06);
-    --white: #f5f5f7;
-    --dim: #a1a1aa;
-    --red: #ef4444;
-    --red-glow: rgba(239, 68, 68, 0.4);
-    --gold: #f59e0b;
-  }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-  body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-    line-height: 1.6;
-  }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+    }
 
-  h1, h2, h3, .brand-font, .btn-primary { font-family: 'Cinzel', serif; }
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+      position: relative;
+    }
 
-  /* Navbar */
-  .main-navbar {
-    position: sticky;
-    top: 0;
-    z-index: 500;
-    background: rgba(9, 9, 11, 0.94);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line-soft);
-    padding: 14px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+    /* Custom Studio Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-void);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--crimson);
+    }
 
-  .nav-brand-title {
-    font-family: 'Cinzel', serif;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    color: #fff;
-    text-decoration: none;
-  }
+    /* Background Ambient Canvas */
+    #ambientCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
 
-  .menu-toggle-btn {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 6px;
-  }
-  .menu-toggle-btn .bar {
-    width: 22px;
-    height: 2px;
-    background: #fff;
-    border-radius: 2px;
-    transition: 0.3s;
-  }
+    /* ==========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================== */
+    .studio-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      height: var(--nav-height);
+      background: rgba(5, 5, 7, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      transition: border-color 0.3s ease;
+    }
 
-  /* Slide-in Drawer */
-  .drawer-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    z-index: 998;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .drawer-overlay.active { opacity: 1; pointer-events: auto; }
+    .nav-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+    }
 
-  .global-drawer {
-    position: fixed;
-    top: 0;
-    right: -320px;
-    width: 300px;
-    height: 100%;
-    background: #0f0f14;
-    border-left: 1px solid var(--line);
-    z-index: 999;
-    padding: 24px 20px;
-    transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    display: flex;
-    flex-direction: column;
-  }
-  .global-drawer.active { right: 0; }
+    .nav-insignia {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-title);
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--text-white);
+      box-shadow: 0 0 10px var(--crimson-glow);
+    }
 
-  .drawer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line-soft);
-    margin-bottom: 18px;
-  }
-  .drawer-brand {
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #fff;
-  }
-  .drawer-close-btn {
-    background: none;
-    border: none;
-    color: var(--dim);
-    font-size: 22px;
-    cursor: pointer;
-  }
+    .nav-title {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--text-white);
+      text-transform: uppercase;
+    }
 
-  .drawer-content { display: flex; flex-direction: column; gap: 8px; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
 
-  .drawer-item {
-    color: #d4d4d8;
-    text-decoration: none;
-    font-size: 13.5px;
-    padding: 10px 12px;
-    border-radius: 4px;
-    transition: all 0.2s;
-  }
-  .drawer-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .nav-pill-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--crimson);
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid var(--border-accent);
+      background: rgba(239, 68, 68, 0.05);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+      text-transform: uppercase;
+    }
 
-  /* Creator & Fan Hub Dropdown Accordion */
-  .drawer-group {
-    margin-top: 12px;
-    border-top: 1px solid var(--line-soft);
-    padding-top: 12px;
-  }
-  .drawer-group-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--red);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    padding: 10px 12px;
-    cursor: pointer;
-    border-radius: 4px;
-    user-select: none;
-  }
-  .drawer-group-title:hover { background: rgba(239, 68, 68, 0.1); }
+    .nav-pill-btn:hover {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 0 15px var(--crimson-glow);
+    }
 
-  .drawer-sub-items {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-left: 12px;
-    margin-top: 4px;
-  }
-  .drawer-sub-item {
-    color: var(--dim);
-    text-decoration: none;
-    font-size: 12.5px;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: all 0.2s;
-  }
-  .drawer-sub-item:hover {
-    color: #fff;
-    background: rgba(239, 68, 68, 0.15);
-    border-left: 2px solid var(--red);
-  }
-  .highlight-sub { color: #f87171; font-weight: 600; }
+    .hamburger-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      padding: 8px 4px;
+    }
 
-  /* Hero Section */
-  .hero-section {
-    padding: 70px 20px 50px;
-    text-align: center;
-    max-width: 900px;
-    margin: 0 auto;
-    position: relative;
-  }
+    .hamburger-line {
+      width: 24px;
+      height: 1.5px;
+      background: var(--text-white);
+      transition: all 0.3s ease;
+    }
 
-  .hero-tag {
-    display: inline-block;
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: var(--red);
-    text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 14px;
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    padding: 4px 14px;
-    border-radius: 20px;
-    background: rgba(239, 68, 68, 0.05);
-  }
+    .hamburger-line.short {
+      width: 15px;
+    }
 
-  .hero-title {
-    font-size: clamp(32px, 6vw, 56px);
-    font-weight: 900;
-    letter-spacing: 2px;
-    line-height: 1.15;
-    margin-bottom: 16px;
-    background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+    .hamburger-btn:hover .hamburger-line.short {
+      width: 24px;
+    }
 
-  .hero-desc {
-    font-size: 15px;
-    color: var(--dim);
-    max-width: 580px;
-    margin: 0 auto 32px;
-  }
+    /* ==========================================================================
+       SLIDE-OVER STUDIO DRAWER
+       ========================================================================== */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-  .hero-cta-group {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
+    .drawer-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
-  .btn-primary {
-    padding: 16px 28px;
-    background: linear-gradient(135deg, #e11d48, #dc2626);
-    color: #fff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    border-radius: 4px;
-    box-shadow: 0 0 25px var(--red-glow);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 35px rgba(239, 68, 68, 0.6);
-  }
+    .studio-drawer {
+      position: fixed;
+      top: 0;
+      right: -360px;
+      width: 340px;
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-medium);
+      z-index: 999;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.9);
+    }
 
-  .btn-secondary {
-    padding: 16px 24px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    color: #fff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    border-radius: 4px;
-    transition: all 0.2s;
-  }
-  .btn-secondary:hover { border-color: #fff; }
+    .studio-drawer.active {
+      right: 0;
+    }
 
-  /* Feature / Book Showcase Card */
-  .showcase-container {
-    max-width: 860px;
-    margin: 30px auto 70px;
-    padding: 0 20px;
-  }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
-  .book-card-highlight {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 30px;
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 30px;
-    align-items: center;
-  }
-  @media (max-width: 680px) {
-    .book-card-highlight { grid-template-columns: 1fr; text-align: center; }
-  }
+    .drawer-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
 
-  .book-cover-img {
-    width: 100%;
-    max-width: 240px;
-    height: auto;
-    border-radius: 4px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-    margin: 0 auto;
-    border: 1px solid rgba(255,255,255,0.15);
-  }
+    .drawer-close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 8px;
+      transition: color 0.2s ease;
+    }
 
-  .book-details h3 {
-    font-size: 22px;
-    margin-bottom: 8px;
-  }
+    .drawer-close-btn:hover {
+      color: var(--crimson);
+    }
 
-  .book-specs {
-    list-style: none;
-    margin: 16px 0 24px;
-    font-size: 13.5px;
-    color: var(--dim);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .book-specs li { display: flex; align-items: center; gap: 8px; }
-  @media (max-width: 680px) {
-    .book-specs li { justify-content: center; }
-  }
+    .drawer-body {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
 
-  /* Community Banner Strip */
-  .community-strip {
-    max-width: 860px;
-    margin: 0 auto 60px;
-    padding: 24px;
-    background: radial-gradient(circle at top, #1a1518 0%, #0d0d12 100%);
-    border: 1px dashed rgba(239, 68, 68, 0.4);
-    border-radius: 8px;
-    text-align: center;
-  }
-  .community-strip h4 { font-family: 'Cinzel', serif; font-size: 17px; margin-bottom: 6px; }
-  .community-strip p { font-size: 12.5px; color: var(--dim); margin-bottom: 16px; }
+    .drawer-section-title {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin: 14px 0 6px 8px;
+    }
 
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--line-soft);
-    padding: 30px 20px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--dim);
-  }
-</style>
+    .drawer-link {
+      font-family: var(--font-title);
+      font-size: 12.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 11px 14px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+
+    .drawer-link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-link .idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .drawer-link .tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      padding: 2px 6px;
+      border: 1px solid var(--border-accent);
+      color: var(--crimson);
+    }
+
+    .drawer-link:hover {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-subtle);
+      transform: translateX(4px);
+    }
+
+    .drawer-link.active-sub {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.08);
+      border-left: 2px solid var(--crimson);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+    }
+
+    .drawer-stamp {
+      font-family: var(--font-title);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-white);
+    }
+
+    .drawer-substamp {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       MARQUEE TICKER (LIVE LOGS)
+       ========================================================================== */
+    .ticker-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      z-index: 10;
+    }
+
+    .ticker-content {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .ticker-highlight {
+      color: var(--crimson);
+      margin: 0 16px;
+    }
+
+    .ticker-gold {
+      color: var(--gold-light);
+      margin: 0 16px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero-container {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 70px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 40px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 20px;
+      border: 1px solid var(--border-accent);
+      padding: 6px 14px;
+      background: rgba(239, 68, 68, 0.04);
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(34px, 5.2vw, 62px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    .hero-cta-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-cta-box {
+        justify-content: center;
+      }
+    }
+
+    .btn-main-action {
+      font-family: var(--font-title);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, #e11d48, #dc2626);
+      border: none;
+      border-radius: 2px;
+      box-shadow: 0 0 25px var(--crimson-glow);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-main-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(239, 68, 68, 0.5);
+    }
+
+    .btn-secondary-action {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-white);
+      text-decoration: none;
+      padding: 15px 26px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary-action:hover {
+      border-color: var(--text-white);
+      background: var(--bg-elevated);
+    }
+
+    /* 3D Interactive Tome Card */
+    .tome-perspective-wrap {
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tome-card-3d {
+      width: 300px;
+      height: 430px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .tome-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      background: linear-gradient(145deg, #181824 0%, #0c0c12 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(239, 68, 68, 0.15);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .tome-spine-line {
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tome-watermark {
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      font-family: var(--font-title);
+      font-size: 140px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .tome-header {
+      padding-left: 10px;
+    }
+
+    .tome-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--crimson);
+      text-transform: uppercase;
+    }
+
+    .tome-main-title {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .tome-middle {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .tome-emblem {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto;
+      border: 1px solid var(--border-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-title);
+      font-size: 32px;
+      color: var(--text-white);
+      box-shadow: 0 0 30px var(--crimson-glow);
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.15) 0%, transparent 70%);
+    }
+
+    .tome-footer {
+      padding-left: 10px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .tome-meta-label {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .tome-meta-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       BATCH ALLOCATION / STATUS METER
+       ========================================================================== */
+    .status-section {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto 70px;
+      padding: 0 24px;
+    }
+
+    .meter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      padding: 28px 32px;
+      border-radius: 4px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      align-items: center;
+    }
+
+    .meter-metric-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .meter-metric-val {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .meter-bar-outer {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .meter-bar-inner {
+      width: 78%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--crimson));
+    }
+
+    /* ==========================================================================
+       MANGA TEASER VERTICAL READER SECTION
+       ========================================================================== */
+    .section-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto 90px;
+      padding: 0 24px;
+    }
+
+    .section-header-block {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-pretitle {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 4px;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(26px, 3.8vw, 38px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-white);
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 10px auto 0;
+    }
+
+    /* Reader Container */
+    .teaser-reader-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: 4px;
+      padding: 24px;
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .reader-screen {
+      width: 100%;
+      height: 520px;
+      background: #000;
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      filter: grayscale(100%) contrast(150%);
+    }
+
+    .panel-dialogue-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(10, 10, 15, 0.88);
+      border: 1px solid var(--border-medium);
+      padding: 24px 30px;
+      max-width: 480px;
+      backdrop-filter: blur(8px);
+    }
+
+    .panel-scene-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 3px;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .panel-script-text {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-white);
+      margin-bottom: 12px;
+    }
+
+    .panel-sfx {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--gold-light);
+    }
+
+    .reader-controls-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-reader-nav {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
+      color: var(--text-white);
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reader-nav:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .reader-page-indicator {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+    }
+
+    /* ==========================================================================
+       LORE ARCHIVES & WORLD CODEX
+       ========================================================================== */
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .codex-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 32px 28px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .codex-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-elevated);
+      transform: translateY(-3px);
+    }
+
+    .codex-index {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .codex-heading {
+      font-family: var(--font-title);
+      font-size: 19px;
+      letter-spacing: 1.5px;
+      color: var(--text-white);
+      margin-bottom: 14px;
+    }
+
+    .codex-body {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .codex-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    /* ==========================================================================
+       PHYSICAL PRINT SPECIFICATION MATRIX
+       ========================================================================== */
+    .specs-table-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .specs-row {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+    }
+
+    .specs-row:last-child {
+      border-bottom: none;
+    }
+
+    .specs-row:nth-child(even) {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .specs-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .specs-val {
+      color: var(--text-white);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       COMMUNITY & REVIEW GATEWAY BANNER
+       ========================================================================== */
+    .community-portal-strip {
+      background: linear-gradient(135deg, #171216 0%, #0e0e14 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: 4px;
+      padding: 44px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      box-shadow: 0 0 40px rgba(239, 68, 68, 0.08);
+    }
+
+    @media (max-width: 860px) {
+      .community-portal-strip {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    .portal-info h3 {
+      font-family: var(--font-title);
+      font-size: 24px;
+      letter-spacing: 1.5px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .portal-info p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    /* ==========================================================================
+       STUDIO FAQ ACCORDION
+       ========================================================================== */
+    .faq-wrapper {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.active {
+      border-color: var(--border-medium);
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      font-family: var(--font-title);
+      font-size: 14.5px;
+      letter-spacing: 1.5px;
+      color: var(--text-white);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .faq-symbol {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--crimson);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-symbol {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      padding: 0 24px;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       AUDIO THEME DOCK & CANVAS VISUALIZER
+       ========================================================================== */
+    .audio-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 24px;
+      z-index: 400;
+      background: rgba(11, 11, 16, 0.94);
+      border: 1px solid var(--border-medium);
+      backdrop-filter: blur(12px);
+      padding: 10px 18px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-audio-toggle {
+      background: transparent;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      color: var(--text-white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    .audio-visualizer-canvas {
+      width: 44px;
+      height: 16px;
+    }
+
+    /* ==========================================================================
+       STUDIO FOOTER
+       ========================================================================== */
+    .studio-footer {
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 60px 32px 40px;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    @media (max-width: 860px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand-title {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      color: var(--text-white);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links-list a {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links-list a:hover {
+      color: var(--crimson);
+    }
+
+    .footer-bottom-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      color: var(--text-dim);
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Slide-Over Drawer Overlay -->
-  <div class="drawer-overlay" id="globalDrawerOverlay" onclick="toggleGlobalMenu()"></div>
+  <!-- Background Canvas Particle System -->
+  <canvas id="ambientCanvas"></canvas>
 
-  <!-- Slide-in Drawer Menu -->
-  <div class="global-drawer" id="globalDrawer">
-    <div class="drawer-header">
-      <div class="drawer-brand">AURA UNIVERSE</div>
-      <button class="drawer-close-btn" onclick="toggleGlobalMenu()">✕</button>
+  <!-- Slide-Over Drawer Overlay -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+
+  <!-- Studio Drawer Menu -->
+  <aside class="studio-drawer" id="studioDrawer">
+    <div>
+      <div class="drawer-head">
+        <div class="drawer-badge">AURA STUDIO // REGISTRY</div>
+        <button class="drawer-close-btn" onclick="toggleDrawer()">[ESC / X]</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-section-title">CORE PROTOCOLS</div>
+        
+        <a href="index.html" class="drawer-link active-sub">
+          <div class="drawer-link-left">
+            <span class="idx">01</span>
+            <span>Index / Overview</span>
+          </div>
+          <span class="tag">ACTIVE</span>
+        </a>
+
+        <a href="checkout.html" class="drawer-link">
+          <div class="drawer-link-left">
+            <span class="idx">02</span>
+            <span>Pre-Order Chapter 1</span>
+          </div>
+          <span class="tag">INR 239</span>
+        </a>
+
+        <a href="track.html" class="drawer-link">
+          <div class="drawer-link-left">
+            <span class="idx">03</span>
+            <span>Order Logistics Radar</span>
+          </div>
+        </a>
+
+        <div class="drawer-section-title" style="margin-top: 20px;">COMMUNITY & CREATOR NETWORK</div>
+
+        <a href="community.html" class="drawer-link">
+          <div class="drawer-link-left">
+            <span class="idx">//</span>
+            <span>Shorts & Creator Reels</span>
+          </div>
+        </a>
+
+        <a href="community.html" class="drawer-link">
+          <div class="drawer-link-left">
+            <span class="idx">//</span>
+            <span>Full Video Reviews</span>
+          </div>
+        </a>
+
+        <a href="community.html" class="drawer-link">
+          <div class="drawer-link-left">
+            <span class="idx">//</span>
+            <span>Verified Reader Ratings</span>
+          </div>
+        </a>
+
+        <a href="community.html" class="drawer-link" style="border-left: 2px solid var(--crimson); background: rgba(239, 68, 68, 0.05);">
+          <div class="drawer-link-left">
+            <span class="idx">▸</span>
+            <span style="color: #fff;">Submit Review / Reel</span>
+          </div>
+        </a>
+
+        <div class="drawer-section-title" style="margin-top: 20px;">RESTRICTED</div>
+
+        <a href="admin.html" class="drawer-link">
+          <div class="drawer-link-left">
+            <span class="idx">ADM</span>
+            <span>Studio Production Desk</span>
+          </div>
+        </a>
+      </div>
     </div>
 
-    <div class="drawer-content">
-      <a href="index.html" class="drawer-item">📖 Home / Overview</a>
-      <a href="checkout.html" class="drawer-item">⚡ Pre-Order Chapter 1 (₹239)</a>
-      <a href="track.html" class="drawer-item">📍 Track Your Order</a>
+    <div class="drawer-footer">
+      <div class="drawer-stamp">AURA UNIVERSE // PRINT DIVISION</div>
+      <div class="drawer-substamp">FIRST PRINT RUN // 2026 ARCHIVE</div>
+    </div>
+  </aside>
 
-      <!-- Creator & Fan Hub Dropdown Accordion -->
-      <div class="drawer-group">
-        <div class="drawer-group-title" onclick="toggleSubMenu('creatorSubMenu')">
-          <span>👑 CREATOR & FAN HUB</span>
-          <span id="creatorArrow">▼</span>
-        </div>
-        <div class="drawer-sub-items" id="creatorSubMenu">
-          <a href="community.html" class="drawer-sub-item">📱 Shorts & Reels</a>
-          <a href="community.html" class="drawer-sub-item">🎬 Full Video Reviews</a>
-          <a href="community.html" class="drawer-sub-item">⭐ Fan Reviews & Ratings</a>
-          <a href="community.html" class="drawer-sub-item highlight-sub">📤 Submit Your Reel / Review</a>
-        </div>
-      </div>
+  <!-- Top Navigation Bar -->
+  <header class="studio-navbar">
+    <a href="index.html" class="nav-brand-group">
+      <div class="nav-insignia">A</div>
+      <div class="nav-title">AURA UNIVERSE</div>
+    </a>
+
+    <div class="nav-actions">
+      <a href="checkout.html" class="nav-pill-btn">Pre-Order Print (INR 239)</a>
+      <button class="hamburger-btn" onclick="toggleDrawer()" aria-label="Open Navigation Drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line short"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Marquee Live Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-content">
+      <span>FIRST PRINT RUN OFFICIAL LAUNCH</span>
+      <span class="ticker-highlight">● BATCH 01 ALLOCATION: 78% RESERVED</span>
+      <span>CHAPTER 01: POWER OF SHADOW</span>
+      <span class="ticker-gold">◆ FREE HOME DELIVERY ACROSS INDIA</span>
+      <span>HIGH-DENSITY MANGA BOOK STOCK</span>
+      <span class="ticker-highlight">● AUTOMATED TRACKING AND DISPATCH LOGS</span>
     </div>
   </div>
 
-  <!-- Main Top Navbar -->
-  <nav class="main-navbar">
-    <a href="index.html" class="nav-brand-title">AURA UNIVERSE</a>
-    <button class="menu-toggle-btn" onclick="toggleGlobalMenu()" aria-label="Open Menu">
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-    </button>
-  </nav>
-
   <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="hero-tag">Original Dark Fantasy Manga</div>
-    <h1 class="hero-title">AURA: POWER OF SHADOW</h1>
-    <p class="hero-desc">
-      Step into a gritty, shadow-infused world crafted with high-octane battle sequences and deep lore. The first official physical print run is now open.
-    </p>
-    <div class="hero-cta-group">
-      <a href="checkout.html" class="btn-primary">Pre-Order Collector Edition (₹239)</a>
-      <a href="community.html" class="btn-secondary">Explore Community & Reels ↗</a>
+  <main class="hero-container">
+    <div>
+      <div class="hero-eyebrow">Original Dark Fantasy Manga Series</div>
+      <h1 class="hero-title">AURA: Power of Shadow</h1>
+      <p class="hero-lead">
+        In a desolate world fractured by the Eclipse Sovereign, one soul binds himself to the primordial void. Witness relentless hand-crafted battle sequences, sharp ink contrasts, and an uncompromising narrative.
+      </p>
+
+      <div class="hero-cta-box">
+        <a href="checkout.html" class="btn-main-action">
+          <span>Claim First Print Copy</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; opacity: 0.85;">[INR 239]</span>
+        </a>
+        <a href="community.html" class="btn-secondary-action">Creator Hub & Reviews ↗</a>
+      </div>
+    </div>
+
+    <!-- 3D Gyro/Tilt Interactive Tome Card -->
+    <div class="tome-perspective-wrap">
+      <div class="tome-card-3d" id="tomeCard">
+        <div class="tome-face">
+          <div class="tome-spine-line"></div>
+          <div class="tome-watermark">AURA</div>
+
+          <div class="tome-header">
+            <div class="tome-sub">Collector First Edition</div>
+            <div class="tome-main-title">AURA</div>
+          </div>
+
+          <div class="tome-middle">
+            <div class="tome-emblem">✦</div>
+          </div>
+
+          <div class="tome-footer">
+            <div>
+              <div class="tome-meta-label">Specification</div>
+              <div style="font-size: 11px; color: #fff; font-family: var(--font-mono);">60pp Heavy Matt Bookstock</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="tome-meta-label">Allocation</div>
+              <div class="tome-meta-val">Batch 01</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Live Batch Status Tracker -->
+  <section class="status-section">
+    <div class="meter-card">
+      <div>
+        <div class="meter-metric-title">Production Status</div>
+        <div class="meter-metric-val" style="color: var(--gold-light);">Printing Active</div>
+      </div>
+      <div>
+        <div class="meter-metric-title">Batch 01 Allocation</div>
+        <div class="meter-metric-val">78 / 100 Copies</div>
+        <div class="meter-bar-outer">
+          <div class="meter-bar-inner"></div>
+        </div>
+      </div>
+      <div>
+        <div class="meter-metric-title">Logistics Pipeline</div>
+        <div class="meter-metric-val">All India Post & Express</div>
+      </div>
     </div>
   </section>
 
-  <!-- Physical Manga Highlight -->
-  <section class="showcase-container">
-    <div class="book-card-highlight">
-      <img src="cover.jpg" alt="Aura Chapter 1 Cover" class="book-cover-img" onerror="this.style.display='none'">
-      <div class="book-details">
-        <div style="font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; font-weight: 700;">Collector Edition · Batch 1</div>
-        <h3 class="brand-font">Chapter 1: The Awakening</h3>
-        <p style="font-size: 13px; color: var(--dim);">
-          Printed on ultra-smooth manga book paper with deep ink reproduction and sharp contrast.
+  <!-- Manga Teaser Section -->
+  <section class="section-wrap">
+    <div class="section-header-block">
+      <div class="section-pretitle">Classified Preview</div>
+      <h2 class="section-title">Chapter 01 Teaser Panel</h2>
+      <p class="section-desc">Sample transcript from the opening sequences of Chapter 01: The Void Awakes.</p>
+    </div>
+
+    <div class="teaser-reader-box">
+      <div class="reader-screen" id="readerScreen">
+        <div class="panel-bg-overlay" id="panelOverlay"></div>
+        <div class="panel-dialogue-box">
+          <div class="panel-scene-tag" id="panelTag">SCENE // 01 · BASTION OF ASHES</div>
+          <p class="panel-script-text" id="panelText">
+            "The dark aura does not beg for light. It consumes the silence left behind by the fallen sovereigns."
+          </p>
+          <div class="panel-sfx" id="panelSfx">SFX: *SHRRRRK*</div>
+        </div>
+      </div>
+
+      <div class="reader-controls-bar">
+        <button class="btn-reader-nav" onclick="prevPanel()">[◄ Prev Panel]</button>
+        <div class="reader-page-indicator" id="panelCounter">PANEL 01 / 04</div>
+        <button class="btn-reader-nav" onclick="nextPanel()">[Next Panel ►]</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- World Codex & Lore Archives -->
+  <section class="section-wrap">
+    <div class="section-header-block">
+      <div class="section-pretitle">Codex Archives</div>
+      <h2 class="section-title">The Shadow Continuum</h2>
+      <p class="section-desc">Critical intelligence on the realm, factions, and the combat system of Aura Universe.</p>
+    </div>
+
+    <div class="codex-grid">
+      <div class="codex-card">
+        <div>
+          <div class="codex-index">ENTRY // 001</div>
+          <h3 class="codex-heading">The Primordial Shadow</h3>
+          <p class="codex-body">
+            Unlike elemental conjurations, the Shadow is an inverse gravitational density capable of piercing physical armor and nullifying kinetic strikes.
+          </p>
+        </div>
+        <div class="codex-tag">System: Inverse Density</div>
+      </div>
+
+      <div class="codex-card">
+        <div>
+          <div class="codex-index">ENTRY // 002</div>
+          <h3 class="codex-heading">The Eclipse Sovereign</h3>
+          <p class="codex-body">
+            Ancient entities that sealed the Sun three centuries ago. Their vanguard forces patrol the Ashlands, hunting any warrior who manifests an unrecorded aura.
+          </p>
+        </div>
+        <div class="codex-tag">Faction: Eclipse Vanguard</div>
+      </div>
+
+      <div class="codex-card">
+        <div>
+          <div class="codex-index">ENTRY // 003</div>
+          <h3 class="codex-heading">The Collector Print</h3>
+          <p class="codex-body">
+            Each physical print in Batch 01 comes cataloged with verified sequence parameters and early registration rights for the Chapter 02 production poll.
+          </p>
+        </div>
+        <div class="codex-tag">Format: Physical Archival</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Physical Technical Specifications -->
+  <section class="section-wrap">
+    <div class="section-header-block">
+      <div class="section-pretitle">Print Fabrication</div>
+      <h2 class="section-title">Physical Tome Specifications</h2>
+      <p class="section-desc">Manufactured to international collector standards for durability and tactile quality.</p>
+    </div>
+
+    <div class="specs-table-container">
+      <div class="specs-row">
+        <div class="specs-label">Page Volume</div>
+        <div class="specs-val">60 Illustrated Story Pages + 8 Concept Art Sheets</div>
+      </div>
+      <div class="specs-row">
+        <div class="specs-label">Paper Stock</div>
+        <div class="specs-val">100 GSM Archival Natural Matt Bookstock</div>
+      </div>
+      <div class="specs-row">
+        <div class="specs-label">Cover Finish</div>
+        <div class="specs-val">300 GSM Art Card with Velvet Matt Lamination</div>
+      </div>
+      <div class="specs-row">
+        <div class="specs-label">Binding Type</div>
+        <div class="specs-val">Precision Perfect Section Binding</div>
+      </div>
+      <div class="specs-row">
+        <div class="specs-label">Distribution Format</div>
+        <div class="specs-val">Reinforced Bubble Envelope + Waterproof Sleeve</div>
+      </div>
+      <div class="specs-row">
+        <div class="specs-label">Standard Delivery</div>
+        <div class="specs-val">Included in Price (All Pincodes Across India)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creator & Community Portal Strip -->
+  <section class="section-wrap">
+    <div class="community-portal-strip">
+      <div class="portal-info">
+        <h3>Creator Network & Reader Hub</h3>
+        <p>
+          Anime reviewers, YouTubers, and Manga readers: Submit your video reactions, unboxing reels, and critical reviews to be featured live across the network.
         </p>
-
-        <ul class="book-specs">
-          <li>✓ 60 High-Octane Illustrated Pages</li>
-          <li>✓ Exclusive Author Note & Lore Map</li>
-          <li>✓ Free Home Delivery Across India</li>
-          <li>✓ Live Order Tracking with Status Email</li>
-        </ul>
-
-        <a href="checkout.html" class="btn-primary" style="display: inline-block; padding: 12px 22px; font-size: 12px;">
-          Claim Your Copy — ₹239
+      </div>
+      <div>
+        <a href="community.html" class="btn-main-action" style="padding: 14px 28px; font-size: 11.5px;">
+          Access Community Hub ↗
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Creator Community Feature Banner -->
-  <section class="community-strip">
-    <h4>Join The Shadow Network</h4>
-    <p>Are you an Anime/Manga Creator or Fan? Watch community reviews, short videos, or submit your own reaction.</p>
-    <a href="community.html" class="btn-secondary" style="font-size: 12px; padding: 10px 18px;">
-      Visit Creator & Fan Hub →
-    </a>
+  <!-- Studio FAQ Accordion -->
+  <section class="section-wrap">
+    <div class="section-header-block">
+      <div class="section-pretitle">Inquiries</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-wrapper">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>When will physical copies be dispatched?</span>
+          <span class="faq-symbol">+</span>
+        </div>
+        <div class="faq-answer">
+          Batch 01 pre-orders enter production immediately upon booking. Dispatch begins within 7 to 10 working days, accompanied by real-time tracking links sent directly to your registered email.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Are delivery charges included in the INR 239 price?</span>
+          <span class="faq-symbol">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes. The INR 239 price point is all-inclusive, covering the Collector First Edition print, protective archival packaging, and nationwide home delivery across India.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How can content creators apply for a review copy?</span>
+          <span class="faq-symbol">+</span>
+        </div>
+        <div class="faq-answer">
+          Navigate to the Creator & Fan Hub (community.html) and open the Submit section. Enter your channel handle and request verification for priority digital ARCs and creator kits.
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    <p>© 2026 AURA Universe Studio. All rights reserved.</p>
+  <!-- Ambient Audio Player Dock -->
+  <div class="audio-dock">
+    <button class="btn-audio-toggle" id="audioToggleBtn" onclick="toggleThemeDrone()">
+      <span id="audioStateIndicator">►</span>
+      <span>Play Theme Drone</span>
+    </button>
+    <canvas class="audio-visualizer-canvas" id="visCanvas"></canvas>
+  </div>
+
+  <!-- Studio Footer -->
+  <footer class="studio-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-title">AURA UNIVERSE</div>
+        <p class="footer-brand-desc">
+          An independent dark fantasy publication division dedicated to cinematic manga storytelling and collector physical prints.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Main Registry</a></li>
+          <li><a href="checkout.html">Pre-Order Print</a></li>
+          <li><a href="track.html">Logistics Radar</a></li>
+          <li><a href="community.html">Creator Hub</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Codex</div>
+        <ul class="footer-links-list">
+          <li><a href="community.html">Reels & Shorts</a></li>
+          <li><a href="community.html">Full Reviews</a></li>
+          <li><a href="community.html">Submit Video</a></li>
+          <li><a href="admin.html">Studio Auth</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Archive</div>
+        <ul class="footer-links-list">
+          <li><a href="#">Print Run Batch 01</a></li>
+          <li><a href="#">Author Notes</a></li>
+          <li><a href="#">Terms of Dispatch</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div>AURA UNIVERSE STUDIO // ALL RIGHTS RESERVED</div>
+      <div>ARCHIVE REF: 2026-CH01-SHADOW</div>
+    </div>
   </footer>
 
-  <!-- Drawer Toggle Logic -->
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT LOGIC
+       ========================================================================== -->
   <script>
-    function toggleGlobalMenu() {
-      document.getElementById('globalDrawer').classList.toggle('active');
-      document.getElementById('globalDrawerOverlay').classList.toggle('active');
+    // 1. Drawer Menu Toggle
+    function toggleDrawer() {
+      const drawer = document.getElementById('studioDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+      drawer.classList.toggle('active');
+      overlay.classList.toggle('active');
     }
 
-    function toggleSubMenu(menuId) {
-      const subMenu = document.getElementById(menuId);
-      const arrow = document.getElementById('creatorArrow');
-      if (subMenu.style.display === 'none') {
-        subMenu.style.display = 'flex';
-        arrow.textContent = '▲';
-      } else {
-        subMenu.style.display = 'none';
-        arrow.textContent = '▼';
+    // 2. 3D Interactive Tome Tilt Physics
+    const tomeCard = document.getElementById('tomeCard');
+    if (tomeCard) {
+      document.addEventListener('mousemove', (e) => {
+        const rect = tomeCard.getBoundingClientRect();
+        const cardX = rect.left + rect.width / 2;
+        const cardY = rect.top + rect.height / 2;
+        
+        const deltaX = (e.clientX - cardX) / 25;
+        const deltaY = (e.clientY - cardY) / 25;
+
+        tomeCard.style.transform = `rotateY(${deltaX}deg) rotateX(${-deltaY}deg)`;
+      });
+
+      document.addEventListener('mouseleave', () => {
+        tomeCard.style.transform = `rotateY(0deg) rotateX(0deg)`;
+      });
+    }
+
+    // 3. Manga Teaser Panel Sequence
+    const panels = [
+      {
+        tag: "SCENE // 01 · BASTION OF ASHES",
+        text: "The dark aura does not beg for light. It consumes the silence left behind by the fallen sovereigns.",
+        sfx: "SFX: *SHRRRRK*"
+      },
+      {
+        tag: "SCENE // 02 · VEIL TRANSGRESSION",
+        text: "Ten thousand blades broke upon the obsidian perimeter. None understood what had been awakened.",
+        sfx: "SFX: *THUUUUUM*"
+      },
+      {
+        tag: "SCENE // 03 · THE ECLIPSE GAZE",
+        text: "Look at the horizon. The sun is not setting... it is being dragged under.",
+        sfx: "SFX: *VZZZZZZT*"
+      },
+      {
+        tag: "SCENE // 04 · EMBODIMENT",
+        text: "I am not here to restore balance. I am the retribution that outlives the dark.",
+        sfx: "SFX: *SLASH*"
       }
+    ];
+
+    let currentPanelIdx = 0;
+
+    function updatePanelDisplay() {
+      const p = panels[currentPanelIdx];
+      document.getElementById('panelTag').textContent = p.tag;
+      document.getElementById('panelText').textContent = `"${p.text}"`;
+      document.getElementById('panelSfx').textContent = p.sfx;
+      document.getElementById('panelCounter').textContent = `PANEL 0${currentPanelIdx + 1} / 0${panels.length}`;
+    }
+
+    function nextPanel() {
+      currentPanelIdx = (currentPanelIdx + 1) % panels.length;
+      updatePanelDisplay();
+    }
+
+    function prevPanel() {
+      currentPanelIdx = (currentPanelIdx - 1 + panels.length) % panels.length;
+      updatePanelDisplay();
+    }
+
+    // 4. FAQ Accordion Logic
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    // 5. Background Ambient Canvas Particle Engine
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.6 + 0.4;
+        this.speedY = -(Math.random() * 0.4 + 0.1);
+        this.speedX = (Math.random() - 0.5) * 0.2;
+        this.alpha = Math.random() * 0.6 + 0.2;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        if (this.y < 0) this.reset();
+      }
+      draw() {
+        ctx.fillStyle = `rgba(239, 68, 68, ${this.alpha})`;
+        ctx.fillRect(this.x, this.y, this.size, this.size);
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 6. Web Audio API Ambient Theme Drone Synthesizer
+    let audioCtx = null;
+    let osc1 = null;
+    let osc2 = null;
+    let gainNode = null;
+    let isPlayingAudio = false;
+
+    function toggleThemeDrone() {
+      const stateInd = document.getElementById('audioStateIndicator');
+      const toggleBtn = document.getElementById('audioToggleBtn');
+
+      if (!isPlayingAudio) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        osc1 = audioCtx.createOscillator();
+        osc2 = audioCtx.createOscillator();
+        gainNode = audioCtx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(55, audioCtx.currentTime); // Note A1
+
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(110, audioCtx.currentTime); // Note A2
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(280, audioCtx.currentTime);
+
+        gainNode.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 3);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc1.start();
+        osc2.start();
+
+        isPlayingAudio = true;
+        stateInd.textContent = '■';
+        toggleBtn.querySelector('span:last-child').textContent = 'Mute Theme Drone';
+        drawVisualizer();
+      } else {
+        if (gainNode && audioCtx) {
+          gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+          setTimeout(() => {
+            if (osc1) osc1.stop();
+            if (osc2) osc2.stop();
+            isPlayingAudio = false;
+            stateInd.textContent = '►';
+            toggleBtn.querySelector('span:last-child').textContent = 'Play Theme Drone';
+          }, 800);
+        }
+      }
+    }
+
+    // Canvas Mini Visualizer
+    const visCanvas = document.getElementById('visCanvas');
+    const vCtx = visCanvas.getContext('2d');
+
+    function drawVisualizer() {
+      if (!isPlayingAudio) {
+        vCtx.clearRect(0, 0, visCanvas.width, visCanvas.height);
+        return;
+      }
+      vCtx.clearRect(0, 0, visCanvas.width, visCanvas.height);
+      vCtx.fillStyle = '#ef4444';
+
+      for (let i = 0; i < 4; i++) {
+        const height = Math.random() * visCanvas.height * 0.8 + 2;
+        vCtx.fillRect(i * 10, visCanvas.height - height, 6, height);
+      }
+      requestAnimationFrame(drawVisualizer);
     }
   </script>
 </body>
