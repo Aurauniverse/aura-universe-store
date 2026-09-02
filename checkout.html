@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Checkout | AURA UNIVERSE</title>
+<title>Pre-Order | AURA UNIVERSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -166,6 +166,48 @@
     border-top: 1px solid var(--line-soft);
   }
 
+  .preorder-box {
+    max-width: 420px;
+    margin: 24px auto 0;
+    border: 1px solid var(--line);
+    background: var(--bg-alt);
+    padding: 20px;
+  }
+
+  .preorder-box .note {
+    font-size: 12.5px;
+    color: var(--dim);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .preorder-box .note strong {
+    color: var(--white);
+  }
+
+  .preorder-amount-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .preorder-amount-row .prefix {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .preorder-amount-row input {
+    flex: 1;
+  }
+
+  .advance-error {
+    color: var(--error);
+    font-size: 12px;
+    margin-top: 10px;
+    display: none;
+  }
+
   .btn-submit {
     width: 100%;
     max-width: 420px;
@@ -245,13 +287,13 @@
   <div id="checkoutView">
     <div class="header">
       <div class="brand-tag">Aura Universe</div>
-      <div class="page-title">Checkout</div>
+      <div class="page-title">Pre-Order</div>
     </div>
 
     <div class="summary">
       <div class="summary-item">
         <h3>AURA: Power of Shadow — Ch. 1</h3>
-        <p>Physical Edition · ₹499 each</p>
+        <p>Physical Edition · ₹199 each</p>
       </div>
       <div class="qty-control">
         <button type="button" class="qty-btn" id="qtyMinus">−</button>
@@ -300,19 +342,31 @@
       <div class="totals">
         <div class="total-row">
           <span>Manga Price</span>
-          <span id="subtotalDisplay">₹499</span>
+          <span id="subtotalDisplay">₹199</span>
         </div>
         <div class="total-row">
           <span>Shipping</span>
-          <span id="shippingDisplay">₹49</span>
+          <span id="shippingDisplay">₹40</span>
         </div>
         <div class="total-row grand">
-          <span>Total</span>
-          <span id="totalDisplay">₹548</span>
+          <span>Full Price</span>
+          <span id="totalDisplay">₹239</span>
         </div>
       </div>
 
-      <button type="submit" class="btn-submit" id="submitBtn">Place Order</button>
+      <div class="preorder-box">
+        <div class="note">
+          <strong>Pre-Order Token Amount</strong><br>
+          Pay a minimum of ₹11 now to reserve your copy. You can pay more if you'd like. The remaining balance will be collected before shipping.
+        </div>
+        <div class="preorder-amount-row">
+          <span class="prefix">₹</span>
+          <input type="number" id="advanceAmount" min="11" value="11" required>
+        </div>
+        <div class="advance-error" id="advanceError">Minimum pre-order amount is ₹11.</div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">Confirm Pre-Order</button>
       <div class="error-msg" id="errorMsg"></div>
     </form>
 
@@ -321,33 +375,32 @@
 
   <div class="success-box" id="successView">
     <div class="check">✓</div>
-    <h2>Order Placed Successfully</h2>
-    <p>Thank you for joining the Aura Universe. Your order has been recorded.</p>
+    <h2>Pre-Order Confirmed</h2>
+    <p>Thank you for joining the Aura Universe. Your pre-order has been recorded.</p>
     <div class="order-id" id="orderIdDisplay"></div>
-    <p>Save this Order ID to track your shipment. A confirmation will be shared soon.</p>
+    <p>Save this Order ID to track your order. A confirmation email has been sent to you.</p>
     <a href="index.html" class="back-link">← Back to Home</a>
   </div>
 
 <script>
-  // ---------- SUPABASE SETUP ----------
   const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
   const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // ---------- EMAILJS SETUP ----------
   emailjs.init("TGw12IqRT0rI-KQ5I");
   const EMAILJS_SERVICE_ID = "service_h77mlqf";
   const EMAILJS_TEMPLATE_ID = "template_0hepld8";
 
-  // ---------- PRICING ----------
-  const MANGA_PRICE = 499;
-  const SHIPPING_CHARGE = 49;
+  const MANGA_PRICE = 199;
+  const SHIPPING_CHARGE = 40;
+  const MIN_ADVANCE = 11;
   let quantity = 1;
 
   const qtyValueEl = document.getElementById('qtyValue');
   const subtotalDisplay = document.getElementById('subtotalDisplay');
   const shippingDisplay = document.getElementById('shippingDisplay');
   const totalDisplay = document.getElementById('totalDisplay');
+  const advanceInput = document.getElementById('advanceAmount');
 
   function updateTotals() {
     const subtotal = MANGA_PRICE * quantity;
@@ -368,21 +421,30 @@
     updateTotals();
   });
 
-  // ---------- ORDER ID GENERATOR ----------
   function generateOrderId() {
     const year = new Date().getFullYear();
     const random = Math.floor(1000 + Math.random() * 9000);
     return `AU-${year}-${random}`;
   }
 
-  // ---------- FORM SUBMIT ----------
   const form = document.getElementById('orderForm');
   const submitBtn = document.getElementById('submitBtn');
   const errorMsg = document.getElementById('errorMsg');
+  const advanceError = document.getElementById('advanceError');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorMsg.style.display = 'none';
+    advanceError.style.display = 'none';
+
+    const advanceAmount = parseFloat(advanceInput.value);
+
+    if (isNaN(advanceAmount) || advanceAmount < MIN_ADVANCE) {
+      advanceError.style.display = 'block';
+      advanceInput.focus();
+      return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.textContent = 'Processing...';
 
@@ -403,6 +465,7 @@
       manga_price: subtotal,
       shipping_charge: SHIPPING_CHARGE,
       total_amount: total,
+      advance_amount: advanceAmount,
       payment_status: 'Pending',
       order_status: 'Pending'
     };
@@ -413,7 +476,7 @@
       errorMsg.textContent = 'Something went wrong. Please try again. (' + error.message + ')';
       errorMsg.style.display = 'block';
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Place Order';
+      submitBtn.textContent = 'Confirm Pre-Order';
       return;
     }
 
@@ -421,7 +484,6 @@
     document.getElementById('successView').style.display = 'block';
     document.getElementById('orderIdDisplay').textContent = orderId;
 
-    // Send confirmation email (does not block success screen if it fails)
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
       to_email: orderData.email,
       to_name: orderData.customer_name,
