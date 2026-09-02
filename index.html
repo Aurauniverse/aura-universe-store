@@ -34,6 +34,14 @@
     font-family: 'Cormorant Garamond', serif;
   }
 
+  /* Swup Page Transition Animation */
+  #swup {
+    transition: opacity 0.25s ease-in-out;
+  }
+  html.is-animating #swup {
+    opacity: 0;
+  }
+
   .navbar {
     position: sticky;
     top: 0;
@@ -396,135 +404,8 @@
     line-height: 1.7;
     letter-spacing: 0.3px;
   }
-</style>
-</head>
-<body>
 
-  <div class="navbar">
-    <a href="index.html" class="nav-brand">Aura Universe</a>
-    <button class="nav-toggle" id="navToggle">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </div>
-
-  <div class="nav-overlay" id="navOverlay"></div>
-  <div class="nav-menu" id="navMenu">
-    <button class="nav-menu-close" id="navClose">✕</button>
-    <a href="index.html">Home</a>
-    <a href="catalogue.html">Shop</a>
-        <a href="track.html">Track Order</a>
-    <a href="contact.html">Contact</a>
-  </div>
-
-  <div class="hero">
-    <div class="hero-frame"></div>
-    <div class="brand-tag">Aura Universe</div>
-    <h1>ENTER THE WORLD<br>OF AURA</h1>
-    <div class="hero-rule"></div>
-    <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
-    <div class="hero-buttons">
-      <a href="product.html" class="btn btn-primary">Buy Manga</a>
-      <a href="#story" class="btn btn-secondary">Explore Universe</a>
-    </div>
-  </div>
-
-  <section class="tone-b" id="story">
-    <div class="section-eyebrow">The Story</div>
-    <div class="section-title"> Aura Power of Shadow</div>
-    <p class="section-text story-body">
-      In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
-      As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
-    </p>
-  </section>
-
-  <section class="tone-a" id="manga">
-    <div class="section-eyebrow">Featured Release</div>
-    <div class="section-title">Chapter One</div>
-    <div class="manga-card">
-      <div class="manga-card-cover">Cover Artwork</div>
-      <div class="manga-card-body">
-        <h3>AURA: Power of Shadow — Chapter 1</h3>
-        <div class="meta">60 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
-        <div class="price">₹239</div>
-        <a href="product.html" class="btn btn-primary">Buy Now</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="tone-b">
-    <div class="section-eyebrow">Why Aura</div>
-    <div class="section-title">Built Different</div>
-    <div class="why-grid">
-      <div class="why-item">
-        <div class="why-index">01</div>
-        <div>
-          <h4>Original Indian Manga</h4>
-          <p>Written, illustrated, and directed entirely from scratch.</p>
-        </div>
-      </div>
-      <div class="why-item">
-        <div class="why-index">02</div>
-        <div>
-          <h4>Original Artwork</h4>
-          <p>Every panel hand-crafted for this universe alone.</p>
-        </div>
-      </div>
-      <div class="why-item">
-        <div class="why-index">03</div>
-        <div>
-          <h4>Physical Printed Edition</h4>
-          <p>A real, tangible book — made to be collected.</p>
-        </div>
-      </div>
-      <div class="why-item">
-        <div class="why-index">04</div>
-        <div>
-          <h4>Collector-Style Experience</h4>
-          <p>Premium presentation, crafted for dedicated fans.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tone-a">
-    <div class="section-eyebrow">Shipping</div>
-    <div class="section-title">Order to Doorstep</div>
-    <div class="shipping-flow">
-      <div class="shipping-step"><div class="dot"></div>Order</div>
-      <div class="shipping-step"><div class="dot"></div>Packed</div>
-      <div class="shipping-step"><div class="dot"></div>Shipped</div>
-      <div class="shipping-step"><div class="dot"></div>Delivered</div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="foot-brand">AURA UNIVERSE</div>
-    <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
-  </footer>
-
-<script>
-  const navToggle = document.getElementById('navToggle');
-  const navClose = document.getElementById('navClose');
-  const navMenu = document.getElementById('navMenu');
-  const navOverlay = document.getElementById('navOverlay');
-
-  function openMenu() {
-    navMenu.classList.add('open');
-    navOverlay.classList.add('open');
-  }
-  function closeMenu() {
-    navMenu.classList.remove('open');
-    navOverlay.classList.remove('open');
-  }
-
-  navToggle.addEventListener('click', openMenu);
-  navClose.addEventListener('click', closeMenu);
-  navOverlay.addEventListener('click', closeMenu);
-</script>
-<!-- ================= STICKY BUY BAR START ================= -->
-<style>
+  /* Sticky Buy Bar Styling */
   .sticky-buy-bar {
     position: fixed;
     bottom: -100px;
@@ -592,53 +473,7 @@
     letter-spacing: 1.5px;
   }
 
-  @media (max-width: 600px) {
-    .sticky-buy-bar {
-      padding: 10px 16px;
-    }
-    .sticky-title {
-      font-size: 11px;
-    }
-    .sticky-meta {
-      display: none; /* Mobile par clean layout ke liye meta hide */
-    }
-    .sticky-price {
-      font-size: 15px;
-    }
-    .sticky-btn {
-      padding: 8px 14px;
-      font-size: 10px;
-    }
-  }
-</style>
-
-<div id="stickyBuyBar" class="sticky-buy-bar">
-  <div class="sticky-container">
-    <div class="sticky-details">
-      <span class="sticky-title">AURA: Power of Shadow</span>
-      <span class="sticky-meta">Chapter 1 &nbsp;·&nbsp; Physical Edition</span>
-    </div>
-    <div class="sticky-action">
-      <span class="sticky-price">₹239</span>
-      <a href="product.html" class="btn btn-primary sticky-btn">Buy Now</a>
-    </div>
-  </div>
-</div>
-
-<script>
-  window.addEventListener('scroll', () => {
-    const bar = document.getElementById('stickyBuyBar');
-    // Jab user 280px se zyada scroll karega tab ye dikhega
-    if (window.scrollY > 280) {
-      bar.classList.add('visible');
-    } else {
-      bar.classList.remove('visible');
-    }
-  });
-</script>
-<!-- ================= STICKY BUY BAR END ================= -->
- <!-- ================= AMBIENT THEME AUDIO PLAYER ================= -->
-<style>
+  /* Ambient Player Styling */
   .ambient-player-btn {
     position: fixed;
     bottom: 24px;
@@ -666,7 +501,6 @@
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
   }
 
-  /* Sound Wave Animation */
   .sound-bars {
     display: flex;
     align-items: flex-end;
@@ -682,7 +516,6 @@
     transition: height 0.2s ease, background 0.2s ease;
   }
 
-  /* Playing State Animation */
   .ambient-player-btn.is-playing {
     border-color: rgba(255, 255, 255, 0.5);
     box-shadow: 0 0 20px rgba(180, 180, 200, 0.15);
@@ -704,55 +537,225 @@
   }
 
   @media (max-width: 600px) {
+    .sticky-buy-bar { padding: 10px 16px; }
+    .sticky-title { font-size: 11px; }
+    .sticky-meta { display: none; }
+    .sticky-price { font-size: 15px; }
+    .sticky-btn { padding: 8px 14px; font-size: 10px; }
+
     .ambient-player-btn {
-      bottom: 75px; /* Mobile par sticky bar ke upar set hoga */
+      bottom: 75px;
       left: 14px;
       padding: 7px 12px;
       font-size: 10px;
     }
   }
 </style>
+</head>
+<body>
 
-<!-- Audio Tag (Testing link added, can be replaced with your own audio file) -->
-<audio id="auraAmbientAudio" loop preload="none">
-  <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=dark-ambient-soundscape-111425.mp3" type="audio/mp3">
-</audio>
-
-<!-- Floating Toggle Button -->
-<button class="ambient-player-btn" id="ambientToggleBtn" title="Play Ambient Theme">
-  <div class="sound-bars">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
+  <!-- Static Navbar (Outside Swup) -->
+  <div class="navbar">
+    <a href="index.html" class="nav-brand">Aura Universe</a>
+    <button class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
-  <span id="ambientBtnText">Play Theme</span>
-</button>
 
-<script>
-  const ambientAudio = document.getElementById('auraAmbientAudio');
-  const ambientBtn = document.getElementById('ambientToggleBtn');
-  const ambientText = document.getElementById('ambientBtnText');
+  <div class="nav-overlay" id="navOverlay"></div>
+  <div class="nav-menu" id="navMenu">
+    <button class="nav-menu-close" id="navClose">✕</button>
+    <a href="index.html">Home</a>
+    <a href="catalogue.html">Shop</a>
+    <a href="track.html">Track Order</a>
+    <a href="contact.html">Contact</a>
+  </div>
 
-  // Default volume set to 35% for subtle background ambience
-  ambientAudio.volume = 0.35;
+  <!-- Dynamic Swup Container (Content updates without reload) -->
+  <main id="swup">
+    <div class="hero">
+      <div class="hero-frame"></div>
+      <div class="brand-tag">Aura Universe</div>
+      <h1>ENTER THE WORLD<br>OF AURA</h1>
+      <div class="hero-rule"></div>
+      <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
+      <div class="hero-buttons">
+        <a href="product.html" class="btn btn-primary">Buy Manga</a>
+        <a href="#story" class="btn btn-secondary">Explore Universe</a>
+      </div>
+    </div>
 
-  ambientBtn.addEventListener('click', () => {
-    if (ambientAudio.paused) {
-      ambientAudio.play().then(() => {
-        ambientBtn.classList.add('is-playing');
-        ambientText.textContent = 'Mute Theme';
-      }).catch(err => {
-        console.log('Audio playback permission needed:', err);
-      });
-    } else {
-      ambientAudio.pause();
-      ambientBtn.classList.remove('is-playing');
-      ambientText.textContent = 'Play Theme';
+    <section class="tone-b" id="story">
+      <div class="section-eyebrow">The Story</div>
+      <div class="section-title"> Aura Power of Shadow</div>
+      <p class="section-text story-body">
+        In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
+        As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
+      </p>
+    </section>
+
+    <section class="tone-a" id="manga">
+      <div class="section-eyebrow">Featured Release</div>
+      <div class="section-title">Chapter One</div>
+      <div class="manga-card">
+        <div class="manga-card-cover">Cover Artwork</div>
+        <div class="manga-card-body">
+          <h3>AURA: Power of Shadow — Chapter 1</h3>
+          <div class="meta">60 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
+          <div class="price">₹239</div>
+          <a href="product.html" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tone-b">
+      <div class="section-eyebrow">Why Aura</div>
+      <div class="section-title">Built Different</div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-index">01</div>
+          <div>
+            <h4>Original Indian Manga</h4>
+            <p>Written, illustrated, and directed entirely from scratch.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-index">02</div>
+          <div>
+            <h4>Original Artwork</h4>
+            <p>Every panel hand-crafted for this universe alone.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-index">03</div>
+          <div>
+            <h4>Physical Printed Edition</h4>
+            <p>A real, tangible book — made to be collected.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-index">04</div>
+          <div>
+            <h4>Collector-Style Experience</h4>
+            <p>Premium presentation, crafted for dedicated fans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tone-a">
+      <div class="section-eyebrow">Shipping</div>
+      <div class="section-title">Order to Doorstep</div>
+      <div class="shipping-flow">
+        <div class="shipping-step"><div class="dot"></div>Order</div>
+        <div class="shipping-step"><div class="dot"></div>Packed</div>
+        <div class="shipping-step"><div class="dot"></div>Shipped</div>
+        <div class="shipping-step"><div class="dot"></div>Delivered</div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-brand">AURA UNIVERSE</div>
+      <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Sticky Buy Bar -->
+  <div id="stickyBuyBar" class="sticky-buy-bar">
+    <div class="sticky-container">
+      <div class="sticky-details">
+        <span class="sticky-title">AURA: Power of Shadow</span>
+        <span class="sticky-meta">Chapter 1 &nbsp;·&nbsp; Physical Edition</span>
+      </div>
+      <div class="sticky-action">
+        <span class="sticky-price">₹239</span>
+        <a href="product.html" class="btn btn-primary sticky-btn">Buy Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Background Audio Tag -->
+  <audio id="auraAmbientAudio" loop preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=dark-ambient-soundscape-111425.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Floating Audio Player Button -->
+  <button class="ambient-player-btn" id="ambientToggleBtn" type="button" title="Play Ambient Theme">
+    <div class="sound-bars">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span id="ambientBtnText">Play Theme</span>
+  </button>
+
+  <!-- Swup Library CDN -->
+  <script src="https://unpkg.com/swup@4"></script>
+
+  <script>
+    // Navbar Drawer Logic
+    const navToggle = document.getElementById('navToggle');
+    const navClose = document.getElementById('navClose');
+    const navMenu = document.getElementById('navMenu');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function openMenu() {
+      navMenu.classList.add('open');
+      navOverlay.classList.add('open');
     }
-  });
-</script>
-<!-- ================= END AMBIENT THEME AUDIO PLAYER ================= -->
- 
+    function closeMenu() {
+      navMenu.classList.remove('open');
+      navOverlay.classList.remove('open');
+    }
+
+    navToggle.addEventListener('click', openMenu);
+    navClose.addEventListener('click', closeMenu);
+    navOverlay.addEventListener('click', closeMenu);
+
+    // Sticky Buy Bar Scroll Trigger
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('stickyBuyBar');
+      if (bar) {
+        if (window.scrollY > 280) {
+          bar.classList.add('visible');
+        } else {
+          bar.classList.remove('visible');
+        }
+      }
+    });
+
+    // Persistent Theme Player
+    const ambientAudio = document.getElementById('auraAmbientAudio');
+    const ambientBtn = document.getElementById('ambientToggleBtn');
+    const ambientText = document.getElementById('ambientBtnText');
+
+    ambientAudio.volume = 0.35;
+
+    ambientBtn.addEventListener('click', () => {
+      if (ambientAudio.paused) {
+        ambientAudio.play().then(() => {
+          ambientBtn.classList.add('is-playing');
+          ambientText.textContent = 'Mute Theme';
+        }).catch(err => {
+          console.log('Audio playback permission needed:', err);
+        });
+      } else {
+        ambientAudio.pause();
+        ambientBtn.classList.remove('is-playing');
+        ambientText.textContent = 'Play Theme';
+      }
+    });
+
+    // Initialize Seamless Page Navigation
+    const swup = new Swup();
+    swup.hooks.on('page:view', () => {
+      closeMenu();
+      window.scrollTo(0, 0);
+    });
+  </script>
+
 </body>
 </html>
