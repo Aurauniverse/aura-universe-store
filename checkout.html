@@ -21,7 +21,6 @@
     --red: #ef4444;
     --red-dark: #991b1b;
     --green: #22c55e;
-    --purple: #a855f7;
   }
 
   body {
@@ -34,7 +33,6 @@
 
   h1, h2, h3, .brand-tag, .btn { font-family: 'Cinzel', serif; }
 
-  /* Navbar */
   .navbar {
     position: sticky;
     top: 0;
@@ -66,7 +64,6 @@
   }
   .nav-back:hover { color: var(--white); }
 
-  /* Layout Container */
   .checkout-container {
     max-width: 520px;
     margin: 30px auto 0;
@@ -91,7 +88,6 @@
     letter-spacing: 1px;
   }
 
-  /* Order Summary Card */
   .order-summary-card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -101,7 +97,6 @@
     align-items: center;
     margin-bottom: 28px;
     border-radius: 4px;
-    position: relative;
     box-shadow: 0 0 20px rgba(0,0,0,0.6);
   }
 
@@ -113,9 +108,7 @@
     border: 1px solid rgba(255,255,255,0.15);
   }
 
-  .summary-info {
-    flex: 1;
-  }
+  .summary-info { flex: 1; }
   .summary-title {
     font-family: 'Cinzel', serif;
     font-size: 14px;
@@ -148,7 +141,6 @@
     border-radius: 20px;
   }
 
-  /* Form Elements */
   .form-section-title {
     font-family: 'Cinzel', serif;
     font-size: 13px;
@@ -181,7 +173,7 @@
     margin-bottom: 8px;
   }
 
-  input, textarea, select {
+  input, textarea {
     width: 100%;
     background: var(--bg-alt);
     border: 1px solid var(--line);
@@ -222,7 +214,6 @@
     line-height: 1.4;
   }
 
-  /* Glowing Fire Pre-Order Button */
   .btn-submit {
     width: 100%;
     padding: 18px;
@@ -241,15 +232,8 @@
     transition: all 0.25s ease;
   }
 
-  .btn-submit:hover {
-    box-shadow: 0 0 30px rgba(239, 68, 68, 0.9);
-  }
-
-  .btn-submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
+  .btn-submit:hover { box-shadow: 0 0 30px rgba(239, 68, 68, 0.9); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
 
   .error-banner {
     display: none;
@@ -263,7 +247,6 @@
     text-align: center;
   }
 
-  /* Success Modal */
   .success-modal {
     position: fixed;
     inset: 0;
@@ -294,22 +277,9 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
-  .success-icon {
-    font-size: 38px;
-    margin-bottom: 12px;
-  }
-  .success-title {
-    font-family: 'Cinzel', serif;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .success-p {
-    font-size: 13px;
-    color: var(--dim);
-    line-height: 1.6;
-    margin-bottom: 20px;
-  }
+  .success-icon { font-size: 38px; margin-bottom: 12px; }
+  .success-title { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .success-p { font-size: 13px; color: var(--dim); line-height: 1.6; margin-bottom: 20px; }
   .order-badge-id {
     background: #18181f;
     border: 1px dashed var(--line);
@@ -336,7 +306,6 @@
       <h1 class="page-title">Pre-Order Chapter 1</h1>
     </div>
 
-    <!-- Order Summary -->
     <div class="order-summary-card">
       <img src="cover.jpg" alt="Manga Cover" class="summary-thumb">
       <div class="summary-info">
@@ -349,10 +318,8 @@
       </div>
     </div>
 
-    <!-- Error Banner -->
     <div class="error-banner" id="errorBanner"></div>
 
-    <!-- Checkout Form -->
     <form id="checkoutForm" autocomplete="on">
       <div class="form-section-title">01. Customer Details</div>
 
@@ -375,14 +342,12 @@
 
       <div class="form-section-title" style="margin-top: 24px;">02. Delivery Address</div>
 
-      <!-- Pincode with Live Verification -->
       <div class="field">
         <label for="pincode">Pincode *</label>
         <input type="text" id="pincode" placeholder="6-digit Indian Pincode" maxlength="6" required>
         <span class="pincode-status" id="pincodeStatus"></span>
       </div>
 
-      <!-- Auto-detected but fully editable City & State -->
       <div class="grid-2">
         <div class="field">
           <label for="city">City / District *</label>
@@ -403,12 +368,11 @@
         Confirm Pre-Order (₹239)
       </button>
       <div class="helper-text" style="text-align: center; margin-top: 10px;">
-        🔒 Cash On Delivery / Pre-Order Confirmation with Live Tracking ID.
+        🔒 Cash On Delivery / Pre-Order Confirmation with Instant Live Tracking ID.
       </div>
     </form>
   </div>
 
-  <!-- Order Success Modal -->
   <div class="success-modal" id="successModal">
     <div class="success-card">
       <div class="success-icon">🔥</div>
@@ -423,7 +387,6 @@
   </div>
 
   <script>
-    // Supabase Credentials
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -439,14 +402,13 @@
     const successModal = document.getElementById('successModal');
     const displayOrderId = document.getElementById('displayOrderId');
 
-    // Numbers Only Filter for Phone and Pincode
     [pincodeInput, mobileInput].forEach(input => {
       input.addEventListener('input', (e) => {
         e.target.value = e.target.value.replace(/\D/g, '');
       });
     });
 
-    // 1. Pincode Auto-Detection with Manual Correction Support
+    // Pincode Auto-Detect + Manual Edit Support
     let lastFetchedPin = "";
     pincodeInput.addEventListener('input', async () => {
       const pin = pincodeInput.value.trim();
@@ -471,25 +433,19 @@
             pincodeStatus.textContent = `✓ Auto-filled: ${cityInput.value}, ${stateInput.value} (You can edit if needed)`;
           } else {
             pincodeStatus.className = 'pincode-status error';
-            pincodeStatus.textContent = '⚠️ Pincode not recognized. Please verify or fill City/State manually.';
+            pincodeStatus.textContent = '⚠️ Pincode not recognized. Please fill City & State manually.';
           }
         } catch (err) {
           pincodeStatus.className = 'pincode-status error';
-          pincodeStatus.textContent = 'Network error while checking pincode. Please enter City & State manually.';
+          pincodeStatus.textContent = 'Network error. Please fill City & State manually.';
         }
       } else {
         lastFetchedPin = "";
-        if (pin.length > 0) {
-          pincodeStatus.className = 'pincode-status';
-          pincodeStatus.textContent = `${6 - pin.length} digits remaining`;
-          pincodeStatus.style.color = '#9a9a94';
-        } else {
-          pincodeStatus.textContent = '';
-        }
+        pincodeStatus.textContent = pin.length > 0 ? `${6 - pin.length} digits remaining` : '';
+        pincodeStatus.className = 'pincode-status';
       }
     });
 
-    // 2. Strict Indian Mobile & Email Validation
     function validateInputs() {
       errorBanner.style.display = 'none';
 
@@ -501,33 +457,28 @@
       const state = stateInput.value.trim();
       const address = document.getElementById('fullAddress').value.trim();
 
-      // Name Check
       if (name.length < 3) {
         showError('Please enter a valid full name.');
         return false;
       }
 
-      // Indian Mobile Number Check (6,7,8,9 start + 10 digits + no identical repeat like 9999999999)
       const phoneRegex = /^(?!(\d)\1{9})[6-9]\d{9}$/;
       if (!phoneRegex.test(mobile)) {
         showError('Please enter a valid 10-digit Indian mobile number (e.g. 9876543210).');
         return false;
       }
 
-      // Email Format Check
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
         showError('Please enter a valid email address.');
         return false;
       }
 
-      // Pincode Check
       if (pin.length !== 6) {
         showError('Pincode must be exactly 6 digits.');
         return false;
       }
 
-      // City / State / Address Check
       if (!city || !state) {
         showError('City and State are required. Please check your pincode.');
         return false;
@@ -547,7 +498,24 @@
       errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // 3. Form Submit -> Supabase Insert
+    // Background Email Trigger Helper
+    async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus) {
+      if (!toEmail) return;
+      try {
+        await supabaseClient.functions.invoke('send-order-email', {
+          body: {
+            toEmail: toEmail,
+            customerName: customerName,
+            orderId: orderId,
+            orderStatus: orderStatus
+          }
+        });
+        console.log('Confirmation email sent successfully.');
+      } catch (err) {
+        console.error('Email trigger error:', err);
+      }
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -556,7 +524,6 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Reserving Order...';
 
-      // Unique Order ID Generator (AU-2026-XXXX)
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       const generatedId = `AU-2026-${randomDigits}`;
 
@@ -587,21 +554,21 @@
           }]);
 
         if (error) {
-          console.error('Supabase Error:', error);
           showError('Unable to place order: ' + error.message);
           submitBtn.disabled = false;
           submitBtn.textContent = 'Confirm Pre-Order (₹239)';
           return;
         }
 
-        // Show Success Popup
+        // Trigger Auto Email Notification
+        triggerOrderEmail(email, name, generatedId, 'Order Confirmed');
+
         displayOrderId.textContent = generatedId;
         successModal.classList.add('active');
         form.reset();
         pincodeStatus.textContent = '';
 
       } catch (err) {
-        console.error('Unexpected Error:', err);
         showError('An unexpected error occurred. Please try again.');
         submitBtn.disabled = false;
         submitBtn.textContent = 'Confirm Pre-Order (₹239)';
