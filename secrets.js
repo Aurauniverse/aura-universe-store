@@ -1,162 +1,276 @@
-// ================= AURA ALL-PAGES EASTER EGG ENGINE =================
-(function() {
-  // 1. Inject Styles Automatically into any page
+// ================= AURA SHADOW RANK SYSTEM & EASTER EGG =================
+(function () {
+  // 1. All Rank Tiers Configuration
+  const RANK_TIERS = [
+    { grade: 'E-Rank', title: 'Void Wanderer', maxExp: 100, color: '#888888' },
+    { grade: 'D-Rank', title: 'Shadow Disciple', maxExp: 250, color: '#4ade80' },
+    { grade: 'C-Rank', title: 'Phantom Knight', maxExp: 500, color: '#60a5fa' },
+    { grade: 'B-Rank', title: 'Eclipse Vanguard', maxExp: 900, color: '#c084fc' },
+    { grade: 'A-Rank', title: 'Abyssal Commander', maxExp: 1500, color: '#f59e0b' },
+    { grade: 'S-Rank', title: 'Shadow Sovereign', maxExp: 9999, color: '#ef4444' }
+  ];
+
+  // 2. Load or Initialize Player Rank State
+  function getRankData() {
+    const saved = localStorage.getItem('aura_shadow_rank');
+    if (saved) {
+      try { return JSON.parse(saved); } catch (e) {}
+    }
+    return null;
+  }
+
+  function saveRankData(data) {
+    localStorage.setItem('aura_shadow_rank', JSON.stringify(data));
+  }
+
+  // 3. Generate a Fresh Random Rank on First Unlock
+  function createInitialRank() {
+    // Random starting rank: Most get E or D, rare get C or B
+    const rand = Math.random();
+    let initialIndex = 0;
+    if (rand > 0.90) initialIndex = 2; // C-Rank (10% chance)
+    else if (rand > 0.50) initialIndex = 1; // D-Rank (40% chance)
+    else initialIndex = 0; // E-Rank (50% chance)
+
+    const randomId = Math.floor(1000 + Math.random() * 9000);
+
+    const newProfile = {
+      unlocked: true,
+      shadowId: `AURA-#${randomId}`,
+      tierIndex: initialIndex,
+      currentExp: 20,
+      totalVisits: 1,
+      lastActive: Date.now()
+    };
+
+    saveRankData(newProfile);
+    return newProfile;
+  }
+
+  // 4. XP Progression Engine (Dhire-dhire level up hoga)
+  function progressRank() {
+    let profile = getRankData();
+    if (!profile || !profile.unlocked) return;
+
+    // Gain XP per visit & time spent
+    profile.totalVisits = (profile.totalVisits || 1) + 1;
+    profile.currentExp += 15;
+
+    const currentTier = RANK_TIERS[profile.tierIndex];
+    if (profile.currentExp >= currentTier.maxExp && profile.tierIndex < RANK_TIERS.length - 1) {
+      profile.tierIndex += 1;
+      profile.currentExp = 0; // Level up to next rank
+    }
+
+    profile.lastActive = Date.now();
+    saveRankData(profile);
+    updateMenuUI();
+  }
+
+  // 5. Inject Dynamic Styles
   const style = document.createElement('style');
   style.textContent = `
-    #easter-egg-fx { position: fixed; inset: 0; pointer-events: none; z-index: 99999; }
-    .fx-flash { animation: shadowFlash 0.6s ease-out; }
-    @keyframes shadowFlash {
-      0% { background: rgba(255, 30, 30, 0.4); backdrop-filter: invert(1); }
-      50% { background: rgba(147, 51, 234, 0.3); backdrop-filter: hue-rotate(180deg); }
-      100% { background: transparent; backdrop-filter: none; }
-    }
-    body.overdrive-mode { filter: contrast(1.15) hue-rotate(290deg); transition: filter 0.5s ease; }
-    body.overdrive-mode h1, body.overdrive-mode h2, body.overdrive-mode h3 {
-      text-shadow: 0 0 12px #ff2a2a, 0 0 25px rgba(255, 42, 42, 0.6);
-    }
-    body.manga-vision {
-      --white: #00ffcc !important;
-      --dim: #79ffe1 !important;
-      --line: rgba(0, 255, 204, 0.3) !important;
-    }
+    /* Secret Modal */
     .secret-modal {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92);
       backdrop-filter: blur(12px); z-index: 100000; display: none;
       align-items: center; justify-content: center; padding: 20px;
     }
     .secret-modal.active { display: flex; animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-    @keyframes modalPop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    
     .secret-modal-card {
-      background: #0d0d10; border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 0 40px rgba(147, 51, 234, 0.25); max-width: 460px; width: 100%;
-      padding: 32px 26px; text-align: center;
+      background: #0d0d11; border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 45px rgba(168, 85, 247, 0.25); max-width: 420px; width: 100%;
+      padding: 30px 24px; text-align: center; border-radius: 2px;
     }
-    .secret-badge { font-size: 10px; letter-spacing: 4px; color: #ff3e3e; text-transform: uppercase; font-family: 'Cinzel', serif; font-weight: 700; margin-bottom: 12px; }
-    .secret-modal-card h3 { font-family: 'Cinzel', serif; font-size: 20px; color: #fff; margin-bottom: 14px; letter-spacing: 1px; }
-    .secret-modal-card p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: #9a9a94; line-height: 1.6; margin-bottom: 22px; }
+    .secret-modal-badge { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: #ff3e3e; text-transform: uppercase; margin-bottom: 8px; }
+    .secret-modal-title { font-family: 'Cinzel', serif; font-size: 22px; color: #fff; margin-bottom: 6px; }
+    .secret-modal-id { font-size: 12px; letter-spacing: 2px; color: #a1a1aa; margin-bottom: 18px; font-family: monospace; }
+    .secret-modal-desc { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: #d4d4d8; font-style: italic; line-height: 1.6; margin-bottom: 24px; }
     .secret-close-btn { background: #fff; color: #000; font-family: 'Cinzel', serif; border: none; padding: 10px 24px; font-size: 11px; font-weight: 700; letter-spacing: 2px; cursor: pointer; text-transform: uppercase; }
-    .secret-close-btn:hover { background: #ff3e3e; color: #fff; }
-    .secret-rune { position: fixed; bottom: 8px; right: 12px; font-size: 14px; color: rgba(255, 255, 255, 0.12); cursor: pointer; user-select: none; transition: all 0.4s ease; z-index: 10; }
-    .secret-rune:hover { color: rgba(255, 62, 62, 0.8); text-shadow: 0 0 10px rgba(255, 62, 62, 0.8); transform: scale(1.2) rotate(15deg); }
-    #afk-whisper {
-      position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
-      background: rgba(0,0,0,0.85); border: 1px solid rgba(255,255,255,0.14);
-      padding: 12px 24px; border-radius: 4px; color: #9a9a94;
-      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px;
-      opacity: 0; pointer-events: none; transition: opacity 1s ease; z-index: 9999;
+
+    /* Hidden Ancient Rune Trigger */
+    .secret-rune {
+      position: fixed; bottom: 8px; right: 12px; font-size: 14px;
+      color: rgba(255, 255, 255, 0.12); cursor: pointer; user-select: none;
+      transition: all 0.3s ease; z-index: 10;
     }
-    #afk-whisper.show { opacity: 1; }
+    .secret-rune:hover { color: #ff3e3e; transform: scale(1.2); }
+
+    /* Screen Glitch Flash */
+    #easter-egg-fx { position: fixed; inset: 0; pointer-events: none; z-index: 99999; }
+    .fx-flash { animation: shadowFlash 0.6s ease-out; }
+    @keyframes shadowFlash {
+      0% { background: rgba(147, 51, 234, 0.4); filter: invert(1); }
+      100% { background: transparent; filter: none; }
+    }
+
+    /* Hamburger Menu Rank Badge */
+    .nav-rank-card {
+      background: linear-gradient(145deg, #16161b, #0d0d10);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      text-align: left;
+      border-radius: 4px;
+      display: none; /* Tab tak hidden jab tak unlock na ho */
+    }
+    .nav-rank-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .nav-rank-tag { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #ff3e3e; }
+    .nav-rank-id { font-size: 10px; color: #71717a; font-family: monospace; }
+    .nav-rank-name { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .nav-exp-bar-bg { width: 100%; height: 4px; background: rgba(255, 255, 255, 0.08); border-radius: 2px; overflow: hidden; }
+    .nav-exp-bar-fill { height: 100%; width: 0%; transition: width 0.5s ease; }
+    .nav-exp-text { font-size: 9px; color: #71717a; margin-top: 5px; display: flex; justify-content: space-between; }
   `;
   document.head.appendChild(style);
 
-  // 2. Inject HTML Elements
+  // 6. Inject HTML Elements
   document.body.insertAdjacentHTML('beforeend', `
     <div id="easter-egg-fx"></div>
     <div class="secret-rune" id="secretRune" title="Ancient Seal">𓁿</div>
-    <div id="afk-whisper">"The shadow watches when the realm goes silent..."</div>
+    
     <div class="secret-modal" id="secretModal">
       <div class="secret-modal-card">
-        <div class="secret-badge" id="modalBadge">Secret Lore Unlocked</div>
-        <h3 id="modalTitle">The Forbidden Grimoire</h3>
-        <p id="modalDesc">"Power is not given, it is forged in silence."</p>
-        <button class="secret-close-btn" id="modalCloseBtn">Seal the Realm</button>
+        <div class="secret-modal-badge">Shadow Awakening</div>
+        <div class="secret-modal-title" id="modalRankTitle">E-Rank Void Wanderer</div>
+        <div class="secret-modal-id" id="modalRankId">OPERATIVE ID: #0000</div>
+        <div class="secret-modal-desc" id="modalRankDesc">
+          "Your soul has resonated with the ancient shadow essence. Your classification has been recorded in the Shadow Vault. Check your menu drawer to view your rank progression."
+        </div>
+        <button class="secret-close-btn" id="modalCloseBtn">Accept Destiny</button>
       </div>
     </div>
   `);
 
-  // 3. Audio & Helpers
-  const AuraEasterEggs = {
-    playSound(type = 'bass') {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain); gain.connect(ctx.destination);
-        if (type === 'bass') {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(130, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(35, ctx.currentTime + 0.8);
-          gain.gain.setValueAtTime(0.4, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.8);
-          osc.start(); osc.stop(ctx.currentTime + 0.8);
-        } else {
-          osc.type = 'triangle'; osc.frequency.setValueAtTime(520, ctx.currentTime);
-          gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.2);
-          osc.start(); osc.stop(ctx.currentTime + 1.2);
-        }
-      } catch(e) {}
-    },
-    triggerFlash() {
-      const fx = document.getElementById('easter-egg-fx');
-      fx.classList.add('fx-flash');
-      this.playSound('bass');
-      setTimeout(() => fx.classList.remove('fx-flash'), 600);
-    },
-    openModal(badge, title, text) {
-      document.getElementById('modalBadge').textContent = badge;
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalDesc').textContent = text;
-      document.getElementById('secretModal').classList.add('active');
-      this.playSound('bell');
-    }
-  };
+  // 7. Inject Rank Card into Hamburger Menu (If Unlocked)
+  function updateMenuUI() {
+    const profile = getRankData();
+    const navMenu = document.getElementById('navMenu') || document.querySelector('.nav-menu');
+    if (!navMenu) return;
 
+    let rankCard = document.getElementById('navRankCard');
+
+    if (!profile || !profile.unlocked) {
+      if (rankCard) rankCard.style.display = 'none';
+      return;
+    }
+
+    const tier = RANK_TIERS[profile.tierIndex];
+    const expPercent = Math.min(100, Math.round((profile.currentExp / tier.maxExp) * 100));
+
+    if (!rankCard) {
+      rankCard = document.createElement('div');
+      rankCard.id = 'navRankCard';
+      rankCard.className = 'nav-rank-card';
+
+      // Insert right after close button inside menu
+      const closeBtn = navMenu.querySelector('.nav-menu-close');
+      if (closeBtn && closeBtn.nextSibling) {
+        navMenu.insertBefore(rankCard, closeBtn.nextSibling);
+      } else {
+        navMenu.prepend(rankCard);
+      }
+    }
+
+    rankCard.style.display = 'block';
+    rankCard.innerHTML = `
+      <div class="nav-rank-header">
+        <span class="nav-rank-tag">${tier.grade}</span>
+        <span class="nav-rank-id">${profile.shadowId}</span>
+      </div>
+      <div class="nav-rank-name" style="color: ${tier.color};">${tier.title}</div>
+      <div class="nav-exp-bar-bg">
+        <div class="nav-exp-bar-fill" style="width: ${expPercent}%; background: ${tier.color};"></div>
+      </div>
+      <div class="nav-exp-text">
+        <span>Progression</span>
+        <span>${profile.currentExp} / ${tier.maxExp} EXP</span>
+      </div>
+    `;
+  }
+
+  // 8. Trigger Unlock Function
+  function triggerRankUnlock() {
+    let profile = getRankData();
+    let isFirstTime = false;
+
+    if (!profile || !profile.unlocked) {
+      profile = createInitialRank();
+      isFirstTime = true;
+    }
+
+    const tier = RANK_TIERS[profile.tierIndex];
+
+    // Screen Flash FX & Sound
+    const fx = document.getElementById('easter-egg-fx');
+    fx.classList.add('fx-flash');
+    setTimeout(() => fx.classList.remove('fx-flash'), 600);
+
+    // Populate Modal
+    document.getElementById('modalRankTitle').textContent = `${tier.grade}: ${tier.title}`;
+    document.getElementById('modalRankTitle').style.color = tier.color;
+    document.getElementById('modalRankId').textContent = `OPERATIVE ID: ${profile.shadowId}`;
+    
+    if (!isFirstTime) {
+      document.getElementById('modalRankDesc').textContent = 
+        `"Welcome back, Operative. Your presence continues to gather shadow resonance. Current status: ${profile.currentExp} EXP accumulated."`;
+    }
+
+    document.getElementById('secretModal').classList.add('active');
+    updateMenuUI();
+  }
+
+  // Close Modal
   document.getElementById('modalCloseBtn').addEventListener('click', () => {
     document.getElementById('secretModal').classList.remove('active');
   });
 
-  // Egg 1: Typing Trigger ('SHADOW' / 'AURA')
-  let typedChars = '';
+  // ----------------------------------------------------
+  // EASTER EGG TRIGGERS
+  // ----------------------------------------------------
+
+  // 1. Typing 'SHADOW' or 'AURA' (Desktop)
+  let typedBuffer = '';
   window.addEventListener('keydown', (e) => {
-    typedChars += e.key.toUpperCase();
-    if (typedChars.length > 12) typedChars = typedChars.slice(-12);
-    if (typedChars.endsWith('SHADOW')) {
-      AuraEasterEggs.triggerFlash();
-      AuraEasterEggs.openModal('Secret Code: SHADOW', 'Shadow Sovereign Awakening', 'You spoke the forbidden name. Aura recognizes your allegiance.');
-      typedChars = '';
-    } else if (typedChars.endsWith('AURA')) {
-      AuraEasterEggs.triggerFlash();
-      AuraEasterEggs.openModal('Secret Code: AURA', 'The First Monarch', 'Power is not given, it is forged in silence. Welcome to the core archives.');
-      typedChars = '';
+    typedBuffer += e.key.toUpperCase();
+    if (typedBuffer.length > 10) typedBuffer = typedBuffer.slice(-10);
+    if (typedBuffer.endsWith('SHADOW') || typedBuffer.endsWith('AURA')) {
+      triggerRankUnlock();
+      typedBuffer = '';
     }
   });
 
-  // Egg 2: Konami Code
-  const konamiSeq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-  let konamiIdx = 0;
-  window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() === konamiSeq[konamiIdx].toLowerCase()) {
-      konamiIdx++;
-      if (konamiIdx === konamiSeq.length) {
-        document.body.classList.toggle('overdrive-mode');
-        AuraEasterEggs.triggerFlash();
-        AuraEasterEggs.openModal('Konami Code Activated', 'Blood Shadow Overdrive Mode', 'The entire website reality has shifted into Blood Crimson Mode.');
-        konamiIdx = 0;
+  // 2. 5 Taps on Ancient Rune '𓁿' (Mobile & Desktop)
+  let runeCount = 0;
+  const runeEl = document.getElementById('secretRune');
+  runeEl.addEventListener('click', () => {
+    runeCount++;
+    runeEl.style.transform = `scale(${1 + runeCount * 0.15}) rotate(${runeCount * 25}deg)`;
+    if (runeCount >= 5) {
+      triggerRankUnlock();
+      runeCount = 0;
+      runeEl.style.transform = 'scale(1) rotate(0deg)';
+    }
+  });
+
+  // Initialize on page load
+  progressRank();
+  updateMenuUI();
+
+  // Give subtle bonus EXP every 45 seconds of staying on page
+  setInterval(() => {
+    const profile = getRankData();
+    if (profile && profile.unlocked) {
+      profile.currentExp += 5;
+      const tier = RANK_TIERS[profile.tierIndex];
+      if (profile.currentExp >= tier.maxExp && profile.tierIndex < RANK_TIERS.length - 1) {
+        profile.tierIndex += 1;
+        profile.currentExp = 0;
       }
-    } else {
-      konamiIdx = 0;
+      saveRankData(profile);
+      updateMenuUI();
     }
-  });
-
-  // Egg 3: Ancient Rune
-  let runeClicks = 0;
-  document.getElementById('secretRune').addEventListener('click', () => {
-    runeClicks++;
-    AuraEasterEggs.playSound('bell');
-    if (runeClicks >= 5) {
-      AuraEasterEggs.triggerFlash();
-      AuraEasterEggs.openModal('Runic Seal Shattered (5/5)', 'The Collector Archive', 'You broke the 5 seals! Use promo code [AURA10] for discounts on Chapter 1.');
-      runeClicks = 0;
-    }
-  });
-
-  // Egg 4: AFK Whisper (45s)
-  let idleTimer;
-  const whisper = document.getElementById('afk-whisper');
-  function resetTimer() {
-    whisper.classList.remove('show');
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { whisper.classList.add('show'); }, 45000);
-  }
-  ['mousemove','scroll','keydown','touchstart'].forEach(evt => window.addEventListener(evt, resetTimer));
-  resetTimer();
+  }, 45000);
 })();
-
