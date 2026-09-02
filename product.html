@@ -70,7 +70,7 @@
   /* ================= HORIZONTAL COVER SWIPER ================= */
   .cover-carousel-wrap {
     max-width: 360px;
-    margin: 24px auto 0;
+    margin: 20px auto 0;
     padding: 0 16px;
     position: relative;
   }
@@ -82,7 +82,7 @@
     scrollbar-width: none;
     -ms-overflow-style: none;
     gap: 20px;
-    padding: 10px 4px 14px;
+    padding: 10px 4px 12px;
   }
   .cover-track::-webkit-scrollbar { display: none; }
 
@@ -112,7 +112,7 @@
   .manga-cover-img {
     width: 100%;
     height: auto;
-    max-height: 72vh;
+    max-height: 70vh;
     object-fit: contain;
     display: block;
     position: relative;
@@ -171,14 +171,101 @@
     font-weight: 700;
   }
 
-  .swipe-hint {
-    text-align: center;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: var(--dim);
+  /* ================= BURNING FIRE AURA PREVIEW BUTTON (COVER KE THEEK NICHE) ================= */
+  .flame-preview-wrap {
+    max-width: 340px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .btn-flame-preview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #1c080c 0%, #100618 50%, #1f070e 100%);
+    border: 1.5px solid rgba(239, 68, 68, 0.7);
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    overflow: visible;
+    animation: fireBreathingPulse 2.2s ease-in-out infinite alternate;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-flame-preview:active {
+    transform: scale(0.97);
+  }
+
+  /* Burning Fire Outer Flame Aura */
+  .btn-flame-preview::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #ff1a1a, #a855f7, #ff3b30, #9333ea);
+    background-size: 300% 300%;
+    z-index: -1;
+    filter: blur(12px);
+    opacity: 0.85;
+    animation: fireFlicker 3s linear infinite;
+  }
+
+  .btn-flame-preview .main-txt {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.9), 0 0 22px rgba(168, 85, 247, 0.8);
+  }
+
+  .btn-flame-preview .sub-txt {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: #fca5a5;
     text-transform: uppercase;
-    margin-top: 6px;
-    opacity: 0.7;
+    opacity: 0.9;
+    font-family: 'Inter', sans-serif;
+  }
+
+  @keyframes fireBreathingPulse {
+    0% {
+      box-shadow: 
+        0 0 16px rgba(220, 38, 38, 0.6), 
+        0 0 32px rgba(147, 51, 234, 0.4), 
+        inset 0 0 12px rgba(239, 68, 68, 0.35);
+      border-color: rgba(239, 68, 68, 0.7);
+    }
+    50% {
+      box-shadow: 
+        0 0 32px rgba(239, 68, 68, 0.95), 
+        0 0 65px rgba(168, 85, 247, 0.75), 
+        inset 0 0 18px rgba(239, 68, 68, 0.6);
+      border-color: rgba(255, 120, 120, 1);
+    }
+    100% {
+      box-shadow: 
+        0 0 20px rgba(220, 38, 38, 0.7), 
+        0 0 42px rgba(147, 51, 234, 0.5), 
+        inset 0 0 14px rgba(239, 68, 68, 0.45);
+      border-color: rgba(239, 68, 68, 0.8);
+    }
+  }
+
+  @keyframes fireFlicker {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 
   /* ================= PRODUCT DETAILS ================= */
@@ -228,9 +315,6 @@
     padding: 24px 24px 0;
     max-width: 420px;
     margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
   }
 
   .btn-buy {
@@ -242,37 +326,13 @@
     text-align: center;
     text-decoration: none;
     font-family: 'Cinzel', serif;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
     transition: transform 0.2s ease;
   }
   .btn-buy:active { transform: scale(0.98); }
-
-  .btn-preview {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 14px;
-    background: #15151c;
-    color: var(--white);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    text-align: center;
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .btn-preview:hover {
-    border-color: var(--purple);
-    box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
-    background: #1c1c26;
-  }
 
   .specs {
     max-width: 420px;
@@ -455,14 +515,22 @@
 
     </div>
 
-    <!-- Indicators -->
+    <!-- Cover Swipe Indicators -->
     <div class="slider-indicator">
       <button class="slide-badge active" id="badgeFront">Front Cover</button>
       <button class="slide-badge" id="badgeBack">Back Cover</button>
     </div>
-    <div class="swipe-hint">← Swipe to view back →</div>
   </div>
 
+  <!-- ================= BURNING FIRE PREVIEW CTA (DIRECT UNDER COVER) ================= -->
+  <div class="flame-preview-wrap">
+    <button type="button" class="btn-flame-preview" id="openPreviewBtn">
+      <span class="main-txt">🔥 READ 5 PAGES FREE</span>
+      <span class="sub-txt">Tap to Read Sample Preview</span>
+    </button>
+  </div>
+
+  <!-- Product Title & Pricing -->
   <div class="title-block">
     <div class="eyebrow">Chapter One · Physical Edition</div>
     <h1 class="product-title">AURA: Power of Shadow</h1>
@@ -470,12 +538,9 @@
     <div class="stock-tag">Pre-Order Open</div>
   </div>
 
-  <!-- Action CTA Buttons -->
+  <!-- Pre-Order Button -->
   <div class="cta-wrap">
     <a href="checkout.html" class="btn-buy">Pre-Order Now</a>
-    <button type="button" class="btn-preview" id="openPreviewBtn">
-      <span>📖</span> Read Free Preview (5 Pages)
-    </button>
   </div>
 
   <div class="specs">
@@ -540,7 +605,7 @@
         <h3>End of Free Preview</h3>
         <p>The dark awakening has just begun. Get the complete 60-page high-quality physical collector edition delivered to your doorstep.</p>
         <a href="checkout.html" class="btn-buy" style="margin-bottom: 10px;">Pre-Order Full Chapter (₹239)</a>
-        <button type="button" class="btn-preview" id="closePreviewBtn2" style="background: transparent; border-color: var(--line);">Back to Store</button>
+        <button type="button" id="closePreviewBtn2" style="background: transparent; border: 1px solid var(--line); color: var(--dim); padding: 12px 20px; width: 100%; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1.5px; cursor: pointer; text-transform: uppercase;">Back to Store</button>
       </div>
     </div>
   </div>
