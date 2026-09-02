@@ -17,7 +17,8 @@
     --line-soft: rgba(255,255,255,0.07);
     --white: #f4f4f2;
     --dim: #9a9a94;
-    --error: #e05a5a;
+    --error: #ef4444;
+    --red: #dc2626;
   }
 
   body {
@@ -123,7 +124,7 @@
 
   .page-header {
     text-align: center;
-    padding: 48px 24px 36px;
+    padding: 48px 24px 30px;
     border-bottom: 1px solid var(--line-soft);
   }
 
@@ -170,26 +171,35 @@
     padding: 14px;
     font-size: 15px;
     font-family: 'Inter', sans-serif;
+    border-radius: 2px;
   }
 
   input:focus {
     outline: none;
-    border-color: var(--white);
+    border-color: var(--red);
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
   }
 
   .btn-track {
     width: 100%;
     padding: 16px;
-    background: var(--white);
-    color: #0a0a0a;
-    border: none;
+    background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
+    color: var(--white);
+    border: 1px solid rgba(255, 120, 120, 0.4);
     font-family: 'Cinzel', serif;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
     cursor: pointer;
-    margin-top: 8px;
+    margin-top: 10px;
+    box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+    transition: all 0.2s ease;
+  }
+
+  .btn-track:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   .error-msg {
@@ -198,6 +208,9 @@
     text-align: center;
     margin-top: 16px;
     display: none;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 10px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
   }
 
   .result-box {
@@ -210,14 +223,17 @@
   .result-card {
     border: 1px solid var(--line);
     background: var(--bg-alt);
-    padding: 22px;
+    padding: 24px 20px;
+    border-radius: 4px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
   }
 
   .result-order-id {
     font-family: 'Cinzel', serif;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 700;
     margin-bottom: 6px;
+    color: var(--white);
   }
 
   .result-date {
@@ -230,26 +246,30 @@
     display: flex;
     justify-content: space-between;
     margin-bottom: 24px;
+    position: relative;
   }
 
   .step {
     flex: 1;
     text-align: center;
     position: relative;
+    z-index: 2;
   }
 
   .step .dot {
     width: 12px;
     height: 12px;
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--line);
     border-radius: 50%;
-    background: var(--bg);
+    background: #111;
     margin: 0 auto 8px;
+    transition: all 0.3s ease;
   }
 
   .step.active .dot {
-    background: var(--white);
-    border-color: var(--white);
+    background: #ef4444;
+    border-color: #f87171;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
   }
 
   .step .label {
@@ -261,23 +281,22 @@
 
   .step.active .label {
     color: var(--white);
+    font-weight: 600;
   }
 
-  .step::after {
+  .steps::before {
     content: '';
     position: absolute;
-    top: 5px;
-    left: 50%;
-    width: 100%;
+    top: 6px;
+    left: 10%;
+    right: 10%;
     height: 1px;
     background: var(--line);
-    z-index: -1;
+    z-index: 1;
   }
 
-  .step:last-child::after { display: none; }
-
   .result-detail {
-    font-size: 13px;
+    font-size: 13.5px;
     color: var(--dim);
     line-height: 1.8;
     border-top: 1px solid var(--line-soft);
@@ -294,7 +313,7 @@
     padding: 50px 24px;
     text-align: center;
     border-top: 1px solid var(--line-soft);
-    margin-top: 60px;
+    margin-top: 80px;
   }
 
   footer .foot-brand {
@@ -341,14 +360,14 @@
   <div class="track-form">
     <div class="field">
       <label>Order ID</label>
-      <input type="text" id="orderIdInput" placeholder="AU-2026-0001">
+      <input type="text" id="orderIdInput" placeholder="e.g. AU-2026-0001" autocomplete="off">
     </div>
     <div class="field">
       <label>Mobile Number</label>
-      <input type="tel" id="mobileInput" placeholder="10-digit mobile number" maxlength="10">
+      <input type="tel" id="mobileInput" placeholder="10-digit mobile number" maxlength="15" autocomplete="off">
     </div>
     <button class="btn-track" id="trackBtn">Track Order</button>
-    <div class="error-msg" id="errorMsg">No matching order found. Please check your details.</div>
+    <div class="error-msg" id="errorMsg"></div>
   </div>
 
   <div class="result-box" id="resultBox">
@@ -365,10 +384,11 @@
       </div>
 
       <div class="result-detail">
-        <strong>Item:</strong> AURA: Power of Shadow — Chapter 1<br>
-        <strong>Quantity:</strong> <span id="resQty"></span><br>
-        <strong>Total:</strong> ₹<span id="resTotal"></span><br>
-        <strong>Payment:</strong> <span id="resPayment"></span>
+        <strong>Item:</strong> <span id="resItem">AURA: Power of Shadow — Chapter 1</span><br>
+        <strong>Quantity:</strong> <span id="resQty">1</span><br>
+        <strong>Total Amount:</strong> ₹<span id="resTotal">239</span><br>
+        <strong>Payment Status:</strong> <span id="resPayment">Paid</span><br>
+        <strong>Customer:</strong> <span id="resCustomer">-</span>
       </div>
     </div>
   </div>
@@ -388,14 +408,8 @@
   const navMenu = document.getElementById('navMenu');
   const navOverlay = document.getElementById('navOverlay');
 
-  function openMenu() {
-    navMenu.classList.add('open');
-    navOverlay.classList.add('open');
-  }
-  function closeMenu() {
-    navMenu.classList.remove('open');
-    navOverlay.classList.remove('open');
-  }
+  function openMenu() { navMenu.classList.add('open'); navOverlay.classList.add('open'); }
+  function closeMenu() { navMenu.classList.remove('open'); navOverlay.classList.remove('open'); }
 
   navToggle.addEventListener('click', openMenu);
   navClose.addEventListener('click', closeMenu);
@@ -403,58 +417,98 @@
 
   const STEP_ORDER = ['Pending', 'Confirmed', 'Packed', 'Shipped', 'Delivered'];
 
+  // Phone number clean helper (Removes +91, spaces, hyphens)
+  function cleanPhone(phone) {
+    return String(phone || '').replace(/\D/g, '').slice(-10);
+  }
+
   document.getElementById('trackBtn').addEventListener('click', async () => {
-    const orderId = document.getElementById('orderIdInput').value.trim();
-    const mobile = document.getElementById('mobileInput').value.trim();
+    const orderIdInput = document.getElementById('orderIdInput').value.trim();
+    const rawMobile = document.getElementById('mobileInput').value.trim();
+    const userPhoneClean = cleanPhone(rawMobile);
     const errorMsg = document.getElementById('errorMsg');
     const resultBox = document.getElementById('resultBox');
+    const trackBtn = document.getElementById('trackBtn');
 
     errorMsg.style.display = 'none';
     resultBox.style.display = 'none';
 
-    if (!orderId || !mobile) {
-      errorMsg.textContent = 'Please enter both Order ID and Mobile Number.';
+    if (!orderIdInput || !userPhoneClean) {
+      errorMsg.textContent = 'Please enter both Order ID and a valid 10-digit Mobile Number.';
       errorMsg.style.display = 'block';
       return;
     }
 
-    const { data, error } = await supabaseClient
-      .from('orders')
-      .select('*')
-      .eq('order_id', orderId)
-      .eq('mobile_number', mobile)
-      .single();
+    trackBtn.disabled = true;
+    trackBtn.textContent = 'Searching...';
 
-    if (error || !data) {
-      errorMsg.textContent = 'No matching order found. Please check your details.';
-      errorMsg.style.display = 'block';
-      return;
-    }
+    try {
+      // 1. Fetch by Order ID (Case-insensitive matching)
+      const { data, error } = await supabaseClient
+        .from('orders')
+        .select('*')
+        .ilike('order_id', orderIdInput)
+        .maybeSingle();
 
-    document.getElementById('resOrderId').textContent = data.order_id;
-    document.getElementById('resDate').textContent = data.created_at ? new Date(data.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-    document.getElementById('resQty').textContent = data.quantity;
-    document.getElementById('resTotal').textContent = data.total_amount;
-    document.getElementById('resPayment').textContent = data.payment_status;
+      console.log('Supabase Query Response:', { data, error });
 
-    const currentStatus = data.order_status || 'Pending';
-    const currentIndex = STEP_ORDER.indexOf(currentStatus);
-
-    document.querySelectorAll('.step').forEach(stepEl => {
-      const stepName = stepEl.getAttribute('data-step');
-      const stepIndex = STEP_ORDER.indexOf(stepName);
-      if (currentStatus === 'Cancelled') {
-        stepEl.classList.remove('active');
-      } else if (stepIndex <= currentIndex) {
-        stepEl.classList.add('active');
-      } else {
-        stepEl.classList.remove('active');
+      if (error) {
+        console.error('Database Error:', error);
+        errorMsg.textContent = 'Database error: ' + (error.message || 'Access blocked by security policy.');
+        errorMsg.style.display = 'block';
+        return;
       }
-    });
 
-    resultBox.style.display = 'block';
+      if (!data) {
+        errorMsg.textContent = 'No order found with this Order ID.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // 2. Validate Mobile Number flexibly (handles column variations like mobile_number / phone / customer_phone)
+      const dbPhone = data.mobile_number || data.phone || data.customer_phone || data.mobile || '';
+      const dbPhoneClean = cleanPhone(dbPhone);
+
+      if (dbPhoneClean !== userPhoneClean) {
+        errorMsg.textContent = 'Mobile number does not match this Order ID.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // 3. Render Order Data
+      document.getElementById('resOrderId').textContent = data.order_id || orderIdInput;
+      document.getElementById('resDate').textContent = data.created_at ? new Date(data.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      document.getElementById('resQty').textContent = data.quantity || '1';
+      document.getElementById('resTotal').textContent = data.total_amount || '239';
+      document.getElementById('resPayment').textContent = data.payment_status || 'Pre-Ordered';
+      document.getElementById('resCustomer').textContent = data.full_name || data.customer_name || data.name || '-';
+
+      const currentStatus = data.order_status || data.status || 'Pending';
+      const currentIndex = STEP_ORDER.indexOf(currentStatus);
+
+      document.querySelectorAll('.step').forEach(stepEl => {
+        const stepName = stepEl.getAttribute('data-step');
+        const stepIndex = STEP_ORDER.indexOf(stepName);
+        if (currentStatus === 'Cancelled') {
+          stepEl.classList.remove('active');
+        } else if (stepIndex <= (currentIndex === -1 ? 0 : currentIndex)) {
+          stepEl.classList.add('active');
+        } else {
+          stepEl.classList.remove('active');
+        }
+      });
+
+      resultBox.style.display = 'block';
+
+    } catch (err) {
+      console.error('Unexpected error:', err);
+      errorMsg.textContent = 'Something went wrong. Please try again.';
+      errorMsg.style.display = 'block';
+    } finally {
+      trackBtn.disabled = false;
+      trackBtn.textContent = 'Track Order';
+    }
   });
 </script>
-
 </body>
 </html>
