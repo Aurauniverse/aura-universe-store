@@ -164,7 +164,7 @@
   }
   .nav-overlay.open { display: block; }
 
-  /* ================= HERO SECTION WITH CUSTOM VIDEO BACKGROUND ================= */
+  /* ================= HERO SECTION WITH HIGH BRIGHTNESS VIDEO ================= */
   .hero {
     min-height: 88svh;
     display: flex;
@@ -178,27 +178,26 @@
     background: var(--bg);
   }
 
-  /* Custom Background Video Layer */
+  /* Custom Background Video Layer - High Brightness & Compact Fit */
   .hero-video-bg {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
     z-index: 1;
-    opacity: 0.45; /* Dark cinematic blend */
+    opacity: 0.95; 
+    filter: brightness(1.6) contrast(1.15); /* Boosted brightness */
     pointer-events: none;
   }
 
-  /* Dark Vignette Overlay for Text Readability */
+  /* Light Vignette Overlay */
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.88) 90%);
+    background: radial-gradient(circle at center, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.65) 90%);
     z-index: 2;
     pointer-events: none;
   }
@@ -372,49 +371,54 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* Manga Card Container */
+  /* Manga Card Container with Red Smoke Glow Effect & Uncropped Image */
   .manga-card {
     margin: 30px auto 0;
     max-width: 340px;
     background: #0d0d0d;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(239, 68, 68, 0.4);
     overflow: visible;
-  }
-
-  .manga-card-cover {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.25), 0 0 60px rgba(220, 38, 38, 0.15);
     position: relative;
-    width: 100%;
-    padding: 16px 16px 8px 16px;
-    background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 1px solid var(--line-soft);
   }
 
+  /* Intense Red Smoke Glow Background Layer */
   .aura-glow-layer {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 86%;
-    height: 90%;
-    background: radial-gradient(circle, rgba(220, 38, 38, 0.6) 0%, rgba(147, 51, 234, 0.5) 45%, rgba(0, 0, 0, 0) 75%);
-    filter: blur(24px);
+    width: 90%;
+    height: 92%;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.75) 0%, rgba(185, 28, 28, 0.45) 50%, rgba(0, 0, 0, 0) 80%);
+    filter: blur(28px);
     z-index: 1;
     pointer-events: none;
-    animation: auraRadiate 3s ease-in-out infinite alternate;
+    animation: redSmokePulse 3s ease-in-out infinite alternate;
   }
 
-  @keyframes auraRadiate {
-    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
-    100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.95; filter: blur(32px); }
+  @keyframes redSmokePulse {
+    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.6; filter: blur(24px); }
+    100% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.95; filter: blur(36px); }
   }
 
-  model-viewer {
+  /* Full Image Contain Setup - No Cutting */
+  .manga-static-cover-wrapper {
+    position: relative;
     width: 100%;
-    height: 380px;
-    background: transparent;
+    background: #000;
+    padding: 12px;
+    z-index: 2;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .manga-static-cover {
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain; 
+    display: block;
+    margin: 0 auto;
     position: relative;
     z-index: 2;
   }
@@ -679,9 +683,8 @@
 
   <!-- Dynamic Swup Container -->
   <main id="swup">
-    <!-- Hero Section with Custom Background Video -->
+    <!-- Hero Section with High Brightness Custom Background Video -->
     <div class="hero">
-      <!-- Change 'aura-bg.mp4' to your own uploaded video file name in GitHub -->
       <video class="hero-video-bg" autoplay muted loop playsinline>
         <source src="aura-bg.mp4" type="video/mp4">
       </video>
@@ -712,18 +715,14 @@
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
       
-      <!-- Interactive 3D Manga Card -->
+      <!-- Manga Card with Red Smoke Glow and Full Uncropped Cover Image -->
       <div class="manga-card">
-        <div class="manga-card-cover">
-          <div class="aura-glow-layer"></div>
-          <model-viewer 
-            src="manga-model.glb" 
-            alt="AURA 3D Manga Tome" 
-            auto-rotate 
-            camera-controls 
-            shadow-intensity="1">
-          </model-viewer>
+        <div class="aura-glow-layer"></div>
+        
+        <div class="manga-static-cover-wrapper">
+          <img src="cover.jpg" alt="Aura Manga Cover" class="manga-static-cover">
         </div>
+
         <div class="manga-card-body">
           <h3>AURA: Power of Shadow — Chapter 1</h3>
           <div class="meta">60 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
