@@ -13,12 +13,14 @@
   :root {
     --bg: #0a0a0a;
     --bg-alt: #111111;
+    --card: #0e0e12;
     --line: rgba(255,255,255,0.14);
     --line-soft: rgba(255,255,255,0.07);
     --white: #f4f4f2;
     --dim: #9a9a94;
     --error: #ef4444;
-    --red: #dc2626;
+    --red: #ef4444;
+    --red-glow: rgba(239, 68, 68, 0.6);
   }
 
   body {
@@ -26,6 +28,7 @@
     color: var(--white);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    padding-bottom: 60px;
   }
 
   .navbar {
@@ -119,7 +122,6 @@
     z-index: 150;
     display: none;
   }
-
   .nav-overlay.open { display: block; }
 
   .page-header {
@@ -145,14 +147,12 @@
   }
 
   .track-form {
-    max-width: 400px;
+    max-width: 420px;
     margin: 40px auto 0;
     padding: 0 24px;
   }
 
-  .field {
-    margin-bottom: 18px;
-  }
+  .field { margin-bottom: 18px; }
 
   label {
     display: block;
@@ -171,13 +171,13 @@
     padding: 14px;
     font-size: 15px;
     font-family: 'Inter', sans-serif;
-    border-radius: 2px;
+    border-radius: 3px;
   }
 
   input:focus {
     outline: none;
     border-color: var(--red);
-    box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
   }
 
   .btn-track {
@@ -193,14 +193,11 @@
     text-transform: uppercase;
     cursor: pointer;
     margin-top: 10px;
+    border-radius: 3px;
     box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
     transition: all 0.2s ease;
   }
-
-  .btn-track:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
+  .btn-track:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .error-msg {
     color: var(--error);
@@ -209,74 +206,133 @@
     margin-top: 16px;
     display: none;
     background: rgba(239, 68, 68, 0.1);
-    padding: 10px;
+    padding: 12px;
     border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 3px;
   }
 
+  /* Result Container */
   .result-box {
-    max-width: 420px;
+    max-width: 440px;
     margin: 36px auto 0;
-    padding: 0 24px;
+    padding: 0 20px;
     display: none;
   }
 
   .result-card {
     border: 1px solid var(--line);
-    background: var(--bg-alt);
+    background: var(--card);
     padding: 24px 20px;
     border-radius: 4px;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
+  }
+
+  .result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
   }
 
   .result-order-id {
     font-family: 'Cinzel', serif;
     font-size: 18px;
     font-weight: 700;
-    margin-bottom: 6px;
     color: var(--white);
+    letter-spacing: 1px;
   }
 
   .result-date {
     font-size: 12px;
     color: var(--dim);
-    margin-bottom: 24px;
+    margin-top: 4px;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--red);
+    color: #fca5a5;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+  }
+
+  /* Status Stepper */
+  .steps-wrapper {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 0 10px;
+  }
+
+  .steps-line-bg {
+    position: absolute;
+    top: 10px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #222;
+    z-index: 1;
   }
 
   .steps {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 24px;
     position: relative;
+    z-index: 2;
   }
 
   .step {
     flex: 1;
     text-align: center;
     position: relative;
-    z-index: 2;
   }
 
   .step .dot {
-    width: 12px;
-    height: 12px;
-    border: 1.5px solid var(--line);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #333;
     border-radius: 50%;
-    background: #111;
-    margin: 0 auto 8px;
+    background: #0d0d0d;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .step .dot::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
     transition: all 0.3s ease;
   }
 
   .step.active .dot {
+    background: #1c080c;
+    border-color: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
+  }
+
+  .step.active .dot::after {
     background: #ef4444;
-    border-color: #f87171;
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
   }
 
   .step .label {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     color: var(--dim);
+    transition: color 0.3s;
   }
 
   .step.active .label {
@@ -284,21 +340,10 @@
     font-weight: 600;
   }
 
-  .steps::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background: var(--line);
-    z-index: 1;
-  }
-
   .result-detail {
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--dim);
-    line-height: 1.8;
+    line-height: 2;
     border-top: 1px solid var(--line-soft);
     padding-top: 18px;
   }
@@ -328,7 +373,6 @@
     color: var(--dim);
     font-size: 12px;
     line-height: 1.7;
-    letter-spacing: 0.3px;
   }
 </style>
 </head>
@@ -354,7 +398,7 @@
 
   <div class="page-header">
     <div class="page-eyebrow">Aura Universe</div>
-    <div class="page-title">Track Your Order</div>
+    <h1 class="page-title">Track Your Order</h1>
   </div>
 
   <div class="track-form">
@@ -372,23 +416,32 @@
 
   <div class="result-box" id="resultBox">
     <div class="result-card">
-      <div class="result-order-id" id="resOrderId"></div>
-      <div class="result-date" id="resDate"></div>
+      <div class="result-header">
+        <div>
+          <div class="result-order-id" id="resOrderId"></div>
+          <div class="result-date" id="resDate"></div>
+        </div>
+        <div class="status-badge" id="resStatusBadge">Pending</div>
+      </div>
 
-      <div class="steps" id="stepsRow">
-        <div class="step" data-step="Pending"><div class="dot"></div><div class="label">Pending</div></div>
-        <div class="step" data-step="Confirmed"><div class="dot"></div><div class="label">Confirmed</div></div>
-        <div class="step" data-step="Packed"><div class="dot"></div><div class="label">Packed</div></div>
-        <div class="step" data-step="Shipped"><div class="dot"></div><div class="label">Shipped</div></div>
-        <div class="step" data-step="Delivered"><div class="dot"></div><div class="label">Delivered</div></div>
+      <!-- Stepper with Background Line -->
+      <div class="steps-wrapper">
+        <div class="steps-line-bg"></div>
+        <div class="steps" id="stepsRow">
+          <div class="step" data-step="Pending"><div class="dot"></div><div class="label">Pending</div></div>
+          <div class="step" data-step="Confirmed"><div class="dot"></div><div class="label">Confirmed</div></div>
+          <div class="step" data-step="Packed"><div class="dot"></div><div class="label">Packed</div></div>
+          <div class="step" data-step="Shipped"><div class="dot"></div><div class="label">Shipped</div></div>
+          <div class="step" data-step="Delivered"><div class="dot"></div><div class="label">Delivered</div></div>
+        </div>
       </div>
 
       <div class="result-detail">
         <strong>Item:</strong> <span id="resItem">AURA: Power of Shadow — Chapter 1</span><br>
-        <strong>Quantity:</strong> <span id="resQty">1</span><br>
-        <strong>Total Amount:</strong> ₹<span id="resTotal">239</span><br>
-        <strong>Payment Status:</strong> <span id="resPayment">Paid</span><br>
-        <strong>Customer:</strong> <span id="resCustomer">-</span>
+        <strong>Recipient:</strong> <span id="resCustomer">-</span><br>
+        <strong>Destination:</strong> <span id="resLocation">-</span><br>
+        <strong>Current Status:</strong> <span id="resStatusText" style="color: #fca5a5; font-weight:600;">-</span><br>
+        <strong>Total Amount:</strong> ₹<span id="resTotal">239</span> (<span id="resPayment">Pre-Order</span>)
       </div>
     </div>
   </div>
@@ -415,11 +468,18 @@
   navClose.addEventListener('click', closeMenu);
   navOverlay.addEventListener('click', closeMenu);
 
-  const STEP_ORDER = ['Pending', 'Confirmed', 'Packed', 'Shipped', 'Delivered'];
-
-  // Phone number clean helper (Removes +91, spaces, hyphens)
   function cleanPhone(phone) {
     return String(phone || '').replace(/\D/g, '').slice(-10);
+  }
+
+  // Multi-variation Flexible Step Indexer (Handles small/caps letters and synonyms)
+  function getStepIndex(rawStatus) {
+    const s = String(rawStatus || '').toLowerCase().trim();
+    if (s.includes('deliver') || s.includes('complete') || s.includes('received')) return 4;
+    if (s.includes('ship') || s.includes('transit') || s.includes('dispatch') || s.includes('out for')) return 3;
+    if (s.includes('pack') || s.includes('ready')) return 2;
+    if (s.includes('confirm') || s.includes('accept') || s.includes('process') || s.includes('paid')) return 1;
+    return 0; // Default to Pending
   }
 
   document.getElementById('trackBtn').addEventListener('click', async () => {
@@ -443,18 +503,16 @@
     trackBtn.textContent = 'Searching...';
 
     try {
-      // 1. Fetch by Order ID (Case-insensitive matching)
+      // Direct Fresh Query
       const { data, error } = await supabaseClient
         .from('orders')
         .select('*')
         .ilike('order_id', orderIdInput)
         .maybeSingle();
 
-      console.log('Supabase Query Response:', { data, error });
-
       if (error) {
-        console.error('Database Error:', error);
-        errorMsg.textContent = 'Database error: ' + (error.message || 'Access blocked by security policy.');
+        console.error('Supabase Error:', error);
+        errorMsg.textContent = 'Database error: ' + error.message;
         errorMsg.style.display = 'block';
         return;
       }
@@ -465,33 +523,39 @@
         return;
       }
 
-      // 2. Validate Mobile Number flexibly (handles column variations like mobile_number / phone / customer_phone)
       const dbPhone = data.mobile_number || data.phone || data.customer_phone || data.mobile || '';
-      const dbPhoneClean = cleanPhone(dbPhone);
-
-      if (dbPhoneClean !== userPhoneClean) {
+      if (cleanPhone(dbPhone) !== userPhoneClean) {
         errorMsg.textContent = 'Mobile number does not match this Order ID.';
         errorMsg.style.display = 'block';
         return;
       }
 
-      // 3. Render Order Data
+      // Populate Basic Info
       document.getElementById('resOrderId').textContent = data.order_id || orderIdInput;
-      document.getElementById('resDate').textContent = data.created_at ? new Date(data.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-      document.getElementById('resQty').textContent = data.quantity || '1';
+      document.getElementById('resDate').textContent = data.created_at ? new Date(data.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Recent';
+      document.getElementById('resCustomer').textContent = data.full_name || data.customer_name || 'Customer';
+      
+      const city = data.city || '';
+      const state = data.state || '';
+      document.getElementById('resLocation').textContent = (city && state) ? `${city}, ${state}` : (city || state || 'India');
+      
       document.getElementById('resTotal').textContent = data.total_amount || '239';
-      document.getElementById('resPayment').textContent = data.payment_status || 'Pre-Ordered';
-      document.getElementById('resCustomer').textContent = data.full_name || data.customer_name || data.name || '-';
+      document.getElementById('resPayment').textContent = data.payment_status || 'Pre-Order';
 
-      const currentStatus = data.order_status || data.status || 'Pending';
-      const currentIndex = STEP_ORDER.indexOf(currentStatus);
+      // Status Processing (Case-Insensitive & Formatted)
+      const rawStatus = data.order_status || data.status || 'Pending';
+      const formattedStatus = rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1);
+      
+      document.getElementById('resStatusBadge').textContent = formattedStatus;
+      document.getElementById('resStatusText').textContent = formattedStatus;
 
-      document.querySelectorAll('.step').forEach(stepEl => {
-        const stepName = stepEl.getAttribute('data-step');
-        const stepIndex = STEP_ORDER.indexOf(stepName);
-        if (currentStatus === 'Cancelled') {
+      const activeIndex = getStepIndex(rawStatus);
+
+      // Update Step Dots & Colors
+      document.querySelectorAll('.step').forEach((stepEl, idx) => {
+        if (rawStatus.toLowerCase().includes('cancel')) {
           stepEl.classList.remove('active');
-        } else if (stepIndex <= (currentIndex === -1 ? 0 : currentIndex)) {
+        } else if (idx <= activeIndex) {
           stepEl.classList.add('active');
         } else {
           stepEl.classList.remove('active');
@@ -501,8 +565,8 @@
       resultBox.style.display = 'block';
 
     } catch (err) {
-      console.error('Unexpected error:', err);
-      errorMsg.textContent = 'Something went wrong. Please try again.';
+      console.error(err);
+      errorMsg.textContent = 'An unexpected error occurred. Please try again.';
       errorMsg.style.display = 'block';
     } finally {
       trackBtn.disabled = false;
@@ -510,5 +574,6 @@
     }
   });
 </script>
+<script src="secrets.js"></script>
 </body>
 </html>
