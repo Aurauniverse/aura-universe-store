@@ -376,8 +376,8 @@
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Initialize EmailJS
-    emailjs.init('BStQOzAowRiDybYpSX8Zt');
+    // Initialize EmailJS with Verified Public Key
+    emailjs.init('TGw12lqRT0rI-KQ5I');
 
     const pincodeInput = document.getElementById('pincode');
     const pincodeStatus = document.getElementById('pincodeStatus');
@@ -396,7 +396,7 @@
       });
     });
 
-    // Pincode Auto-Detect
+    // Pincode Auto-Detect API
     let lastFetchedPin = "";
     pincodeInput.addEventListener('input', async () => {
       const pin = pincodeInput.value.trim();
@@ -478,7 +478,7 @@
       errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // Auto-Send Customer Email using EmailJS
+    // Auto-Email Trigger via EmailJS
     async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus) {
       if (!toEmail) return;
       try {
@@ -488,9 +488,9 @@
           order_id: orderId,
           order_status: orderStatus
         });
-        console.log('Confirmation email sent successfully via EmailJS');
+        console.log('Customer Email dispatched successfully via EmailJS');
       } catch (err) {
-        console.error('EmailJS error:', err);
+        console.error('EmailJS Send Error:', err);
       }
     }
 
@@ -537,7 +537,7 @@
           return;
         }
 
-        // Send Email via EmailJS
+        // Trigger Auto Email Notification
         triggerOrderEmail(email, name, generatedId, 'Order Confirmed');
 
         displayOrderId.textContent = generatedId;
