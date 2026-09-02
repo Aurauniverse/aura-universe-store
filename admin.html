@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -35,7 +36,6 @@
     letter-spacing: 0.2px;
   }
 
-  /* LOGIN VIEW */
   #loginView {
     min-height: 100vh;
     display: flex;
@@ -101,7 +101,6 @@
     display: none;
   }
 
-  /* DASHBOARD */
   #dashboardView { display: none; }
 
   .topbar {
@@ -142,11 +141,9 @@
     font-family: var(--font-script);
     cursor: pointer;
     border-radius: 3px;
-    transition: all 0.2s;
   }
   .btn-action:hover { color: #fff; border-color: #fff; }
 
-  /* BATCH ACTION BAR (STICKY BOTTOM) */
   .batch-bar {
     position: fixed;
     bottom: 20px;
@@ -163,15 +160,9 @@
     z-index: 1000;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
-  .batch-bar.active {
-    transform: translateX(-50%) translateY(0);
-  }
+  .batch-bar.active { transform: translateX(-50%) translateY(0); }
 
-  .batch-count {
-    font-weight: 700;
-    color: #fff;
-    font-size: 13px;
-  }
+  .batch-count { font-weight: 700; color: #fff; font-size: 13px; }
 
   .btn-batch-delete {
     background: #dc2626;
@@ -198,7 +189,6 @@
     cursor: pointer;
   }
 
-  /* STATS (SCRIPT OVERVIEW) */
   .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -220,12 +210,8 @@
     margin-bottom: 6px;
   }
 
-  .stat-box .value {
-    font-size: 20px;
-    font-weight: 700;
-  }
+  .stat-box .value { font-size: 20px; font-weight: 700; }
 
-  /* CONTROLS HEADER */
   .selection-controls {
     display: flex;
     justify-content: space-between;
@@ -267,7 +253,6 @@
     gap: 8px;
     overflow-x: auto;
     padding-bottom: 8px;
-    scrollbar-width: thin;
   }
 
   .state-pill {
@@ -280,17 +265,14 @@
     font-family: var(--font-script);
     border-radius: 4px;
     cursor: pointer;
-    transition: all 0.2s;
   }
 
   .state-pill.active, .state-pill:hover {
     background: #e11d48;
     color: #fff;
     border-color: #e11d48;
-    box-shadow: 0 0 10px rgba(225, 29, 72, 0.4);
   }
 
-  /* STATE SECTIONS */
   .state-group-section {
     margin: 0 24px 30px;
     background: var(--bg-alt);
@@ -333,7 +315,6 @@
     gap: 16px;
   }
 
-  /* SCRIPT CARD LOOK */
   .order-card {
     border: 1px solid var(--line);
     background: var(--card);
@@ -342,8 +323,6 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    position: relative;
-    transition: border-color 0.2s, transform 0.2s;
   }
 
   .order-card.selected {
@@ -368,7 +347,6 @@
     font-weight: 700;
     color: #fff;
     font-size: 14px;
-    letter-spacing: 0.5px;
   }
 
   .btn-single-delete {
@@ -378,12 +356,9 @@
     font-size: 16px;
     cursor: pointer;
     padding: 4px 6px;
-    border-radius: 3px;
-    transition: color 0.2s, background 0.2s;
   }
   .btn-single-delete:hover {
     color: #ef4444;
-    background: rgba(239, 68, 68, 0.1);
   }
 
   .order-detail-script {
@@ -436,7 +411,6 @@
     text-transform: uppercase;
     cursor: pointer;
     border-radius: 3px;
-    transition: all 0.2s ease;
   }
 
   .btn-save-status:hover {
@@ -460,7 +434,6 @@
 </head>
 <body>
 
-  <!-- 1. LOGIN ACCESS -->
   <div id="loginView">
     <div class="studio-header">AURA UNIVERSE STUDIO</div>
     <h1>Production Dashboard</h1>
@@ -469,20 +442,16 @@
     <div id="loginError">Access Denied: Invalid Security Code.</div>
   </div>
 
-  <!-- 2. MAIN PRODUCTION HUB -->
   <div id="dashboardView">
     
     <div class="topbar">
-      <div class="brand">
-        <span>🎬</span> AURA · Production Logistics
-      </div>
+      <div class="brand">🎬 AURA · Production Logistics</div>
       <div class="topbar-actions">
         <button class="btn-action" id="refreshBtn">↻ Refresh</button>
         <button class="btn-action" id="logoutBtn">Logout</button>
       </div>
     </div>
 
-    <!-- STATS OVERVIEW -->
     <div class="stats">
       <div class="stat-box">
         <div class="label">Total Orders</div>
@@ -502,7 +471,6 @@
       </div>
     </div>
 
-    <!-- SELECTION CONTROLS -->
     <div class="selection-controls">
       <label class="select-all-label">
         <input type="checkbox" id="selectAllCheckbox" class="custom-checkbox" onchange="toggleSelectAll(this.checked)">
@@ -511,7 +479,6 @@
       <div style="font-size: 12px; color: var(--dim);" id="selectionSummary">0 Selected</div>
     </div>
 
-    <!-- STATE FILTER -->
     <div class="state-filter-wrapper">
       <div class="filter-title">Filter by Location Scene:</div>
       <div class="state-pills" id="statePills">
@@ -521,7 +488,6 @@
 
     <div id="stateSectionsContainer"></div>
 
-    <!-- BATCH DELETE FLOATING BAR -->
     <div class="batch-bar" id="batchBar">
       <span class="batch-count" id="batchCountText">0 Orders Selected</span>
       <button class="btn-batch-delete" onclick="deleteSelectedOrders()">Delete Selected (Trash)</button>
@@ -534,6 +500,9 @@
   const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
   const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // Initialize EmailJS
+  emailjs.init('BStQOzAowRiDybYpSX8Zt');
 
   const ADMIN_PASSWORD = "aura2026admin";
 
@@ -657,7 +626,6 @@
 
   function renderStateSections(orders, filterState) {
     const container = document.getElementById('stateSectionsContainer');
-    
     const grouped = {};
     orders.forEach(o => {
       const state = (o.state || 'Unassigned / Other').trim();
@@ -675,7 +643,6 @@
     }
 
     let finalHTML = '';
-
     statesToRender.forEach(state => {
       const stateOrders = grouped[state] || [];
       if (stateOrders.length === 0) return;
@@ -683,12 +650,9 @@
       finalHTML += `
         <div class="state-group-section" id="state-sec-${state.replace(/\s+/g, '-')}">
           <div class="state-group-header">
-            <div class="state-title">
-              <span>📍</span> SCENE: ${state.toUpperCase()}
-            </div>
+            <div class="state-title"><span>📍</span> SCENE: ${state.toUpperCase()}</div>
             <span class="state-badge-count">${stateOrders.length} ${stateOrders.length === 1 ? 'Entry' : 'Entries'}</span>
           </div>
-          
           <div class="orders-grid">
             ${stateOrders.map(o => createOrderCardHTML(o)).join('')}
           </div>
@@ -742,15 +706,12 @@
             <option value="Cancelled" ${currentStatus.toLowerCase() === 'cancelled' ? 'selected' : ''}>Cancelled</option>
           </select>
 
-          <button class="btn-save-status" onclick="saveOrderStatus(${o.id}, this)">
-            Save
-          </button>
+          <button class="btn-save-status" onclick="saveOrderStatus(${o.id}, this)">Save</button>
         </div>
       </div>
     `;
   }
 
-  // SELECTION & BATCH HANDLING
   window.toggleSelectOrder = function(id, isChecked) {
     if (isChecked) {
       selectedOrderIds.add(id);
@@ -810,53 +771,35 @@
     });
   }
 
-  // DELETE SINGLE ORDER
   window.deleteSingleOrder = async function(id, orderCode) {
-    if (!confirm(`Are you sure you want to permanently delete order ${orderCode}? This cannot be undone.`)) {
-      return;
-    }
+    if (!confirm(`Are you sure you want to permanently delete order ${orderCode}?`)) return;
 
     try {
-      const { error } = await supabaseClient
-        .from('orders')
-        .delete()
-        .eq('id', id);
-
+      const { error } = await supabaseClient.from('orders').delete().eq('id', id);
       if (error) {
         alert('Deletion Failed: ' + error.message);
         return;
       }
-
       allLoadedOrders = allLoadedOrders.filter(o => o.id !== id);
       selectedOrderIds.delete(id);
       updateBatchUI();
       renderDashboardStats(allLoadedOrders);
       renderStatePills(allLoadedOrders);
       renderStateSections(allLoadedOrders, currentActiveFilter);
-
     } catch (err) {
-      console.error(err);
       alert('Network error while deleting.');
     }
   };
 
-  // BATCH DELETE SELECTED ORDERS
   window.deleteSelectedOrders = async function() {
     const count = selectedOrderIds.size;
     if (count === 0) return;
-
-    if (!confirm(`Permanently delete all ${count} selected order(s)? This action is irreversible.`)) {
-      return;
-    }
+    if (!confirm(`Permanently delete all ${count} selected order(s)?`)) return;
 
     const idsToDelete = Array.from(selectedOrderIds);
 
     try {
-      const { error } = await supabaseClient
-        .from('orders')
-        .delete()
-        .in('id', idsToDelete);
-
+      const { error } = await supabaseClient.from('orders').delete().in('id', idsToDelete);
       if (error) {
         alert('Batch Deletion Error: ' + error.message);
         return;
@@ -865,21 +808,17 @@
       allLoadedOrders = allLoadedOrders.filter(o => !selectedOrderIds.has(o.id));
       selectedOrderIds.clear();
       selectAllCheckbox.checked = false;
-      
       updateBatchUI();
       renderDashboardStats(allLoadedOrders);
       renderStatePills(allLoadedOrders);
       renderStateSections(allLoadedOrders, currentActiveFilter);
-
       alert(`Successfully deleted ${count} order(s).`);
-
     } catch (err) {
-      console.error(err);
       alert('Network error during batch deletion.');
     }
   };
 
-  // UPDATE STATUS & AUTO-EMAIL
+  // Status Change + Automated EmailJS Trigger
   window.saveOrderStatus = async function(orderRowId, btnElement) {
     const selectEl = document.getElementById(`select-${orderRowId}`);
     const selectedStatus = selectEl.value;
@@ -888,7 +827,7 @@
     btnElement.textContent = 'Saving...';
 
     try {
-      const { data, error } = await supabaseClient
+      const { error } = await supabaseClient
         .from('orders')
         .update({ order_status: selectedStatus })
         .eq('id', orderRowId);
@@ -904,21 +843,19 @@
       if (targetOrder) {
         targetOrder.order_status = selectedStatus;
 
+        // Auto Email Dispatch to Customer via EmailJS
         if (targetOrder.email) {
-          supabaseClient.functions.invoke('send-order-email', {
-            body: {
-              toEmail: targetOrder.email,
-              customerName: targetOrder.full_name || targetOrder.customer_name || 'Customer',
-              orderId: targetOrder.order_id,
-              orderStatus: selectedStatus
-            }
-          }).catch(err => console.error('Email dispatch error:', err));
+          emailjs.send('service_h77mlqf', 'template_ijdal4m', {
+            to_email: targetOrder.email,
+            customer_name: targetOrder.full_name || targetOrder.customer_name || 'Customer',
+            order_id: targetOrder.order_id,
+            order_status: selectedStatus
+          }).catch(err => console.error('EmailJS status mail error:', err));
         }
       }
 
       btnElement.textContent = 'Saved ✓';
       btnElement.classList.add('saved-success');
-
       renderDashboardStats(allLoadedOrders);
 
       setTimeout(() => {
@@ -928,13 +865,11 @@
       }, 1800);
 
     } catch (err) {
-      console.error(err);
       alert('Network error while updating status.');
       btnElement.disabled = false;
       btnElement.textContent = 'Save';
     }
   };
 </script>
-<script src="secrets.js"></script>
 </body>
 </html>
