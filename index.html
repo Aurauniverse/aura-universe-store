@@ -637,6 +637,122 @@
   });
 </script>
 <!-- ================= STICKY BUY BAR END ================= -->
+ <!-- ================= AMBIENT THEME AUDIO PLAYER ================= -->
+<style>
+  .ambient-player-btn {
+    position: fixed;
+    bottom: 24px;
+    left: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(13, 13, 13, 0.85);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--white);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .ambient-player-btn:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  }
+
+  /* Sound Wave Animation */
+  .sound-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 14px;
+  }
+
+  .sound-bars span {
+    width: 2px;
+    height: 4px;
+    background: var(--dim);
+    border-radius: 1px;
+    transition: height 0.2s ease, background 0.2s ease;
+  }
+
+  /* Playing State Animation */
+  .ambient-player-btn.is-playing {
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 20px rgba(180, 180, 200, 0.15);
+  }
+
+  .ambient-player-btn.is-playing .sound-bars span {
+    background: var(--white);
+    animation: barPulse 1.2s infinite ease-in-out;
+  }
+
+  .ambient-player-btn.is-playing .sound-bars span:nth-child(1) { animation-delay: 0.1s; }
+  .ambient-player-btn.is-playing .sound-bars span:nth-child(2) { animation-delay: 0.3s; }
+  .ambient-player-btn.is-playing .sound-bars span:nth-child(3) { animation-delay: 0.2s; }
+  .ambient-player-btn.is-playing .sound-bars span:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes barPulse {
+    0%, 100% { height: 4px; }
+    50% { height: 14px; }
+  }
+
+  @media (max-width: 600px) {
+    .ambient-player-btn {
+      bottom: 75px; /* Mobile par sticky bar ke upar set hoga */
+      left: 14px;
+      padding: 7px 12px;
+      font-size: 10px;
+    }
+  }
+</style>
+
+<!-- Audio Tag (Testing link added, can be replaced with your own audio file) -->
+<audio id="auraAmbientAudio" loop preload="none">
+  <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=dark-ambient-soundscape-111425.mp3" type="audio/mp3">
+</audio>
+
+<!-- Floating Toggle Button -->
+<button class="ambient-player-btn" id="ambientToggleBtn" title="Play Ambient Theme">
+  <div class="sound-bars">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <span id="ambientBtnText">Play Theme</span>
+</button>
+
+<script>
+  const ambientAudio = document.getElementById('auraAmbientAudio');
+  const ambientBtn = document.getElementById('ambientToggleBtn');
+  const ambientText = document.getElementById('ambientBtnText');
+
+  // Default volume set to 35% for subtle background ambience
+  ambientAudio.volume = 0.35;
+
+  ambientBtn.addEventListener('click', () => {
+    if (ambientAudio.paused) {
+      ambientAudio.play().then(() => {
+        ambientBtn.classList.add('is-playing');
+        ambientText.textContent = 'Mute Theme';
+      }).catch(err => {
+        console.log('Audio playback permission needed:', err);
+      });
+    } else {
+      ambientAudio.pause();
+      ambientBtn.classList.remove('is-playing');
+      ambientText.textContent = 'Play Theme';
+    }
+  });
+</script>
+<!-- ================= END AMBIENT THEME AUDIO PLAYER ================= -->
  
 </body>
 </html>
