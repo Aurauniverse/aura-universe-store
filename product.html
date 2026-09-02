@@ -17,6 +17,8 @@
     --white: #f4f4f2;
     --dim: #9a9a94;
     --silver: #c9c9c2;
+    --accent: #ff3e3e;
+    --purple: #a855f7;
   }
 
   body {
@@ -27,6 +29,14 @@
     padding-bottom: 90px;
   }
 
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .brand-tag, .btn { font-family: 'Cinzel', serif; }
+  .story-body { font-family: 'Cormorant Garamond', serif; }
+
+  /* Navbar */
   .nav {
     padding: 20px 24px;
     display: flex;
@@ -65,19 +75,16 @@
     position: relative;
   }
 
-  /* Smooth Side-Scroll Track */
   .cover-track {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE/Edge */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     gap: 20px;
-    padding: 10px 4px 18px;
+    padding: 10px 4px 14px;
   }
-  .cover-track::-webkit-scrollbar {
-    display: none; /* Chrome/Safari */
-  }
+  .cover-track::-webkit-scrollbar { display: none; }
 
   .cover-slide {
     flex: 0 0 100%;
@@ -88,7 +95,6 @@
     align-items: center;
   }
 
-  /* Dark Aura Behind Cover */
   .aura-glow-layer {
     position: absolute;
     top: 50%;
@@ -103,7 +109,6 @@
     animation: auraRadiate 3s ease-in-out infinite alternate;
   }
 
-  /* Full Image Contain & Pulsing Shadow */
   .manga-cover-img {
     width: 100%;
     height: auto;
@@ -137,7 +142,6 @@
     100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.95; filter: blur(32px); }
   }
 
-  /* Slide Indicator (Dots / Badge) */
   .slider-indicator {
     display: flex;
     justify-content: center;
@@ -173,14 +177,14 @@
     letter-spacing: 1.5px;
     color: var(--dim);
     text-transform: uppercase;
-    margin-top: 8px;
+    margin-top: 6px;
     opacity: 0.7;
   }
 
   /* ================= PRODUCT DETAILS ================= */
   .title-block {
     text-align: center;
-    padding: 28px 24px 0;
+    padding: 24px 24px 0;
   }
 
   .eyebrow {
@@ -206,7 +210,7 @@
     font-family: 'Cinzel', serif;
     font-size: 30px;
     font-weight: 700;
-    margin-top: 18px;
+    margin-top: 16px;
   }
 
   .stock-tag {
@@ -221,21 +225,24 @@
   }
 
   .cta-wrap {
-    padding: 28px 24px 0;
+    padding: 24px 24px 0;
     max-width: 420px;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .btn-buy {
     display: block;
     width: 100%;
-    padding: 18px;
+    padding: 16px;
     background: var(--white);
     color: #0a0a0a;
     text-align: center;
     text-decoration: none;
     font-family: 'Cinzel', serif;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -243,9 +250,33 @@
   }
   .btn-buy:active { transform: scale(0.98); }
 
+  .btn-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background: #15151c;
+    color: var(--white);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-preview:hover {
+    border-color: var(--purple);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+    background: #1c1c26;
+  }
+
   .specs {
     max-width: 420px;
-    margin: 40px auto 0;
+    margin: 36px auto 0;
     padding: 0 24px;
   }
 
@@ -266,23 +297,17 @@
     border-top: 1px solid var(--line-soft);
     font-size: 14px;
   }
-
-  .spec-row:last-child {
-    border-bottom: 1px solid var(--line-soft);
-  }
-
+  .spec-row:last-child { border-bottom: 1px solid var(--line-soft); }
   .spec-label { color: var(--dim); }
   .spec-value { font-weight: 500; }
 
   .description {
     max-width: 440px;
-    margin: 44px auto 0;
+    margin: 40px auto 0;
     padding: 0 24px;
     text-align: center;
   }
-
   .description .specs-title { margin-bottom: 20px; }
-
   .description p {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
@@ -306,13 +331,7 @@
     gap: 16px;
     z-index: 99;
   }
-
-  .sticky-bar .price {
-    font-family: 'Cinzel', serif;
-    font-size: 17px;
-    font-weight: 700;
-  }
-
+  .sticky-bar .price { font-family: 'Cinzel', serif; font-size: 17px; font-weight: 700; }
   .sticky-bar a {
     background: var(--white);
     color: #0a0a0a;
@@ -323,6 +342,91 @@
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
+  }
+
+  /* ================= FULLSCREEN MANGA PREVIEW MODAL ================= */
+  .preview-modal {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 999999;
+    display: none;
+    flex-direction: column;
+  }
+  .preview-modal.active { display: flex; }
+
+  .modal-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+  .modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .modal-close-btn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--white);
+    font-size: 16px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .modal-scroll-body {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #050505;
+    padding: 0 0 40px 0;
+  }
+
+  .manga-page-panel {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    border-bottom: 1px solid #111;
+  }
+
+  .preview-end-card {
+    max-width: 500px;
+    margin: 40px 20px 20px;
+    padding: 30px 20px;
+    background: #0d0d12;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.2);
+    text-align: center;
+    border-radius: 4px;
+  }
+  .preview-end-card h3 {
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .preview-end-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--dim);
+    line-height: 1.6;
+    margin-bottom: 24px;
   }
 </style>
 </head>
@@ -337,13 +441,13 @@
   <div class="cover-carousel-wrap">
     <div class="cover-track" id="coverTrack">
       
-      <!-- Slide 1: Front Cover -->
+      <!-- Front Cover -->
       <div class="cover-slide" id="slideFront">
         <div class="aura-glow-layer"></div>
         <img src="cover.jpg" alt="AURA Front Cover" class="manga-cover-img">
       </div>
 
-      <!-- Slide 2: Back Cover -->
+      <!-- Back Cover -->
       <div class="cover-slide" id="slideBack">
         <div class="aura-glow-layer"></div>
         <img src="back-cover.jpg" alt="AURA Back Cover" class="manga-cover-img">
@@ -351,7 +455,7 @@
 
     </div>
 
-    <!-- Switcher Indicators -->
+    <!-- Indicators -->
     <div class="slider-indicator">
       <button class="slide-badge active" id="badgeFront">Front Cover</button>
       <button class="slide-badge" id="badgeBack">Back Cover</button>
@@ -366,8 +470,12 @@
     <div class="stock-tag">Pre-Order Open</div>
   </div>
 
+  <!-- Action CTA Buttons -->
   <div class="cta-wrap">
     <a href="checkout.html" class="btn-buy">Pre-Order Now</a>
+    <button type="button" class="btn-preview" id="openPreviewBtn">
+      <span>📖</span> Read Free Preview (5 Pages)
+    </button>
   </div>
 
   <div class="specs">
@@ -412,15 +520,39 @@
     <a href="checkout.html">Pre-Order Now</a>
   </div>
 
+  <!-- ================= MANGA PREVIEW VIEWER (MODAL) ================= -->
+  <div class="preview-modal" id="mangaPreviewModal">
+    <div class="modal-topbar">
+      <div class="modal-title">AURA Ch. 1 — Free Preview</div>
+      <button class="modal-close-btn" id="closePreviewBtn">✕</button>
+    </div>
+
+    <div class="modal-scroll-body" id="modalScrollBody">
+      <!-- 5 Sample Preview Pages -->
+      <img src="page_01.png" alt="AURA Chapter 1 - Page 1" class="manga-page-panel">
+      <img src="page_02.png" alt="AURA Chapter 1 - Page 2" class="manga-page-panel">
+      <img src="page_03.png" alt="AURA Chapter 1 - Page 3" class="manga-page-panel">
+      <img src="page_04.png" alt="AURA Chapter 1 - Page 4" class="manga-page-panel">
+      <img src="page_05.png" alt="AURA Chapter 1 - Page 5" class="manga-page-panel">
+
+      <!-- Call-To-Action Card at End of Preview -->
+      <div class="preview-end-card">
+        <h3>End of Free Preview</h3>
+        <p>The dark awakening has just begun. Get the complete 60-page high-quality physical collector edition delivered to your doorstep.</p>
+        <a href="checkout.html" class="btn-buy" style="margin-bottom: 10px;">Pre-Order Full Chapter (₹239)</a>
+        <button type="button" class="btn-preview" id="closePreviewBtn2" style="background: transparent; border-color: var(--line);">Back to Store</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Cover Swipe & Indicator Sync
+    // 1. Cover Swipe Track Logic
     const track = document.getElementById('coverTrack');
     const badgeFront = document.getElementById('badgeFront');
     const badgeBack = document.getElementById('badgeBack');
     const slideFront = document.getElementById('slideFront');
     const slideBack = document.getElementById('slideBack');
 
-    // Click indicator to scroll smoothly
     badgeFront.addEventListener('click', () => {
       slideFront.scrollIntoView({ behavior: 'smooth', inline: 'center' });
     });
@@ -429,11 +561,9 @@
       slideBack.scrollIntoView({ behavior: 'smooth', inline: 'center' });
     });
 
-    // Auto-update active badge when user finger-swipes
     track.addEventListener('scroll', () => {
       const scrollPos = track.scrollLeft;
       const slideWidth = track.clientWidth;
-
       if (scrollPos > slideWidth / 2) {
         badgeBack.classList.add('active');
         badgeFront.classList.remove('active');
@@ -442,6 +572,28 @@
         badgeBack.classList.remove('active');
       }
     });
+
+    // 2. Fullscreen Preview Modal Logic
+    const previewModal = document.getElementById('mangaPreviewModal');
+    const openBtn = document.getElementById('openPreviewBtn');
+    const closeBtn = document.getElementById('closePreviewBtn');
+    const closeBtn2 = document.getElementById('closePreviewBtn2');
+    const scrollBody = document.getElementById('modalScrollBody');
+
+    function openPreview() {
+      previewModal.classList.add('active');
+      document.body.classList.add('modal-open');
+      scrollBody.scrollTop = 0;
+    }
+
+    function closePreview() {
+      previewModal.classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    openBtn.addEventListener('click', openPreview);
+    closeBtn.addEventListener('click', closePreview);
+    closeBtn2.addEventListener('click', closePreview);
   </script>
   <script src="secrets.js"></script>
 </body>
