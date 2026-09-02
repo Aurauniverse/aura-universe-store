@@ -164,7 +164,7 @@
   }
   .nav-overlay.open { display: block; }
 
-  /* ================= HERO SECTION WITH HIGH BRIGHTNESS VIDEO ================= */
+  /* ================= HERO SECTION WITH CUSTOM VIDEO BACKGROUND ================= */
   .hero {
     min-height: 88svh;
     display: flex;
@@ -178,26 +178,27 @@
     background: var(--bg);
   }
 
-  /* Custom Background Video Layer - High Brightness & Compact Fit */
+  /* Custom Background Video Layer */
   .hero-video-bg {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 100%;
-    height: 100%;
-    object-fit: contain; 
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover;
     z-index: 1;
-    opacity: 0.95; 
-    filter: brightness(1.6) contrast(1.15); /* Maximum brightness boost */
+    opacity: 0.45; /* Dark cinematic blend */
     pointer-events: none;
   }
 
-  /* Light Overlay so text is clear over bright video */
+  /* Dark Vignette Overlay for Text Readability */
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.65) 90%);
+    background: radial-gradient(circle at center, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.88) 90%);
     z-index: 2;
     pointer-events: none;
   }
@@ -416,17 +417,6 @@
     background: transparent;
     position: relative;
     z-index: 2;
-  }
-
-  /* 2D Cover Image Style for Bottom Section */
-  .manga-static-cover {
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    display: block;
-    position: relative;
-    z-index: 2;
-    border-bottom: 1px solid var(--line-soft);
   }
 
   .manga-card-body {
@@ -689,8 +679,9 @@
 
   <!-- Dynamic Swup Container -->
   <main id="swup">
-    <!-- Hero Section with High Brightness Custom Background Video -->
+    <!-- Hero Section with Custom Background Video -->
     <div class="hero">
+      <!-- Change 'aura-bg.mp4' to your own uploaded video file name in GitHub -->
       <video class="hero-video-bg" autoplay muted loop playsinline>
         <source src="aura-bg.mp4" type="video/mp4">
       </video>
@@ -721,11 +712,10 @@
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
       
-      <!-- Manga Card with 3D Viewer AND 2D Cover Image Option -->
+      <!-- Interactive 3D Manga Card -->
       <div class="manga-card">
         <div class="manga-card-cover">
           <div class="aura-glow-layer"></div>
-          <!-- 3D Model Viewer (Agar .glb file hai toh ye chalega) -->
           <model-viewer 
             src="manga-model.glb" 
             alt="AURA 3D Manga Tome" 
@@ -734,12 +724,6 @@
             shadow-intensity="1">
           </model-viewer>
         </div>
-        
-        <!-- Niche Manga Cover Image (Apni image ka naam yahan 'cover.jpg' ki jagah daal dein) -->
-        <div style="position: relative; z-index: 2; border-top: 1px solid var(--line-soft);">
-          <img src="cover.jpg" alt="Aura Manga Cover" class="manga-static-cover">
-        </div>
-
         <div class="manga-card-body">
           <h3>AURA: Power of Shadow — Chapter 1</h3>
           <div class="meta">60 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
