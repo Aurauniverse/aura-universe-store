@@ -484,7 +484,7 @@
     margin-bottom: 20px;
   }
 
-  /* ================= ZERO-WHITE BORDER CREATOR VIDEO CARDS ================= */
+  /* ================= 100% BORDERLESS BLACK CINEMATIC CREATOR CARDS ================= */
   .creators-grid {
     max-width: 1100px;
     margin: 36px auto 0;
@@ -494,37 +494,30 @@
   }
 
   .creator-video-card {
-    background: #000000;
+    background: #050508;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 8px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.95);
+    transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
-  /* Zero-White Area: Pure Video Container */
+  .creator-video-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+
   .creator-media-box {
     width: 100%;
-    height: 460px;
+    height: 420px;
     background: #000000;
     position: relative;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
-  /* Clean Clipping for Instagram Reels (Hides White Header & Comments) */
-  .creator-media-box iframe.insta-frame {
-    width: 100%;
-    height: calc(100% + 140px);
-    margin-top: -55px;
-    margin-bottom: -85px;
-    border: none;
-    background: #000;
-  }
-
+  /* Zero-Border YouTube Frame */
   .creator-media-box iframe.yt-frame {
     width: 100%;
     height: 100%;
@@ -532,12 +525,81 @@
     background: #000;
   }
 
+  /* Dark Anime Poster Interface for Instagram Reels */
+  .insta-cinematic-card {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1b0a0e 0%, #050507 90%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .insta-cinematic-card::before {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    background: rgba(239, 68, 68, 0.2);
+    filter: blur(40px);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .insta-play-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e11d48, #dc2626);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 22px;
+    padding-left: 4px;
+    box-shadow: 0 0 25px rgba(220, 38, 38, 0.85);
+    margin-bottom: 18px;
+    z-index: 2;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .insta-cinematic-card:hover .insta-play-btn {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px rgba(239, 68, 68, 1);
+  }
+
+  .insta-play-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    z-index: 2;
+    margin-bottom: 6px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+  }
+
+  .insta-play-sub {
+    font-size: 11.5px;
+    color: var(--blue-verified);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+
   .creator-info-box {
     padding: 16px 18px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: #0a0a0d;
+    background: #09090d;
     border-top: 1px solid var(--line-soft);
   }
 
@@ -793,7 +855,7 @@
     .sticky-price { font-size: 15px; }
     .sticky-btn { padding: 8px 14px; font-size: 10px; }
 
-    .creator-media-box { height: 440px; }
+    .creator-media-box { height: 400px; }
 
     .ambient-player-btn {
       bottom: 70px;
@@ -894,7 +956,7 @@
       <p class="section-text">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
-        <!-- Live Verified Creator Cards Will Inject Here Without White Borders -->
+        <!-- Live Verified Creator Cards Auto Injected Here -->
       </div>
 
       <!-- Links to Separate Hub Pages -->
@@ -1066,7 +1128,7 @@
       }
     });
 
-    // Zero-White Border Creator Video Embed Engine
+    // 100% Borderless Creator Engine
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1095,7 +1157,7 @@
           let mediaHTML = '';
           const url = (item.video_url || '').trim();
 
-          // YouTube Shorts / Videos
+          // 1. YouTube Shorts / Full Video
           if (url.includes('youtube.com') || url.includes('youtu.be')) {
             let embedUrl = url;
             if (url.includes('watch?v=')) {
@@ -1109,17 +1171,23 @@
             }
             mediaHTML = `<iframe class="yt-frame" src="${embedUrl}" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
           } 
-          // Instagram Reels (No White Background)
+          // 2. Instagram Reels (Clean Cinematic Interface — Zero White Frame)
           else if (url.includes('instagram.com')) {
-            let cleanInsta = url.split('?')[0].replace(/\/$/, '');
-            let embedInsta = cleanInsta + '/embed';
-            mediaHTML = `<iframe class="insta-frame" src="${embedInsta}" title="Instagram Reel" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`;
+            mediaHTML = `
+              <div class="insta-cinematic-card" onclick="window.open('${url}', '_blank')">
+                <div class="insta-play-btn">▶</div>
+                <div class="insta-play-title">Watch Reel Premiere</div>
+                <div class="insta-play-sub">Tap to Stream on Instagram ↗</div>
+              </div>
+            `;
           } 
-          // Fallback Link Card
+          // 3. Fallback Link
           else {
             mediaHTML = `
-              <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#000; padding:20px; text-align:center;">
-                <a href="${url}" target="_blank" style="background:var(--red-flame); color:#fff; padding:10px 18px; font-size:11px; text-decoration:none; border-radius:3px; font-family:'Cinzel',serif; font-weight:700;">▶ Play Video</a>
+              <div class="insta-cinematic-card" onclick="window.open('${url}', '_blank')">
+                <div class="insta-play-btn">▶</div>
+                <div class="insta-play-title">Play Creator Video</div>
+                <div class="insta-play-sub">Tap to Watch Stream ↗</div>
               </div>
             `;
           }
