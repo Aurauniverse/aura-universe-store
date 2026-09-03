@@ -11,7 +11,7 @@
 
   :root {
     --bg: #0a0a0a;
-    --bg-alt: #111111;
+    --bg-alt: rgba(17, 17, 21, 0.75);
     --line: rgba(255,255,255,0.14);
     --line-soft: rgba(255,255,255,0.07);
     --white: #f4f4f2;
@@ -27,10 +27,44 @@
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
     padding-bottom: 90px;
+    position: relative;
   }
 
   body.modal-open {
     overflow: hidden;
+  }
+
+  /* ================= BACKGROUND LOOP VIDEO ================= */
+  .bg-video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bg-video-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.42;
+    transform: translateZ(0);
+  }
+
+  /* Dark Overlay for Ultra Readability */
+  .bg-dark-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, rgba(10,10,12,0.65) 0%, rgba(10,10,10,0.92) 85%);
+    z-index: -1;
+    pointer-events: none;
   }
 
   h1, h2, h3, .brand-tag, .btn { font-family: 'Cinzel', serif; }
@@ -38,13 +72,13 @@
 
   /* Navbar */
   .nav {
-    padding: 20px 24px;
+    padding: 18px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--line-soft);
-    background: rgba(10,10,10,0.92);
-    backdrop-filter: blur(6px);
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(10px);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -151,7 +185,7 @@
   }
 
   .slide-badge {
-    background: transparent;
+    background: rgba(15, 15, 20, 0.7);
     border: 1px solid var(--line-soft);
     color: var(--dim);
     font-family: 'Cinzel', serif;
@@ -161,6 +195,7 @@
     border-radius: 20px;
     text-transform: uppercase;
     cursor: pointer;
+    backdrop-filter: blur(4px);
     transition: all 0.2s ease;
   }
 
@@ -171,7 +206,7 @@
     font-weight: 700;
   }
 
-  /* ================= BURNING FIRE AURA PREVIEW BUTTON (COVER KE THEEK NICHE) ================= */
+  /* ================= BURNING FIRE AURA PREVIEW BUTTON ================= */
   .flame-preview-wrap {
     max-width: 340px;
     margin: 20px auto 0;
@@ -203,7 +238,6 @@
     transform: scale(0.97);
   }
 
-  /* Burning Fire Outer Flame Aura */
   .btn-flame-preview::before {
     content: '';
     position: absolute;
@@ -291,6 +325,7 @@
     line-height: 1.4;
     max-width: 320px;
     margin: 0 auto;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
   }
 
   .price-row {
@@ -298,6 +333,7 @@
     font-size: 30px;
     font-weight: 700;
     margin-top: 16px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.2);
   }
 
   .stock-tag {
@@ -309,6 +345,8 @@
     text-transform: uppercase;
     border: 1px solid var(--line);
     padding: 5px 14px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
   }
 
   .cta-wrap {
@@ -330,14 +368,19 @@
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 20px rgba(255,255,255,0.15);
   }
   .btn-buy:active { transform: scale(0.98); }
 
   .specs {
     max-width: 420px;
     margin: 36px auto 0;
-    padding: 0 24px;
+    padding: 20px 24px;
+    background: rgba(14, 14, 18, 0.6);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    backdrop-filter: blur(8px);
   }
 
   .specs-title {
@@ -363,17 +406,21 @@
 
   .description {
     max-width: 440px;
-    margin: 40px auto 0;
-    padding: 0 24px;
+    margin: 30px auto 0;
+    padding: 20px 24px;
+    background: rgba(14, 14, 18, 0.5);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    backdrop-filter: blur(6px);
     text-align: center;
   }
-  .description .specs-title { margin-bottom: 20px; }
+  .description .specs-title { margin-bottom: 16px; }
   .description p {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-size: 17px;
     line-height: 1.8;
-    color: var(--dim);
+    color: #d4d4d8;
   }
 
   .sticky-bar {
@@ -381,8 +428,8 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(10, 10, 10, 0.95);
-    backdrop-filter: blur(8px);
+    background: rgba(10, 10, 12, 0.95);
+    backdrop-filter: blur(10px);
     border-top: 1px solid var(--line);
     padding: 14px 20px;
     display: flex;
@@ -492,6 +539,14 @@
 </head>
 <body>
 
+  <!-- BACKGROUND VIDEO STREAM (aura-bg-2.mp4) -->
+  <div class="bg-video-container">
+    <video class="bg-video-stream" autoplay loop muted playsinline preload="auto">
+      <source src="aura-bg-2.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-dark-overlay"></div>
+
   <div class="nav">
     <div class="brand">Aura Universe</div>
     <a href="index.html">← Home</a>
@@ -522,7 +577,7 @@
     </div>
   </div>
 
-  <!-- ================= BURNING FIRE PREVIEW CTA (DIRECT UNDER COVER) ================= -->
+  <!-- ================= BURNING FIRE PREVIEW CTA ================= -->
   <div class="flame-preview-wrap">
     <button type="button" class="btn-flame-preview" id="openPreviewBtn">
       <span class="main-txt">🔥 READ 5 PAGES FREE</span>
