@@ -84,20 +84,25 @@
   #authError { color: #f87171; font-size: 12.5px; margin-top: 14px; display: none; }
   #creatorDashboardView { display: none; }
 
-  /* Responsive Clean Topbar */
+  /* Perfectly Aligned Clean Topbar */
   .topbar {
-    padding: 14px 20px;
+    padding: 16px 20px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
+    gap: 14px;
     border-bottom: 1px solid var(--line-soft);
     background: rgba(9, 9, 11, 0.95);
     position: sticky;
     top: 0;
     z-index: 100;
     backdrop-filter: blur(10px);
+  }
+
+  .topbar-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
   }
 
   .creator-profile-header {
@@ -107,29 +112,28 @@
   }
   
   .avatar-box {
-    position: relative;
     width: 48px;
     height: 48px;
     border-radius: 50%;
     cursor: pointer;
     flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--blue-verified);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
   }
 
   .avatar-img {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
     object-fit: cover;
-    border: 2px solid var(--blue-verified);
     display: block;
     background: #18181f;
   }
 
-  /* Fallback Initials Badge */
   .avatar-initials {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
     background: linear-gradient(135deg, #e11d48, #7c3aed);
     color: #fff;
     display: flex;
@@ -137,71 +141,61 @@
     justify-content: center;
     font-weight: 700;
     font-size: 18px;
-    border: 2px solid var(--blue-verified);
     font-family: 'Cinzel', serif;
-  }
-
-  .avatar-badge-edit {
-    position: absolute;
-    bottom: -2px;
-    right: -2px;
-    background: #000;
-    border: 1px solid var(--blue-verified);
-    font-size: 10px;
-    padding: 2px 4px;
-    border-radius: 50%;
-    line-height: 1;
   }
 
   .creator-meta-name {
     font-family: 'Cinzel', serif;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     color: #fff;
     line-height: 1.2;
   }
 
   .creator-meta-badge {
-    font-size: 10.5px;
+    font-size: 11px;
     color: var(--blue-verified);
     font-weight: 600;
-    margin-top: 3px;
+    margin-top: 4px;
     display: flex;
     align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
+    gap: 5px;
   }
 
-  .topbar-actions {
+  .topbar-actions-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-left: auto;
+    width: 100%;
   }
 
   .btn-topbar {
+    flex: 1;
     background: #18181b;
     border: 1px solid var(--line);
     color: var(--dim);
-    padding: 7px 11px;
-    font-size: 10.5px;
+    padding: 9px 8px;
+    font-size: 11px;
     cursor: pointer;
     border-radius: 4px;
     font-family: 'Cinzel', serif;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
+    text-align: center;
     white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
   .btn-topbar:hover { color: #fff; border-color: #fff; }
 
   .btn-upload-dp {
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.5);
     color: var(--blue-verified);
   }
   .btn-upload-dp:hover { background: var(--blue-verified); color: #000; }
 
-  /* Performance Analytics Strip */
+  /* Stats */
   .stats-strip {
     max-width: 1100px;
     margin: 20px auto 0;
@@ -329,26 +323,29 @@
   <!-- 2. DASHBOARD VIEW -->
   <div id="creatorDashboardView">
     <div class="topbar">
-      <div class="creator-profile-header">
-        <div class="avatar-box" title="Click to upload profile photo" onclick="triggerFileInput()">
-          <div id="avatarContainer"></div>
-          <span class="avatar-badge-edit">📸</span>
-        </div>
-        <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
-        <div>
-          <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
-          <div class="creator-meta-badge">
-            <span>✓ VERIFIED CREATOR</span> &middot; 
-            <span id="creatorKeyTag" style="font-family:monospace; color:var(--gold);">KEY</span>
+      <div class="topbar-header-row">
+        <div class="creator-profile-header">
+          <div class="avatar-box" title="Click to upload profile photo" onclick="triggerFileInput()">
+            <div id="avatarContainer"></div>
+          </div>
+          <div>
+            <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
+            <div class="creator-meta-badge">
+              <span>✓ VERIFIED CREATOR</span> &middot; 
+              <span id="creatorKeyTag" style="font-family:monospace; color:var(--gold);">KEY</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <button class="btn-topbar btn-upload-dp" onclick="triggerFileInput()">📸 DP</button>
+      <!-- Action Buttons Row -->
+      <div class="topbar-actions-row">
+        <button class="btn-topbar btn-upload-dp" onclick="triggerFileInput()">📸 Upload DP</button>
         <a href="index.html" target="_blank" class="btn-topbar">Live Site ↗</a>
         <button class="btn-topbar" onclick="creatorLogout()">Logout</button>
       </div>
+
+      <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
     </div>
 
     <!-- Live Performance & Affiliate Strip -->
