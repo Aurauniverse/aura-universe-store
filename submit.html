@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA UNIVERSE | Studio Submission Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-alt: #111115;
+    --card: #16161c;
+    --line: rgba(255,255,255,0.14);
+    --line-soft: rgba(255,255,255,0.07);
+    --white: #f4f4f2;
+    --dim: #9a9a94;
+    --red-flame: #ef4444;
+    --gold: #f59e0b;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 90px;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .nav-brand, .btn, label {
+    font-family: 'Cinzel', serif;
+  }
+
+  /* Navbar */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-toggle {
+    background: none;
+    border: 1px solid var(--line);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .nav-toggle span { width: 16px; height: 1px; background: var(--white); display: block; }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 78%;
+    max-width: 320px;
+    height: 100vh;
+    background: #0d0d0d;
+    border-left: 1px solid var(--line);
+    z-index: 200;
+    transition: right 0.3s ease;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .nav-menu.open { right: 0; }
+  .nav-menu-close {
+    align-self: flex-end;
+    background: none;
+    border: 1px solid var(--line);
+    width: 34px;
+    height: 34px;
+    color: var(--white);
+    cursor: pointer;
+    margin-bottom: 30px;
+    font-family: 'Cinzel', serif;
+  }
+  .nav-menu a {
+    display: block;
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-menu a:hover { color: var(--red-flame); }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 150;
+    display: none;
+  }
+  .nav-overlay.open { display: block; }
+
+  /* Submit Container */
+  .submit-header {
+    padding: 60px 24px 30px;
+    text-align: center;
+    background: radial-gradient(circle at center, #1b1215 0%, var(--bg) 90%);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .submit-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red-flame);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .submit-header h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .submit-header p {
+    color: var(--dim);
+    font-size: 14.5px;
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .submit-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .form-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 36px 28px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+  }
+
+  .form-group { margin-bottom: 22px; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 8px;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--line);
+    color: #fff;
+    padding: 14px;
+    font-size: 13px;
+    border-radius: 4px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--red-flame);
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #e11d48, #dc2626);
+    color: #fff;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+  .btn-submit:hover {
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+  }
+
+  footer {
+    background: #050505;
+    padding: 50px 24px 80px;
+    text-align: center;
+    border-top: 1px solid var(--line-soft);
+  }
+  footer p { color: var(--dim); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="index.html" class="nav-brand">Aura Universe</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+  
+  <!-- Slide Drawer Menu (All 4 Sections Linked Separately) -->
+  <div class="nav-menu" id="navMenu">
+    <button class="nav-menu-close" id="navClose">✕</button>
+    <a href="index.html">Home</a>
+    <a href="unboxing.html">📦 Manga Unboxings</a>
+    <a href="community.html">⭐ Fan Reviews Hub</a>
+    <a href="submit.html" style="color:var(--red-flame);">📥 Submit Video / Review</a>
+    <a href="catalogue.html">Shop</a>
+    <a href="track.html">Track Order</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- Header -->
+  <div class="submit-header">
+    <div class="submit-tag">Studio Verification Desk</div>
+    <h1>Transmit Submission</h1>
+    <p>Submit your YouTube Short, Instagram Reel, Unboxing, or Written Review to be featured on Aura Universe.</p>
+  </div>
+
+  <div class="submit-container">
+    <div class="form-card">
+      <form id="submissionForm" onsubmit="handleUniversalSubmit(event)">
+        
+        <div class="form-group">
+          <label>What are you submitting?</label>
+          <select id="subCategory" onchange="adjustCategoryFields()" required>
+            <option value="unboxing">📦 Manga Physical Copy Unboxing (Reel / Short)</option>
+            <option value="creator_video">🎬 Creator Breakdown / Video Review</option>
+            <option value="fan_review">⭐ Reader Written Review &amp; Rating</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Name / Channel Title</label>
+          <input type="text" id="authorName" placeholder="e.g. Yash Sharma / @AnimeIndiaPulse" required>
+        </div>
+
+        <div class="form-group">
+          <label>Social Handle / Location</label>
+          <input type="text" id="handleOrCity" placeholder="e.g. @yash_manga or New Delhi">
+        </div>
+
+        <div class="form-group" id="urlGroup">
+          <label>Video URL (Instagram Reel / YouTube Link)</label>
+          <input type="url" id="videoUrl" placeholder="https://instagram.com/reel/... or https://youtu.be/...">
+        </div>
+
+        <div class="form-group" id="ratingGroup" style="display:none;">
+          <label>Rating Score</label>
+          <select id="ratingScore">
+            <option value="5">★★★★★ - 5 / 5 (Masterpiece)</option>
+            <option value="4">★★★★☆ - 4 / 5 (Very Good)</option>
+            <option value="3">★★★☆☆ - 3 / 5 (Decent)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Review Caption / First Impression</label>
+          <textarea id="reviewCaption" rows="4" placeholder="Tell us about the paper quality, art, or story pacing..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Transmit to Studio Desk</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div style="font-family:'Cinzel', serif; font-size:15px; font-weight:700; margin-bottom:8px;">AURA UNIVERSE</div>
+    <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Navbar Drawer
+    const navToggle = document.getElementById('navToggle');
+    const navClose = document.getElementById('navClose');
+    const navMenu = document.getElementById('navMenu');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function openMenu() { navMenu.classList.add('open'); navOverlay.classList.add('open'); }
+    function closeMenu() { navMenu.classList.remove('open'); navOverlay.classList.remove('open'); }
+
+    navToggle.addEventListener('click', openMenu);
+    navClose.addEventListener('click', closeMenu);
+    navOverlay.addEventListener('click', closeMenu);
+
+    function adjustCategoryFields() {
+      const cat = document.getElementById('subCategory').value;
+      const urlGroup = document.getElementById('urlGroup');
+      const videoUrl = document.getElementById('videoUrl');
+      const ratingGroup = document.getElementById('ratingGroup');
+
+      if (cat === 'fan_review') {
+        urlGroup.style.display = 'none';
+        videoUrl.required = false;
+        ratingGroup.style.display = 'block';
+      } else {
+        urlGroup.style.display = 'block';
+        videoUrl.required = true;
+        ratingGroup.style.display = 'none';
+      }
+    }
+
+    async function handleUniversalSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Transmitting...';
+
+      const cat = document.getElementById('subCategory').value;
+      const author = document.getElementById('authorName').value.trim();
+      const handle = document.getElementById('handleOrCity').value.trim();
+      const url = document.getElementById('videoUrl').value.trim();
+      const rating = parseInt(document.getElementById('ratingScore').value) || 5;
+      const caption = document.getElementById('reviewCaption').value.trim();
+
+      let submissionType = 'reel_short';
+      if (cat === 'creator_video') submissionType = 'full_video';
+      else if (cat === 'fan_review') submissionType = 'fan_review';
+
+      let platform = 'text_only';
+      if (url.includes('youtube.com') || url.includes('youtu.be')) platform = 'youtube';
+      if (url.includes('instagram.com')) platform = 'instagram';
+
+      try {
+        const { error } = await supabaseClient
+          .from('reviews_and_videos')
+          .insert([{
+            submission_type: submissionType,
+            author_name: author,
+            channel_handle: handle,
+            platform: platform,
+            video_url: url || null,
+            rating: rating,
+            review_text: caption,
+            status: 'Pending',
+            comments: []
+          }]);
+
+        if (error) throw error;
+
+        alert('Transmission Success! Your submission is under review and will appear on the site once approved by Studio Admin.');
+        document.getElementById('submissionForm').reset();
+        adjustCategoryFields();
+      } catch (err) {
+        alert('Submission failed: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Transmit to Studio Desk';
+      }
+    }
+  </script>
+</body>
+</html>
+
