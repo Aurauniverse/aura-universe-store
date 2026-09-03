@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA UNIVERSE | Community & Creator Hub</title>
+<title>AURA UNIVERSE | Fan Community & Reader Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -13,21 +13,32 @@
   :root {
     --bg: #0a0a0a;
     --bg-alt: #111111;
+    --card: #15151b;
     --line: rgba(255,255,255,0.14);
     --line-soft: rgba(255,255,255,0.07);
     --white: #f4f4f2;
     --dim: #9a9a94;
     --silver: #c9c9c2;
     --red-flame: #ef4444;
+    --gold: #f59e0b;
+    --blue-verified: #38bdf8;
   }
 
   body {
     background: var(--bg);
     color: var(--white);
-    font-family: 'Cinzel', serif;
+    font-family: 'Inter', sans-serif;
     min-height: 100vh;
     padding-bottom: 90px;
     overflow-x: hidden;
+  }
+
+  h1, h2, h3, .nav-brand, .hub-eyebrow, .hub-title, .hub-section-title, .btn-submit {
+    font-family: 'Cinzel', serif;
+  }
+
+  .fan-quote {
+    font-family: 'Cormorant Garamond', serif;
   }
 
   /* Navbar */
@@ -110,6 +121,7 @@
     display: block;
     color: var(--white);
     text-decoration: none;
+    font-family: 'Cinzel', serif;
     font-size: 15px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -157,7 +169,7 @@
     padding: 60px 24px;
   }
 
-  .hub-header { text-align: center; margin-bottom: 60px; }
+  .hub-header { text-align: center; margin-bottom: 50px; }
   .hub-eyebrow {
     font-size: 11px;
     letter-spacing: 4px;
@@ -167,10 +179,44 @@
     font-weight: 700;
   }
   .hub-title {
-    font-size: clamp(26px, 4vw, 38px);
+    font-size: clamp(26px, 4vw, 36px);
     font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
+  }
+  .hub-desc {
+    color: var(--dim);
+    font-size: 14px;
+    max-width: 580px;
+    margin: 12px auto 0;
+    line-height: 1.7;
+  }
+
+  /* Hub Navigation Buttons */
+  .hub-nav-pills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .hub-nav-pill {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--dim);
+    padding: 8px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+  .hub-nav-pill:hover, .hub-nav-pill.active {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: var(--red-flame);
+    color: #fff;
   }
 
   /* Separated Sections */
@@ -180,7 +226,7 @@
     padding-top: 45px;
   }
   .hub-section-title {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -198,13 +244,14 @@
   /* Force Pure Black Background Inside Cards to Kill White Flash */
   .video-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 24px;
   }
 
   .video-card {
     background: #000000;
     border: 1px solid var(--line);
+    border-radius: 6px;
     overflow: hidden;
     position: relative;
     box-shadow: 0 10px 30px rgba(0,0,0,0.9), 0 0 15px rgba(239, 68, 68, 0.08);
@@ -237,8 +284,8 @@
     border-top: 1px solid var(--line-soft);
     background: var(--bg-alt);
   }
-  .meta-author { font-size: 13px; font-weight: 700; color: #fff; }
-  .meta-sub { font-size: 11px; color: var(--dim); margin-top: 4px; letter-spacing: 1px; }
+  .meta-author { font-size: 13px; font-weight: 700; color: #fff; font-family: 'Cinzel', serif; }
+  .meta-sub { font-size: 11px; color: var(--dim); margin-top: 4px; letter-spacing: 0.5px; }
 
   /* Comments Box Section Inside Cards */
   .comments-section {
@@ -271,18 +318,20 @@
     border: 1px solid var(--line);
     color: #fff;
     padding: 8px 10px;
-    font-family: 'Cinzel', serif;
-    font-size: 10px;
+    font-size: 11px;
+    border-radius: 2px;
   }
   .comment-input:focus { outline: none; border-color: var(--red-flame); }
   .comment-btn {
     background: var(--red-flame);
     color: #fff;
     border: none;
-    padding: 0 12px;
+    padding: 0 14px;
     font-family: 'Cinzel', serif;
     font-size: 10px;
+    font-weight: 700;
     cursor: pointer;
+    border-radius: 2px;
   }
 
   /* Fan Reviews */
@@ -295,13 +344,14 @@
     background: var(--bg-alt);
     border: 1px solid var(--line);
     padding: 24px;
+    border-radius: 6px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-  .fan-score { font-size: 11px; letter-spacing: 2px; color: var(--red-flame); margin-bottom: 12px; }
-  .fan-quote { font-size: 14px; color: #e4e4e7; line-height: 1.7; margin-bottom: 18px; }
-  .fan-name { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+  .fan-score { font-size: 12px; letter-spacing: 2px; color: var(--gold); margin-bottom: 12px; }
+  .fan-quote { font-size: 17px; color: #e4e4e7; line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+  .fan-name { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 1px; font-family: 'Cinzel', serif; }
 
   /* Submission Form Box */
   .form-box {
@@ -309,7 +359,8 @@
     margin: 0 auto;
     background: var(--bg-alt);
     border: 1px solid var(--line);
-    padding: 36px;
+    padding: 36px 24px;
+    border-radius: 6px;
   }
   .form-group { margin-bottom: 20px; }
   .form-group label {
@@ -326,9 +377,8 @@
     border: 1px solid var(--line);
     color: #fff;
     padding: 14px;
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    letter-spacing: 1px;
+    font-size: 13px;
+    border-radius: 3px;
   }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
     outline: none;
@@ -340,16 +390,25 @@
     background: linear-gradient(135deg, #e11d48, #dc2626);
     color: #fff;
     border: none;
-    font-family: 'Cinzel', serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
     cursor: pointer;
+    border-radius: 3px;
   }
   .btn-submit:hover { opacity: 0.9; }
 
   .empty-note { text-align: center; color: var(--dim); padding: 40px; font-size: 12px; letter-spacing: 2px; }
+
+  footer {
+    background: #050505;
+    padding: 50px 24px 80px;
+    text-align: center;
+    border-top: 1px solid var(--line-soft);
+  }
+  footer .foot-brand { font-size: 15px; font-weight: 700; letter-spacing: 3px; margin-bottom: 8px; }
+  footer p { color: var(--dim); font-size: 12px; line-height: 1.7; }
 </style>
 </head>
 <body>
@@ -379,10 +438,10 @@
         <span id="commIcon" style="font-size: 11px;">+</span>
       </div>
       <div class="community-sub-menu" id="communitySubMenu">
-        <a href="#reels">Instagram Reels</a>
+        <a href="#reels">Fan Reels</a>
         <a href="#shorts">YouTube Shorts</a>
-        <a href="#fullVideos">Video Reviews</a>
-        <a href="#fanReviews">Fan Reviews</a>
+        <a href="#fullVideos">Video Unboxings</a>
+        <a href="#fanReviews">Reader Reviews</a>
         <a href="#submitReview" class="highlight">Submit Video / Review</a>
       </div>
     </div>
@@ -392,15 +451,26 @@
 
   <div class="hub-container">
     <div class="hub-header">
-      <div class="hub-eyebrow">Creator &amp; Reader Network</div>
-      <h1 class="hub-title">Watch, React &amp; Review</h1>
+      <div class="hub-eyebrow">Reader &amp; Fan Community</div>
+      <h1 class="hub-title">Fan Reactions &amp; Reviews</h1>
+      <p class="hub-desc">
+        Watch unboxings, manga reviews, and authentic reader reactions from manga enthusiasts across India.
+      </p>
+
+      <div class="hub-nav-pills">
+        <a href="#reels" class="hub-nav-pill">📱 Reels</a>
+        <a href="#shorts" class="hub-nav-pill">⚡ Shorts</a>
+        <a href="#fullVideos" class="hub-nav-pill">🎬 Video Unboxings</a>
+        <a href="#fanReviews" class="hub-nav-pill">⭐ Reader Reviews</a>
+        <a href="#submitReview" class="hub-nav-pill" style="border-color:var(--red-flame); color:#fff;">+ Submit Yours</a>
+      </div>
     </div>
 
     <!-- SECTION 1: INSTAGRAM REELS -->
     <div class="hub-section" id="reels">
-      <div class="hub-section-title">Instagram Reels <span>[SECTION 01]</span></div>
+      <div class="hub-section-title">Fan Instagram Reels <span>[SECTION 01]</span></div>
       <div class="video-grid" id="reelsContainer">
-        <div class="empty-note">Awaiting approved Instagram reels...</div>
+        <div class="empty-note">Awaiting approved fan Instagram reels...</div>
       </div>
     </div>
 
@@ -414,15 +484,15 @@
 
     <!-- SECTION 3: FULL VIDEO REVIEWS -->
     <div class="hub-section" id="fullVideos">
-      <div class="hub-section-title">YouTube Video Reviews <span>[SECTION 03]</span></div>
+      <div class="hub-section-title">Full Video Unboxings <span>[SECTION 03]</span></div>
       <div class="video-grid" id="fullVideosContainer">
-        <div class="empty-note">Awaiting approved full video reviews...</div>
+        <div class="empty-note">Awaiting approved full video unboxings...</div>
       </div>
     </div>
 
     <!-- SECTION 4: FAN REVIEWS -->
     <div class="hub-section" id="fanReviews">
-      <div class="hub-section-title">Fan Reviews <span>[SECTION 04]</span></div>
+      <div class="hub-section-title">Reader Reviews &amp; Ratings <span>[SECTION 04]</span></div>
       <div class="fan-grid" id="fanReviewsContainer">
         <div class="empty-note">Awaiting verified reader reviews...</div>
       </div>
@@ -438,38 +508,38 @@
             <select id="subType" required onchange="toggleFields()">
               <option value="instagram_reel">Instagram Reel (Vertical 9:16)</option>
               <option value="youtube_short">YouTube Short (Vertical 9:16)</option>
-              <option value="full_video">YouTube Full Review (Horizontal 16:9)</option>
-              <option value="fan_review">Reader Text Review &amp; Rating</option>
+              <option value="full_video">YouTube Full Review / Unboxing (Horizontal 16:9)</option>
+              <option value="fan_review">Reader Written Review &amp; Rating</option>
             </select>
           </div>
 
           <div class="form-group">
             <label>Your Name / Channel Title</label>
-            <input type="text" id="subAuthor" placeholder="Enter name or channel" required>
+            <input type="text" id="subAuthor" placeholder="Enter your name or handle" required>
           </div>
 
           <div class="form-group" id="handleGroup">
-            <label>Social Handle</label>
-            <input type="text" id="subHandle" placeholder="@handle">
+            <label>Social Handle / Location</label>
+            <input type="text" id="subHandle" placeholder="e.g. @aura_fan or New Delhi">
           </div>
 
           <div class="form-group" id="urlGroup">
-            <label>Video URL (YouTube / Instagram)</label>
-            <input type="url" id="subUrl" placeholder="https://youtube.com/... or instagram.com/reel/...">
+            <label>Video URL (Instagram / YouTube)</label>
+            <input type="url" id="subUrl" placeholder="https://instagram.com/reel/... or https://youtu.be/...">
           </div>
 
           <div class="form-group" id="ratingGroup" style="display: none;">
             <label>Rating Score</label>
             <select id="subRating">
-              <option value="5">5 / 5 - Masterpiece</option>
-              <option value="4">4 / 5 - Very Good</option>
-              <option value="3">3 / 5 - Decent</option>
+              <option value="5">★★★★★ - 5 / 5 (Masterpiece)</option>
+              <option value="4">★★★★☆ - 4 / 5 (Very Good)</option>
+              <option value="3">★★★☆☆ - 3 / 5 (Decent)</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label>Review Transcript / Caption</label>
-            <textarea id="subText" rows="3" placeholder="Enter comments or review summary..."></textarea>
+            <label>Review Caption / Feedback</label>
+            <textarea id="subText" rows="3" placeholder="Write your thoughts on the story, ink art, or physical copy..." required></textarea>
           </div>
 
           <button type="submit" class="btn-submit" id="submitBtn">Transmit to Studio</button>
@@ -477,6 +547,11 @@
       </div>
     </div>
   </div>
+
+  <footer>
+    <div class="foot-brand">AURA UNIVERSE</div>
+    <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
+  </footer>
 
   <script>
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
@@ -528,27 +603,29 @@
 
     function buildEmbed(url, type) {
       if (!url) return '';
+      const cleanUrl = url.trim();
       
-      // YouTube Embed
-      if (url.includes('youtube.com') || url.includes('youtu.be')) {
+      // YouTube Shorts & Regular Video Parser
+      if (cleanUrl.includes('youtube.com') || cleanUrl.includes('youtu.be')) {
         let vid = '';
-        if (url.includes('/shorts/')) vid = url.split('/shorts/')[1]?.split('?')[0];
-        else if (url.includes('v=')) vid = url.split('v=')[1]?.split('&')[0];
-        else if (url.includes('youtu.be/')) vid = url.split('youtu.be/')[1]?.split('?')[0];
+        if (cleanUrl.includes('/shorts/')) vid = cleanUrl.split('/shorts/')[1]?.split('?')[0];
+        else if (cleanUrl.includes('v=')) vid = cleanUrl.split('v=')[1]?.split('&')[0];
+        else if (cleanUrl.includes('youtu.be/')) vid = cleanUrl.split('youtu.be/')[1]?.split('?')[0];
 
         if (vid) {
-          const isVert = (type === 'youtube_short' || type === 'reel_short');
+          const isVert = (type === 'youtube_short' || type === 'reel_short' || cleanUrl.includes('/shorts/'));
           const pClass = isVert ? 'player-wrapper vertical' : 'player-wrapper horizontal';
-          return `<div class="${pClass}"><iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe></div>`;
+          return `<div class="${pClass}"><iframe src="https://www.youtube.com/embed/${vid}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
         }
       }
       
-      // Instagram Embed
-      if (url.includes('instagram.com/reel/') || url.includes('instagram.com/p/')) {
-        let clean = url.split('?')[0];
+      // Instagram Reels & Post Embed Mode
+      if (cleanUrl.includes('instagram.com')) {
+        let clean = cleanUrl.split('?')[0];
         if (!clean.endsWith('/')) clean += '/';
-        return `<div class="player-wrapper vertical"><iframe src="${clean}embed/" frameborder="0" scrolling="no" allowtransparency="true"></iframe></div>`;
+        return `<div class="player-wrapper vertical"><iframe src="${clean}embed/" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe></div>`;
       }
+
       return '';
     }
 
@@ -564,7 +641,7 @@
       const igReels = data.filter(d => d.submission_type === 'instagram_reel' || (d.submission_type === 'reel_short' && d.video_url?.includes('instagram.com')));
       const ytShorts = data.filter(d => d.submission_type === 'youtube_short' || (d.submission_type === 'reel_short' && d.video_url?.includes('youtu')));
       const fulls = data.filter(d => d.submission_type === 'full_video');
-      const fans = data.filter(d => d.submission_type === 'fan_review');
+      const fans = data.filter(d => d.submission_type === 'fan_review' || (!d.video_url && d.review_text));
 
       const reelsBox = document.getElementById('reelsContainer');
       const shortsBox = document.getElementById('shortsContainer');
@@ -573,26 +650,34 @@
 
       if (igReels.length > 0) {
         reelsBox.innerHTML = igReels.map(r => createVideoCardHTML(r, 'instagram_reel')).join('');
+      } else {
+        reelsBox.innerHTML = '<div class="empty-note">Awaiting approved fan Instagram reels...</div>';
       }
 
       if (ytShorts.length > 0) {
         shortsBox.innerHTML = ytShorts.map(s => createVideoCardHTML(s, 'youtube_short')).join('');
+      } else {
+        shortsBox.innerHTML = '<div class="empty-note">Awaiting approved YouTube shorts...</div>';
       }
 
       if (fulls.length > 0) {
         fullsBox.innerHTML = fulls.map(f => createVideoCardHTML(f, 'full_video')).join('');
+      } else {
+        fullsBox.innerHTML = '<div class="empty-note">Awaiting approved full video unboxings...</div>';
       }
 
       if (fans.length > 0) {
         fansBox.innerHTML = fans.map(f => `
           <div class="fan-box">
             <div>
-              <div class="fan-score">Score: ${f.rating || 5} / 5 [Verified Reader]</div>
+              <div class="fan-score">${'★'.repeat(f.rating || 5)} [Verified Reader]</div>
               <div class="fan-quote">"${f.review_text}"</div>
             </div>
-            <div class="fan-name">— ${f.author_name}</div>
+            <div class="fan-name">— ${f.author_name} <span style="font-size:11px; color:var(--dim); font-weight:400;">(${f.channel_handle || 'Reader'})</span></div>
           </div>
         `).join('');
+      } else {
+        fansBox.innerHTML = '<div class="empty-note">Awaiting verified reader reviews...</div>';
       }
     }
 
@@ -610,14 +695,14 @@
           ${buildEmbed(item.video_url, type)}
           <div class="meta-bar">
             <div class="meta-author">${item.author_name}</div>
-            <div class="meta-sub">${item.channel_handle || 'VERIFIED CREATOR'}</div>
+            <div class="meta-sub">${item.channel_handle || 'READER SUBMISSION'}</div>
           </div>
           <div class="comments-section">
             <div class="comments-list" id="commList-${item.id}">
               ${commentsHTML || '<div style="font-size:10px; color:var(--dim);">No comments yet. Be the first.</div>'}
             </div>
             <form class="comment-form" onsubmit="postComment(event, '${item.id}')">
-              <input type="text" class="comment-input" id="commInput-${item.id}" placeholder="Write comment..." required>
+              <input type="text" class="comment-input" id="commInput-${item.id}" placeholder="Write a comment..." required>
               <button type="submit" class="comment-btn">Post</button>
             </form>
           </div>
@@ -632,12 +717,16 @@
       const text = input.value.trim();
       if (!text) return;
 
-      // Fetch existing comments first to append
-      const { data: currentItem } = await supabaseClient
+      const { data: currentItem, error: fetchErr } = await supabaseClient
         .from('reviews_and_videos')
         .select('comments')
         .eq('id', id)
         .single();
+
+      if (fetchErr) {
+        alert('Could not sync comments: ' + fetchErr.message);
+        return;
+      }
 
       let existing = [];
       try {
@@ -683,7 +772,7 @@
           author_name: author,
           channel_handle: handle,
           platform: platform,
-          video_url: url,
+          video_url: url || null,
           rating: rating,
           review_text: text,
           status: 'Pending',
@@ -693,7 +782,7 @@
       if (error) {
         alert('Transmission Failed: ' + error.message);
       } else {
-        alert('Transmission Confirmed. Pending Studio Verification.');
+        alert('Submission Transmitted! It will appear live once approved by the Studio Admin.');
         document.getElementById('submissionForm').reset();
       }
       btn.disabled = false;
