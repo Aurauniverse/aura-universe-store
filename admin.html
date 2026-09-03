@@ -345,33 +345,34 @@
   .btn-save-status:hover { background: #ef4444; border-color: #ef4444; }
   .btn-save-status.saved-success { background: #15803d !important; border-color: #22c55e !important; color: #fff !important; }
 
-  /* Creator Key Generator Desk UI */
+  /* Creator Key Generator & Directory UI */
   .creator-desk-container {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 24px;
     display: grid;
-    grid-template-columns: 1fr 1.6fr;
+    grid-template-columns: 360px 1fr;
     gap: 24px;
   }
-  @media(max-width: 850px) { .creator-desk-container { grid-template-columns: 1fr; margin: 16px; } }
+  @media(max-width: 900px) { .creator-desk-container { grid-template-columns: 1fr; margin: 16px; } }
 
   .generator-card {
     background: var(--card);
     border: 1px solid var(--line);
     padding: 24px;
     border-radius: 6px;
+    height: fit-content;
   }
 
   .generator-card h3 { font-family: var(--font-title); font-size: 16px; margin-bottom: 6px; color: #fff; }
   .form-group { margin-bottom: 16px; }
   .form-group label { display: block; font-size: 11px; color: var(--dim); margin-bottom: 6px; text-transform: uppercase; }
   .form-group input {
-    width: 100%; background: #000; border: 1px solid var(--line); color: #fff; padding: 10px 12px; font-family: var(--font-script); font-size: 13px;
+    width: 100%; background: #000; border: 1px solid var(--line); color: #fff; padding: 10px 12px; font-family: var(--font-script); font-size: 13px; border-radius: 3px;
   }
 
   .btn-gen-random {
     background: #27272a; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);
-    padding: 6px 12px; font-size: 11px; font-family: var(--font-script); cursor: pointer; margin-top: 6px;
+    padding: 6px 12px; font-size: 11px; font-family: var(--font-script); cursor: pointer; margin-top: 6px; border-radius: 3px;
   }
 
   .btn-create-creator {
@@ -379,17 +380,56 @@
     color: #fff; border: none; font-family: var(--font-title); font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 3px;
   }
 
-  .keys-table-card {
+  .keys-directory-card {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 6px;
-    overflow-x: auto;
+    overflow: hidden;
+  }
+
+  .directory-header-bar {
+    padding: 14px 18px;
+    background: #141419;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .search-creator-input {
+    background: #000;
+    border: 1px solid var(--line);
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: var(--font-script);
+    border-radius: 3px;
+    outline: none;
+    min-width: 220px;
   }
 
   table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12.5px; }
   th { background: #000; color: var(--dim); padding: 12px 14px; font-size: 11px; border-bottom: 1px solid var(--line); text-transform: uppercase; }
-  td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); color: #e4e4e7; }
-  .code-badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 3px 8px; border-radius: 3px; font-weight: 700; border: 1px solid rgba(56,189,248,0.3); }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); color: #e4e4e7; vertical-align: middle; }
+  .code-badge { background: rgba(56, 189, 248, 0.12); color: #38bdf8; padding: 4px 8px; border-radius: 3px; font-weight: 700; border: 1px solid rgba(56,189,248,0.3); font-size: 12px; font-family: monospace; }
+
+  .btn-ghost-access {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    padding: 4px 8px;
+    font-size: 10.5px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: var(--font-script);
+    font-weight: 700;
+  }
+  .btn-ghost-access:hover {
+    background: #9333ea;
+    color: #fff;
+  }
 
   /* Floating Batch Bar */
   .batch-bar {
@@ -479,7 +519,7 @@
   <div id="dashboardView">
     
     <div class="topbar">
-      <div class="brand">🎬 AURA · Studio Logistics, Moderation &amp; Keys</div>
+      <div class="brand">🎬 AURA · Studio Master Command</div>
       <div class="topbar-actions">
         <button class="btn-excel-download" onclick="exportOrdersToExcel()">
           <span>📥</span> Download Clean Excel (.CSV)
@@ -492,7 +532,7 @@
     <!-- Main Navigation Tabs -->
     <div class="admin-nav-tabs">
       <button class="nav-tab-btn active" onclick="switchAdminTab('ordersTab')">📦 Orders Logistics</button>
-      <button class="nav-tab-btn" onclick="switchAdminTab('creatorsKeyTab')">🔑 Creator Keys &amp; Passcodes</button>
+      <button class="nav-tab-btn" onclick="switchAdminTab('creatorsKeyTab')">🔑 Creator Keys &amp; Directory</button>
       <button class="nav-tab-btn" onclick="switchAdminTab('moderationTab')">🎬 Creator &amp; Fan Submissions</button>
     </div>
 
@@ -541,7 +581,7 @@
       <div id="stateSectionsContainer"></div>
     </div>
 
-    <!-- 2. CREATOR KEYS & PASSCODES PORTAL -->
+    <!-- 2. CREATOR KEYS & SEPARATE DIRECTORY PLACE -->
     <div id="creatorsKeyTab" class="view-panel">
       <div class="stats">
         <div class="stat-box"><div class="label">Verified Creators</div><div class="value" id="statActiveCreators">0</div></div>
@@ -552,7 +592,7 @@
         <!-- Key Generator Form -->
         <div class="generator-card">
           <h3>Issue New Creator Key</h3>
-          <p style="font-size:12px; color:var(--dim); margin-bottom:18px;">Create a personal passcode for reviewers before dispatching copies.</p>
+          <p style="font-size:12px; color:var(--dim); margin-bottom:18px;">Create an exclusive access passcode for reviewers and partners.</p>
 
           <form id="creatorKeyForm" onsubmit="handleCreateCreatorKey(event)">
             <div class="form-group">
@@ -561,8 +601,8 @@
             </div>
 
             <div class="form-group">
-              <label>Social Handle / Channel URL</label>
-              <input type="text" id="newCreatorHandle" placeholder="e.g. @AnimeIndiaPulse">
+              <label>Official Social Handle</label>
+              <input type="text" id="newCreatorHandle" placeholder="e.g. @AnimeIndiaPulse / @manga_critic" required>
             </div>
 
             <div class="form-group">
@@ -575,24 +615,30 @@
           </form>
         </div>
 
-        <!-- Issued Keys List -->
-        <div class="keys-table-card">
-          <div style="padding:14px 16px; background:#141419; border-bottom:1px solid var(--line); font-size:13px; font-weight:700;">
-            Active Creator Passcodes
+        <!-- Dedicated Creator Directory Place -->
+        <div class="keys-directory-card">
+          <div class="directory-header-bar">
+            <span style="font-size:13px; font-weight:700; font-family:var(--font-title); color:#fff;">
+              Verified Creators &amp; Private Key Roster
+            </span>
+            <input type="text" id="creatorSearchInput" class="search-creator-input" placeholder="Search Creator or Key..." oninput="filterCreatorRoster()">
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Creator Name</th>
-                <th>Handle</th>
-                <th>Secret Key</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="creatorKeysTableBody">
-              <tr><td colspan="4" class="empty-msg">Fetching creator keys...</td></tr>
-            </tbody>
-          </table>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Official Name</th>
+                  <th>Official Handle</th>
+                  <th>Private Key</th>
+                  <th>Direct Actions</th>
+                </tr>
+              </thead>
+              <tbody id="creatorKeysTableBody">
+                <tr><td colspan="4" class="empty-msg">Fetching creator keys...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -707,7 +753,135 @@
     document.getElementById(tabId).classList.add('active');
   }
 
-  // ================= ORDERS LOGISTICS LOGIC ================= //
+  // ================= 1. CREATOR ROSTER & KEY DESK LOGIC ================= //
+  function generateRandomPasscode() {
+    const randomNum = Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('newCreatorCode').value = `AURA-CR-${randomNum}`;
+  }
+
+  async function loadCreatorKeys() {
+    const tbody = document.getElementById('creatorKeysTableBody');
+    tbody.innerHTML = '<tr><td colspan="4" class="empty-msg">Syncing Creator Roster...</td></tr>';
+
+    const { data, error } = await supabaseClient
+      .from('verified_creators')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      tbody.innerHTML = `<tr><td colspan="4" class="empty-msg" style="color:var(--red);">Error: ${error.message}</td></tr>`;
+      return;
+    }
+
+    allLoadedCreators = data || [];
+    document.getElementById('statActiveCreators').textContent = allLoadedCreators.length;
+    document.getElementById('statTotalKeys').textContent = allLoadedCreators.length;
+
+    renderCreatorTable(allLoadedCreators);
+  }
+
+  function renderCreatorTable(creators) {
+    const tbody = document.getElementById('creatorKeysTableBody');
+    if (!creators || creators.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-msg">No Creator Keys matching search.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = creators.map(c => `
+      <tr>
+        <td>
+          <div style="font-weight:700; color:#fff;">${c.creator_name}</div>
+          <div style="font-size:10px; color:var(--dim);">Added: ${c.created_at ? new Date(c.created_at).toLocaleDateString('en-IN') : 'Recent'}</div>
+        </td>
+        <td>
+          <span style="color:var(--blue); font-weight:600;">${c.creator_handle || '—'}</span>
+        </td>
+        <td>
+          <span class="code-badge">${c.secret_code}</span>
+        </td>
+        <td>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button onclick="copyKeyText('${c.secret_code}')" style="background:transparent; color:#38bdf8; border:1px solid #38bdf8; padding:4px 8px; font-size:11px; cursor:pointer; border-radius:2px;">Copy</button>
+            <button class="btn-ghost-access" title="Silent Portal Login" onclick="enterCreatorGhostMode('${c.secret_code}', '${c.creator_name}', '${c.creator_handle || ''}')">Ghost Portal ↗</button>
+            <button onclick="deleteCreatorKey(${c.id}, '${c.creator_name}')" style="background:transparent; color:#ef4444; border:none; padding:4px 8px; cursor:pointer; font-size:14px;" title="Delete Key">🗑</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function filterCreatorRoster() {
+    const term = document.getElementById('creatorSearchInput').value.toLowerCase().trim();
+    const filtered = allLoadedCreators.filter(c => {
+      const matchName = (c.creator_name || '').toLowerCase().includes(term);
+      const matchHandle = (c.creator_handle || '').toLowerCase().includes(term);
+      const matchCode = (c.secret_code || '').toLowerCase().includes(term);
+      return matchName || matchHandle || matchCode;
+    });
+    renderCreatorTable(filtered);
+  }
+
+  async function handleCreateCreatorKey(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnIssueKey');
+    btn.disabled = true;
+    btn.textContent = 'Saving Key...';
+
+    const name = document.getElementById('newCreatorName').value.trim();
+    const handle = document.getElementById('newCreatorHandle').value.trim();
+    const code = document.getElementById('newCreatorCode').value.trim().toUpperCase();
+
+    try {
+      const { error } = await supabaseClient
+        .from('verified_creators')
+        .insert([{
+          creator_name: name,
+          creator_handle: handle,
+          secret_code: code,
+          is_active: true
+        }]);
+
+      if (error) throw error;
+
+      alert(`✓ Secret Key "${code}" successfully issued for ${name}!`);
+      document.getElementById('creatorKeyForm').reset();
+      loadCreatorKeys();
+    } catch (err) {
+      alert('Key Generation Error: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✓ Issue & Save Secret Key';
+    }
+  }
+
+  window.deleteCreatorKey = async function(id, name) {
+    if (!confirm(`Revoke and delete access key for "${name}"?`)) return;
+    try {
+      const { error } = await supabaseClient.from('verified_creators').delete().eq('id', id);
+      if (error) return alert('Deletion Error: ' + error.message);
+      loadCreatorKeys();
+    } catch(err) { alert('Error deleting key'); }
+  };
+
+  window.copyKeyText = function(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert(`Copied key "${text}" to clipboard!`);
+    });
+  };
+
+  // Silent Admin Login into Creator Dashboard
+  window.enterCreatorGhostMode = function(code, name, handle) {
+    const sessionData = {
+      secret_code: code,
+      creator_name: name,
+      creator_handle: handle,
+      is_active: true
+    };
+    sessionStorage.setItem('aura_creator_session', JSON.stringify(sessionData));
+    window.open('creator.html', '_blank');
+  };
+
+  // ================= 2. ORDERS LOGISTICS LOGIC ================= //
   async function loadOrders() {
     const container = document.getElementById('stateSectionsContainer');
     container.innerHTML = '<div class="empty-msg">FETCHING STUDIO ARCHIVE LOGS...</div>';
@@ -1001,97 +1175,7 @@
     }
   };
 
-  // ================= 2. CREATOR KEYS DESK LOGIC ================= //
-  function generateRandomPasscode() {
-    const randomNum = Math.floor(1000 + Math.random() * 9000);
-    document.getElementById('newCreatorCode').value = `AURA-CR-${randomNum}`;
-  }
-
-  async function loadCreatorKeys() {
-    const tbody = document.getElementById('creatorKeysTableBody');
-    tbody.innerHTML = '<tr><td colspan="4" class="empty-msg">Syncing Creator Keys...</td></tr>';
-
-    const { data, error } = await supabaseClient
-      .from('verified_creators')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    if (error) {
-      tbody.innerHTML = `<tr><td colspan="4" class="empty-msg" style="color:var(--red);">Error: ${error.message}</td></tr>`;
-      return;
-    }
-
-    allLoadedCreators = data || [];
-    document.getElementById('statActiveCreators').textContent = allLoadedCreators.length;
-    document.getElementById('statTotalKeys').textContent = allLoadedCreators.length;
-
-    if (allLoadedCreators.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" class="empty-msg">No Creator Keys issued yet.</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = allLoadedCreators.map(c => `
-      <tr>
-        <td><strong>${c.creator_name}</strong></td>
-        <td style="color:var(--dim);">${c.creator_handle || '—'}</td>
-        <td><span class="code-badge">${c.secret_code}</span></td>
-        <td>
-          <button onclick="copyKeyText('${c.secret_code}')" style="background:transparent; color:#38bdf8; border:1px solid #38bdf8; padding:4px 8px; font-size:11px; cursor:pointer; border-radius:2px;">Copy Key</button>
-          <button onclick="deleteCreatorKey(${c.id}, '${c.creator_name}')" style="background:transparent; color:#ef4444; border:none; padding:4px 8px; cursor:pointer; font-size:14px;">🗑</button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  async function handleCreateCreatorKey(e) {
-    e.preventDefault();
-    const btn = document.getElementById('btnIssueKey');
-    btn.disabled = true;
-    btn.textContent = 'Saving Key...';
-
-    const name = document.getElementById('newCreatorName').value.trim();
-    const handle = document.getElementById('newCreatorHandle').value.trim();
-    const code = document.getElementById('newCreatorCode').value.trim().toUpperCase();
-
-    try {
-      const { error } = await supabaseClient
-        .from('verified_creators')
-        .insert([{
-          creator_name: name,
-          creator_handle: handle,
-          secret_code: code,
-          is_active: true
-        }]);
-
-      if (error) throw error;
-
-      alert(`✓ Secret Key "${code}" successfully issued for ${name}!`);
-      document.getElementById('creatorKeyForm').reset();
-      loadCreatorKeys();
-    } catch (err) {
-      alert('Key Generation Error: ' + err.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '✓ Issue & Save Secret Key';
-    }
-  }
-
-  window.deleteCreatorKey = async function(id, name) {
-    if (!confirm(`Revoke and delete access key for "${name}"?`)) return;
-    try {
-      const { error } = await supabaseClient.from('verified_creators').delete().eq('id', id);
-      if (error) return alert('Deletion Error: ' + error.message);
-      loadCreatorKeys();
-    } catch(err) { alert('Error deleting key'); }
-  };
-
-  window.copyKeyText = function(text) {
-    navigator.clipboard.writeText(text).then(() => {
-      alert(`Copied key "${text}" to clipboard!`);
-    });
-  };
-
-  // ================= 3. EXCEL / CSV EXPORT LOGIC (FIXED COLUMN MAPPING) ================= //
+  // ================= 3. CLEAN EXCEL / CSV EXPORT WITH UTF-8 BOM ================= //
   function cleanCSVField(val) {
     if (val === null || val === undefined) return '""';
     const str = String(val).replace(/[\r\n]+/g, ' ').replace(/"/g, '""').trim();
@@ -1152,7 +1236,6 @@
       csvRows.push(row.map(cleanCSVField).join(','));
     });
 
-    // UTF-8 BOM Prefix (\uFEFF) ensures Excel separates columns correctly
     const csvString = '\uFEFF' + csvRows.join('\r\n');
     const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
 
