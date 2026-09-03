@@ -319,7 +319,7 @@
   }
   .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.4); }
 
-  /* ================= SIMPLE CIRCULAR GLOWING ARROW CUE ================= */
+  /* ================= SIMPLE CIRCULAR GLOWING ARROW ================= */
   .simple-arrow-cue {
     position: fixed;
     bottom: 24px;
@@ -404,7 +404,7 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* Manga Card Container */
+  /* Manga Card Container with Red Smoke Glow Effect & Uncropped Image */
   .manga-card {
     margin: 30px auto 0;
     max-width: 340px;
@@ -484,7 +484,7 @@
     margin-bottom: 20px;
   }
 
-  /* ================= IN-PLACE EMBEDDED CREATOR CARDS (NO WHITE BORDER) ================= */
+  /* ================= DEDICATED VERIFIED CREATOR SHOWCASE STYLING ================= */
   .creators-grid {
     max-width: 1100px;
     margin: 36px auto 0;
@@ -494,60 +494,45 @@
   }
 
   .creator-video-card {
-    background: #000000;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.95);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
-  /* Fixed Viewport: Exactly captures video area only */
+  .creator-video-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 15px 35px rgba(56, 189, 248, 0.12);
+  }
+
+  /* Vertical Height Perfect for Instagram Reels & YouTube Shorts */
   .creator-media-box {
     width: 100%;
     height: 420px;
-    background: #000000;
+    background: #000;
     position: relative;
-    overflow: hidden;
+    border-bottom: 1px solid var(--line-soft);
   }
 
-  /* YouTube Frame In-Place Player */
-  .creator-media-box iframe.yt-frame {
+  .creator-media-box iframe {
     width: 100%;
     height: 100%;
     border: none;
-    background: #000;
-  }
-
-  /* Instagram In-Place Frame: Top Header & Bottom White Area Completely Masked Out */
-  .insta-crop-wrapper {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: #000;
-    overflow: hidden;
-  }
-
-  .insta-crop-wrapper iframe {
-    position: absolute;
-    top: -62px;
-    left: 0;
-    width: 100%;
-    height: 600px;
-    border: none;
+    display: block;
     background: #000;
   }
 
   .creator-info-box {
-    padding: 16px 18px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    background: #09090d;
-    border-top: 1px solid var(--line-soft);
-    position: relative;
-    z-index: 5;
+    gap: 10px;
+    background: var(--card);
   }
 
   .creator-badge-row {
@@ -568,6 +553,9 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
   .platform-tag {
@@ -585,21 +573,25 @@
 
   .creator-name {
     font-family: 'Cinzel', serif;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .creator-handle {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--dim);
+    font-weight: 400;
     font-family: 'Inter', sans-serif;
   }
 
   .creator-quote {
-    font-size: 13px;
+    font-size: 13.5px;
     color: #d4d4d8;
-    line-height: 1.5;
+    line-height: 1.6;
     font-style: italic;
     font-family: 'Cormorant Garamond', serif;
   }
@@ -829,19 +821,19 @@
 
   <div class="nav-overlay" id="navOverlay"></div>
   
-  <!-- Slide Drawer Menu -->
+  <!-- Slide Drawer Menu (All Dedicated Pages Separated) -->
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html" class="active-link">Home</a>
-    <a href="unboxing.html">Manga Unboxings</a>
-    <a href="community.html">Fan Reviews</a>
-    <a href="submit.html">Submit Video / Review</a>
+    <a href="unboxing.html">📦 Manga Unboxings</a>
+    <a href="community.html">⭐ Fan Reviews</a>
+    <a href="submit.html">📥 Submit Video / Review</a>
     <a href="catalogue.html">Shop</a>
     <a href="track.html">Track Order</a>
     <a href="contact.html">Contact</a>
   </div>
 
-  <!-- SIMPLE GLOWING DOWN ARROW CUE -->
+  <!-- SIMPLE GLOWING DOWN ARROW -->
   <button class="simple-arrow-cue" id="simpleArrowCue" onclick="scrollToCreators()" title="Scroll Down">
     ↓
   </button>
@@ -903,7 +895,35 @@
       <p class="section-text">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
-        <!-- Live Verified Creator Cards Will Inject Here -->
+        <!-- Live Verified Creator Card 1 -->
+        <div class="creator-video-card">
+          <div class="creator-media-box">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="creator-info-box">
+            <div class="creator-badge-row">
+              <span class="verified-badge">✓ VERIFIED CREATOR</span>
+              <span class="platform-tag tag-short">YouTube Short</span>
+            </div>
+            <div class="creator-name">@AnimeIndiaPulse <span class="creator-handle">· Reviewer</span></div>
+            <div class="creator-quote">"The panel pacing and shadow choreography is something Indian manga hasn't seen before."</div>
+          </div>
+        </div>
+
+        <!-- Live Verified Creator Card 2 -->
+        <div class="creator-video-card">
+          <div class="creator-media-box">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="creator-info-box">
+            <div class="creator-badge-row">
+              <span class="verified-badge">✓ VERIFIED CREATOR</span>
+              <span class="platform-tag tag-reel">Instagram Reel</span>
+            </div>
+            <div class="creator-name">@MangaRealm_Offcl <span class="creator-handle">· Manga Critic</span></div>
+            <div class="creator-quote">"Original dark fantasy lore built with top tier inkwork. Pre-ordered my collector copy!"</div>
+          </div>
+        </div>
       </div>
 
       <!-- Links to Separate Hub Pages -->
@@ -912,8 +932,8 @@
         <p style="font-size:13px; color:var(--dim); line-height:1.6;">Check out what fans across India are saying, or share your own unboxing reel with our manga community.</p>
         
         <div class="cta-buttons-row">
-          <a href="unboxing.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">Watch Unboxings</a>
-          <a href="community.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">Read Fan Reviews</a>
+          <a href="unboxing.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">📦 Watch Unboxings</a>
+          <a href="community.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">⭐ Read Fan Reviews</a>
           <a href="submit.html" class="btn btn-primary" style="padding:10px 18px; font-size:11px;">+ Submit Your Video</a>
         </div>
       </div>
@@ -1075,7 +1095,7 @@
       }
     });
 
-    // In-Place Borderless Video Embed Engine
+    // Dynamic Embed Parser (Handles YouTube Shorts & Instagram Reels)
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1104,7 +1124,7 @@
           let mediaHTML = '';
           const url = (item.video_url || '').trim();
 
-          // 1. YouTube Shorts / Full Video
+          // 1. YouTube & Shorts Handler
           if (url.includes('youtube.com') || url.includes('youtu.be')) {
             let embedUrl = url;
             if (url.includes('watch?v=')) {
@@ -1116,23 +1136,20 @@
               const shortId = url.split('/shorts/')[1]?.split('?')[0];
               embedUrl = `https://www.youtube.com/embed/${shortId}`;
             }
-            mediaHTML = `<iframe class="yt-frame" src="${embedUrl}" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            mediaHTML = `<iframe src="${embedUrl}" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
           } 
-          // 2. Instagram Reel: Pure In-Place Viewport (Plays Directly on Site, Zero White Crop)
+          // 2. Instagram Reel Embed Mode
           else if (url.includes('instagram.com')) {
             let cleanInsta = url.split('?')[0].replace(/\/$/, '');
             let embedInsta = cleanInsta + '/embed';
-            mediaHTML = `
-              <div class="insta-crop-wrapper">
-                <iframe src="${embedInsta}" scrolling="no" allowtransparency="true" allowfullscreen></iframe>
-              </div>
-            `;
+            mediaHTML = `<iframe src="${embedInsta}" title="Instagram Reel" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`;
           } 
-          // 3. Direct Fallback
+          // 3. Fallback
           else {
             mediaHTML = `
-              <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#000;">
-                <a href="${url}" target="_blank" style="background:var(--red-flame); color:#fff; padding:10px 18px; font-size:11px; text-decoration:none; border-radius:3px; font-family:'Cinzel',serif; font-weight:700;">▶ Play Video</a>
+              <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#141418; padding:20px; text-align:center;">
+                <div style="font-family:'Cinzel', serif; font-size:12px; color:var(--dim); margin-bottom:8px;">CREATOR SPOTLIGHT</div>
+                <a href="${url}" target="_blank" style="background:var(--red-flame); color:#fff; padding:8px 14px; font-size:11px; text-decoration:none; border-radius:3px; font-family:'Cinzel',serif;">▶ Open Video Link</a>
               </div>
             `;
           }
