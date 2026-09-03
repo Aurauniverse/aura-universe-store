@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA UNIVERSE | Creator Studio Command</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #09090b;
+    --bg-alt: #111115;
+    --card: #15151b;
+    --line: rgba(255,255,255,0.14);
+    --line-soft: rgba(255,255,255,0.07);
+    --white: #fafafa;
+    --dim: #a1a1aa;
+    --red-flame: #ef4444;
+    --blue-verified: #38bdf8;
+    --gold: #f59e0b;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 90px;
+  }
+
+  h1, h2, h3, .nav-brand, .btn-studio, label { font-family: 'Cinzel', serif; }
+
+  /* Login View */
+  #creatorLoginView {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    background: radial-gradient(circle at center, #1b1215 0%, var(--bg) 90%);
+  }
+
+  .creator-login-box {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    padding: 40px 30px;
+    border-radius: 8px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+  }
+
+  .login-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--red-flame);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-family: 'Cinzel', serif;
+  }
+
+  .creator-login-box h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .creator-login-box p {
+    font-size: 13px;
+    color: var(--dim);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .creator-login-box input {
+    width: 100%;
+    background: #000;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #fff;
+    padding: 14px;
+    font-size: 15px;
+    text-align: center;
+    font-family: monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .btn-auth {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+  }
+
+  #authError { color: #f87171; font-size: 12.5px; margin-top: 14px; display: none; }
+
+  /* Dashboard View */
+  #creatorDashboardView { display: none; }
+
+  .topbar {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line-soft);
+    background: rgba(9, 9, 11, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .creator-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e11d48, #9333ea);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .creator-meta-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: #fff; }
+  .creator-meta-badge { font-size: 11px; color: var(--blue-verified); font-weight: 600; display: flex; align-items: center; gap: 4px; }
+
+  .btn-logout {
+    background: #18181b;
+    border: 1px solid var(--line);
+    color: var(--dim);
+    padding: 8px 14px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: 'Cinzel', serif;
+  }
+
+  .studio-workspace {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+  }
+  @media(max-width: 850px) { .studio-workspace { grid-template-columns: 1fr; } }
+
+  .desk-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  .desk-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .desk-subtitle {
+    font-size: 12px;
+    color: var(--dim);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--line);
+    color: #fff;
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--blue-verified);
+  }
+
+  .btn-publish-video {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #e11d48, #dc2626);
+    color: #fff;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .btn-publish-tweet {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #fff;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  /* Twitter-Like Tweet Feed */
+  .tweet-feed-list {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+
+  .tweet-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tweet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tweet-author { font-size: 12.5px; font-weight: 700; color: #fff; }
+  .tweet-time { font-size: 11px; color: var(--dim); }
+  .tweet-body { font-size: 13.5px; color: #e4e4e7; line-height: 1.6; }
+
+  .tweet-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11.5px;
+    color: var(--dim);
+    margin-top: 4px;
+  }
+
+  .btn-tweet-like {
+    background: transparent;
+    border: none;
+    color: var(--dim);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-tweet-like:hover { color: #f43f5e; }
+</style>
+</head>
+<body>
+
+  <!-- 1. CREATOR SECRET KEY LOGIN VIEW -->
+  <div id="creatorLoginView">
+    <div class="creator-login-box">
+      <div class="login-badge">AURA STUDIO PORTAL</div>
+      <h1>Creator Studio Desk</h1>
+      <p>Enter your unique Creator Secret Access Key to publish videos, tweets, and chapter reactions directly.</p>
+
+      <form id="creatorAuthForm" onsubmit="handleCreatorLogin(event)">
+        <input type="text" id="creatorPasscodeInput" placeholder="AURA-CR-XXXX" autocomplete="off" required>
+        <button type="submit" class="btn-auth" id="btnAuthSubmit">Authenticate Portal</button>
+      </form>
+      <div id="authError">Access Denied: Invalid or Expired Creator Passcode.</div>
+    </div>
+  </div>
+
+  <!-- 2. CREATOR DASHBOARD VIEW -->
+  <div id="creatorDashboardView">
+    
+    <div class="topbar">
+      <div class="creator-profile-header">
+        <div class="avatar-icon" id="creatorAvatar">C</div>
+        <div>
+          <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
+          <div class="creator-meta-badge">✓ VERIFIED STUDIO CREATOR</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="index.html" target="_blank" class="btn-logout" style="text-decoration:none;">View Live Site ↗</a>
+        <button class="btn-logout" onclick="creatorLogout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="studio-workspace">
+      
+      <!-- LEFT COL: Direct Video Post Desk -->
+      <div class="desk-card">
+        <h3><span>🎬</span> Publish Video / Reel</h3>
+        <p class="desk-subtitle">Directly embed your Instagram Reel, YouTube Short, or full chapter review to the official website.</p>
+
+        <form id="creatorVideoForm" onsubmit="handlePostVideo(event)">
+          <div class="form-group">
+            <label>Video Platform Format</label>
+            <select id="crVideoType" required>
+              <option value="reel_short">📱 Instagram Reel (Vertical 9:16)</option>
+              <option value="reel_short">⚡ YouTube Short (Vertical 9:16)</option>
+              <option value="full_video">🎬 Full YouTube Video (Horizontal 16:9)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Video Link (URL)</label>
+            <input type="url" id="crVideoUrl" placeholder="https://instagram.com/reel/... or https://youtu.be/..." required>
+          </div>
+
+          <div class="form-group">
+            <label>Review Summary / Hook Quote</label>
+            <textarea id="crReviewQuote" rows="3" placeholder="Share your key thoughts on the shadow art, panels, and print..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-publish-video" id="btnVideoSubmit">🚀 Publish Video to Live Site</button>
+        </form>
+      </div>
+
+      <!-- RIGHT COL: Twitter-Like Tweet Post & Feed -->
+      <div class="desk-card">
+        <h3><span>💬</span> Studio Pulse (Tweet &amp; Updates)</h3>
+        <p class="desk-subtitle">Tweet quick panel reactions, theories, and live announcements to the Aura community.</p>
+
+        <form id="creatorTweetForm" onsubmit="handlePostTweet(event)">
+          <div class="form-group">
+            <textarea id="crTweetText" rows="3" placeholder="What's happening in your manga studio? Tweet panel thoughts..." maxlength="280" required></textarea>
+          </div>
+          <button type="submit" class="btn-publish-tweet" id="btnTweetSubmit">⚡ Tweet Update</button>
+        </form>
+
+        <!-- Live Tweets Feed List -->
+        <div class="tweet-feed-list" id="creatorTweetsList">
+          <div style="font-size:12px; color:var(--dim); text-align:center; padding:20px;">Fetching studio tweets...</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let activeCreator = null;
+
+    // Login Handler
+    async function handleCreatorLogin(e) {
+      e.preventDefault();
+      const codeInput = document.getElementById('creatorPasscodeInput').value.trim().toUpperCase();
+      const errorEl = document.getElementById('authError');
+      const btn = document.getElementById('btnAuthSubmit');
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('verified_creators')
+          .select('*')
+          .eq('secret_code', codeInput)
+          .eq('is_active', true)
+          .single();
+
+        if (error || !data) {
+          errorEl.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Authenticate Portal';
+          return;
+        }
+
+        activeCreator = data;
+        sessionStorage.setItem('aura_creator_session', JSON.stringify(data));
+        initCreatorDashboard(data);
+      } catch (err) {
+        errorEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Authenticate Portal';
+      }
+    }
+
+    function initCreatorDashboard(creator) {
+      document.getElementById('creatorLoginView').style.display = 'none';
+      document.getElementById('creatorDashboardView').style.display = 'block';
+
+      document.getElementById('creatorDisplayName').textContent = creator.creator_name;
+      document.getElementById('creatorAvatar').textContent = creator.creator_name.charAt(0).toUpperCase();
+
+      loadCreatorTweets();
+    }
+
+    // Auto-login session restore
+    const savedSession = sessionStorage.getItem('aura_creator_session');
+    if (savedSession) {
+      activeCreator = JSON.parse(savedSession);
+      initCreatorDashboard(activeCreator);
+    }
+
+    function creatorLogout() {
+      sessionStorage.removeItem('aura_creator_session');
+      location.reload();
+    }
+
+    // 1. Direct Video Publish Handler (Auto-Approved for Verified Creators)
+    async function handlePostVideo(e) {
+      e.preventDefault();
+      if (!activeCreator) return;
+
+      const btn = document.getElementById('btnVideoSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Publishing Video...';
+
+      const type = document.getElementById('crVideoType').value;
+      const url = document.getElementById('crVideoUrl').value.trim();
+      const quote = document.getElementById('crReviewQuote').value.trim();
+
+      try {
+        const { error } = await supabaseClient
+          .from('reviews_and_videos')
+          .insert([{
+            submission_type: type,
+            author_name: activeCreator.creator_name,
+            channel_handle: activeCreator.creator_handle || '@Creator',
+            video_url: url,
+            review_text: quote,
+            status: 'Approved', // Auto-Approved direct posting
+            rating: 5,
+            comments: []
+          }]);
+
+        if (error) throw error;
+
+        alert('✓ Video successfully published live on the official Aura Universe page!');
+        document.getElementById('creatorVideoForm').reset();
+      } catch (err) {
+        alert('Publish failed: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Publish Video to Live Site';
+      }
+    }
+
+    // 2. Twitter-Like Tweet Post Handler
+    async function handlePostTweet(e) {
+      e.preventDefault();
+      if (!activeCreator) return;
+
+      const btn = document.getElementById('btnTweetSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Posting Tweet...';
+
+      const tweet = document.getElementById('crTweetText').value.trim();
+
+      try {
+        const { error } = await supabaseClient
+          .from('creator_tweets')
+          .insert([{
+            creator_name: activeCreator.creator_name,
+            creator_handle: activeCreator.creator_handle || '@Creator',
+            secret_code: activeCreator.secret_code,
+            tweet_text: tweet,
+            likes_count: 0
+          }]);
+
+        if (error) throw error;
+
+        document.getElementById('crTweetText').value = '';
+        loadCreatorTweets();
+      } catch (err) {
+        alert('Tweet failed: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ Tweet Update';
+      }
+    }
+
+    // Load Creator Tweets Feed
+    async function loadCreatorTweets() {
+      const container = document.getElementById('creatorTweetsList');
+      try {
+        const { data, error } = await supabaseClient
+          .from('creator_tweets')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error || !data || data.length === 0) {
+          container.innerHTML = '<div style="font-size:12px; color:var(--dim); text-align:center; padding:20px;">No studio tweets yet. Post your first update above!</div>';
+          return;
+        }
+
+        container.innerHTML = data.map(t => {
+          const time = new Date(t.created_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          return `
+            <div class="tweet-card">
+              <div class="tweet-head">
+                <span class="tweet-author">${t.creator_name} <span style="font-size:11px; color:var(--blue-verified); font-weight:400;">${t.creator_handle || ''}</span></span>
+                <span class="tweet-time">${time}</span>
+              </div>
+              <div class="tweet-body">${t.tweet_text}</div>
+              <div class="tweet-actions">
+                <button class="btn-tweet-like" onclick="likeTweet(${t.id}, this)">❤️ <span>${t.likes_count || 0}</span></button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    window.likeTweet = async function(id, btn) {
+      const span = btn.querySelector('span');
+      let current = parseInt(span.textContent) || 0;
+      span.textContent = current + 1;
+      await supabaseClient.from('creator_tweets').update({ likes_count: current + 1 }).eq('id', id);
+    };
+  </script>
+</body>
+</html>
+
