@@ -19,6 +19,8 @@
     --white: #f4f4f2;
     --dim: #9a9a94;
     --red-flame: #ef4444;
+    --gold: #f59e0b;
+    --blue-verified: #38bdf8;
   }
 
   body {
@@ -146,7 +148,7 @@
   }
 
   .submit-container {
-    max-width: 600px;
+    max-width: 620px;
     margin: 40px auto;
     padding: 0 20px;
   }
@@ -183,6 +185,17 @@
     border-color: var(--red-flame);
   }
 
+  /* Creator Verification Code Box */
+  .creator-code-box {
+    background: rgba(56, 189, 248, 0.05);
+    border: 1px dashed rgba(56, 189, 248, 0.4);
+    padding: 16px;
+    border-radius: 6px;
+    margin-bottom: 22px;
+  }
+  .creator-code-box label { color: var(--blue-verified); font-weight: 700; }
+  .creator-code-box input { border-color: rgba(56, 189, 248, 0.5); font-family: monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+
   .btn-submit {
     width: 100%;
     padding: 16px;
@@ -210,7 +223,6 @@
 </head>
 <body>
 
-  <!-- Navbar -->
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
@@ -234,29 +246,36 @@
   <div class="submit-header">
     <div class="submit-tag">Studio Desk</div>
     <h1>Submit Video / Review</h1>
-    <p>Paste your Instagram Reel, YouTube link, or write a review to be approved on our community pages.</p>
+    <p>Creators with unique access keys can submit video reviews &amp; unboxings. Readers can submit written feedback freely.</p>
   </div>
 
   <div class="submit-container">
     <div class="form-card">
-      <form id="submissionForm" onsubmit="handleSubmit(event)">
+      <form id="submissionForm" onsubmit="handleSecureSubmit(event)">
+        
         <div class="form-group">
-          <label>Category</label>
-          <select id="subCat" onchange="toggleFormFields()" required>
-            <option value="unboxing">📦 Manga Physical Copy Unboxing (Reel / Short)</option>
-            <option value="creator">🎬 Creator Review / YouTube Breakdown</option>
-            <option value="written">⭐ Reader Written Review &amp; Rating</option>
+          <label>Submission Category</label>
+          <select id="subCat" onchange="toggleFormMode()" required>
+            <option value="creator_video">🎬 Verified Creator Review / Breakdown (Requires Secret Passcode)</option>
+            <option value="unboxing">📦 Creator / Reader Unboxing Video (Requires Secret Passcode)</option>
+            <option value="written">⭐ Reader Written Review &amp; Rating (Open to All Readers)</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label>Your Name / Channel Handle</label>
-          <input type="text" id="subAuthor" placeholder="e.g. Yash Sharma / @yash_manga" required>
+        <div class="creator-code-box" id="creatorCodeGroup">
+          <label>🔑 Creator Secret Access Key</label>
+          <p style="font-size:11.5px; color:var(--dim); margin-bottom:8px; line-height:1.5;">Enter the private key assigned to your channel by Aura Universe Studio.</p>
+          <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-AIP-77" autocomplete="off">
         </div>
 
         <div class="form-group">
-          <label>Location / Handle Details</label>
-          <input type="text" id="subHandle" placeholder="e.g. New Delhi, India">
+          <label>Your Name / Channel Title</label>
+          <input type="text" id="subAuthor" placeholder="e.g. Yash Sharma / @AnimeIndiaPulse" required>
+        </div>
+
+        <div class="form-group">
+          <label>Social Handle / Location</label>
+          <input type="text" id="subHandle" placeholder="e.g. @yash_manga or New Delhi">
         </div>
 
         <div class="form-group" id="urlGroup">
@@ -274,8 +293,8 @@
         </div>
 
         <div class="form-group">
-          <label>Feedback / Caption</label>
-          <textarea id="subCaption" rows="4" placeholder="Tell us what you loved about Chapter 1..." required></textarea>
+          <label>Feedback / Transcript / Caption</label>
+          <textarea id="subCaption" rows="4" placeholder="Tell us about the paper quality, inkwork, or story pacing..." required></textarea>
         </div>
 
         <button type="submit" class="btn-submit" id="submitBtn">Transmit to Studio</button>
@@ -305,28 +324,34 @@
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
 
-    function toggleFormFields() {
+    function toggleFormMode() {
       const cat = document.getElementById('subCat').value;
+      const codeGroup = document.getElementById('creatorCodeGroup');
       const urlGroup = document.getElementById('urlGroup');
       const ratingGroup = document.getElementById('ratingGroup');
       const urlInput = document.getElementById('subUrl');
+      const keyInput = document.getElementById('creatorKeyInput');
 
       if (cat === 'written') {
+        codeGroup.style.display = 'none';
         urlGroup.style.display = 'none';
         urlInput.required = false;
+        keyInput.required = false;
         ratingGroup.style.display = 'block';
       } else {
+        codeGroup.style.display = 'block';
         urlGroup.style.display = 'block';
         urlInput.required = true;
+        keyInput.required = true;
         ratingGroup.style.display = 'none';
       }
     }
 
-    async function handleSubmit(e) {
+    async function handleSecureSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Transmitting...';
+      btn.textContent = 'Verifying & Transmitting...';
 
       const cat = document.getElementById('subCat').value;
       const author = document.getElementById('subAuthor').value.trim();
@@ -334,9 +359,34 @@
       const url = document.getElementById('subUrl').value.trim();
       const rating = parseInt(document.getElementById('subRating').value) || 5;
       const caption = document.getElementById('subCaption').value.trim();
+      const enteredCode = document.getElementById('creatorKeyInput').value.trim().toUpperCase();
+
+      // 1. If Video Submission -> Check Creator Secret Key in Supabase
+      if (cat === 'creator_video' || cat === 'unboxing') {
+        if (!enteredCode) {
+          alert('Access Denied: Creator Secret Access Key is required for video submissions.');
+          btn.disabled = false;
+          btn.textContent = 'Transmit to Studio';
+          return;
+        }
+
+        const { data: creatorData, error: codeErr } = await supabaseClient
+          .from('verified_creators')
+          .select('*')
+          .eq('secret_code', enteredCode)
+          .eq('is_active', true)
+          .single();
+
+        if (codeErr || !creatorData) {
+          alert('❌ Access Denied: Invalid Creator Secret Key. Only verified studio reviewers with a valid key can submit videos.');
+          btn.disabled = false;
+          btn.textContent = 'Transmit to Studio';
+          return;
+        }
+      }
 
       let submissionType = 'reel_short';
-      if (cat === 'creator') submissionType = 'full_video';
+      if (cat === 'creator_video') submissionType = 'full_video';
       else if (cat === 'written') submissionType = 'fan_review';
 
       let platform = 'text_only';
@@ -360,9 +410,9 @@
 
         if (error) throw error;
 
-        alert('Submission Transmitted! It will appear on the site once approved by the Studio Admin.');
+        alert('✓ Transmission Success! Your submission is verified and has been queued for Studio moderation.');
         document.getElementById('submissionForm').reset();
-        toggleFormFields();
+        toggleFormMode();
       } catch (err) {
         alert('Submission failed: ' + err.message);
       } finally {
