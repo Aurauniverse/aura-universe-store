@@ -23,14 +23,48 @@
     color: var(--white);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* ================= BACKGROUND VIDEO STREAM ================= */
+  .bg-video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bg-video-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.45;
+    transform: translateZ(0);
+  }
+
+  .bg-dark-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, rgba(10,10,12,0.65) 0%, rgba(10,10,10,0.92) 85%);
+    z-index: -1;
+    pointer-events: none;
   }
 
   .navbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(10,10,10,0.92);
-    backdrop-filter: blur(6px);
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line-soft);
     padding: 16px 20px;
     display: flex;
@@ -74,7 +108,8 @@
     width: 78%;
     max-width: 320px;
     height: 100vh;
-    background: #0d0d0d;
+    background: rgba(13, 13, 13, 0.96);
+    backdrop-filter: blur(12px);
     border-left: 1px solid var(--line);
     z-index: 200;
     transition: right 0.3s ease;
@@ -139,6 +174,7 @@
     font-size: 28px;
     font-weight: 700;
     letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
   }
 
   .grid {
@@ -151,15 +187,22 @@
   }
 
   .product-card {
-    background: #0d0d0d;
+    background: rgba(13, 13, 16, 0.72);
     border: 1px solid var(--line);
     display: flex;
     text-decoration: none;
     color: var(--white);
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .product-card:hover:not(.disabled) {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.3);
   }
 
   .product-card.disabled {
-    opacity: 0.55;
+    opacity: 0.65;
     pointer-events: none;
   }
 
@@ -167,7 +210,7 @@
     width: 110px;
     flex-shrink: 0;
     aspect-ratio: 3/4;
-    background: repeating-linear-gradient(135deg, #161616, #161616 10px, #131313 10px, #131313 20px);
+    background: repeating-linear-gradient(135deg, rgba(22,22,22,0.8), rgba(22,22,22,0.8) 10px, rgba(19,19,19,0.8) 10px, rgba(19,19,19,0.8) 20px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -229,10 +272,11 @@
   }
 
   footer {
-    background: #050505;
+    background: rgba(5, 5, 8, 0.88);
     padding: 50px 24px;
     text-align: center;
     border-top: 1px solid var(--line-soft);
+    backdrop-filter: blur(8px);
   }
 
   footer .foot-brand {
@@ -252,6 +296,14 @@
 </style>
 </head>
 <body>
+
+  <!-- BACKGROUND VIDEO STREAM (aura-bg-3.mp4) -->
+  <div class="bg-video-container">
+    <video class="bg-video-stream" autoplay loop muted playsinline preload="auto">
+      <source src="aura-bg-3.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="bg-dark-overlay"></div>
 
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
