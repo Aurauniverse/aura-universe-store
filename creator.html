@@ -34,7 +34,7 @@
 
   h1, h2, h3, .nav-brand, .btn-studio, label { font-family: 'Cinzel', serif; }
 
-  /* Login */
+  /* Login View */
   #creatorLoginView {
     min-height: 100vh;
     display: flex;
@@ -107,22 +107,24 @@
   }
 
   .avatar-img {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--blue-verified);
     display: block;
     background: #1e1e24;
+    transition: opacity 0.2s ease;
   }
+  .avatar-box:hover .avatar-img { opacity: 0.8; }
 
   .avatar-badge-edit {
     position: absolute;
     bottom: -2px;
     right: -2px;
     background: #000;
-    border: 1px solid var(--line);
-    font-size: 9px;
+    border: 1px solid var(--blue-verified);
+    font-size: 10px;
     padding: 2px 4px;
     border-radius: 50%;
   }
@@ -135,7 +137,20 @@
     padding: 8px 14px; font-size: 11px; cursor: pointer; border-radius: 3px; font-family: 'Cinzel', serif;
   }
 
-  /* Stats */
+  .btn-upload-dp {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--blue-verified);
+    padding: 8px 14px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+  }
+  .btn-upload-dp:hover { background: var(--blue-verified); color: #000; }
+
+  /* Performance Analytics Strip */
   .stats-strip {
     max-width: 1100px;
     margin: 24px auto 0;
@@ -200,6 +215,7 @@
     text-transform: uppercase; cursor: pointer; border-radius: 4px;
   }
 
+  /* Management Lists */
   .manager-container {
     max-width: 1100px;
     margin: 24px auto;
@@ -237,22 +253,22 @@
   .btn-delete-action { color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
   .btn-delete-action:hover { background: #7f1d1d; color: #fff; }
 
-  /* Tweets with DP Layout */
   .tweet-card {
     background: var(--bg-alt); border: 1px solid var(--line-soft);
     border-radius: 6px; padding: 14px; display: flex; gap: 12px; align-items: flex-start;
   }
-  .tweet-dp { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  .tweet-dp { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
   .tweet-content-box { flex: 1; }
 </style>
 </head>
 <body>
 
+  <!-- 1. CREATOR LOGIN -->
   <div id="creatorLoginView">
     <div class="creator-login-box">
       <div class="login-badge">AURA STUDIO CREATOR DESK</div>
       <h1>Creator Portal</h1>
-      <p>Enter your secret access key to manage your publications, profile DP, and live pre-orders.</p>
+      <p>Enter your secret access key to manage publications, upload profile image, and track orders.</p>
       <form id="creatorAuthForm" onsubmit="handleCreatorLogin(event)">
         <input type="text" id="creatorPasscodeInput" placeholder="AURA-CR-XXXX" autocomplete="off" required>
         <button type="submit" class="btn-auth" id="btnAuthSubmit">Authenticate Portal</button>
@@ -261,25 +277,29 @@
     </div>
   </div>
 
+  <!-- 2. CREATOR DASHBOARD -->
   <div id="creatorDashboardView">
     <div class="topbar">
       <div class="creator-profile-header">
-        <div class="avatar-box" title="Click to change DP" onclick="updateProfileDP()">
+        <div class="avatar-box" title="Click to upload profile photo" onclick="triggerFileInput()">
           <img src="" id="creatorAvatarImg" class="avatar-img" alt="Creator DP">
-          <span class="avatar-badge-edit">✏</span>
+          <span class="avatar-badge-edit">📸</span>
         </div>
+        <!-- Hidden Image File Input -->
+        <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
         <div>
           <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
           <div class="creator-meta-badge">✓ VERIFIED CREATOR &middot; <span id="creatorKeyTag" style="font-family:monospace; color:var(--gold);">KEY</span></div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
-        <button class="btn-logout" onclick="updateProfileDP()">Change DP</button>
+        <button class="btn-upload-dp" onclick="triggerFileInput()">📸 Upload DP</button>
         <a href="index.html" target="_blank" class="btn-logout" style="text-decoration:none;">Live Site ↗</a>
         <button class="btn-logout" onclick="creatorLogout()">Logout</button>
       </div>
     </div>
 
+    <!-- Live Performance & Affiliate Strip -->
     <div class="stats-strip">
       <div class="stat-card">
         <div class="label">Affiliate Pre-Orders</div>
@@ -303,7 +323,9 @@
       </div>
     </div>
 
+    <!-- Publishing Workspace -->
     <div class="studio-workspace">
+      <!-- Direct Video Post -->
       <div class="desk-card">
         <h3><span>🎬</span> Direct Video Embed</h3>
         <p class="desk-subtitle">Post your Instagram Reel or YouTube Short directly without manual moderation.</p>
@@ -328,9 +350,10 @@
         </form>
       </div>
 
+      <!-- Studio Pulse (Twitter Feed) -->
       <div class="desk-card">
         <h3><span>💬</span> Studio Pulse (Tweet Update)</h3>
-        <p class="desk-subtitle">Broadcast quick chapter thoughts, reactions, and lore theories with your avatar.</p>
+        <p class="desk-subtitle">Broadcast quick chapter thoughts, reactions, and lore theories with your live photo.</p>
         <form id="creatorTweetForm" onsubmit="handlePostTweet(event)">
           <div class="form-group">
             <textarea id="crTweetText" rows="3" placeholder="Tweet your thoughts to the Aura manga community..." maxlength="280" required></textarea>
@@ -345,6 +368,7 @@
       </div>
     </div>
 
+    <!-- Manage My Published Videos -->
     <div class="manager-container">
       <div class="desk-card">
         <h3><span>📁</span> My Published Videos &amp; Reels</h3>
@@ -362,7 +386,6 @@
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let activeCreator = null;
-    const DEFAULT_AVATAR = "https://api.dicebear.com/7.x/bottts/svg?seed=AuraCreator";
 
     async function handleCreatorLogin(e) {
       e.preventDefault();
@@ -405,7 +428,7 @@
       document.getElementById('creatorKeyTag').textContent = creator.secret_code;
       
       const dpImg = document.getElementById('creatorAvatarImg');
-      dpImg.src = creator.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${creator.creator_name}`;
+      dpImg.src = creator.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(creator.creator_name)}`;
 
       loadAffiliateStats(creator.secret_code);
       loadMyVideos(creator.creator_name);
@@ -423,31 +446,96 @@
       location.reload();
     }
 
-    // Profile DP Update Handler
-    window.updateProfileDP = async function() {
-      if (!activeCreator) return;
-      const currentDP = activeCreator.avatar_url || '';
-      const newUrl = prompt("Enter your Profile Picture Image URL (e.g. from Discord, Twitter, Imgur, or Instagram):", currentDP);
+    // Direct Image Upload Trigger & Compression Handler
+    function triggerFileInput() {
+      document.getElementById('avatarFileInput').click();
+    }
 
-      if (newUrl !== null && newUrl.trim() !== '') {
-        const cleanUrl = newUrl.trim();
-        const { error } = await supabaseClient
+    function compressImage(file, maxSize = 250) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+          const img = new Image();
+          img.src = event.target.result;
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+              if (width > maxSize) {
+                height *= maxSize / width;
+                width = maxSize;
+              }
+            } else {
+              if (height > maxSize) {
+                width *= maxSize / height;
+                height = maxSize;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob((blob) => {
+              resolve(blob);
+            }, 'image/webp', 0.85);
+          };
+        };
+      });
+    }
+
+    async function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file || !activeCreator) return;
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("Image size should be under 5MB");
+        return;
+      }
+
+      const avatarImg = document.getElementById('creatorAvatarImg');
+      avatarImg.style.opacity = '0.3';
+
+      try {
+        const compressedBlob = await compressImage(file, 250);
+        const filePath = `creator_${activeCreator.id}.webp`;
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from('avatars')
+          .upload(filePath, compressedBlob, {
+            contentType: 'image/webp',
+            upsert: true
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicUrlData } = supabaseClient.storage
+          .from('avatars')
+          .getPublicUrl(filePath);
+
+        const cleanAvatarUrl = `${publicUrlData.publicUrl}?t=${Date.now()}`;
+
+        await supabaseClient
           .from('verified_creators')
-          .update({ avatar_url: cleanUrl })
+          .update({ avatar_url: cleanAvatarUrl })
           .eq('id', activeCreator.id);
 
-        if (error) {
-          alert('Could not update DP: ' + error.message);
-          return;
-        }
-
-        activeCreator.avatar_url = cleanUrl;
+        activeCreator.avatar_url = cleanAvatarUrl;
         sessionStorage.setItem('aura_creator_session', JSON.stringify(activeCreator));
-        document.getElementById('creatorAvatarImg').src = cleanUrl;
-        alert('✓ Profile Display Picture updated successfully!');
+
+        avatarImg.src = cleanAvatarUrl;
+        alert("✓ Profile photo compressed & updated!");
         loadMyTweets(activeCreator.secret_code);
+      } catch (err) {
+        alert("Upload failed: " + err.message);
+      } finally {
+        avatarImg.style.opacity = '1';
       }
-    };
+    }
 
     // 1. Load Live Affiliate Orders & Sales
     async function loadAffiliateStats(refCode) {
@@ -560,7 +648,7 @@
       btn.textContent = 'Posting...';
 
       const tweet = document.getElementById('crTweetText').value.trim();
-      const currentAvatar = activeCreator.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${activeCreator.creator_name}`;
+      const currentAvatar = activeCreator.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(activeCreator.creator_name)}`;
 
       try {
         const { error } = await supabaseClient
@@ -585,7 +673,7 @@
       }
     }
 
-    // 5. Load & Manage My Tweets (With Avatar Image)
+    // 5. Load & Manage My Tweets
     async function loadMyTweets(refCode) {
       const container = document.getElementById('creatorTweetsList');
       try {
@@ -603,7 +691,7 @@
         }
 
         container.innerHTML = data.map(t => {
-          const avatar = t.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${t.creator_name}`;
+          const avatar = t.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(t.creator_name)}`;
           return `
             <div class="tweet-card">
               <img src="${avatar}" class="tweet-dp" alt="Avatar">
