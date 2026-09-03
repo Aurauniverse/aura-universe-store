@@ -484,7 +484,7 @@
     margin-bottom: 20px;
   }
 
-  /* ================= 100% BORDERLESS BLACK CINEMATIC CREATOR CARDS ================= */
+  /* ================= IN-PLACE EMBEDDED CREATOR CARDS (NO WHITE BORDER) ================= */
   .creators-grid {
     max-width: 1100px;
     margin: 36px auto 0;
@@ -494,21 +494,16 @@
   }
 
   .creator-video-card {
-    background: #050508;
+    background: #000000;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 8px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: 0 12px 35px rgba(0,0,0,0.95);
-    transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
-  .creator-video-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(239, 68, 68, 0.4);
-  }
-
+  /* Fixed Viewport: Exactly captures video area only */
   .creator-media-box {
     width: 100%;
     height: 420px;
@@ -517,7 +512,7 @@
     overflow: hidden;
   }
 
-  /* Zero-Border YouTube Frame */
+  /* YouTube Frame In-Place Player */
   .creator-media-box iframe.yt-frame {
     width: 100%;
     height: 100%;
@@ -525,73 +520,23 @@
     background: #000;
   }
 
-  /* Dark Anime Poster Interface for Instagram Reels */
-  .insta-cinematic-card {
+  /* Instagram In-Place Frame: Top Header & Bottom White Area Completely Masked Out */
+  .insta-crop-wrapper {
+    position: relative;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at center, #1b0a0e 0%, #050507 90%);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 24px;
+    background: #000;
     overflow: hidden;
-    cursor: pointer;
   }
 
-  .insta-cinematic-card::before {
-    content: '';
+  .insta-crop-wrapper iframe {
     position: absolute;
-    width: 160px;
-    height: 160px;
-    background: rgba(239, 68, 68, 0.2);
-    filter: blur(40px);
-    border-radius: 50%;
-    z-index: 1;
-  }
-
-  .insta-play-btn {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #e11d48, #dc2626);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 22px;
-    padding-left: 4px;
-    box-shadow: 0 0 25px rgba(220, 38, 38, 0.85);
-    margin-bottom: 18px;
-    z-index: 2;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .insta-cinematic-card:hover .insta-play-btn {
-    transform: scale(1.08);
-    box-shadow: 0 0 35px rgba(239, 68, 68, 1);
-  }
-
-  .insta-play-title {
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    z-index: 2;
-    margin-bottom: 6px;
-    text-shadow: 0 0 10px rgba(0,0,0,0.8);
-  }
-
-  .insta-play-sub {
-    font-size: 11.5px;
-    color: var(--blue-verified);
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    z-index: 2;
+    top: -62px;
+    left: 0;
+    width: 100%;
+    height: 600px;
+    border: none;
+    background: #000;
   }
 
   .creator-info-box {
@@ -601,6 +546,8 @@
     gap: 8px;
     background: #09090d;
     border-top: 1px solid var(--line-soft);
+    position: relative;
+    z-index: 5;
   }
 
   .creator-badge-row {
@@ -855,7 +802,7 @@
     .sticky-price { font-size: 15px; }
     .sticky-btn { padding: 8px 14px; font-size: 10px; }
 
-    .creator-media-box { height: 400px; }
+    .creator-media-box { height: 380px; }
 
     .ambient-player-btn {
       bottom: 70px;
@@ -956,7 +903,7 @@
       <p class="section-text">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
-        <!-- Live Verified Creator Cards Auto Injected Here -->
+        <!-- Live Verified Creator Cards Will Inject Here -->
       </div>
 
       <!-- Links to Separate Hub Pages -->
@@ -1128,7 +1075,7 @@
       }
     });
 
-    // 100% Borderless Creator Engine
+    // In-Place Borderless Video Embed Engine
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1171,23 +1118,21 @@
             }
             mediaHTML = `<iframe class="yt-frame" src="${embedUrl}" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
           } 
-          // 2. Instagram Reels (Clean Cinematic Interface — Zero White Frame)
+          // 2. Instagram Reel: Pure In-Place Viewport (Plays Directly on Site, Zero White Crop)
           else if (url.includes('instagram.com')) {
+            let cleanInsta = url.split('?')[0].replace(/\/$/, '');
+            let embedInsta = cleanInsta + '/embed';
             mediaHTML = `
-              <div class="insta-cinematic-card" onclick="window.open('${url}', '_blank')">
-                <div class="insta-play-btn">▶</div>
-                <div class="insta-play-title">Watch Reel Premiere</div>
-                <div class="insta-play-sub">Tap to Stream on Instagram ↗</div>
+              <div class="insta-crop-wrapper">
+                <iframe src="${embedInsta}" scrolling="no" allowtransparency="true" allowfullscreen></iframe>
               </div>
             `;
           } 
-          // 3. Fallback Link
+          // 3. Direct Fallback
           else {
             mediaHTML = `
-              <div class="insta-cinematic-card" onclick="window.open('${url}', '_blank')">
-                <div class="insta-play-btn">▶</div>
-                <div class="insta-play-title">Play Creator Video</div>
-                <div class="insta-play-sub">Tap to Watch Stream ↗</div>
+              <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#000;">
+                <a href="${url}" target="_blank" style="background:var(--red-flame); color:#fff; padding:10px 18px; font-size:11px; text-decoration:none; border-radius:3px; font-family:'Cinzel',serif; font-weight:700;">▶ Play Video</a>
               </div>
             `;
           }
