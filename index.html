@@ -319,85 +319,51 @@
   }
   .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.4); }
 
-  /* ================= CLEAN ANIME SCROLL CUE (NO EMOJI) ================= */
-  .scroll-guide-pill {
+  /* ================= SIMPLE CIRCULAR GLOWING ARROW CUE ================= */
+  .simple-arrow-cue {
     position: fixed;
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 95;
-    background: rgba(15, 15, 20, 0.88);
-    border: 1px solid rgba(239, 68, 68, 0.55);
-    border-radius: 30px;
-    padding: 9px 18px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(14, 14, 18, 0.88);
+    border: 1.5px solid rgba(239, 68, 68, 0.7);
+    color: #ef4444;
     display: flex;
     align-items: center;
-    gap: 10px;
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.35), 0 8px 30px rgba(0, 0, 0, 0.9);
-    backdrop-filter: blur(12px);
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
     cursor: pointer;
-    animation: cuePulseBounce 2.4s infinite ease-in-out;
-    transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.2s ease;
-    white-space: nowrap;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.5), 0 8px 24px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    animation: arrowBouncePulse 2s infinite ease-in-out;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
   }
 
-  .scroll-guide-pill:active {
-    transform: translateX(-50%) scale(0.96);
+  .simple-arrow-cue:active {
+    transform: translateX(-50%) scale(0.92);
   }
 
-  .scroll-guide-pill.hidden {
+  .simple-arrow-cue.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
 
-  .guide-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #ef4444;
-    box-shadow: 0 0 8px #ef4444;
-    animation: redDotFlash 1.5s infinite ease-in-out;
-  }
-
-  .guide-txt {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: #f4f4f2;
-    text-transform: uppercase;
-    text-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
-  }
-
-  .guide-arrow-icon {
-    display: inline-block;
-    color: #ef4444;
-    font-size: 12px;
-    font-weight: 900;
-    animation: arrowSubtleDrop 1.2s infinite ease-in-out;
-  }
-
-  @keyframes cuePulseBounce {
+  @keyframes arrowBouncePulse {
     0%, 100% {
       transform: translateX(-50%) translateY(0);
-      border-color: rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
     }
     50% {
-      transform: translateX(-50%) translateY(-6px);
-      border-color: rgba(255, 90, 90, 0.85);
-      box-shadow: 0 0 28px rgba(239, 68, 68, 0.55), 0 8px 35px rgba(0, 0, 0, 0.95);
+      transform: translateX(-50%) translateY(-8px);
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.8), 0 0 40px rgba(220, 38, 38, 0.4);
+      border-color: rgba(255, 100, 100, 1);
     }
-  }
-
-  @keyframes redDotFlash {
-    0%, 100% { opacity: 0.4; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1.2); }
-  }
-
-  @keyframes arrowSubtleDrop {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(3px); }
   }
 
   section {
@@ -438,7 +404,7 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* Manga Card Container with Red Smoke Glow Effect & Uncropped Image */
+  /* Manga Card Container */
   .manga-card {
     margin: 30px auto 0;
     max-width: 340px;
@@ -518,7 +484,7 @@
     margin-bottom: 20px;
   }
 
-  /* ================= DEDICATED VERIFIED CREATOR SHOWCASE STYLING ================= */
+  /* ================= ZERO-WHITE BORDER CREATOR VIDEO CARDS ================= */
   .creators-grid {
     max-width: 1100px;
     margin: 36px auto 0;
@@ -528,44 +494,51 @@
   }
 
   .creator-video-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
   }
 
-  .creator-video-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(56, 189, 248, 0.4);
-    box-shadow: 0 15px 35px rgba(56, 189, 248, 0.12);
-  }
-
+  /* Zero-White Area: Pure Video Container */
   .creator-media-box {
     width: 100%;
-    height: 420px;
-    background: #000;
+    height: 460px;
+    background: #000000;
     position: relative;
-    border-bottom: 1px solid var(--line-soft);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .creator-media-box iframe {
+  /* Clean Clipping for Instagram Reels (Hides White Header & Comments) */
+  .creator-media-box iframe.insta-frame {
+    width: 100%;
+    height: calc(100% + 140px);
+    margin-top: -55px;
+    margin-bottom: -85px;
+    border: none;
+    background: #000;
+  }
+
+  .creator-media-box iframe.yt-frame {
     width: 100%;
     height: 100%;
     border: none;
-    display: block;
     background: #000;
   }
 
   .creator-info-box {
-    padding: 18px 20px;
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    background: var(--card);
+    gap: 8px;
+    background: #0a0a0d;
+    border-top: 1px solid var(--line-soft);
   }
 
   .creator-badge-row {
@@ -586,9 +559,6 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     border-radius: 2px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
   }
 
   .platform-tag {
@@ -606,25 +576,21 @@
 
   .creator-name {
     font-family: 'Cinzel', serif;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--white);
-    display: flex;
-    align-items: center;
-    gap: 6px;
   }
 
   .creator-handle {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--dim);
-    font-weight: 400;
     font-family: 'Inter', sans-serif;
   }
 
   .creator-quote {
-    font-size: 13.5px;
+    font-size: 13px;
     color: #d4d4d8;
-    line-height: 1.6;
+    line-height: 1.5;
     font-style: italic;
     font-family: 'Cormorant Garamond', serif;
   }
@@ -827,7 +793,7 @@
     .sticky-price { font-size: 15px; }
     .sticky-btn { padding: 8px 14px; font-size: 10px; }
 
-    .creator-media-box { height: 380px; }
+    .creator-media-box { height: 440px; }
 
     .ambient-player-btn {
       bottom: 70px;
@@ -866,12 +832,10 @@
     <a href="contact.html">Contact</a>
   </div>
 
-  <!-- FLOATING CLEAN SCROLL GUIDE PILL (NO EMOJI) -->
-  <div class="scroll-guide-pill" id="scrollGuidePill" onclick="scrollToCreators()">
-    <span class="guide-dot"></span>
-    <span class="guide-txt">Scroll for Creator Reels</span>
-    <span class="guide-arrow-icon">↓</span>
-  </div>
+  <!-- SIMPLE GLOWING DOWN ARROW CUE -->
+  <button class="simple-arrow-cue" id="simpleArrowCue" onclick="scrollToCreators()" title="Scroll Down">
+    ↓
+  </button>
 
   <!-- Dynamic Swup Container -->
   <main id="swup">
@@ -930,35 +894,7 @@
       <p class="section-text">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
-        <!-- Live Verified Creator Card 1 -->
-        <div class="creator-video-card">
-          <div class="creator-media-box">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="creator-info-box">
-            <div class="creator-badge-row">
-              <span class="verified-badge">✓ VERIFIED CREATOR</span>
-              <span class="platform-tag tag-short">YouTube Short</span>
-            </div>
-            <div class="creator-name">@AnimeIndiaPulse <span class="creator-handle">· Reviewer</span></div>
-            <div class="creator-quote">"The panel pacing and shadow choreography is something Indian manga hasn't seen before."</div>
-          </div>
-        </div>
-
-        <!-- Live Verified Creator Card 2 -->
-        <div class="creator-video-card">
-          <div class="creator-media-box">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="creator-info-box">
-            <div class="creator-badge-row">
-              <span class="verified-badge">✓ VERIFIED CREATOR</span>
-              <span class="platform-tag tag-reel">Instagram Reel</span>
-            </div>
-            <div class="creator-name">@MangaRealm_Offcl <span class="creator-handle">· Manga Critic</span></div>
-            <div class="creator-quote">"Original dark fantasy lore built with top tier inkwork. Pre-ordered my collector copy!"</div>
-          </div>
-        </div>
+        <!-- Live Verified Creator Cards Will Inject Here Without White Borders -->
       </div>
 
       <!-- Links to Separate Hub Pages -->
@@ -1081,7 +1017,7 @@
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
 
-    // Scroll Indicator Logic (Smooth Scroll & Fade Out)
+    // Scroll Down to Creators Section
     function scrollToCreators() {
       const creatorsSection = document.getElementById('creators');
       if (creatorsSection) {
@@ -1099,12 +1035,12 @@
         }
       }
 
-      const guidePill = document.getElementById('scrollGuidePill');
-      if (guidePill) {
-        if (window.scrollY > 140) {
-          guidePill.classList.add('hidden');
+      const arrowCue = document.getElementById('simpleArrowCue');
+      if (arrowCue) {
+        if (window.scrollY > 120) {
+          arrowCue.classList.add('hidden');
         } else {
-          guidePill.classList.remove('hidden');
+          arrowCue.classList.remove('hidden');
         }
       }
     });
@@ -1130,7 +1066,7 @@
       }
     });
 
-    // Dynamic Embed Parser (Handles YouTube Shorts & Instagram Reels)
+    // Zero-White Border Creator Video Embed Engine
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1159,6 +1095,7 @@
           let mediaHTML = '';
           const url = (item.video_url || '').trim();
 
+          // YouTube Shorts / Videos
           if (url.includes('youtube.com') || url.includes('youtu.be')) {
             let embedUrl = url;
             if (url.includes('watch?v=')) {
@@ -1170,16 +1107,19 @@
               const shortId = url.split('/shorts/')[1]?.split('?')[0];
               embedUrl = `https://www.youtube.com/embed/${shortId}`;
             }
-            mediaHTML = `<iframe src="${embedUrl}" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-          } else if (url.includes('instagram.com')) {
+            mediaHTML = `<iframe class="yt-frame" src="${embedUrl}" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          } 
+          // Instagram Reels (No White Background)
+          else if (url.includes('instagram.com')) {
             let cleanInsta = url.split('?')[0].replace(/\/$/, '');
             let embedInsta = cleanInsta + '/embed';
-            mediaHTML = `<iframe src="${embedInsta}" title="Instagram Reel" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`;
-          } else {
+            mediaHTML = `<iframe class="insta-frame" src="${embedInsta}" title="Instagram Reel" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`;
+          } 
+          // Fallback Link Card
+          else {
             mediaHTML = `
-              <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#141418; padding:20px; text-align:center;">
-                <div style="font-family:'Cinzel', serif; font-size:12px; color:var(--dim); margin-bottom:8px;">CREATOR SPOTLIGHT</div>
-                <a href="${url}" target="_blank" style="background:var(--red-flame); color:#fff; padding:8px 14px; font-size:11px; text-decoration:none; border-radius:3px; font-family:'Cinzel',serif;">▶ Open Video Link</a>
+              <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#000; padding:20px; text-align:center;">
+                <a href="${url}" target="_blank" style="background:var(--red-flame); color:#fff; padding:10px 18px; font-size:11px; text-decoration:none; border-radius:3px; font-family:'Cinzel',serif; font-weight:700;">▶ Play Video</a>
               </div>
             `;
           }
