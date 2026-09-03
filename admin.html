@@ -98,11 +98,14 @@
   #loginError { color: #f87171; font-size: 13px; margin-top: 14px; display: none; }
   #dashboardView { display: none; }
 
+  /* Responsive Clean Topbar */
   .topbar {
-    padding: 14px 24px;
+    padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
     border-bottom: 1px solid var(--line-soft);
     background: rgba(9, 9, 11, 0.95);
     position: sticky;
@@ -118,14 +121,14 @@
     letter-spacing: 2px;
   }
 
-  .topbar-actions { display: flex; gap: 10px; align-items: center; }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
   .btn-action {
     background: var(--bg-alt);
     border: 1px solid var(--line);
     color: var(--dim);
-    padding: 8px 14px;
-    font-size: 12px;
+    padding: 8px 12px;
+    font-size: 11.5px;
     font-family: var(--font-script);
     cursor: pointer;
     border-radius: 3px;
@@ -140,8 +143,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 14px;
-    font-size: 12px;
+    padding: 8px 12px;
+    font-size: 11.5px;
     font-family: var(--font-script);
     cursor: pointer;
     border-radius: 3px;
@@ -155,7 +158,7 @@
   .admin-nav-tabs {
     display: flex;
     gap: 12px;
-    padding: 16px 24px 0;
+    padding: 16px 20px 0;
     border-bottom: 1px solid var(--line-soft);
     overflow-x: auto;
   }
@@ -165,8 +168,8 @@
     border: none;
     border-bottom: 2px solid transparent;
     color: var(--dim);
-    padding: 10px 18px;
-    font-size: 13px;
+    padding: 10px 14px;
+    font-size: 12.5px;
     font-family: var(--font-script);
     font-weight: 700;
     cursor: pointer;
@@ -185,7 +188,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 12px;
-    margin: 20px 24px;
+    margin: 20px;
   }
 
   .stat-box {
@@ -208,7 +211,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 24px;
+    padding: 0 20px;
     margin-bottom: 16px;
     flex-wrap: wrap;
     gap: 12px;
@@ -217,7 +220,7 @@
   .select-all-label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
   .custom-checkbox { width: 18px; height: 18px; accent-color: #ef4444; cursor: pointer; }
 
-  .state-filter-wrapper { padding: 0 24px; margin-bottom: 24px; }
+  .state-filter-wrapper { padding: 0 20px; margin-bottom: 20px; }
   .filter-title { font-size: 11px; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
 
   .state-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
@@ -234,9 +237,9 @@
   }
   .state-pill.active, .state-pill:hover { background: #e11d48; color: #fff; border-color: #e11d48; }
 
-  /* Order Cards & Groups */
+  /* Order Cards */
   .state-group-section {
-    margin: 0 24px 30px;
+    margin: 0 20px 24px;
     background: var(--bg-alt);
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -270,7 +273,7 @@
   .orders-grid {
     padding: 16px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 16px;
   }
 
@@ -348,17 +351,17 @@
   /* Creator Key Generator & Directory UI */
   .creator-desk-container {
     max-width: 1200px;
-    margin: 24px;
+    margin: 20px;
     display: grid;
     grid-template-columns: 360px 1fr;
-    gap: 24px;
+    gap: 20px;
   }
   @media(max-width: 900px) { .creator-desk-container { grid-template-columns: 1fr; margin: 16px; } }
 
   .generator-card {
     background: var(--card);
     border: 1px solid var(--line);
-    padding: 24px;
+    padding: 20px;
     border-radius: 6px;
     height: fit-content;
   }
@@ -415,21 +418,48 @@
   td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); color: #e4e4e7; vertical-align: middle; }
   .code-badge { background: rgba(56, 189, 248, 0.12); color: #38bdf8; padding: 4px 8px; border-radius: 3px; font-weight: 700; border: 1px solid rgba(56,189,248,0.3); font-size: 12px; font-family: monospace; }
 
-  .btn-ghost-access {
-    background: rgba(168, 85, 247, 0.15);
-    color: #c084fc;
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    padding: 4px 8px;
-    font-size: 10.5px;
+  /* Direct Action Buttons in Creator Table */
+  .btn-share-invite {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: var(--font-script);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-share-invite:hover { background: #0ea5e9; }
+
+  .btn-share-wa {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    padding: 5px 8px;
+    font-size: 11px;
     cursor: pointer;
     border-radius: 3px;
     font-family: var(--font-script);
     font-weight: 700;
   }
-  .btn-ghost-access:hover {
-    background: #9333ea;
-    color: #fff;
+  .btn-share-wa:hover { background: #15803d; color: #fff; }
+
+  .btn-ghost-access {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    padding: 5px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: var(--font-script);
+    font-weight: 700;
   }
+  .btn-ghost-access:hover { background: #9333ea; color: #fff; }
 
   /* Floating Batch Bar */
   .batch-bar {
@@ -454,10 +484,10 @@
 
   /* Moderation Cards */
   .moderation-grid {
-    padding: 24px;
+    padding: 20px;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 18px;
+    gap: 16px;
   }
 
   .mod-card {
@@ -522,7 +552,7 @@
       <div class="brand">🎬 AURA · Studio Master Command</div>
       <div class="topbar-actions">
         <button class="btn-excel-download" onclick="exportOrdersToExcel()">
-          <span>📥</span> Download Clean Excel (.CSV)
+          <span>📥</span> Download Excel (.CSV)
         </button>
         <button class="btn-action" id="refreshBtn">↻ Refresh</button>
         <button class="btn-action" id="logoutBtn">Logout</button>
@@ -615,7 +645,7 @@
           </form>
         </div>
 
-        <!-- Dedicated Creator Directory Place -->
+        <!-- Dedicated Creator Directory Place with One-Click Share -->
         <div class="keys-directory-card">
           <div class="directory-header-bar">
             <span style="font-size:13px; font-weight:700; font-family:var(--font-title); color:#fff;">
@@ -629,9 +659,9 @@
               <thead>
                 <tr>
                   <th>Official Name</th>
-                  <th>Official Handle</th>
+                  <th>Social Handle</th>
                   <th>Private Key</th>
-                  <th>Direct Actions</th>
+                  <th>Direct Share &amp; Access</th>
                 </tr>
               </thead>
               <tbody id="creatorKeysTableBody">
@@ -753,7 +783,7 @@
     document.getElementById(tabId).classList.add('active');
   }
 
-  // ================= 1. CREATOR ROSTER & KEY DESK LOGIC ================= //
+  // ================= 1. CREATOR ROSTER & KEY DESK LOGIC WITH ONE-CLICK SHARE ================= //
   function generateRandomPasscode() {
     const randomNum = Math.floor(1000 + Math.random() * 9000);
     document.getElementById('newCreatorCode').value = `AURA-CR-${randomNum}`;
@@ -791,7 +821,7 @@
       <tr>
         <td>
           <div style="font-weight:700; color:#fff;">${c.creator_name}</div>
-          <div style="font-size:10px; color:var(--dim);">Added: ${c.created_at ? new Date(c.created_at).toLocaleDateString('en-IN') : 'Recent'}</div>
+          <div style="font-size:10.5px; color:var(--dim);">Added: ${c.created_at ? new Date(c.created_at).toLocaleDateString('en-IN') : 'Recent'}</div>
         </td>
         <td>
           <span style="color:var(--blue); font-weight:600;">${c.creator_handle || '—'}</span>
@@ -800,10 +830,12 @@
           <span class="code-badge">${c.secret_code}</span>
         </td>
         <td>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <button onclick="copyKeyText('${c.secret_code}')" style="background:transparent; color:#38bdf8; border:1px solid #38bdf8; padding:4px 8px; font-size:11px; cursor:pointer; border-radius:2px;">Copy</button>
-            <button class="btn-ghost-access" title="Silent Portal Login" onclick="enterCreatorGhostMode('${c.secret_code}', '${c.creator_name}', '${c.creator_handle || ''}')">Ghost Portal ↗</button>
-            <button onclick="deleteCreatorKey(${c.id}, '${c.creator_name}')" style="background:transparent; color:#ef4444; border:none; padding:4px 8px; cursor:pointer; font-size:14px;" title="Delete Key">🗑</button>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-share-invite" title="Copy Full Invite Message" onclick="copyFullCreatorInvite('${(c.creator_name || '').replace(/'/g, "\\'")}', '${c.secret_code}')">📋 Share Invite</button>
+            <button class="btn-share-wa" title="Share directly on WhatsApp" onclick="shareCreatorWhatsApp('${(c.creator_name || '').replace(/'/g, "\\'")}', '${c.secret_code}')">💬 WA</button>
+            <button onclick="copyKeyText('${c.secret_code}')" style="background:transparent; color:#38bdf8; border:1px solid rgba(56, 189, 248, 0.4); padding:5px 8px; font-size:11px; cursor:pointer; border-radius:3px;" title="Copy Only Key">🔑 Key</button>
+            <button class="btn-ghost-access" title="Silent Portal Login" onclick="enterCreatorGhostMode('${c.secret_code}', '${(c.creator_name || '').replace(/'/g, "\\'")}', '${(c.creator_handle || '').replace(/'/g, "\\'")}')">Ghost ↗</button>
+            <button onclick="deleteCreatorKey(${c.id}, '${(c.creator_name || '').replace(/'/g, "\\'")}')" style="background:transparent; color:#ef4444; border:none; padding:4px 6px; cursor:pointer; font-size:14px;" title="Delete Key">🗑</button>
           </div>
         </td>
       </tr>
@@ -853,6 +885,56 @@
       btn.textContent = '✓ Issue & Save Secret Key';
     }
   }
+
+  // 1. One-Click Copy Full Invitation Message with Link & Passcode
+  window.copyFullCreatorInvite = function(name, code) {
+    const portalUrl = `${window.location.origin}/creator.html`;
+    const inviteMessage = 
+`🔥 *AURA UNIVERSE CREATOR STUDIO ACCESS* 🔥
+
+Hello ${name},
+You have been verified as an official creator for Aura Manga Universe!
+
+🔗 *Creator Portal Link:* 
+${portalUrl}
+
+🔑 *Your Secret Access Key:* 
+${code}
+
+📌 *How to Access:*
+1. Open the portal link above.
+2. Enter your secret passcode: "${code}".
+3. Directly embed your review Reels/Shorts & track affiliate pre-orders in real-time!`;
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(inviteMessage).then(() => {
+        alert(`✓ Full Invitation Message Copied for "${name}"!\nYou can now paste and send it directly via Instagram DM or WhatsApp.`);
+      }).catch(() => prompt("Copy this invitation message:", inviteMessage));
+    } else {
+      prompt("Copy this invitation message:", inviteMessage);
+    }
+  };
+
+  // 2. Direct WhatsApp Share
+  window.shareCreatorWhatsApp = function(name, code) {
+    const portalUrl = `${window.location.origin}/creator.html`;
+    const text = 
+`🔥 *AURA UNIVERSE CREATOR STUDIO ACCESS* 🔥
+
+Hello ${name},
+You have been verified as an official creator for Aura Manga Universe!
+
+🔗 *Creator Portal Link:* 
+${portalUrl}
+
+🔑 *Your Secret Access Key:* 
+${code}
+
+📌 Open the portal, enter your key, and start publishing review reels/shorts live!`;
+
+    const waLink = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+    window.open(waLink, '_blank');
+  };
 
   window.deleteCreatorKey = async function(id, name) {
     if (!confirm(`Revoke and delete access key for "${name}"?`)) return;
