@@ -131,6 +131,27 @@
   }
   .btn-action:hover { color: #fff; border-color: #fff; }
 
+  /* Green Excel Download Button */
+  .btn-excel-download {
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-family: var(--font-script);
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+  }
+  .btn-excel-download:hover {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+  }
+
   /* Main Navigation Tabs */
   .admin-nav-tabs {
     display: flex;
@@ -189,6 +210,8 @@
     align-items: center;
     padding: 0 24px;
     margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .select-all-label { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
@@ -430,18 +453,19 @@
     <div class="topbar">
       <div class="brand">🎬 AURA · Studio Logistics & Moderation</div>
       <div class="topbar-actions">
+        <button class="btn-excel-download" onclick="exportOrdersToExcel()">
+          <span>📥</span> Export State Excel (.CSV)
+        </button>
         <button class="btn-action" id="refreshBtn">↻ Refresh</button>
         <button class="btn-action" id="logoutBtn">Logout</button>
       </div>
     </div>
 
-    <!-- Main Section Tabs -->
     <div class="admin-nav-tabs">
       <button class="nav-tab-btn active" onclick="switchAdminTab('ordersTab')">📦 Orders Logistics</button>
       <button class="nav-tab-btn" onclick="switchAdminTab('moderationTab')">🎬 Creator & Fan Submissions</button>
     </div>
 
-    <!-- 1. ORDERS LOGISTICS PANEL -->
     <div id="ordersTab" class="view-panel active">
       <div class="stats">
         <div class="stat-box">
@@ -467,7 +491,13 @@
           <input type="checkbox" id="selectAllCheckbox" class="custom-checkbox" onchange="toggleSelectAll(this.checked)">
           <span>Select All Filtered Orders</span>
         </label>
-        <div style="font-size: 12px; color: var(--dim);" id="selectionSummary">0 Selected</div>
+        
+        <div style="display:flex; align-items:center; gap:16px;">
+          <div style="font-size: 12px; color: var(--dim);" id="selectionSummary">0 Selected</div>
+          <button class="btn-excel-download" onclick="exportOrdersToExcel()" style="padding:6px 12px; font-size:11px;">
+            <span>📥</span> Download Filtered (.CSV)
+          </button>
+        </div>
       </div>
 
       <div class="state-filter-wrapper">
@@ -480,7 +510,6 @@
       <div id="stateSectionsContainer"></div>
     </div>
 
-    <!-- 2. CREATOR & REVIEWS MODERATION PANEL -->
     <div id="moderationTab" class="view-panel">
       <div class="stats">
         <div class="stat-box">
@@ -511,7 +540,6 @@
       </div>
     </div>
 
-    <!-- Floating Batch Action Bar -->
     <div class="batch-bar" id="batchBar">
       <span class="batch-count" id="batchCountText">0 Orders Selected</span>
       <button class="btn-batch-delete" onclick="deleteSelectedOrders()">Delete Selected (Trash)</button>
@@ -855,8 +883,8 @@
           emailjs.send('service_q7g4hrc', 'template_5252v5i', {
             to_email: targetOrder.email,
             email: targetOrder.email,
-            name: targetOrder.full_name || 'Customer',
-            customer_name: targetOrder.full_name || 'Customer',
+            name: targetOrder.full_name || targetOrder.customer_name || 'Customer',
+            customer_name: targetOrder.full_name || targetOrder.customer_name || 'Customer',
             order_id: targetOrder.order_id,
             order_status: selectedStatus,
             quantity: targetOrder.quantity || 1,
@@ -878,6 +906,65 @@
       btnElement.disabled = false;
       btnElement.textContent = 'Save';
     }
+  };
+
+  // ================= EXCEL / CSV EXPORT LOGIC ================= //
+  window.exportOrdersToExcel = function() {
+    const ordersToExport = getVisibleOrders();
+
+    if (!ordersToExport || ordersToExport.length === 0) {
+      alert('No orders available to export for this selection.');
+      return;
+    }
+
+    const stateTag = currentActiveFilter === 'ALL' ? 'ALL_INDIA' : currentActiveFilter.replace(/[^a-zA-Z0-9]/g, '_');
+    const dateStr = new Date().toISOString().slice(0, 10);
+    const fileName = `AURA_ORDERS_${stateTag}_${dateStr}.csv`;
+
+    // CSV Headers
+    const headers = [
+      "Order ID",
+      "Customer Name",
+      "Phone",
+      "Email",
+      "Shipping Address",
+      "City",
+      "State",
+      "Pincode",
+      "Quantity",
+      "Amount (INR)",
+      "Payment Status",
+      "Order Status",
+      "Order Date"
+    ];
+
+    // Format Rows
+    const rows = ordersToExport.map(o => [
+      `"${o.order_id || o.id || ''}"`,
+      `"${(o.full_name || o.customer_name || '').replace(/"/g, '""')}"`,
+      `"${o.mobile_number || o.phone || ''}"`,
+      `"${o.email || ''}"`,
+      `"${(o.shipping_address || o.address || '').replace(/"/g, '""')}"`,
+      `"${o.city || ''}"`,
+      `"${o.state || ''}"`,
+      `"${o.pincode || ''}"`,
+      o.quantity || 1,
+      o.total_amount || o.amount || 239,
+      `"${o.payment_status || 'CONFIRMED'}"`,
+      `"${o.order_status || 'Pending'}"`,
+      `"${o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : ''}"`
+    ]);
+
+    const csvContent = "data:text/csv;charset=utf-8," 
+      + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", fileName);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   // ================= REVIEWS & CREATOR MODERATION LOGIC ================= //
