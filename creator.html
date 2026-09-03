@@ -34,7 +34,7 @@
 
   h1, h2, h3, .nav-brand, .btn-studio, label { font-family: 'Cinzel', serif; }
 
-  /* Login */
+  /* Login View */
   #creatorLoginView {
     min-height: 100vh;
     display: flex;
@@ -84,11 +84,13 @@
   #authError { color: #f87171; font-size: 12.5px; margin-top: 14px; display: none; }
   #creatorDashboardView { display: none; }
 
-  /* Perfectly Circular Avatar & Clean Topbar */
+  /* Topbar */
   .topbar {
-    padding: 14px 18px;
+    padding: 16px 20px;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
     border-bottom: 1px solid var(--line-soft);
     background: rgba(9, 9, 11, 0.95);
@@ -98,59 +100,29 @@
     backdrop-filter: blur(10px);
   }
 
-  .topbar-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-  }
-
   .creator-profile-header {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
   
-  /* Fixed 52x52 Round Avatar Box */
-  .avatar-box {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-    min-height: 52px;
-    max-width: 52px;
-    max-height: 52px;
+  .avatar-badge {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 50%;
-    cursor: pointer;
-    flex-shrink: 0;
-    overflow: hidden;
-    border: 2px solid var(--blue-verified);
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
-    background: #141419;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .avatar-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: 50%;
-  }
-
-  .avatar-initials {
-    width: 100%;
-    height: 100%;
     background: linear-gradient(135deg, #e11d48, #7c3aed);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 20px;
+    font-size: 18px;
     font-family: 'Cinzel', serif;
-    border-radius: 50%;
+    border: 2px solid var(--blue-verified);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    flex-shrink: 0;
   }
 
   .creator-meta-name {
@@ -165,46 +137,35 @@
     font-size: 11px;
     color: var(--blue-verified);
     font-weight: 600;
-    margin-top: 4px;
+    margin-top: 3px;
     display: flex;
     align-items: center;
     gap: 5px;
   }
 
-  .topbar-actions-row {
+  .topbar-actions {
     display: flex;
     align-items: center;
     gap: 8px;
-    width: 100%;
   }
 
   .btn-topbar {
-    flex: 1;
     background: #18181b;
     border: 1px solid var(--line);
     color: var(--dim);
-    padding: 9px 8px;
+    padding: 8px 14px;
     font-size: 11px;
     cursor: pointer;
     border-radius: 4px;
     font-family: 'Cinzel', serif;
     text-decoration: none;
     font-weight: 700;
-    text-align: center;
-    white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
   .btn-topbar:hover { color: #fff; border-color: #fff; }
 
-  .btn-upload-dp {
-    background: rgba(56, 189, 248, 0.15);
-    border-color: rgba(56, 189, 248, 0.5);
-    color: var(--blue-verified);
-  }
-  .btn-upload-dp:hover { background: var(--blue-verified); color: #000; }
-
-  /* Stats */
+  /* Performance Analytics Strip */
   .stats-strip {
     max-width: 1100px;
     margin: 20px auto 0;
@@ -309,7 +270,12 @@
     background: var(--bg-alt); border: 1px solid var(--line-soft);
     border-radius: 6px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start;
   }
-  .tweet-dp { width: 38px; height: 38px; min-width: 38px; min-height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+  .tweet-initial-icon {
+    width: 34px; height: 34px; min-width: 34px; min-height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #e11d48, #7c3aed); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700;
+    font-size: 14px; font-family: 'Cinzel', serif; flex-shrink: 0;
+  }
   .tweet-content-box { flex: 1; }
 </style>
 </head>
@@ -320,7 +286,7 @@
     <div class="creator-login-box">
       <div class="login-badge">AURA STUDIO CREATOR DESK</div>
       <h1>Creator Portal</h1>
-      <p>Enter your secret access key to manage publications, upload profile image, and track orders.</p>
+      <p>Enter your secret access key to manage publications and live pre-orders.</p>
       <form id="creatorAuthForm" onsubmit="handleCreatorLogin(event)">
         <input type="text" id="creatorPasscodeInput" placeholder="AURA-CR-XXXX" autocomplete="off" required>
         <button type="submit" class="btn-auth" id="btnAuthSubmit">Authenticate Portal</button>
@@ -332,29 +298,21 @@
   <!-- 2. DASHBOARD VIEW -->
   <div id="creatorDashboardView">
     <div class="topbar">
-      <div class="topbar-header-row">
-        <div class="creator-profile-header">
-          <div class="avatar-box" title="Click to upload profile photo" onclick="triggerFileInput()">
-            <div id="avatarContainer" style="width:100%; height:100%;"></div>
-          </div>
-          <div>
-            <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
-            <div class="creator-meta-badge">
-              <span>✓ VERIFIED CREATOR</span> &middot; 
-              <span id="creatorKeyTag" style="font-family:monospace; color:var(--gold);">KEY</span>
-            </div>
+      <div class="creator-profile-header">
+        <div class="avatar-badge" id="creatorInitialBadge">A</div>
+        <div>
+          <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
+          <div class="creator-meta-badge">
+            <span>✓ VERIFIED CREATOR</span> &middot; 
+            <span id="creatorKeyTag" style="font-family:monospace; color:var(--gold);">KEY</span>
           </div>
         </div>
       </div>
 
-      <!-- Action Buttons Row -->
-      <div class="topbar-actions-row">
-        <button class="btn-topbar btn-upload-dp" onclick="triggerFileInput()">📸 Upload DP</button>
+      <div class="topbar-actions">
         <a href="index.html" target="_blank" class="btn-topbar">Live Site ↗</a>
         <button class="btn-topbar" onclick="creatorLogout()">Logout</button>
       </div>
-
-      <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
     </div>
 
     <!-- Live Performance & Affiliate Strip -->
@@ -411,7 +369,7 @@
       <!-- Studio Pulse (Twitter Feed) -->
       <div class="desk-card">
         <h3><span>💬</span> Studio Pulse (Tweet Update)</h3>
-        <p class="desk-subtitle">Broadcast quick chapter thoughts, reactions, and lore theories with your live photo.</p>
+        <p class="desk-subtitle">Broadcast quick chapter thoughts, reactions, and lore theories.</p>
         <form id="creatorTweetForm" onsubmit="handlePostTweet(event)">
           <div class="form-group">
             <textarea id="crTweetText" rows="3" placeholder="Tweet your thoughts to the Aura manga community..." maxlength="280" required></textarea>
@@ -478,28 +436,13 @@
       }
     }
 
-    function renderAvatarElement(url, name) {
-      const container = document.getElementById('avatarContainer');
-      if (url && url.length > 5) {
-        container.innerHTML = `<img src="${url}" class="avatar-img" onerror="renderAvatarFallback('${name}')">`;
-      } else {
-        renderAvatarFallback(name);
-      }
-    }
-
-    function renderAvatarFallback(name) {
-      const firstLetter = (name || 'C').charAt(0).toUpperCase();
-      document.getElementById('avatarContainer').innerHTML = `<div class="avatar-initials">${firstLetter}</div>`;
-    }
-
     function initCreatorDashboard(creator) {
       document.getElementById('creatorLoginView').style.display = 'none';
       document.getElementById('creatorDashboardView').style.display = 'block';
 
       document.getElementById('creatorDisplayName').textContent = creator.creator_name;
       document.getElementById('creatorKeyTag').textContent = creator.secret_code;
-      
-      renderAvatarElement(creator.avatar_url, creator.creator_name);
+      document.getElementById('creatorInitialBadge').textContent = (creator.creator_name || 'C').charAt(0).toUpperCase();
 
       loadAffiliateStats(creator.secret_code);
       loadMyVideos(creator.creator_name);
@@ -515,87 +458,6 @@
     function creatorLogout() {
       sessionStorage.removeItem('aura_creator_session');
       location.reload();
-    }
-
-    function triggerFileInput() {
-      document.getElementById('avatarFileInput').click();
-    }
-
-    function compressImage(file, maxSize = 300) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = (event) => {
-          const img = new Image();
-          img.src = event.target.result;
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            // Force 1:1 Square Aspect Ratio for Perfect Round DP
-            const size = Math.min(img.width, img.height);
-            canvas.width = Math.min(size, maxSize);
-            canvas.height = Math.min(size, maxSize);
-
-            const ctx = canvas.getContext('2d');
-            const startX = (img.width - size) / 2;
-            const startY = (img.height - size) / 2;
-
-            ctx.drawImage(img, startX, startY, size, size, 0, 0, canvas.width, canvas.height);
-
-            canvas.toBlob((blob) => {
-              resolve(blob);
-            }, 'image/jpeg', 0.90);
-          };
-        };
-      });
-    }
-
-    async function handleImageUpload(event) {
-      const file = event.target.files[0];
-      if (!file || !activeCreator) return;
-
-      const btn = document.querySelector('.btn-upload-dp');
-      if (btn) btn.textContent = 'Uploading...';
-
-      try {
-        const compressedBlob = await compressImage(file, 300);
-        const fileName = `creator_${activeCreator.id}_${Date.now()}.jpg`;
-
-        // 1. Upload to Supabase 'avatars' Storage Bucket
-        const { error: uploadError } = await supabaseClient.storage
-          .from('avatars')
-          .upload(fileName, compressedBlob, {
-            contentType: 'image/jpeg',
-            upsert: true
-          });
-
-        if (uploadError) throw uploadError;
-
-        // 2. Get Public CDN URL
-        const { data: publicUrlData } = supabaseClient.storage
-          .from('avatars')
-          .getPublicUrl(fileName);
-
-        const cleanAvatarUrl = publicUrlData.publicUrl;
-
-        // 3. Save into Supabase database
-        const { error: dbError } = await supabaseClient
-          .from('verified_creators')
-          .update({ avatar_url: cleanAvatarUrl })
-          .eq('id', activeCreator.id);
-
-        if (dbError) throw dbError;
-
-        activeCreator.avatar_url = cleanAvatarUrl;
-        sessionStorage.setItem('aura_creator_session', JSON.stringify(activeCreator));
-
-        renderAvatarElement(cleanAvatarUrl, activeCreator.creator_name);
-        alert("✓ Profile DP successfully updated and permanently saved!");
-        loadMyTweets(activeCreator.secret_code);
-      } catch (err) {
-        alert("Upload error: " + err.message);
-      } finally {
-        if (btn) btn.textContent = '📸 Upload DP';
-      }
     }
 
     async function loadAffiliateStats(refCode) {
@@ -705,7 +567,6 @@
       btn.textContent = 'Posting...';
 
       const tweet = document.getElementById('crTweetText').value.trim();
-      const currentAvatar = activeCreator.avatar_url || '';
 
       try {
         const { error } = await supabaseClient
@@ -714,7 +575,6 @@
             creator_name: activeCreator.creator_name,
             creator_handle: activeCreator.creator_handle || '@Creator',
             secret_code: activeCreator.secret_code,
-            avatar_url: currentAvatar,
             tweet_text: tweet,
             likes_count: 0
           }]);
@@ -747,13 +607,10 @@
         }
 
         container.innerHTML = data.map(t => {
-          const avatarHTML = t.avatar_url && t.avatar_url.length > 5 
-            ? `<img src="${t.avatar_url}" class="tweet-dp">`
-            : `<div class="tweet-dp avatar-initials" style="width:38px; height:38px; font-size:15px;">${t.creator_name.charAt(0).toUpperCase()}</div>`;
-
+          const letter = (t.creator_name || 'C').charAt(0).toUpperCase();
           return `
             <div class="tweet-card">
-              ${avatarHTML}
+              <div class="tweet-initial-icon">${letter}</div>
               <div class="tweet-content-box">
                 <div style="font-size:13px; color:#e4e4e7; line-height:1.5;">${t.tweet_text}</div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
