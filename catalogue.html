@@ -16,7 +16,6 @@
     --line-soft: rgba(255,255,255,0.07);
     --white: #f4f4f2;
     --dim: #9a9a94;
-    --crimson: #ff0019;
     --blood: #ef4444;
   }
 
@@ -29,7 +28,7 @@
     min-height: 100vh;
   }
 
-  /* Background Video Stream */
+  /* Background Video */
   .bg-video-container {
     position: fixed;
     top: 0;
@@ -176,7 +175,7 @@
     font-size: 28px;
     font-weight: 700;
     letter-spacing: 2px;
-    text-shadow: 0 0 14px rgba(255, 0, 25, 0.8);
+    text-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
   }
 
   .grid {
@@ -188,49 +187,20 @@
     margin: 0 auto;
   }
 
-  /* ================= REAL ELECTRIC LIGHTNING CARD ================= */
-  .lightning-wrapper {
-    position: relative;
-    border-radius: 8px;
-    padding: 2px;
-    background: #000;
-  }
-
-  /* Dynamic Electric Spark Line (Rotating Pulse) */
-  .lightning-wrapper::before {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border-radius: 10px;
-    background: conic-gradient(from 0deg, transparent 0deg, #ff0033 60deg, #ffffff 80deg, #ff0033 100deg, transparent 140deg, #ff0055 240deg, #ffffff 260deg, #ff0033 280deg, transparent 320deg);
-    animation: rotateLightning 2s linear infinite;
-    z-index: 0;
-    filter: blur(4px) drop-shadow(0 0 10px #ff0033);
-  }
-
-  .lightning-canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 5;
-    border-radius: 8px;
-  }
-
+  /* ================= ZERO-LAG LIGHTNING ELECTRIC CARD ================= */
   .product-card {
     position: relative;
-    z-index: 1;
-    background: rgba(13, 13, 18, 0.94);
-    border: 1px solid rgba(255, 0, 50, 0.4);
+    background: rgba(13, 13, 18, 0.85);
+    border: 1.5px solid rgba(239, 68, 68, 0.7);
     display: flex;
     text-decoration: none;
     color: var(--white);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(8px);
     border-radius: 6px;
     overflow: hidden;
-    transition: transform 0.2s ease;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.35), inset 0 0 12px rgba(239, 68, 68, 0.15);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    animation: lightningCardPulse 2.4s infinite alternate ease-in-out;
   }
 
   .product-card:active {
@@ -238,11 +208,11 @@
   }
 
   .product-card.disabled {
-    opacity: 0.65;
+    opacity: 0.6;
     pointer-events: none;
-    background: rgba(13, 13, 16, 0.72);
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    border-color: var(--line);
+    box-shadow: none;
+    animation: none;
   }
 
   .product-thumb {
@@ -259,9 +229,7 @@
     text-transform: uppercase;
     text-align: center;
     padding: 6px;
-    border-right: 1px solid rgba(255, 0, 50, 0.3);
-    position: relative;
-    z-index: 2;
+    border-right: 1px solid rgba(239, 68, 68, 0.3);
   }
 
   .product-thumb img {
@@ -276,8 +244,6 @@
     flex-direction: column;
     justify-content: center;
     flex: 1;
-    position: relative;
-    z-index: 2;
   }
 
   .product-info .tag {
@@ -289,25 +255,23 @@
     font-weight: 700;
   }
 
-  /* Electric Flickering Title */
+  /* Crisp Electric Lightning Text (Zero Lag) */
   .product-info h3 {
     font-family: 'Cinzel', serif;
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 8px;
     line-height: 1.35;
-    color: #fff;
-    text-shadow: 0 0 10px #ff0033, 0 0 20px #ff0055, 0 0 35px #990022;
-    animation: lightningFlicker 1.8s infinite steps(1, end);
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.9), 0 0 18px rgba(220, 38, 38, 0.6);
   }
 
-  /* High-Voltage Price Glow */
   .product-info .price {
     font-family: 'Cinzel', serif;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 900;
-    color: #fff;
-    text-shadow: 0 0 8px #ff0033, 0 0 18px #ff0055, 0 0 30px #ff0000;
+    color: #ff4d4d;
+    text-shadow: 0 0 10px rgba(255, 77, 77, 0.8), 0 0 20px rgba(239, 68, 68, 0.5);
     letter-spacing: 1px;
   }
 
@@ -324,36 +288,19 @@
     border-radius: 3px;
   }
 
-  /* ================= LIGHTNING KEYFRAMES ================= */
-  @keyframes rotateLightning {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-
-  @keyframes lightningFlicker {
-    0%, 100% {
-      text-shadow: 0 0 10px #ff0033, 0 0 22px #ff0055;
-      opacity: 1;
+  /* Hardware-accelerated smooth pulse */
+  @keyframes lightningCardPulse {
+    0% {
+      border-color: rgba(239, 68, 68, 0.5);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.3), inset 0 0 8px rgba(239, 68, 68, 0.15);
     }
-    15% {
-      text-shadow: 0 0 4px #ff0033;
-      opacity: 0.85;
+    50% {
+      border-color: rgba(255, 100, 100, 0.95);
+      box-shadow: 0 0 26px rgba(239, 68, 68, 0.7), inset 0 0 14px rgba(239, 68, 68, 0.35);
     }
-    30% {
-      text-shadow: 0 0 25px #ffffff, 0 0 40px #ff0033, 0 0 60px #ff0055;
-      opacity: 1;
-    }
-    45% {
-      text-shadow: 0 0 8px #ff0033;
-      opacity: 0.9;
-    }
-    70% {
-      text-shadow: 0 0 28px #ffffff, 0 0 45px #ff0033;
-      opacity: 1;
-    }
-    85% {
-      text-shadow: 0 0 5px #ff0033;
-      opacity: 0.88;
+    100% {
+      border-color: rgba(239, 68, 68, 0.6);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.4), inset 0 0 10px rgba(239, 68, 68, 0.2);
     }
   }
 
@@ -416,20 +363,17 @@
 
   <div class="grid">
 
-    <!-- Active Chapter 1 (With Active Red Lightning Generator Canvas) -->
-    <div class="lightning-wrapper">
-      <canvas id="lightningCanvas" class="lightning-canvas"></canvas>
-      <a href="product.html" class="product-card">
-        <div class="product-thumb">
-          <img src="cover.jpg" alt="AURA Chapter 1 Cover">
-        </div>
-        <div class="product-info">
-          <div class="tag">⚡ Physical Edition</div>
-          <h3>AURA: Power of Shadow — Chapter 1</h3>
-          <div class="price">₹239</div>
-        </div>
-      </a>
-    </div>
+    <!-- Active Chapter 1 (Clean & Optimized) -->
+    <a href="product.html" class="product-card">
+      <div class="product-thumb">
+        <img src="cover.jpg" alt="AURA Chapter 1 Cover">
+      </div>
+      <div class="product-info">
+        <div class="tag">⚡ Physical Edition</div>
+        <h3>AURA: Power of Shadow — Chapter 1</h3>
+        <div class="price">₹239</div>
+      </div>
+    </a>
 
     <!-- Chapter 2 (Coming Soon) -->
     <div class="product-card disabled">
@@ -459,7 +403,6 @@
   </footer>
  
 <script>
-  // Navigation Mobile Toggle
   const navToggle = document.getElementById('navToggle');
   const navClose = document.getElementById('navClose');
   const navMenu = document.getElementById('navMenu');
@@ -477,65 +420,6 @@
   navToggle.addEventListener('click', openMenu);
   navClose.addEventListener('click', closeMenu);
   navOverlay.addEventListener('click', closeMenu);
-
-  // ================= DYNAMIC ELECTRIC LIGHTNING BOLT ENGINE ================= //
-  const canvas = document.getElementById('lightningCanvas');
-  const ctx = canvas.getContext('2d');
-
-  function resizeCanvas() {
-    canvas.width = canvas.parentElement.offsetWidth;
-    canvas.height = canvas.parentElement.offsetHeight;
-  }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-
-  function createLightningBolt(x1, y1, x2, y2, displace, iterations) {
-    if (iterations <= 0) {
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      return;
-    }
-    const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
-    const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
-    createLightningBolt(x1, y1, midX, midY, displace / 2, iterations - 1);
-    createLightningBolt(midX, midY, x2, y2, displace / 2, iterations - 1);
-  }
-
-  function triggerLightningArc() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    if (Math.random() > 0.35) {
-      const w = canvas.width;
-      const h = canvas.height;
-
-      // Outer Red Glow
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#ff0033';
-      ctx.shadowBlur = 16;
-      ctx.shadowColor = '#ff0022';
-
-      // Pick two perimeter points
-      let startX = Math.random() * w;
-      let startY = 0;
-      let endX = Math.random() * w;
-      let endY = h;
-
-      createLightningBolt(startX, startY, endX, endY, 40, 4);
-
-      // Core White Arc for Real Zap Effect
-      ctx.lineWidth = 1.2;
-      ctx.strokeStyle = '#ffffff';
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = '#ffffff';
-      createLightningBolt(startX, startY, endX, endY, 38, 4);
-    }
-
-    setTimeout(triggerLightningArc, Math.random() * 180 + 70);
-  }
-
-  triggerLightningArc();
 </script>
 <script src="secrets.js"></script>
 
