@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA UNIVERSE | Manga Unboxing & Reader Reactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-alt: #111111;
+    --card: #15151b;
+    --line: rgba(255,255,255,0.14);
+    --line-soft: rgba(255,255,255,0.07);
+    --white: #f4f4f2;
+    --dim: #9a9a94;
+    --red-flame: #ef4444;
+    --gold: #f59e0b;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 90px;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .nav-brand, .unboxing-tag, .btn {
+    font-family: 'Cinzel', serif;
+  }
+
+  /* Navbar */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line-soft);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-toggle {
+    background: none;
+    border: 1px solid var(--line);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .nav-toggle span { width: 16px; height: 1px; background: var(--white); display: block; }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 78%;
+    max-width: 320px;
+    height: 100vh;
+    background: #0d0d0d;
+    border-left: 1px solid var(--line);
+    z-index: 200;
+    transition: right 0.3s ease;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .nav-menu.open { right: 0; }
+  .nav-menu-close {
+    align-self: flex-end;
+    background: none;
+    border: 1px solid var(--line);
+    width: 34px;
+    height: 34px;
+    color: var(--white);
+    cursor: pointer;
+    margin-bottom: 30px;
+  }
+  .nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-menu a:hover { color: var(--red-flame); }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 150;
+    display: none;
+  }
+  .nav-overlay.open { display: block; }
+
+  /* Header Section */
+  .unboxing-hero {
+    padding: 60px 24px 30px;
+    text-align: center;
+    background: radial-gradient(circle at center, #181113 0%, var(--bg) 90%);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .unboxing-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red-flame);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .unboxing-hero h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .unboxing-hero p {
+    color: var(--dim);
+    font-size: 14.5px;
+    max-width: 540px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+  }
+
+  .unboxing-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 24px;
+  }
+
+  /* Video Grid */
+  .unboxing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .unboxing-card {
+    background: #000;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .unboxing-media-box {
+    width: 100%;
+    height: 420px;
+    position: relative;
+    background: #000;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .unboxing-media-box iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .unboxing-info {
+    padding: 16px 20px;
+    background: var(--card);
+  }
+  .unboxing-author {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .unboxing-location {
+    font-size: 11px;
+    color: var(--dim);
+    margin-bottom: 10px;
+  }
+  .unboxing-caption {
+    font-size: 13px;
+    color: #d4d4d8;
+    line-height: 1.5;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Submission Desk */
+  .upload-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-alt);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 36px 24px;
+    border-radius: 6px;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.1);
+  }
+
+  .upload-box h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .upload-box p {
+    color: var(--dim);
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--line);
+    color: #fff;
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 3px;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--red-flame); }
+
+  .btn-upload {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #e11d48, #dc2626);
+    color: #fff;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+
+  footer {
+    background: #050505;
+    padding: 50px 24px 80px;
+    text-align: center;
+    border-top: 1px solid var(--line-soft);
+  }
+  footer p { color: var(--dim); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="index.html" class="nav-brand">Aura Universe</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+  
+  <div class="nav-menu" id="navMenu">
+    <button class="nav-menu-close" id="navClose">✕</button>
+    <a href="index.html">Home</a>
+    <a href="catalogue.html">Shop</a>
+    <a href="unboxing.html" style="color:var(--red-flame);">Unboxing Hub</a>
+    <a href="community.html">Fan Reviews</a>
+    <a href="track.html">Track Order</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- Header -->
+  <div class="unboxing-hero">
+    <div class="unboxing-tag">Physical Print Showcase</div>
+    <h1>Manga Unboxings &amp; Reactions</h1>
+    <p>Watch readers unpack their physical Chapter 1 copies, inspect paper quality, and share their raw reactions.</p>
+    <a href="#submitUnboxing" class="btn" style="display:inline-block; background:transparent; border:1px solid var(--line); padding:10px 18px; font-size:11px; text-decoration:none; color:#fff;">+ Submit Your Unboxing</a>
+  </div>
+
+  <div class="unboxing-container">
+    <!-- Unboxing Video Grid -->
+    <div class="unboxing-grid" id="unboxingGrid">
+      <div style="text-align:center; color:var(--dim); padding:40px; font-family:'Cinzel',serif; grid-column: 1/-1;">
+        Loading live reader unboxings...
+      </div>
+    </div>
+
+    <!-- Upload Your Unboxing Section -->
+    <div class="upload-box" id="submitUnboxing">
+      <h3>Submit Your Unboxing Video</h3>
+      <p>Tag us on Instagram Reel / YouTube Shorts and paste your link here to be featured on the official unboxing wall.</p>
+
+      <form id="unboxingForm" onsubmit="handleUnboxingSubmit(event)">
+        <div class="form-group">
+          <label>Your Name / Social Handle</label>
+          <input type="text" id="ubAuthor" placeholder="e.g. Yash Vardhan / @yash_manga" required>
+        </div>
+
+        <div class="form-group">
+          <label>Your City / State</label>
+          <input type="text" id="ubLocation" placeholder="e.g. New Delhi, Delhi" required>
+        </div>
+
+        <div class="form-group">
+          <label>Video URL (Instagram Reel / YouTube Short)</label>
+          <input type="url" id="ubUrl" placeholder="https://instagram.com/reel/... or https://youtu.be/..." required>
+        </div>
+
+        <div class="form-group">
+          <label>First Impression / Review Caption</label>
+          <textarea id="ubCaption" rows="3" placeholder="How did the physical print and binding feel when unboxing?"></textarea>
+        </div>
+
+        <button type="submit" class="btn-upload" id="ubSubmitBtn">Submit Unboxing to Studio</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div style="font-family:'Cinzel', serif; font-size:15px; font-weight:700; margin-bottom:8px;">AURA UNIVERSE</div>
+    <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Navbar Drawer
+    const navToggle = document.getElementById('navToggle');
+    const navClose = document.getElementById('navClose');
+    const navMenu = document.getElementById('navMenu');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function openMenu() { navMenu.classList.add('open'); navOverlay.classList.add('open'); }
+    function closeMenu() { navMenu.classList.remove('open'); navOverlay.classList.remove('open'); }
+
+    navToggle.addEventListener('click', openMenu);
+    navClose.addEventListener('click', closeMenu);
+    navOverlay.addEventListener('click', closeMenu);
+
+    // Video Embed Resolver
+    function getEmbedCode(url) {
+      if (!url) return '';
+      const cleanUrl = url.trim();
+
+      if (cleanUrl.includes('youtube.com') || cleanUrl.includes('youtu.be')) {
+        let vid = '';
+        if (cleanUrl.includes('/shorts/')) vid = cleanUrl.split('/shorts/')[1]?.split('?')[0];
+        else if (cleanUrl.includes('v=')) vid = cleanUrl.split('v=')[1]?.split('&')[0];
+        else if (cleanUrl.includes('youtu.be/')) vid = cleanUrl.split('youtu.be/')[1]?.split('?')[0];
+
+        if (vid) {
+          return `<iframe src="https://www.youtube.com/embed/${vid}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+      }
+
+      if (cleanUrl.includes('instagram.com')) {
+        let clean = cleanUrl.split('?')[0].replace(/\/$/, '');
+        return `<iframe src="${clean}/embed" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`;
+      }
+
+      return `<div style="padding:40px; text-align:center; color:var(--dim);"><a href="${cleanUrl}" target="_blank" style="color:var(--red-flame);">▶ Watch Unboxing Video</a></div>`;
+    }
+
+    // Load Approved Unboxings
+    async function loadUnboxings() {
+      const grid = document.getElementById('unboxingGrid');
+      try {
+        const { data, error } = await supabaseClient
+          .from('reviews_and_videos')
+          .select('*')
+          .eq('status', 'Approved')
+          .order('created_at', { ascending: false });
+
+        const unboxingVideos = (data || []).filter(item => item.video_url && item.video_url.length > 5);
+
+        if (unboxingVideos.length === 0) {
+          grid.innerHTML = '<div style="text-align:center; color:var(--dim); padding:40px; font-family:\'Cinzel\',serif; grid-column: 1/-1;">Awaiting first physical copy unboxing submissions...</div>';
+          return;
+        }
+
+        grid.innerHTML = unboxingVideos.map(ub => `
+          <div class="unboxing-card">
+            <div class="unboxing-media-box">
+              ${getEmbedCode(ub.video_url)}
+            </div>
+            <div class="unboxing-info">
+              <div class="unboxing-author">${ub.author_name}</div>
+              <div class="unboxing-location">📍 ${ub.channel_handle || 'Verified Reader'}</div>
+              <div class="unboxing-caption">"${ub.review_text || 'Unboxing the Chapter 1 physical edition!'}"</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.log('Unboxing fetch error:', err);
+      }
+    }
+
+    // Submission Handler
+    async function handleUnboxingSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('ubSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const payload = {
+        submission_type: 'reel_short',
+        author_name: document.getElementById('ubAuthor').value.trim(),
+        channel_handle: document.getElementById('ubLocation').value.trim(),
+        video_url: document.getElementById('ubUrl').value.trim(),
+        review_text: document.getElementById('ubCaption').value.trim() || 'Physical print unboxing',
+        status: 'Pending',
+        rating: 5
+      };
+
+      try {
+        const { error } = await supabaseClient.from('reviews_and_videos').insert([payload]);
+        if (error) throw error;
+
+        alert('Unboxing submitted successfully! It will appear on this wall once approved by the Studio.');
+        document.getElementById('unboxingForm').reset();
+      } catch (err) {
+        alert('Submission failed: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Unboxing to Studio';
+      }
+    }
+
+    loadUnboxings();
+  </script>
+</body>
+</html>
