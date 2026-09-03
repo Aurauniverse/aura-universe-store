@@ -487,11 +487,18 @@
       const url = document.getElementById('crVideoUrl').value.trim();
       const quote = document.getElementById('crReviewQuote').value.trim();
 
+      // Platform auto-detection
+      let platformName = 'Instagram';
+      if (url.toLowerCase().includes('youtube.com') || url.toLowerCase().includes('youtu.be')) {
+        platformName = 'YouTube';
+      }
+
       try {
         const { error } = await supabaseClient
           .from('reviews_and_videos')
           .insert([{
             submission_type: type,
+            platform: platformName,
             author_name: activeCreator.creator_name,
             channel_handle: activeCreator.creator_handle || '@Creator',
             video_url: url,
