@@ -34,6 +34,7 @@
 
   h1, h2, h3, .nav-brand, .btn-studio, label { font-family: 'Cinzel', serif; }
 
+  /* Login */
   #creatorLoginView {
     min-height: 100vh;
     display: flex;
@@ -84,8 +85,9 @@
   #authError { color: #f87171; font-size: 12.5px; margin-top: 14px; display: none; }
   #creatorDashboardView { display: none; }
 
+  /* Topbar */
   .topbar {
-    padding: 16px 24px;
+    padding: 14px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -97,11 +99,34 @@
     backdrop-filter: blur(10px);
   }
 
-  .creator-profile-header { display: flex; align-items: center; gap: 12px; }
-  .avatar-icon {
-    width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #e11d48, #9333ea);
-    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;
+  .creator-profile-header { display: flex; align-items: center; gap: 14px; }
+  
+  .avatar-box {
+    position: relative;
+    cursor: pointer;
   }
+
+  .avatar-img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--blue-verified);
+    display: block;
+    background: #1e1e24;
+  }
+
+  .avatar-badge-edit {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: #000;
+    border: 1px solid var(--line);
+    font-size: 9px;
+    padding: 2px 4px;
+    border-radius: 50%;
+  }
+
   .creator-meta-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: #fff; }
   .creator-meta-badge { font-size: 11px; color: var(--blue-verified); font-weight: 600; }
 
@@ -110,7 +135,7 @@
     padding: 8px 14px; font-size: 11px; cursor: pointer; border-radius: 3px; font-family: 'Cinzel', serif;
   }
 
-  /* Analytics & Performance Stats */
+  /* Stats */
   .stats-strip {
     max-width: 1100px;
     margin: 24px auto 0;
@@ -133,7 +158,7 @@
   .stat-card .val { font-size: 24px; font-weight: 700; color: #fff; font-family: 'Cinzel', serif; }
   .stat-card .subtext { font-size: 11.5px; color: var(--blue-verified); }
 
-  /* Studio Workspace Tabs */
+  /* Workspace */
   .studio-workspace {
     max-width: 1100px;
     margin: 24px auto;
@@ -161,6 +186,7 @@
     width: 100%; background: #000; border: 1px solid var(--line); color: #fff; padding: 12px 14px;
     font-size: 13px; border-radius: 4px; font-family: 'Inter', sans-serif; outline: none;
   }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--blue-verified); }
 
   .btn-publish-video {
     width: 100%; padding: 14px; background: linear-gradient(135deg, #e11d48, #dc2626); color: #fff;
@@ -174,7 +200,6 @@
     text-transform: uppercase; cursor: pointer; border-radius: 4px;
   }
 
-  /* My Content Stream & Manager */
   .manager-container {
     max-width: 1100px;
     margin: 24px auto;
@@ -212,20 +237,22 @@
   .btn-delete-action { color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
   .btn-delete-action:hover { background: #7f1d1d; color: #fff; }
 
+  /* Tweets with DP Layout */
   .tweet-card {
     background: var(--bg-alt); border: 1px solid var(--line-soft);
-    border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+    border-radius: 6px; padding: 14px; display: flex; gap: 12px; align-items: flex-start;
   }
+  .tweet-dp { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  .tweet-content-box { flex: 1; }
 </style>
 </head>
 <body>
 
-  <!-- 1. LOGIN -->
   <div id="creatorLoginView">
     <div class="creator-login-box">
       <div class="login-badge">AURA STUDIO CREATOR DESK</div>
       <h1>Creator Portal</h1>
-      <p>Enter your secret access key to manage your publications, affiliate pre-orders, and tweets.</p>
+      <p>Enter your secret access key to manage your publications, profile DP, and live pre-orders.</p>
       <form id="creatorAuthForm" onsubmit="handleCreatorLogin(event)">
         <input type="text" id="creatorPasscodeInput" placeholder="AURA-CR-XXXX" autocomplete="off" required>
         <button type="submit" class="btn-auth" id="btnAuthSubmit">Authenticate Portal</button>
@@ -234,23 +261,25 @@
     </div>
   </div>
 
-  <!-- 2. DASHBOARD -->
   <div id="creatorDashboardView">
     <div class="topbar">
       <div class="creator-profile-header">
-        <div class="avatar-icon" id="creatorAvatar">C</div>
+        <div class="avatar-box" title="Click to change DP" onclick="updateProfileDP()">
+          <img src="" id="creatorAvatarImg" class="avatar-img" alt="Creator DP">
+          <span class="avatar-badge-edit">✏</span>
+        </div>
         <div>
           <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
           <div class="creator-meta-badge">✓ VERIFIED CREATOR &middot; <span id="creatorKeyTag" style="font-family:monospace; color:var(--gold);">KEY</span></div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn-logout" onclick="updateProfileDP()">Change DP</button>
         <a href="index.html" target="_blank" class="btn-logout" style="text-decoration:none;">Live Site ↗</a>
         <button class="btn-logout" onclick="creatorLogout()">Logout</button>
       </div>
     </div>
 
-    <!-- Live Performance & Affiliate Strip -->
     <div class="stats-strip">
       <div class="stat-card">
         <div class="label">Affiliate Pre-Orders</div>
@@ -274,9 +303,7 @@
       </div>
     </div>
 
-    <!-- Publishing Workspace -->
     <div class="studio-workspace">
-      <!-- Direct Video Post -->
       <div class="desk-card">
         <h3><span>🎬</span> Direct Video Embed</h3>
         <p class="desk-subtitle">Post your Instagram Reel or YouTube Short directly without manual moderation.</p>
@@ -301,10 +328,9 @@
         </form>
       </div>
 
-      <!-- Studio Pulse (Twitter Feed) -->
       <div class="desk-card">
         <h3><span>💬</span> Studio Pulse (Tweet Update)</h3>
-        <p class="desk-subtitle">Broadcast quick chapter thoughts, reactions, and lore theories.</p>
+        <p class="desk-subtitle">Broadcast quick chapter thoughts, reactions, and lore theories with your avatar.</p>
         <form id="creatorTweetForm" onsubmit="handlePostTweet(event)">
           <div class="form-group">
             <textarea id="crTweetText" rows="3" placeholder="Tweet your thoughts to the Aura manga community..." maxlength="280" required></textarea>
@@ -319,7 +345,6 @@
       </div>
     </div>
 
-    <!-- Manage My Published Videos -->
     <div class="manager-container">
       <div class="desk-card">
         <h3><span>📁</span> My Published Videos &amp; Reels</h3>
@@ -337,6 +362,7 @@
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let activeCreator = null;
+    const DEFAULT_AVATAR = "https://api.dicebear.com/7.x/bottts/svg?seed=AuraCreator";
 
     async function handleCreatorLogin(e) {
       e.preventDefault();
@@ -376,8 +402,10 @@
       document.getElementById('creatorDashboardView').style.display = 'block';
 
       document.getElementById('creatorDisplayName').textContent = creator.creator_name;
-      document.getElementById('creatorAvatar').textContent = creator.creator_name.charAt(0).toUpperCase();
       document.getElementById('creatorKeyTag').textContent = creator.secret_code;
+      
+      const dpImg = document.getElementById('creatorAvatarImg');
+      dpImg.src = creator.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${creator.creator_name}`;
 
       loadAffiliateStats(creator.secret_code);
       loadMyVideos(creator.creator_name);
@@ -394,6 +422,32 @@
       sessionStorage.removeItem('aura_creator_session');
       location.reload();
     }
+
+    // Profile DP Update Handler
+    window.updateProfileDP = async function() {
+      if (!activeCreator) return;
+      const currentDP = activeCreator.avatar_url || '';
+      const newUrl = prompt("Enter your Profile Picture Image URL (e.g. from Discord, Twitter, Imgur, or Instagram):", currentDP);
+
+      if (newUrl !== null && newUrl.trim() !== '') {
+        const cleanUrl = newUrl.trim();
+        const { error } = await supabaseClient
+          .from('verified_creators')
+          .update({ avatar_url: cleanUrl })
+          .eq('id', activeCreator.id);
+
+        if (error) {
+          alert('Could not update DP: ' + error.message);
+          return;
+        }
+
+        activeCreator.avatar_url = cleanUrl;
+        sessionStorage.setItem('aura_creator_session', JSON.stringify(activeCreator));
+        document.getElementById('creatorAvatarImg').src = cleanUrl;
+        alert('✓ Profile Display Picture updated successfully!');
+        loadMyTweets(activeCreator.secret_code);
+      }
+    };
 
     // 1. Load Live Affiliate Orders & Sales
     async function loadAffiliateStats(refCode) {
@@ -506,6 +560,7 @@
       btn.textContent = 'Posting...';
 
       const tweet = document.getElementById('crTweetText').value.trim();
+      const currentAvatar = activeCreator.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${activeCreator.creator_name}`;
 
       try {
         const { error } = await supabaseClient
@@ -514,6 +569,7 @@
             creator_name: activeCreator.creator_name,
             creator_handle: activeCreator.creator_handle || '@Creator',
             secret_code: activeCreator.secret_code,
+            avatar_url: currentAvatar,
             tweet_text: tweet,
             likes_count: 0
           }]);
@@ -529,7 +585,7 @@
       }
     }
 
-    // 5. Load & Manage My Tweets
+    // 5. Load & Manage My Tweets (With Avatar Image)
     async function loadMyTweets(refCode) {
       const container = document.getElementById('creatorTweetsList');
       try {
@@ -546,15 +602,21 @@
           return;
         }
 
-        container.innerHTML = data.map(t => `
-          <div class="tweet-card">
-            <div style="font-size:13px; color:#e4e4e7;">${t.tweet_text}</div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-              <span style="font-size:11px; color:var(--dim);">❤️ ${t.likes_count || 0} Likes</span>
-              <button onclick="deleteMyTweet(${t.id})" style="background:transparent; color:#f87171; border:none; font-size:11px; cursor:pointer;">Delete</button>
+        container.innerHTML = data.map(t => {
+          const avatar = t.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${t.creator_name}`;
+          return `
+            <div class="tweet-card">
+              <img src="${avatar}" class="tweet-dp" alt="Avatar">
+              <div class="tweet-content-box">
+                <div style="font-size:13px; color:#e4e4e7; line-height:1.5;">${t.tweet_text}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+                  <span style="font-size:11px; color:var(--dim);">❤️ ${t.likes_count || 0} Likes</span>
+                  <button onclick="deleteMyTweet(${t.id})" style="background:transparent; color:#f87171; border:none; font-size:11px; cursor:pointer;">Delete</button>
+                </div>
+              </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       } catch (err) { console.error(err); }
     }
 
