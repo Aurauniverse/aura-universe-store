@@ -91,6 +91,7 @@
     display: block;
   }
 
+  /* Slide Drawer Menu */
   .nav-menu {
     position: fixed;
     top: 0;
@@ -120,43 +121,24 @@
     font-size: 16px;
     cursor: pointer;
     margin-bottom: 30px;
+    font-family: 'Cinzel', serif;
   }
 
-  .nav-menu a, .menu-item-toggle {
+  .nav-menu a {
     display: block;
     color: var(--white);
     text-decoration: none;
     font-family: 'Cinzel', serif;
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line-soft);
     transition: color 0.2s ease;
   }
 
-  .nav-menu a:hover, .menu-item-toggle:hover { color: var(--red-flame); }
-
-  .community-menu-block { display: flex; flex-direction: column; }
-  .menu-item-toggle { cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; }
-  .community-sub-menu {
-    display: none;
-    flex-direction: column;
-    padding: 6px 0 10px 14px;
-    border-left: 1px solid var(--red-flame);
-    margin: 6px 0 10px 4px;
-    gap: 4px;
-  }
-  .community-sub-menu.open { display: flex; }
-  .community-sub-menu a {
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    color: var(--dim);
-    padding: 10px 0;
-    border-bottom: none;
-  }
-  .community-sub-menu a:hover { color: var(--white); padding-left: 4px; }
-  .community-sub-menu a.highlight { color: var(--red-flame); }
+  .nav-menu a:hover { color: var(--red-flame); }
+  .nav-menu a.active-link { color: var(--red-flame); }
 
   .nav-overlay {
     position: fixed;
@@ -306,6 +288,7 @@
     display: block;
     transition: all 0.25s ease;
     border-radius: 2px;
+    cursor: pointer;
   }
 
   .btn:active { transform: scale(0.97); }
@@ -494,6 +477,7 @@
     height: 100%;
     border: none;
     display: block;
+    background: #000;
   }
 
   .creator-info-box {
@@ -565,15 +549,23 @@
     font-family: 'Cormorant Garamond', serif;
   }
 
-  /* Separate Community CTA Card */
+  /* Multi-Hub Navigation CTA Card */
   .community-cta-box {
     margin: 40px auto 0;
-    max-width: 600px;
+    max-width: 680px;
     background: #0d0d12;
     border: 1px dashed rgba(255,255,255,0.2);
-    padding: 24px;
+    padding: 28px 20px;
     border-radius: 6px;
     text-align: center;
+  }
+
+  .cta-buttons-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
   }
 
   .why-grid {
@@ -770,6 +762,7 @@
 </head>
 <body>
 
+  <!-- Static Navbar -->
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
@@ -781,28 +774,21 @@
 
   <div class="nav-overlay" id="navOverlay"></div>
   
+  <!-- Slide Drawer Menu (All Dedicated Pages Separated) -->
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
-    <a href="index.html">Home</a>
+    <a href="index.html" class="active-link">Home</a>
+    <a href="unboxing.html">📦 Manga Unboxings</a>
+    <a href="community.html">⭐ Fan Reviews</a>
+    <a href="submit.html">📥 Submit Video / Review</a>
     <a href="catalogue.html">Shop</a>
     <a href="track.html">Track Order</a>
-    
-    <div class="community-menu-block">
-      <div class="menu-item-toggle" onclick="toggleCommunityMenu()">
-        <span>Community</span>
-        <span id="commIcon" style="font-size: 11px;">+</span>
-      </div>
-      <div class="community-sub-menu" id="communitySubMenu">
-        <a href="#creators">Verified Creators</a>
-        <a href="community.html">Fan Reviews & Hub</a>
-        <a href="community.html#submitReview" class="highlight">Submit Review / Video</a>
-      </div>
-    </div>
-
     <a href="contact.html">Contact</a>
   </div>
 
+  <!-- Dynamic Swup Container -->
   <main id="swup">
+    <!-- Hero Section with Custom Background Video -->
     <div class="hero">
       <video class="hero-video-bg" autoplay muted loop playsinline>
         <source src="aura-bg.mp4" type="video/mp4">
@@ -850,15 +836,17 @@
       </div>
     </section>
 
+    <!-- ================= DEDICATED VERIFIED CREATOR SHOWCASE SECTION ================= -->
     <section class="tone-b" id="creators">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
       <p class="section-text">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
+        <!-- Live Verified Creator Card 1 -->
         <div class="creator-video-card">
           <div class="creator-media-box">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="creator-info-box">
             <div class="creator-badge-row">
@@ -870,9 +858,10 @@
           </div>
         </div>
 
+        <!-- Live Verified Creator Card 2 -->
         <div class="creator-video-card">
           <div class="creator-media-box">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="creator-info-box">
             <div class="creator-badge-row">
@@ -885,10 +874,16 @@
         </div>
       </div>
 
+      <!-- Links to Separate Hub Pages -->
       <div class="community-cta-box">
-        <h4 style="font-family:'Cinzel', serif; font-size:15px; margin-bottom:8px; color:var(--white);">Want to explore reader unboxings & fan reviews?</h4>
-        <p style="font-size:13px; color:var(--dim); margin-bottom:16px;">Check out our dedicated fan community page to read what fans across India are saying.</p>
-        <a href="community.html" class="btn btn-secondary" style="display:inline-block; padding:10px 20px; font-size:11px;">Go to Fan Reviews Hub →</a>
+        <h4 style="font-family:'Cinzel', serif; font-size:16px; margin-bottom:8px; color:var(--white);">Explore Reader Community &amp; Unboxings</h4>
+        <p style="font-size:13px; color:var(--dim); line-height:1.6;">Check out what fans across India are saying, or share your own unboxing reel with our manga community.</p>
+        
+        <div class="cta-buttons-row">
+          <a href="unboxing.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">📦 Watch Unboxings</a>
+          <a href="community.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">⭐ Read Fan Reviews</a>
+          <a href="submit.html" class="btn btn-primary" style="padding:10px 18px; font-size:11px;">+ Submit Your Video</a>
+        </div>
       </div>
     </section>
 
@@ -944,6 +939,7 @@
     </footer>
   </main>
 
+  <!-- Sticky Buy Bar -->
   <div id="stickyBuyBar" class="sticky-buy-bar">
     <div class="sticky-container">
       <div class="sticky-details">
@@ -957,10 +953,12 @@
     </div>
   </div>
 
+  <!-- Ambient Audio -->
   <audio id="auraAmbientAudio" loop preload="none">
     <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=dark-ambient-soundscape-111425.mp3" type="audio/mp3">
   </audio>
 
+  <!-- Audio Player Button -->
   <button class="ambient-player-btn" id="ambientToggleBtn" type="button" title="Play Ambient Theme">
     <div class="sound-bars">
       <span></span>
@@ -996,13 +994,6 @@
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
 
-    function toggleCommunityMenu() {
-      const subMenu = document.getElementById('communitySubMenu');
-      const icon = document.getElementById('commIcon');
-      subMenu.classList.toggle('open');
-      icon.textContent = subMenu.classList.contains('open') ? '—' : '+';
-    }
-
     window.addEventListener('scroll', () => {
       const bar = document.getElementById('stickyBuyBar');
       if (bar) {
@@ -1035,7 +1026,7 @@
       }
     });
 
-    // Dynamic Video Embed Resolver for Instagram Reels & YouTube Shorts
+    // Dynamic Embed Parser (Handles YouTube Shorts & Instagram Reels)
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
