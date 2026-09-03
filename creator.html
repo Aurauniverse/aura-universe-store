@@ -34,7 +34,7 @@
 
   h1, h2, h3, .nav-brand, .btn-studio, label { font-family: 'Cinzel', serif; }
 
-  /* Login View */
+  /* Login */
   #creatorLoginView {
     min-height: 100vh;
     display: flex;
@@ -64,7 +64,6 @@
     font-weight: 700;
     text-transform: uppercase;
     margin-bottom: 12px;
-    font-family: 'Cinzel', serif;
   }
 
   .creator-login-box h1 { font-size: 24px; margin-bottom: 10px; }
@@ -85,12 +84,14 @@
   #authError { color: #f87171; font-size: 12.5px; margin-top: 14px; display: none; }
   #creatorDashboardView { display: none; }
 
-  /* Topbar */
+  /* Responsive Clean Topbar */
   .topbar {
-    padding: 14px 24px;
+    padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
     border-bottom: 1px solid var(--line-soft);
     background: rgba(9, 9, 11, 0.95);
     position: sticky;
@@ -99,24 +100,46 @@
     backdrop-filter: blur(10px);
   }
 
-  .creator-profile-header { display: flex; align-items: center; gap: 14px; }
+  .creator-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
   
   .avatar-box {
     position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .avatar-img {
-    width: 48px;
-    height: 48px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--blue-verified);
     display: block;
-    background: #1e1e24;
-    transition: opacity 0.2s ease;
+    background: #18181f;
   }
-  .avatar-box:hover .avatar-img { opacity: 0.8; }
+
+  /* Fallback Initials Badge */
+  .avatar-initials {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e11d48, #7c3aed);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    border: 2px solid var(--blue-verified);
+    font-family: 'Cinzel', serif;
+  }
 
   .avatar-badge-edit {
     position: absolute;
@@ -127,99 +150,126 @@
     font-size: 10px;
     padding: 2px 4px;
     border-radius: 50%;
+    line-height: 1;
   }
 
-  .creator-meta-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: #fff; }
-  .creator-meta-badge { font-size: 11px; color: var(--blue-verified); font-weight: 600; }
-
-  .btn-logout {
-    background: #18181b; border: 1px solid var(--line); color: var(--dim);
-    padding: 8px 14px; font-size: 11px; cursor: pointer; border-radius: 3px; font-family: 'Cinzel', serif;
+  .creator-meta-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
   }
+
+  .creator-meta-badge {
+    font-size: 10.5px;
+    color: var(--blue-verified);
+    font-weight: 600;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .btn-topbar {
+    background: #18181b;
+    border: 1px solid var(--line);
+    color: var(--dim);
+    padding: 7px 11px;
+    font-size: 10.5px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-topbar:hover { color: #fff; border-color: #fff; }
 
   .btn-upload-dp {
-    background: rgba(56, 189, 248, 0.15);
+    background: rgba(56, 189, 248, 0.12);
     border: 1px solid rgba(56, 189, 248, 0.4);
     color: var(--blue-verified);
-    padding: 8px 14px;
-    font-size: 11px;
-    cursor: pointer;
-    border-radius: 3px;
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
   }
   .btn-upload-dp:hover { background: var(--blue-verified); color: #000; }
 
   /* Performance Analytics Strip */
   .stats-strip {
     max-width: 1100px;
-    margin: 24px auto 0;
-    padding: 0 20px;
+    margin: 20px auto 0;
+    padding: 0 16px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
   }
 
   .stat-card {
     background: var(--card);
     border: 1px solid var(--line);
-    padding: 18px 20px;
+    padding: 16px 18px;
     border-radius: 6px;
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
-  .stat-card .label { font-size: 11px; text-transform: uppercase; color: var(--dim); letter-spacing: 1px; }
-  .stat-card .val { font-size: 24px; font-weight: 700; color: #fff; font-family: 'Cinzel', serif; }
-  .stat-card .subtext { font-size: 11.5px; color: var(--blue-verified); }
+  .stat-card .label { font-size: 10.5px; text-transform: uppercase; color: var(--dim); letter-spacing: 1px; }
+  .stat-card .val { font-size: 22px; font-weight: 700; color: #fff; font-family: 'Cinzel', serif; }
+  .stat-card .subtext { font-size: 11px; color: var(--blue-verified); }
 
   /* Workspace */
   .studio-workspace {
     max-width: 1100px;
-    margin: 24px auto;
-    padding: 0 20px;
+    margin: 20px auto;
+    padding: 0 16px;
     display: grid;
     grid-template-columns: 1.1fr 1fr;
-    gap: 24px;
+    gap: 20px;
   }
-  @media(max-width: 900px) { .studio-workspace { grid-template-columns: 1fr; } }
+  @media(max-width: 850px) { .studio-workspace { grid-template-columns: 1fr; } }
 
   .desk-card {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 24px;
+    padding: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
   }
 
-  .desk-card h3 { font-size: 16px; margin-bottom: 6px; color: #fff; display: flex; align-items: center; gap: 8px; }
-  .desk-subtitle { font-size: 12px; color: var(--dim); margin-bottom: 20px; line-height: 1.5; }
+  .desk-card h3 { font-size: 15px; margin-bottom: 6px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .desk-subtitle { font-size: 11.5px; color: var(--dim); margin-bottom: 18px; line-height: 1.5; }
 
-  .form-group { margin-bottom: 16px; }
-  .form-group label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
   .form-group input, .form-group select, .form-group textarea {
-    width: 100%; background: #000; border: 1px solid var(--line); color: #fff; padding: 12px 14px;
+    width: 100%; background: #000; border: 1px solid var(--line); color: #fff; padding: 11px 13px;
     font-size: 13px; border-radius: 4px; font-family: 'Inter', sans-serif; outline: none;
   }
   .form-group input:focus, .form-group textarea:focus { border-color: var(--blue-verified); }
 
   .btn-publish-video {
-    width: 100%; padding: 14px; background: linear-gradient(135deg, #e11d48, #dc2626); color: #fff;
-    border: none; font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    width: 100%; padding: 13px; background: linear-gradient(135deg, #e11d48, #dc2626); color: #fff;
+    border: none; font-family: 'Cinzel', serif; font-size: 11.5px; font-weight: 700; letter-spacing: 2px;
     text-transform: uppercase; cursor: pointer; border-radius: 4px;
   }
 
   .btn-publish-tweet {
     width: 100%; padding: 12px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff;
-    border: none; font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    border: none; font-family: 'Cinzel', serif; font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px;
     text-transform: uppercase; cursor: pointer; border-radius: 4px;
   }
 
-  /* Management Lists */
   .manager-container {
     max-width: 1100px;
-    margin: 24px auto;
-    padding: 0 20px;
+    margin: 20px auto;
+    padding: 0 16px;
   }
 
   .content-list {
@@ -232,13 +282,13 @@
   .content-item-card {
     background: #0d0d12;
     border: 1px solid var(--line-soft);
-    padding: 14px 18px;
+    padding: 14px 16px;
     border-radius: 6px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
 
   .content-meta-title { font-size: 13px; font-weight: 600; color: #fff; }
@@ -249,21 +299,20 @@
     background: #1e1e24; border: 1px solid var(--line); color: var(--white);
     padding: 6px 12px; font-size: 11px; border-radius: 3px; cursor: pointer;
   }
-  .btn-item-action:hover { background: #27272f; }
   .btn-delete-action { color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
   .btn-delete-action:hover { background: #7f1d1d; color: #fff; }
 
   .tweet-card {
     background: var(--bg-alt); border: 1px solid var(--line-soft);
-    border-radius: 6px; padding: 14px; display: flex; gap: 12px; align-items: flex-start;
+    border-radius: 6px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start;
   }
-  .tweet-dp { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  .tweet-dp { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
   .tweet-content-box { flex: 1; }
 </style>
 </head>
 <body>
 
-  <!-- 1. CREATOR LOGIN -->
+  <!-- 1. LOGIN VIEW -->
   <div id="creatorLoginView">
     <div class="creator-login-box">
       <div class="login-badge">AURA STUDIO CREATOR DESK</div>
@@ -277,25 +326,28 @@
     </div>
   </div>
 
-  <!-- 2. CREATOR DASHBOARD -->
+  <!-- 2. DASHBOARD VIEW -->
   <div id="creatorDashboardView">
     <div class="topbar">
       <div class="creator-profile-header">
         <div class="avatar-box" title="Click to upload profile photo" onclick="triggerFileInput()">
-          <img src="" id="creatorAvatarImg" class="avatar-img" alt="Creator DP">
+          <div id="avatarContainer"></div>
           <span class="avatar-badge-edit">📸</span>
         </div>
-        <!-- Hidden Image File Input -->
         <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleImageUpload(event)">
         <div>
           <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
-          <div class="creator-meta-badge">✓ VERIFIED CREATOR &middot; <span id="creatorKeyTag" style="font-family:monospace; color:var(--gold);">KEY</span></div>
+          <div class="creator-meta-badge">
+            <span>✓ VERIFIED CREATOR</span> &middot; 
+            <span id="creatorKeyTag" style="font-family:monospace; color:var(--gold);">KEY</span>
+          </div>
         </div>
       </div>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button class="btn-upload-dp" onclick="triggerFileInput()">📸 Upload DP</button>
-        <a href="index.html" target="_blank" class="btn-logout" style="text-decoration:none;">Live Site ↗</a>
-        <button class="btn-logout" onclick="creatorLogout()">Logout</button>
+
+      <div class="topbar-actions">
+        <button class="btn-topbar btn-upload-dp" onclick="triggerFileInput()">📸 DP</button>
+        <a href="index.html" target="_blank" class="btn-topbar">Live Site ↗</a>
+        <button class="btn-topbar" onclick="creatorLogout()">Logout</button>
       </div>
     </div>
 
@@ -361,7 +413,7 @@
           <button type="submit" class="btn-publish-tweet" id="btnTweetSubmit">⚡ Tweet Pulse</button>
         </form>
 
-        <div style="margin-top:20px; font-size:12px; font-weight:700; color:var(--dim); text-transform:uppercase;">Recent Studio Tweets</div>
+        <div style="margin-top:20px; font-size:11.5px; font-weight:700; color:var(--dim); text-transform:uppercase;">Recent Studio Tweets</div>
         <div class="content-list" id="creatorTweetsList">
           <div style="font-size:12px; color:var(--dim); text-align:center; padding:16px;">Loading tweets...</div>
         </div>
@@ -420,6 +472,20 @@
       }
     }
 
+    function renderAvatarElement(url, name) {
+      const container = document.getElementById('avatarContainer');
+      if (url && url.length > 5) {
+        container.innerHTML = `<img src="${url}" class="avatar-img" onerror="renderAvatarFallback('${name}')">`;
+      } else {
+        renderAvatarFallback(name);
+      }
+    }
+
+    function renderAvatarFallback(name) {
+      const firstLetter = (name || 'C').charAt(0).toUpperCase();
+      document.getElementById('avatarContainer').innerHTML = `<div class="avatar-initials">${firstLetter}</div>`;
+    }
+
     function initCreatorDashboard(creator) {
       document.getElementById('creatorLoginView').style.display = 'none';
       document.getElementById('creatorDashboardView').style.display = 'block';
@@ -427,8 +493,7 @@
       document.getElementById('creatorDisplayName').textContent = creator.creator_name;
       document.getElementById('creatorKeyTag').textContent = creator.secret_code;
       
-      const dpImg = document.getElementById('creatorAvatarImg');
-      dpImg.src = creator.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(creator.creator_name)}`;
+      renderAvatarElement(creator.avatar_url, creator.creator_name);
 
       loadAffiliateStats(creator.secret_code);
       loadMyVideos(creator.creator_name);
@@ -446,7 +511,6 @@
       location.reload();
     }
 
-    // Direct Image Upload Trigger & Compression Handler
     function triggerFileInput() {
       document.getElementById('avatarFileInput').click();
     }
@@ -492,13 +556,14 @@
       const file = event.target.files[0];
       if (!file || !activeCreator) return;
 
-      if (file.size > 5 * 1024 * 1024) {
-        alert("Image size should be under 5MB");
+      if (file.size > 8 * 1024 * 1024) {
+        alert("Image size should be under 8MB");
         return;
       }
 
-      const avatarImg = document.getElementById('creatorAvatarImg');
-      avatarImg.style.opacity = '0.3';
+      // Step A: Instant Local Preview so user sees the change right away
+      const localPreviewUrl = URL.createObjectURL(file);
+      renderAvatarElement(localPreviewUrl, activeCreator.creator_name);
 
       try {
         const compressedBlob = await compressImage(file, 250);
@@ -527,17 +592,14 @@
         activeCreator.avatar_url = cleanAvatarUrl;
         sessionStorage.setItem('aura_creator_session', JSON.stringify(activeCreator));
 
-        avatarImg.src = cleanAvatarUrl;
-        alert("✓ Profile photo compressed & updated!");
+        renderAvatarElement(cleanAvatarUrl, activeCreator.creator_name);
+        alert("✓ Profile photo compressed and updated successfully!");
         loadMyTweets(activeCreator.secret_code);
       } catch (err) {
-        alert("Upload failed: " + err.message);
-      } finally {
-        avatarImg.style.opacity = '1';
+        alert("Upload note: " + err.message);
       }
     }
 
-    // 1. Load Live Affiliate Orders & Sales
     async function loadAffiliateStats(refCode) {
       try {
         const { data: orders } = await supabaseClient
@@ -553,7 +615,6 @@
       } catch (err) { console.error('Affiliate sync error:', err); }
     }
 
-    // 2. Publish New Video
     async function handlePostVideo(e) {
       e.preventDefault();
       if (!activeCreator) return;
@@ -592,7 +653,6 @@
       }
     }
 
-    // 3. Load & Manage My Videos (Edit/Delete)
     async function loadMyVideos(creatorName) {
       const container = document.getElementById('myVideosList');
       try {
@@ -638,7 +698,6 @@
       loadMyVideos(activeCreator.creator_name);
     };
 
-    // 4. Publish Tweet Pulse
     async function handlePostTweet(e) {
       e.preventDefault();
       if (!activeCreator) return;
@@ -648,7 +707,7 @@
       btn.textContent = 'Posting...';
 
       const tweet = document.getElementById('crTweetText').value.trim();
-      const currentAvatar = activeCreator.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(activeCreator.creator_name)}`;
+      const currentAvatar = activeCreator.avatar_url || '';
 
       try {
         const { error } = await supabaseClient
@@ -673,7 +732,6 @@
       }
     }
 
-    // 5. Load & Manage My Tweets
     async function loadMyTweets(refCode) {
       const container = document.getElementById('creatorTweetsList');
       try {
@@ -691,10 +749,13 @@
         }
 
         container.innerHTML = data.map(t => {
-          const avatar = t.avatar_url || `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(t.creator_name)}`;
+          const avatarHTML = t.avatar_url && t.avatar_url.length > 5 
+            ? `<img src="${t.avatar_url}" class="tweet-dp">`
+            : `<div class="tweet-dp avatar-initials" style="width:36px; height:36px; font-size:14px;">${t.creator_name.charAt(0).toUpperCase()}</div>`;
+
           return `
             <div class="tweet-card">
-              <img src="${avatar}" class="tweet-dp" alt="Avatar">
+              ${avatarHTML}
               <div class="tweet-content-box">
                 <div style="font-size:13px; color:#e4e4e7; line-height:1.5;">${t.tweet_text}</div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
