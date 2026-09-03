@@ -84,12 +84,12 @@
   #authError { color: #f87171; font-size: 12.5px; margin-top: 14px; display: none; }
   #creatorDashboardView { display: none; }
 
-  /* Perfectly Aligned Clean Topbar */
+  /* Perfectly Circular Avatar & Clean Topbar */
   .topbar {
-    padding: 16px 20px;
+    padding: 14px 18px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     border-bottom: 1px solid var(--line-soft);
     background: rgba(9, 9, 11, 0.95);
     position: sticky;
@@ -108,19 +108,27 @@
   .creator-profile-header {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
   
+  /* Fixed 52x52 Round Avatar Box */
   .avatar-box {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+    max-width: 52px;
+    max-height: 52px;
     border-radius: 50%;
     cursor: pointer;
     flex-shrink: 0;
-    position: relative;
     overflow: hidden;
     border: 2px solid var(--blue-verified);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    background: #141419;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .avatar-img {
@@ -128,7 +136,7 @@
     height: 100%;
     object-fit: cover;
     display: block;
-    background: #18181f;
+    border-radius: 50%;
   }
 
   .avatar-initials {
@@ -140,8 +148,9 @@
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 18px;
+    font-size: 20px;
     font-family: 'Cinzel', serif;
+    border-radius: 50%;
   }
 
   .creator-meta-name {
@@ -300,7 +309,7 @@
     background: var(--bg-alt); border: 1px solid var(--line-soft);
     border-radius: 6px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start;
   }
-  .tweet-dp { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+  .tweet-dp { width: 38px; height: 38px; min-width: 38px; min-height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
   .tweet-content-box { flex: 1; }
 </style>
 </head>
@@ -326,7 +335,7 @@
       <div class="topbar-header-row">
         <div class="creator-profile-header">
           <div class="avatar-box" title="Click to upload profile photo" onclick="triggerFileInput()">
-            <div id="avatarContainer"></div>
+            <div id="avatarContainer" style="width:100%; height:100%;"></div>
           </div>
           <div>
             <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
@@ -512,7 +521,7 @@
       document.getElementById('avatarFileInput').click();
     }
 
-    function compressImage(file, maxSize = 250) {
+    function compressImage(file, maxSize = 300) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.readAsDataURL(file);
@@ -521,29 +530,20 @@
           img.src = event.target.result;
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            let width = img.width;
-            let height = img.height;
+            // Force 1:1 Square Aspect Ratio for Perfect Round DP
+            const size = Math.min(img.width, img.height);
+            canvas.width = Math.min(size, maxSize);
+            canvas.height = Math.min(size, maxSize);
 
-            if (width > height) {
-              if (width > maxSize) {
-                height *= maxSize / width;
-                width = maxSize;
-              }
-            } else {
-              if (height > maxSize) {
-                width *= maxSize / height;
-                height = maxSize;
-              }
-            }
-
-            canvas.width = width;
-            canvas.height = height;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
+            const startX = (img.width - size) / 2;
+            const startY = (img.height - size) / 2;
+
+            ctx.drawImage(img, startX, startY, size, size, 0, 0, canvas.width, canvas.height);
 
             canvas.toBlob((blob) => {
               resolve(blob);
-            }, 'image/webp', 0.85);
+            }, 'image/jpeg', 0.90);
           };
         };
       });
@@ -553,47 +553,48 @@
       const file = event.target.files[0];
       if (!file || !activeCreator) return;
 
-      if (file.size > 8 * 1024 * 1024) {
-        alert("Image size should be under 8MB");
-        return;
-      }
-
-      // Step A: Instant Local Preview so user sees the change right away
-      const localPreviewUrl = URL.createObjectURL(file);
-      renderAvatarElement(localPreviewUrl, activeCreator.creator_name);
+      const btn = document.querySelector('.btn-upload-dp');
+      if (btn) btn.textContent = 'Uploading...';
 
       try {
-        const compressedBlob = await compressImage(file, 250);
-        const filePath = `creator_${activeCreator.id}.webp`;
+        const compressedBlob = await compressImage(file, 300);
+        const fileName = `creator_${activeCreator.id}_${Date.now()}.jpg`;
 
+        // 1. Upload to Supabase 'avatars' Storage Bucket
         const { error: uploadError } = await supabaseClient.storage
           .from('avatars')
-          .upload(filePath, compressedBlob, {
-            contentType: 'image/webp',
+          .upload(fileName, compressedBlob, {
+            contentType: 'image/jpeg',
             upsert: true
           });
 
         if (uploadError) throw uploadError;
 
+        // 2. Get Public CDN URL
         const { data: publicUrlData } = supabaseClient.storage
           .from('avatars')
-          .getPublicUrl(filePath);
+          .getPublicUrl(fileName);
 
-        const cleanAvatarUrl = `${publicUrlData.publicUrl}?t=${Date.now()}`;
+        const cleanAvatarUrl = publicUrlData.publicUrl;
 
-        await supabaseClient
+        // 3. Save into Supabase database
+        const { error: dbError } = await supabaseClient
           .from('verified_creators')
           .update({ avatar_url: cleanAvatarUrl })
           .eq('id', activeCreator.id);
+
+        if (dbError) throw dbError;
 
         activeCreator.avatar_url = cleanAvatarUrl;
         sessionStorage.setItem('aura_creator_session', JSON.stringify(activeCreator));
 
         renderAvatarElement(cleanAvatarUrl, activeCreator.creator_name);
-        alert("✓ Profile photo compressed and updated successfully!");
+        alert("✓ Profile DP successfully updated and permanently saved!");
         loadMyTweets(activeCreator.secret_code);
       } catch (err) {
-        alert("Upload note: " + err.message);
+        alert("Upload error: " + err.message);
+      } finally {
+        if (btn) btn.textContent = '📸 Upload DP';
       }
     }
 
@@ -748,7 +749,7 @@
         container.innerHTML = data.map(t => {
           const avatarHTML = t.avatar_url && t.avatar_url.length > 5 
             ? `<img src="${t.avatar_url}" class="tweet-dp">`
-            : `<div class="tweet-dp avatar-initials" style="width:36px; height:36px; font-size:14px;">${t.creator_name.charAt(0).toUpperCase()}</div>`;
+            : `<div class="tweet-dp avatar-initials" style="width:38px; height:38px; font-size:15px;">${t.creator_name.charAt(0).toUpperCase()}</div>`;
 
           return `
             <div class="tweet-card">
