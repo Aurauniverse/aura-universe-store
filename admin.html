@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA UNIVERSE | Studio Production & Moderation Desk</title>
+<title>AURA UNIVERSE | Studio Master Admin Command</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -23,7 +23,8 @@
     --green: #22c55e;
     --amber: #f59e0b;
     --blue: #38bdf8;
-    --font-script: 'Courier Prime', 'Courier New', monospace;
+    --purple: #a855f7;
+    --font-script: 'Courier Prime', monospace;
     --font-title: 'Cinzel', serif;
   }
 
@@ -131,7 +132,6 @@
   }
   .btn-action:hover { color: #fff; border-color: #fff; }
 
-  /* Green Excel Download Button */
   .btn-excel-download {
     background: linear-gradient(135deg, #15803d, #16a34a);
     color: #ffffff !important;
@@ -152,12 +152,12 @@
     box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
   }
 
-  /* Main Navigation Tabs */
   .admin-nav-tabs {
     display: flex;
     gap: 12px;
     padding: 16px 24px 0;
     border-bottom: 1px solid var(--line-soft);
+    overflow-x: auto;
   }
 
   .nav-tab-btn {
@@ -170,6 +170,7 @@
     font-family: var(--font-script);
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
   }
 
   .nav-tab-btn.active {
@@ -180,7 +181,6 @@
   .view-panel { display: none; }
   .view-panel.active { display: block; }
 
-  /* Stats */
   .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -345,6 +345,52 @@
   .btn-save-status:hover { background: #ef4444; border-color: #ef4444; }
   .btn-save-status.saved-success { background: #15803d !important; border-color: #22c55e !important; color: #fff !important; }
 
+  /* Creator Key Generator Desk UI */
+  .creator-desk-container {
+    max-width: 1100px;
+    margin: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 24px;
+  }
+  @media(max-width: 850px) { .creator-desk-container { grid-template-columns: 1fr; margin: 16px; } }
+
+  .generator-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 24px;
+    border-radius: 6px;
+  }
+
+  .generator-card h3 { font-family: var(--font-title); font-size: 16px; margin-bottom: 6px; color: #fff; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 11px; color: var(--dim); margin-bottom: 6px; text-transform: uppercase; }
+  .form-group input {
+    width: 100%; background: #000; border: 1px solid var(--line); color: #fff; padding: 10px 12px; font-family: var(--font-script); font-size: 13px;
+  }
+
+  .btn-gen-random {
+    background: #27272a; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 6px 12px; font-size: 11px; font-family: var(--font-script); cursor: pointer; margin-top: 6px;
+  }
+
+  .btn-create-creator {
+    width: 100%; padding: 12px; background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff; border: none; font-family: var(--font-title); font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 3px;
+  }
+
+  .keys-table-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12.5px; }
+  th { background: #000; color: var(--dim); padding: 12px 14px; font-size: 11px; border-bottom: 1px solid var(--line); text-transform: uppercase; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); color: #e4e4e7; }
+  .code-badge { background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 3px 8px; border-radius: 3px; font-weight: 700; border: 1px solid rgba(56,189,248,0.3); }
+
   /* Floating Batch Bar */
   .batch-bar {
     position: fixed;
@@ -411,28 +457,10 @@
   }
 
   .btn-mod-approve {
-    flex: 1;
-    background: #15803d;
-    color: #fff;
-    border: none;
-    padding: 8px;
-    font-size: 11px;
-    font-family: var(--font-script);
-    font-weight: 700;
-    cursor: pointer;
-    border-radius: 3px;
+    flex: 1; background: #15803d; color: #fff; border: none; padding: 8px; font-size: 11px; font-family: var(--font-script); font-weight: 700; cursor: pointer; border-radius: 3px;
   }
   .btn-mod-reject {
-    flex: 1;
-    background: #b91c1c;
-    color: #fff;
-    border: none;
-    padding: 8px;
-    font-size: 11px;
-    font-family: var(--font-script);
-    font-weight: 700;
-    cursor: pointer;
-    border-radius: 3px;
+    flex: 1; background: #b91c1c; color: #fff; border: none; padding: 8px; font-size: 11px; font-family: var(--font-script); font-weight: 700; cursor: pointer; border-radius: 3px;
   }
 
   .empty-msg { text-align: center; color: var(--dim); padding: 40px 20px; font-size: 13px; }
@@ -451,21 +479,24 @@
   <div id="dashboardView">
     
     <div class="topbar">
-      <div class="brand">🎬 AURA · Studio Logistics & Moderation</div>
+      <div class="brand">🎬 AURA · Studio Logistics, Moderation &amp; Keys</div>
       <div class="topbar-actions">
         <button class="btn-excel-download" onclick="exportOrdersToExcel()">
-          <span>📥</span> Export State Excel (.CSV)
+          <span>📥</span> Download Clean Excel (.CSV)
         </button>
         <button class="btn-action" id="refreshBtn">↻ Refresh</button>
         <button class="btn-action" id="logoutBtn">Logout</button>
       </div>
     </div>
 
+    <!-- Main Navigation Tabs -->
     <div class="admin-nav-tabs">
       <button class="nav-tab-btn active" onclick="switchAdminTab('ordersTab')">📦 Orders Logistics</button>
-      <button class="nav-tab-btn" onclick="switchAdminTab('moderationTab')">🎬 Creator & Fan Submissions</button>
+      <button class="nav-tab-btn" onclick="switchAdminTab('creatorsKeyTab')">🔑 Creator Keys &amp; Passcodes</button>
+      <button class="nav-tab-btn" onclick="switchAdminTab('moderationTab')">🎬 Creator &amp; Fan Submissions</button>
     </div>
 
+    <!-- 1. ORDERS LOGISTICS PANEL -->
     <div id="ordersTab" class="view-panel active">
       <div class="stats">
         <div class="stat-box">
@@ -510,6 +541,63 @@
       <div id="stateSectionsContainer"></div>
     </div>
 
+    <!-- 2. CREATOR KEYS & PASSCODES PORTAL -->
+    <div id="creatorsKeyTab" class="view-panel">
+      <div class="stats">
+        <div class="stat-box"><div class="label">Verified Creators</div><div class="value" id="statActiveCreators">0</div></div>
+        <div class="stat-box"><div class="label">Total Keys Issued</div><div class="value" id="statTotalKeys">0</div></div>
+      </div>
+
+      <div class="creator-desk-container">
+        <!-- Key Generator Form -->
+        <div class="generator-card">
+          <h3>Issue New Creator Key</h3>
+          <p style="font-size:12px; color:var(--dim); margin-bottom:18px;">Create a personal passcode for reviewers before dispatching copies.</p>
+
+          <form id="creatorKeyForm" onsubmit="handleCreateCreatorKey(event)">
+            <div class="form-group">
+              <label>Creator / Channel Name</label>
+              <input type="text" id="newCreatorName" placeholder="e.g. Yash Sharma / Manga Pulse" required>
+            </div>
+
+            <div class="form-group">
+              <label>Social Handle / Channel URL</label>
+              <input type="text" id="newCreatorHandle" placeholder="e.g. @AnimeIndiaPulse">
+            </div>
+
+            <div class="form-group">
+              <label>Unique Secret Access Code</label>
+              <input type="text" id="newCreatorCode" placeholder="e.g. AURA-CREATOR-99" required style="font-weight:700; color:#38bdf8; text-transform:uppercase;">
+              <button type="button" class="btn-gen-random" onclick="generateRandomPasscode()">⚡ Generate Random Code</button>
+            </div>
+
+            <button type="submit" class="btn-create-creator" id="btnIssueKey">✓ Issue &amp; Save Secret Key</button>
+          </form>
+        </div>
+
+        <!-- Issued Keys List -->
+        <div class="keys-table-card">
+          <div style="padding:14px 16px; background:#141419; border-bottom:1px solid var(--line); font-size:13px; font-weight:700;">
+            Active Creator Passcodes
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Creator Name</th>
+                <th>Handle</th>
+                <th>Secret Key</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="creatorKeysTableBody">
+              <tr><td colspan="4" class="empty-msg">Fetching creator keys...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. CREATOR & REVIEWS MODERATION PANEL -->
     <div id="moderationTab" class="view-panel">
       <div class="stats">
         <div class="stat-box">
@@ -540,6 +628,7 @@
       </div>
     </div>
 
+    <!-- Floating Batch Action Bar -->
     <div class="batch-bar" id="batchBar">
       <span class="batch-count" id="batchCountText">0 Orders Selected</span>
       <button class="btn-batch-delete" onclick="deleteSelectedOrders()">Delete Selected (Trash)</button>
@@ -569,6 +658,7 @@
 
   let allLoadedOrders = [];
   let allLoadedSubmissions = [];
+  let allLoadedCreators = [];
   let currentActiveFilter = 'ALL';
   let currentModFilter = 'ALL';
   const selectedOrderIds = new Set();
@@ -579,6 +669,7 @@
       loginView.style.display = 'none';
       dashboardView.style.display = 'block';
       loadOrders();
+      loadCreatorKeys();
       loadModerationData();
     } else {
       loginError.style.display = 'block';
@@ -596,6 +687,7 @@
 
   document.getElementById('refreshBtn').addEventListener('click', () => {
     loadOrders();
+    loadCreatorKeys();
     loadModerationData();
   });
 
@@ -603,6 +695,7 @@
     loginView.style.display = 'none';
     dashboardView.style.display = 'block';
     loadOrders();
+    loadCreatorKeys();
     loadModerationData();
   }
 
@@ -908,7 +1001,103 @@
     }
   };
 
-  // ================= EXCEL / CSV EXPORT LOGIC ================= //
+  // ================= 2. CREATOR KEYS DESK LOGIC ================= //
+  function generateRandomPasscode() {
+    const randomNum = Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('newCreatorCode').value = `AURA-CR-${randomNum}`;
+  }
+
+  async function loadCreatorKeys() {
+    const tbody = document.getElementById('creatorKeysTableBody');
+    tbody.innerHTML = '<tr><td colspan="4" class="empty-msg">Syncing Creator Keys...</td></tr>';
+
+    const { data, error } = await supabaseClient
+      .from('verified_creators')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      tbody.innerHTML = `<tr><td colspan="4" class="empty-msg" style="color:var(--red);">Error: ${error.message}</td></tr>`;
+      return;
+    }
+
+    allLoadedCreators = data || [];
+    document.getElementById('statActiveCreators').textContent = allLoadedCreators.length;
+    document.getElementById('statTotalKeys').textContent = allLoadedCreators.length;
+
+    if (allLoadedCreators.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-msg">No Creator Keys issued yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = allLoadedCreators.map(c => `
+      <tr>
+        <td><strong>${c.creator_name}</strong></td>
+        <td style="color:var(--dim);">${c.creator_handle || '—'}</td>
+        <td><span class="code-badge">${c.secret_code}</span></td>
+        <td>
+          <button onclick="copyKeyText('${c.secret_code}')" style="background:transparent; color:#38bdf8; border:1px solid #38bdf8; padding:4px 8px; font-size:11px; cursor:pointer; border-radius:2px;">Copy Key</button>
+          <button onclick="deleteCreatorKey(${c.id}, '${c.creator_name}')" style="background:transparent; color:#ef4444; border:none; padding:4px 8px; cursor:pointer; font-size:14px;">🗑</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function handleCreateCreatorKey(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnIssueKey');
+    btn.disabled = true;
+    btn.textContent = 'Saving Key...';
+
+    const name = document.getElementById('newCreatorName').value.trim();
+    const handle = document.getElementById('newCreatorHandle').value.trim();
+    const code = document.getElementById('newCreatorCode').value.trim().toUpperCase();
+
+    try {
+      const { error } = await supabaseClient
+        .from('verified_creators')
+        .insert([{
+          creator_name: name,
+          creator_handle: handle,
+          secret_code: code,
+          is_active: true
+        }]);
+
+      if (error) throw error;
+
+      alert(`✓ Secret Key "${code}" successfully issued for ${name}!`);
+      document.getElementById('creatorKeyForm').reset();
+      loadCreatorKeys();
+    } catch (err) {
+      alert('Key Generation Error: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '✓ Issue & Save Secret Key';
+    }
+  }
+
+  window.deleteCreatorKey = async function(id, name) {
+    if (!confirm(`Revoke and delete access key for "${name}"?`)) return;
+    try {
+      const { error } = await supabaseClient.from('verified_creators').delete().eq('id', id);
+      if (error) return alert('Deletion Error: ' + error.message);
+      loadCreatorKeys();
+    } catch(err) { alert('Error deleting key'); }
+  };
+
+  window.copyKeyText = function(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert(`Copied key "${text}" to clipboard!`);
+    });
+  };
+
+  // ================= 3. EXCEL / CSV EXPORT LOGIC (FIXED COLUMN MAPPING) ================= //
+  function cleanCSVField(val) {
+    if (val === null || val === undefined) return '""';
+    const str = String(val).replace(/[\r\n]+/g, ' ').replace(/"/g, '""').trim();
+    return `"${str}"`;
+  }
+
   window.exportOrdersToExcel = function() {
     const ordersToExport = getVisibleOrders();
 
@@ -921,53 +1110,67 @@
     const dateStr = new Date().toISOString().slice(0, 10);
     const fileName = `AURA_ORDERS_${stateTag}_${dateStr}.csv`;
 
-    // CSV Headers
     const headers = [
       "Order ID",
       "Customer Name",
-      "Phone",
-      "Email",
-      "Shipping Address",
+      "Mobile Number",
+      "Email Address",
+      "Full Shipping Address",
       "City",
       "State",
       "Pincode",
       "Quantity",
-      "Amount (INR)",
+      "Total Amount INR",
+      "Payment ID",
       "Payment Status",
       "Order Status",
-      "Order Date"
+      "Referral Code",
+      "Order Timestamp"
     ];
 
-    // Format Rows
-    const rows = ordersToExport.map(o => [
-      `"${o.order_id || o.id || ''}"`,
-      `"${(o.full_name || o.customer_name || '').replace(/"/g, '""')}"`,
-      `"${o.mobile_number || o.phone || ''}"`,
-      `"${o.email || ''}"`,
-      `"${(o.shipping_address || o.address || '').replace(/"/g, '""')}"`,
-      `"${o.city || ''}"`,
-      `"${o.state || ''}"`,
-      `"${o.pincode || ''}"`,
-      o.quantity || 1,
-      o.total_amount || o.amount || 239,
-      `"${o.payment_status || 'CONFIRMED'}"`,
-      `"${o.order_status || 'Pending'}"`,
-      `"${o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : ''}"`
-    ]);
+    const csvRows = [];
+    csvRows.push(headers.map(cleanCSVField).join(','));
 
-    const csvContent = "data:text/csv;charset=utf-8," 
-      + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+    ordersToExport.forEach(o => {
+      const row = [
+        o.order_id || o.id || '',
+        o.full_name || o.customer_name || '',
+        o.mobile_number || o.phone || '',
+        o.email || '',
+        o.shipping_address || o.address || '',
+        o.city || '',
+        o.state || '',
+        o.pincode || '',
+        o.quantity || 1,
+        o.total_amount || o.amount || 239,
+        o.razorpay_payment_id || o.payment_id || 'CONFIRMED',
+        o.payment_status || 'PAID',
+        o.order_status || 'Pending',
+        o.referral_code || 'DIRECT',
+        o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : ''
+      ];
+      csvRows.push(row.map(cleanCSVField).join(','));
+    });
 
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", fileName);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    // UTF-8 BOM Prefix (\uFEFF) ensures Excel separates columns correctly
+    const csvString = '\uFEFF' + csvRows.join('\r\n');
+    const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+
+    const link = document.createElement('a');
+    if (navigator.msSaveBlob) {
+      navigator.msSaveBlob(blob, fileName);
+    } else {
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', fileName);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
   };
 
-  // ================= REVIEWS & CREATOR MODERATION LOGIC ================= //
+  // ================= 4. REVIEWS & CREATOR MODERATION LOGIC ================= //
   async function loadModerationData() {
     const container = document.getElementById('moderationContainer');
     container.innerHTML = '<div class="empty-msg">Fetching submissions from community hub...</div>';
