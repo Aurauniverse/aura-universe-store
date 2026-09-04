@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<!-- Library for generating instant downloadable images -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,7 +21,6 @@
     --white: #f4f4f2;
     --dim: #9a9a94;
     --red: #ef4444;
-    --red-glow: rgba(239, 68, 68, 0.4);
   }
 
   body {
@@ -33,7 +31,7 @@
     padding-bottom: 70px;
   }
 
-  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .edition-title, .pass-title, .pass-rank { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .edition-title, .pass-title, .pass-holder-name { font-family: 'Cinzel', serif; }
 
   .navbar {
     position: sticky;
@@ -305,137 +303,193 @@
     text-align: center;
   }
 
-  /* ================= SUCCESS MODAL & HOLOGRAPHIC COLLECTOR PASS ================= */
+  /* ================= HIGH-TIER DARK HOLOGRAPHIC PASS MODAL ================= */
   .success-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.92);
+    background: rgba(0,0,0,0.95);
     z-index: 1000;
     display: none;
     align-items: center;
     justify-content: center;
     padding: 16px;
     overflow-y: auto;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(14px);
   }
   .success-modal.active { display: flex; }
 
   .success-card {
-    background: #0b0b0f;
-    border: 1px solid rgba(239, 68, 68, 0.5);
-    box-shadow: 0 0 45px rgba(220, 38, 38, 0.35);
-    max-width: 440px;
+    background: #08080c;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    box-shadow: 0 0 50px rgba(220, 38, 38, 0.45);
+    max-width: 420px;
     width: 100%;
-    padding: 24px 20px;
+    padding: 24px 18px;
     text-align: center;
-    border-radius: 6px;
+    border-radius: 8px;
   }
 
-  /* 9:16 Story Size Holographic Collector Pass Card */
+  /* 9:16 Story Pass Container */
   .pass-canvas-wrap {
     width: 100%;
-    max-width: 310px;
-    height: 520px;
+    max-width: 320px;
+    height: 530px;
     margin: 16px auto;
-    background: #09090d;
-    border: 2px solid rgba(239, 68, 68, 0.7);
-    border-radius: 12px;
-    padding: 24px 18px;
+    background: radial-gradient(circle at 50% 30%, #151119 0%, #07070a 100%);
+    border: 2px solid rgba(239, 68, 68, 0.75);
+    border-radius: 14px;
+    padding: 26px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 0 30px rgba(239, 68, 68, 0.4), inset 0 0 25px rgba(239, 68, 68, 0.2);
+    box-shadow: 0 0 35px rgba(239, 68, 68, 0.5), inset 0 0 30px rgba(239, 68, 68, 0.25);
     text-align: center;
   }
 
-  /* Holographic Shimmer Streak Layer */
+  /* Manga Framing Accents */
+  .pass-corner-accent {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ef4444;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .corner-tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+  .corner-tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+  .corner-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+  .corner-br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+  /* Holographic Shimmer */
   .pass-hologram-streak {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-      125deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.05) 30%,
-      rgba(239, 68, 68, 0.25) 48%,
-      rgba(56, 189, 248, 0.25) 52%,
-      rgba(255, 255, 255, 0.05) 70%,
-      transparent 100%
+      135deg,
+      transparent 15%,
+      rgba(255, 77, 77, 0.15) 45%,
+      rgba(245, 158, 11, 0.25) 50%,
+      rgba(192, 132, 252, 0.2) 55%,
+      transparent 85%
     );
     pointer-events: none;
-    animation: holoMove 4s infinite linear;
+    animation: holoShine 3.8s infinite linear;
+    z-index: 1;
   }
 
-  @keyframes holoMove {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100%); }
+  @keyframes holoShine {
+    0% { transform: translateY(-120%) rotate(15deg); }
+    100% { transform: translateY(120%) rotate(15deg); }
   }
 
   .pass-top { position: relative; z-index: 2; }
-  .pass-studio-tag { font-size: 9px; letter-spacing: 3px; color: #f87171; text-transform: uppercase; font-weight: 700; }
-  .pass-title { font-size: 19px; font-weight: 900; letter-spacing: 1.5px; color: #fff; margin-top: 4px; }
+  .pass-studio-tag { font-size: 9px; letter-spacing: 3.5px; color: #f87171; text-transform: uppercase; font-weight: 700; }
+  .pass-title { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-top: 4px; text-shadow: 0 0 12px rgba(255,255,255,0.4); }
 
-  .pass-center { position: relative; z-index: 2; margin: 10px 0; }
-  .pass-rune {
-    width: 60px;
-    height: 60px;
-    margin: 0 auto 12px;
-    border-radius: 50%;
-    border: 1.5px dashed var(--red);
+  .pass-center { position: relative; z-index: 2; margin: 15px 0; }
+  
+  /* Sovereign Seal Emblem */
+  .pass-seal-emblem {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    background: rgba(0,0,0,0.6);
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
   }
 
-  .pass-holder-name { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+  .seal-outer-ring {
+    position: absolute;
+    inset: 0;
+    border: 1.5px dashed #ef4444;
+    border-radius: 50%;
+    animation: ringRotate 12s infinite linear;
+  }
+
+  .seal-inner-core {
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle, #ef4444 0%, #7f1d1d 75%, #000 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    font-family: 'Cinzel', serif;
+    color: #fff;
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.85);
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  @keyframes ringRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Radiant Glowing Name */
+  .pass-holder-name {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.9),
+      0 0 22px rgba(239, 68, 68, 0.95),
+      0 0 35px rgba(245, 158, 11, 0.65);
+    margin-bottom: 6px;
+  }
+
   .pass-edition-badge {
     display: inline-block;
-    font-size: 10px;
-    letter-spacing: 1px;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #fca5a5;
-    background: rgba(239, 68, 68, 0.2);
-    border: 1px solid rgba(239, 68, 68, 0.5);
-    padding: 3px 8px;
-    border-radius: 3px;
-    margin-top: 6px;
-    font-weight: 600;
+    color: #fef08a;
+    background: rgba(239, 68, 68, 0.25);
+    border: 1px solid rgba(239, 68, 68, 0.7);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
   }
 
   .pass-bottom {
     position: relative;
     z-index: 2;
-    background: rgba(15, 15, 20, 0.85);
+    background: rgba(10, 10, 14, 0.92);
     border: 1px solid var(--line);
-    padding: 10px;
+    padding: 12px;
     border-radius: 6px;
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
   }
-  .pass-meta-label { font-size: 8.5px; letter-spacing: 1.5px; color: var(--dim); text-transform: uppercase; }
-  .pass-order-num { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 1.5px; }
+  .pass-meta-label { font-size: 9px; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; }
+  .pass-order-num { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 2px; margin-top: 2px; }
 
   .pass-actions-row {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 16px;
   }
 
   .btn-download-pass {
-    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
     color: #fff;
-    border: none;
-    padding: 12px;
+    border: 1px solid rgba(255, 150, 150, 0.6);
+    padding: 14px;
     font-size: 12px;
     font-family: 'Cinzel', serif;
     font-weight: 700;
     letter-spacing: 1.5px;
+    text-transform: uppercase;
     border-radius: 4px;
     cursor: pointer;
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
     transition: transform 0.2s ease;
   }
   .btn-download-pass:active { transform: scale(0.97); }
@@ -583,24 +637,35 @@
     </form>
   </div>
 
-  <!-- ================= SUCCESS MODAL WITH INSTAGRAM STORY PASS ================= -->
+  <!-- ================= HIGH-TIER STORY PASS SUCCESS MODAL ================= -->
   <div class="success-modal" id="successModal">
     <div class="success-card">
       <h2 class="page-title" style="font-size:20px; margin-bottom:4px;">Initiate Verified</h2>
       <p style="font-size:12px; color:var(--dim);">Your collector allocation pass is ready.</p>
 
-      <!-- HOLOGRAPHIC STORY PASS TARGET FOR DOWNLOAD -->
+      <!-- HOLOGRAPHIC 9:16 PASS WITH SOVEREIGN SEAL & GLOWING TYPOGRAPHY -->
       <div class="pass-canvas-wrap" id="holographicPass">
+        <div class="pass-corner-accent corner-tl"></div>
+        <div class="pass-corner-accent corner-tr"></div>
+        <div class="pass-corner-accent corner-bl"></div>
+        <div class="pass-corner-accent corner-br"></div>
         <div class="pass-hologram-streak"></div>
+
         <div class="pass-top">
           <div class="pass-studio-tag">Aura Universe · Genesis Batch</div>
           <div class="pass-title">FOUNDING INITIATE</div>
         </div>
+
         <div class="pass-center">
-          <div class="pass-rune">🔥</div>
+          <!-- Sovereign Seal (Replacing Fire Emoji) -->
+          <div class="pass-seal-emblem">
+            <div class="seal-outer-ring"></div>
+            <div class="seal-inner-core">A</div>
+          </div>
           <div class="pass-holder-name" id="passName">RAHUL SHARMA</div>
           <div class="pass-edition-badge" id="passEdition">BLOOD RED EDITION</div>
         </div>
+
         <div class="pass-bottom">
           <div class="pass-meta-label">Collector Pass Key</div>
           <div class="pass-order-num" id="passOrderId">AU-2026-0000</div>
@@ -850,24 +915,32 @@
       const orderQty = 1;
       const orderTotal = 239;
 
+      const orderPayload = {
+        order_id: generatedId,
+        full_name: name,
+        mobile_number: mobile,
+        email: email,
+        shipping_address: address,
+        pincode: pin,
+        city: city,
+        state: state,
+        edition: currentSelectedEdition,
+        quantity: orderQty,
+        total_amount: orderTotal,
+        order_status: 'Pending',
+        payment_status: 'Pre-Order Confirmed'
+      };
+
       try {
-        const { error } = await supabaseClient
+        let { error } = await supabaseClient
           .from('orders')
-          .insert([{
-            order_id: generatedId,
-            full_name: name,
-            mobile_number: mobile,
-            email: email,
-            shipping_address: address,
-            pincode: pin,
-            city: city,
-            state: state,
-            edition: currentSelectedEdition,
-            quantity: orderQty,
-            total_amount: orderTotal,
-            order_status: 'Pending',
-            payment_status: 'Pre-Order Confirmed'
-          }]);
+          .insert([orderPayload]);
+
+        if (error && (error.message.includes('edition') || error.message.includes('schema cache'))) {
+          delete orderPayload.edition;
+          const retry = await supabaseClient.from('orders').insert([orderPayload]);
+          error = retry.error;
+        }
 
         if (error) {
           showError('Unable to place order: ' + error.message);
@@ -878,7 +951,6 @@
 
         await triggerOrderEmail(email, name, generatedId, 'Order Confirmed', orderQty, orderTotal, currentSelectedEdition);
 
-        // Update Instant Holographic Pass Details
         document.getElementById('passName').textContent = name.toUpperCase();
         document.getElementById('passEdition').textContent = currentSelectedEdition.toUpperCase();
         document.getElementById('passOrderId').textContent = generatedId;
@@ -895,12 +967,11 @@
       }
     });
 
-    // 1-Click Story Pass Downloader
     function downloadCollectorPass() {
       const passElement = document.getElementById('holographicPass');
       html2canvas(passElement, {
-        backgroundColor: '#09090d',
-        scale: 2
+        backgroundColor: '#07070a',
+        scale: 2.5
       }).then(canvas => {
         const link = document.createElement('a');
         link.download = `AURA-COLLECTOR-PASS-${document.getElementById('passOrderId').textContent}.png`;
