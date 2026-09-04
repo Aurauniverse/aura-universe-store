@@ -14,8 +14,6 @@
     --line: rgba(255, 255, 255, 0.12);
     --white: #f4f4f5;
     --dim: #9ca3af;
-    --electric-cyan: #38bdf8;
-    --electric-glow: rgba(56, 189, 248, 0.55);
   }
 
   body {
@@ -23,11 +21,11 @@
     color: var(--white);
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
-    padding-bottom: 80px;
+    padding-bottom: 90px;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .brand, .char-name, .card-front-title, .placeholder-name {
+  h1, h2, h3, .brand, .char-name, .card-front-title {
     font-family: 'Cinzel', serif;
   }
 
@@ -58,7 +56,7 @@
     max-width: 650px;
     margin: 0 auto;
   }
-  .tag { font-size: 11px; letter-spacing: 4px; color: #38bdf8; text-transform: uppercase; font-weight: 700; }
+  .tag { font-size: 11px; letter-spacing: 4px; color: #ef4444; text-transform: uppercase; font-weight: 700; }
   .header-box h1 { font-size: 32px; letter-spacing: 2px; margin: 8px 0 12px; }
   .header-box p { font-size: 14px; color: var(--dim); line-height: 1.6; }
 
@@ -68,17 +66,22 @@
     margin: 30px auto 0;
     padding: 0 20px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 36px;
     justify-content: center;
   }
 
-  /* 3D Flip Card Container */
+  /* ================= 3D PERFECT FLIP MECHANICS ================= */
   .card-scene {
-    perspective: 1200px;
-    height: 520px;
+    perspective: 1400px;
+    width: 100%;
+    max-width: 340px;
+    height: 540px;
+    margin: 0 auto;
     cursor: pointer;
     position: relative;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .card-flipper {
@@ -86,28 +89,32 @@
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.3, 1, 0.4, 1);
   }
 
   .card-scene.is-flipped .card-flipper {
     transform: rotateY(180deg);
   }
 
+  /* Shared Face Structure (Ensures Identical Size & Shape) */
   .card-face {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 8px;
-    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
   }
 
-  /* ================= FRONT FACE (CUSTOM COVER + CRACKLING LIGHTNING) ================= */
+  /* ================= FRONT FACE (BLACK & RED SMOKE + FLOWING TEXT) ================= */
   .card-front {
-    background: #0d0d14;
-    border: 1.5px solid rgba(56, 189, 248, 0.4);
+    background: #08080a;
+    border: 1px solid rgba(239, 68, 68, 0.45);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -115,11 +122,9 @@
     padding: 24px;
     text-align: center;
     position: relative;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(56, 189, 248, 0.25);
-    overflow: hidden;
   }
 
-  /* Background Universal Cover Photo */
+  /* Background Custom Cover Image */
   .card-cover-bg {
     position: absolute;
     inset: 0;
@@ -127,141 +132,116 @@
     height: 100%;
     object-fit: cover;
     z-index: 1;
-    filter: brightness(0.65) contrast(1.15);
-    transition: transform 0.4s ease;
+    filter: brightness(0.6) contrast(1.1);
   }
 
-  .card-scene:hover .card-cover-bg {
-    transform: scale(1.04);
-  }
-
-  .card-cover-overlay {
+  /* Deep Black & Crimson Red Smoke Pulsing Layer */
+  .cover-smoke-layer {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(10, 10, 15, 0.3) 0%, rgba(5, 5, 8, 0.85) 90%);
+    background: 
+      radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.45) 0%, rgba(153, 27, 27, 0.25) 45%, rgba(5, 5, 8, 0.95) 85%);
     z-index: 2;
+    animation: smokeShift 4.5s ease-in-out infinite alternate;
   }
 
-  /* Crackling Lightning & Voltage Sparks Layer */
-  .cover-lightning-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0.85;
-    mix-blend-mode: screen;
-  }
-
-  .cover-lightning-glow {
-    position: absolute;
-    inset: -5px;
-    border-radius: 10px;
-    border: 1.5px solid rgba(56, 189, 248, 0.6);
-    box-shadow: 0 0 15px rgba(56, 189, 248, 0.6), inset 0 0 15px rgba(56, 189, 248, 0.3);
-    z-index: 4;
-    pointer-events: none;
-    animation: borderLightningFlicker 2s infinite ease-in-out;
-  }
-
-  @keyframes borderLightningFlicker {
-    0%, 100% {
-      opacity: 0.4;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4), inset 0 0 8px rgba(56, 189, 248, 0.2);
-    }
-    15% {
-      opacity: 1;
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.95), inset 0 0 18px rgba(56, 189, 248, 0.6);
-    }
-    30% {
-      opacity: 0.3;
-    }
-    45% {
-      opacity: 0.9;
-      box-shadow: 0 0 35px rgba(255, 255, 255, 0.9), 0 0 20px rgba(56, 189, 248, 0.8);
-    }
-    70% {
-      opacity: 0.5;
-    }
-    85% {
-      opacity: 0.95;
-    }
+  @keyframes smokeShift {
+    0% { transform: scale(1); opacity: 0.75; filter: blur(12px); }
+    100% { transform: scale(1.15); opacity: 0.95; filter: blur(20px); }
   }
 
   .front-content {
     position: relative;
-    z-index: 5;
+    z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
   }
 
   .emblem {
     width: 58px;
     height: 58px;
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border: 1.5px solid rgba(239, 68, 68, 0.75);
     transform: rotate(45deg);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 22px;
-    background: rgba(0, 0, 0, 0.5);
-    box-shadow: 0 0 18px var(--electric-glow);
-    animation: emblemPulse 2.5s infinite alternate ease-in-out;
+    margin-bottom: 24px;
+    background: rgba(10, 10, 14, 0.85);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5), inset 0 0 10px rgba(239, 68, 68, 0.3);
   }
 
   .emblem span {
     transform: rotate(-45deg);
     font-family: 'Cinzel', serif;
-    font-size: 22px;
-    color: #fff;
+    font-size: 20px;
+    color: #ffffff;
     font-weight: 700;
-    text-shadow: 0 0 8px #38bdf8;
   }
 
-  @keyframes emblemPulse {
-    0% { transform: rotate(45deg) scale(0.96); box-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
-    100% { transform: rotate(45deg) scale(1.05); box-shadow: 0 0 24px rgba(56, 189, 248, 0.9), 0 0 40px rgba(255, 255, 255, 0.6); }
-  }
-
+  /* Flowing Multi-Color Glowing Gradient Text */
   .card-front-title {
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.35;
     letter-spacing: 2.5px;
-    color: var(--white);
-    line-height: 1.4;
     text-transform: uppercase;
-    text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #ff4d4d 25%,
+      #f59e0b 50%,
+      #c084fc 75%,
+      #ffffff 100%
+    );
+    background-size: 250% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: textFlow 3.5s linear infinite, textGlow 2.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes textFlow {
+    0% { background-position: 0% center; }
+    100% { background-position: 250% center; }
+  }
+
+  @keyframes textGlow {
+    0% { filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.5)); }
+    100% { filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.95)) drop-shadow(0 0 25px rgba(245, 158, 11, 0.5)); }
   }
 
   .hint-click {
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 2px;
-    color: #bae6fd;
-    margin-top: 22px;
+    color: #fca5a5;
+    margin-top: 26px;
     text-transform: uppercase;
-    background: rgba(0,0,0,0.6);
-    padding: 4px 10px;
+    background: rgba(15, 15, 20, 0.85);
+    padding: 6px 14px;
     border-radius: 4px;
-    border: 1px solid rgba(56, 189, 248, 0.4);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
   }
 
-  /* ================= BACK FACE (FLIPPED: CHARACTER REVEAL) ================= */
+  /* ================= BACK FACE (CHARACTER REVEAL + ORIGINAL GLOW) ================= */
   .card-back {
     transform: rotateY(180deg);
-    background: #000;
+    -webkit-transform: rotateY(180deg);
+    background: #000000;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     position: relative;
-    border: 1.5px solid var(--aura-color, #38bdf8);
-    box-shadow: 0 0 35px var(--aura-glow, rgba(56, 189, 248, 0.35));
+    border: 1.5px solid var(--aura-color, #ef4444);
+    box-shadow: 0 0 35px var(--aura-glow, rgba(239, 68, 68, 0.45));
   }
 
-  /* 1. Smoke Effect */
+  /* 1. Smoke Effect (Uno & Father) */
   .vfx-smoke {
     position: absolute;
-    top: 25%;
+    top: 30%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 140%;
@@ -282,7 +262,7 @@
     100% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.9; }
   }
 
-  /* 2. Lightning Effect */
+  /* 2. Lightning Pulse Effect (Shoho & Aura) */
   .vfx-lightning {
     position: absolute;
     inset: 0;
@@ -293,16 +273,14 @@
     z-index: 1;
   }
   .card-scene.is-flipped .vfx-lightning {
-    animation: lightningFlash 1.6s infinite steps(2, start);
+    animation: lightningFlash 1.8s infinite alternate ease-in-out;
   }
   @keyframes lightningFlash {
-    0%, 100% { opacity: 0.4; filter: blur(28px); }
-    25% { opacity: 0.95; filter: blur(18px) brightness(1.4); }
-    50% { opacity: 0.3; }
-    75% { opacity: 0.85; filter: blur(22px); }
+    0% { opacity: 0.4; filter: blur(28px); }
+    100% { opacity: 0.9; filter: blur(34px); }
   }
 
-  /* 3. Healing Waves Effect */
+  /* 3. Healing Waves Effect (Mother & Eira) */
   .vfx-healing {
     position: absolute;
     top: 30%;
@@ -317,12 +295,12 @@
     z-index: 1;
   }
   .card-scene.is-flipped .vfx-healing {
-    opacity: 0.8;
+    opacity: 0.85;
     animation: healingWave 3.5s infinite ease-in-out alternate;
   }
   @keyframes healingWave {
-    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.5; }
-    100% { transform: translate(-50%, -50%) scale(1.15) rotate(5deg); opacity: 0.85; }
+    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
+    100% { transform: translate(-50%, -50%) scale(1.18) rotate(6deg); opacity: 0.9; }
   }
 
   .char-img-box {
@@ -340,7 +318,7 @@
     object-fit: cover;
     object-position: top center;
     display: block;
-    filter: contrast(1.06) brightness(0.95);
+    filter: contrast(1.05) brightness(0.96);
   }
 
   .char-placeholder-art {
@@ -395,11 +373,11 @@
   .char-info-overlay {
     position: relative;
     z-index: 3;
-    padding: 22px 18px 16px;
+    padding: 22px 18px 18px;
     background: linear-gradient(0deg, rgba(7, 7, 10, 0.98) 0%, rgba(7, 7, 10, 0.85) 65%, transparent 100%);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
 
   .char-tag {
@@ -452,13 +430,11 @@
       <div class="card-flipper">
         <div class="card-face card-front">
           <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
-          <div class="card-cover-overlay"></div>
-          <canvas class="cover-lightning-canvas"></canvas>
-          <div class="cover-lightning-glow"></div>
+          <div class="cover-smoke-layer"></div>
           <div class="front-content">
             <div class="emblem"><span>U</span></div>
             <div class="card-front-title">Aura Universe<br>Character</div>
-            <div class="hint-click">⚡ Tap to Awaken</div>
+            <div class="hint-click">Tap to Awaken</div>
           </div>
         </div>
         <div class="card-face card-back">
@@ -479,13 +455,11 @@
       <div class="card-flipper">
         <div class="card-face card-front">
           <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
-          <div class="card-cover-overlay"></div>
-          <canvas class="cover-lightning-canvas"></canvas>
-          <div class="cover-lightning-glow"></div>
+          <div class="cover-smoke-layer"></div>
           <div class="front-content">
             <div class="emblem"><span>M</span></div>
             <div class="card-front-title">Aura Universe<br>Character</div>
-            <div class="hint-click">⚡ Tap to Awaken</div>
+            <div class="hint-click">Tap to Awaken</div>
           </div>
         </div>
         <div class="card-face card-back">
@@ -506,13 +480,11 @@
       <div class="card-flipper">
         <div class="card-face card-front">
           <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
-          <div class="card-cover-overlay"></div>
-          <canvas class="cover-lightning-canvas"></canvas>
-          <div class="cover-lightning-glow"></div>
+          <div class="cover-smoke-layer"></div>
           <div class="front-content">
             <div class="emblem"><span>E</span></div>
             <div class="card-front-title">Aura Universe<br>Character</div>
-            <div class="hint-click">⚡ Tap to Awaken</div>
+            <div class="hint-click">Tap to Awaken</div>
           </div>
         </div>
         <div class="card-face card-back">
@@ -533,13 +505,11 @@
       <div class="card-flipper">
         <div class="card-face card-front">
           <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
-          <div class="card-cover-overlay"></div>
-          <canvas class="cover-lightning-canvas"></canvas>
-          <div class="cover-lightning-glow"></div>
+          <div class="cover-smoke-layer"></div>
           <div class="front-content">
             <div class="emblem"><span>F</span></div>
             <div class="card-front-title">Aura Universe<br>Character</div>
-            <div class="hint-click">⚡ Tap to Awaken</div>
+            <div class="hint-click">Tap to Awaken</div>
           </div>
         </div>
         <div class="card-face card-back">
@@ -560,13 +530,11 @@
       <div class="card-flipper">
         <div class="card-face card-front">
           <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
-          <div class="card-cover-overlay"></div>
-          <canvas class="cover-lightning-canvas"></canvas>
-          <div class="cover-lightning-glow"></div>
+          <div class="cover-smoke-layer"></div>
           <div class="front-content">
             <div class="emblem"><span>S</span></div>
             <div class="card-front-title">Aura Universe<br>Character</div>
-            <div class="hint-click">⚡ Tap to Awaken</div>
+            <div class="hint-click">Tap to Awaken</div>
           </div>
         </div>
         <div class="card-face card-back">
@@ -587,13 +555,11 @@
       <div class="card-flipper">
         <div class="card-face card-front">
           <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
-          <div class="card-cover-overlay"></div>
-          <canvas class="cover-lightning-canvas"></canvas>
-          <div class="cover-lightning-glow"></div>
+          <div class="cover-smoke-layer"></div>
           <div class="front-content">
             <div class="emblem"><span>A</span></div>
             <div class="card-front-title">Aura Universe<br>Character</div>
-            <div class="hint-click">⚡ Tap to Awaken</div>
+            <div class="hint-click">Tap to Awaken</div>
           </div>
         </div>
         <div class="card-face card-back">
@@ -639,68 +605,6 @@
           </div>
         `;
       };
-    });
-
-    // Real-Time Crackling Lightning Generator on Card Covers
-    document.querySelectorAll('.cover-lightning-canvas').forEach(canvas => {
-      const ctx = canvas.getContext('2d');
-      let animationFrame;
-
-      function resize() {
-        canvas.width = canvas.parentElement.offsetWidth || 300;
-        canvas.height = canvas.parentElement.offsetHeight || 520;
-      }
-      resize();
-
-      function drawLightningBolt(x1, y1, x2, y2, displace, branchProb) {
-        if (displace < 2) {
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.stroke();
-          return;
-        }
-
-        const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
-        const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
-
-        drawLightningBolt(x1, y1, midX, midY, displace / 2, branchProb);
-        drawLightningBolt(midX, midY, x2, y2, displace / 2, branchProb);
-
-        if (Math.random() < branchProb) {
-          const branchX = midX + (Math.random() - 0.5) * displace * 1.2;
-          const branchY = midY + (Math.random() - 0.5) * displace * 1.2;
-          drawLightningBolt(midX, midY, branchX, branchY, displace / 2.2, branchProb * 0.5);
-        }
-      }
-
-      function loop() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Strike probability per frame
-        if (Math.random() < 0.28) {
-          const startX = Math.random() * canvas.width;
-          const startY = 0;
-          const endX = startX + (Math.random() - 0.5) * 160;
-          const endY = canvas.height * (0.4 + Math.random() * 0.6);
-
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 1.6;
-          ctx.shadowBlur = 14;
-          ctx.shadowColor = '#38bdf8';
-          drawLightningBolt(startX, startY, endX, endY, 65, 0.45);
-
-          // Subtle cyan sub-bolt
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 1.0;
-          drawLightningBolt(startX + 10, startY, endX - 15, endY, 50, 0.3);
-        }
-
-        animationFrame = requestAnimationFrame(loop);
-      }
-
-      loop();
-      window.addEventListener('resize', resize);
     });
   </script>
 </body>
