@@ -6,6 +6,8 @@
 <title>Pre-Order Checkout | AURA UNIVERSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -18,6 +20,7 @@
     --white: #f4f4f2;
     --dim: #9a9a94;
     --red: #ef4444;
+    --red-glow: rgba(239, 68, 68, 0.4);
   }
 
   body {
@@ -25,10 +28,10 @@
     color: var(--white);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
-    padding-bottom: 60px;
+    padding-bottom: 70px;
   }
 
-  h1, h2, h3, .brand-tag, .btn-locked { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .edition-title { font-family: 'Cinzel', serif; }
 
   .navbar {
     position: sticky;
@@ -60,14 +63,14 @@
   }
 
   .checkout-container {
-    max-width: 520px;
-    margin: 30px auto 0;
+    max-width: 540px;
+    margin: 28px auto 0;
     padding: 0 20px;
   }
 
   .page-header {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .page-eyebrow {
     font-size: 11px;
@@ -121,7 +124,7 @@
     display: flex;
     gap: 16px;
     align-items: center;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
     border-radius: 4px;
   }
 
@@ -158,9 +161,9 @@
   }
   .free-delivery-tag {
     font-size: 10px;
-    color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    background: rgba(239, 68, 68, 0.1);
+    color: #4ade80;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    background: rgba(74, 222, 128, 0.08);
     padding: 2px 8px;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -185,10 +188,146 @@
     background: var(--line-soft);
   }
 
+  /* ================= EDITION SELECTION CARDS ================= */
+  .editions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .edition-card {
+    background: #111116;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    user-select: none;
+  }
+
+  .edition-card:hover:not(.sold-out) {
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .edition-card.selected {
+    border-color: var(--red);
+    background: radial-gradient(circle at 80% 50%, rgba(239, 68, 68, 0.15) 0%, #111116 100%);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+  }
+
+  .edition-card.sold-out {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-color: rgba(255,255,255,0.06);
+    background: #09090b;
+  }
+
+  .edition-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .edition-radio-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .custom-radio {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .edition-card.selected .custom-radio {
+    border-color: var(--red);
+  }
+
+  .custom-radio-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .edition-card.selected .custom-radio-dot {
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red);
+  }
+
+  .edition-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  .edition-badge {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  .badge-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+  .badge-black { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+  .badge-base { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+  .badge-soldout { background: rgba(239, 68, 68, 0.3); color: #ef4444; border: 1px solid #ef4444; font-weight: 900; }
+
+  .edition-desc {
+    font-size: 12px;
+    color: var(--dim);
+    margin-left: 26px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  /* Mini Stock Progress Meter */
+  .stock-meter-box {
+    margin-left: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stock-info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  .stock-bar-bg {
+    width: 100%;
+    height: 4px;
+    background: #202028;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stock-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+  .fill-red { background: linear-gradient(90deg, #ef4444, #ff8080); }
+  .fill-black { background: linear-gradient(90deg, #64748b, #cbd5e1); }
+
+  /* Fields & Form */
   .field {
     margin-bottom: 18px;
     position: relative;
-    opacity: 0.6;
   }
 
   label {
@@ -204,12 +343,18 @@
     width: 100%;
     background: var(--bg-alt);
     border: 1px solid var(--line);
-    color: var(--dim);
+    color: var(--white);
     padding: 14px;
     font-size: 14px;
     font-family: 'Inter', sans-serif;
     border-radius: 3px;
-    cursor: not-allowed;
+    transition: all 0.2s ease;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
   }
 
   .grid-2 {
@@ -218,6 +363,16 @@
     gap: 12px;
   }
 
+  .pincode-status {
+    font-size: 11px;
+    margin-top: 6px;
+    display: block;
+    min-height: 16px;
+  }
+  .pincode-status.loading { color: #facc15; }
+  .pincode-status.success { color: #4ade80; }
+  .pincode-status.error { color: #f87171; }
+
   .helper-text {
     font-size: 10.5px;
     color: var(--dim);
@@ -225,7 +380,24 @@
     line-height: 1.4;
   }
 
-  /* Animated Glowing Locked Button */
+  .btn-submit {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 120, 120, 0.5);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 14px;
+    border-radius: 3px;
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
+  }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* Locked State Button */
   .btn-locked {
     width: 100%;
     padding: 18px;
@@ -259,6 +431,57 @@
       color: #ffffff;
     }
   }
+
+  .error-banner {
+    display: none;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 12px 14px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    border-radius: 3px;
+    text-align: center;
+  }
+
+  .success-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+  }
+  .success-modal.active { display: flex; }
+
+  .success-card {
+    background: #0e0e12;
+    border: 1px solid rgba(239, 68, 68, 0.6);
+    box-shadow: 0 0 45px rgba(220, 38, 38, 0.4);
+    max-width: 420px;
+    width: 100%;
+    padding: 32px 24px;
+    text-align: center;
+    border-radius: 4px;
+  }
+
+  .success-icon { font-size: 38px; margin-bottom: 12px; }
+  .success-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .success-p { font-size: 13px; color: var(--dim); line-height: 1.6; margin-bottom: 20px; }
+  .order-badge-id {
+    background: #18181f;
+    border: 1px dashed var(--line);
+    padding: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 24px;
+    border-radius: 3px;
+  }
 </style>
 </head>
 <body>
@@ -270,78 +493,450 @@
 
   <div class="checkout-container">
     <div class="page-header">
-      <div class="page-eyebrow">Official Release Vault</div>
-      <h1 class="page-title">Collector Print Run</h1>
+      <div class="page-eyebrow">Collector Print Run</div>
+      <h1 class="page-title">Pre-Order Chapter 1</h1>
     </div>
 
-    <!-- Glowing Locked Status Banner -->
+    <!-- Locked Notice Banner (Remove or hide once live launch happens) -->
     <div class="locked-notice-box">
       <div class="locked-notice-title">🔒 Pre-Orders Open Soon</div>
-      <p class="locked-notice-desc">The gateway to the Founding 500 collector run is currently sealed. Follow studio announcements for the live launch.</p>
+      <p class="locked-notice-desc">Limited Edition Batch 1 (50 Blood Red / 50 Void Black) unlocks on 26 Sept. Pre-orders are currently preview-only.</p>
     </div>
 
     <div class="order-summary-card">
       <img src="cover.jpg" alt="Manga Cover" class="summary-thumb">
       <div class="summary-info">
-        <div class="summary-title">AURA: Power of Shadow</div>
+        <div class="summary-title" id="summaryBookTitle">AURA: Power of Shadow (Blood Red)</div>
         <div class="summary-meta">Chapter 1 · 60 Pages Physical Book</div>
         <div class="summary-price-row">
           <span class="summary-price">₹239</span>
-          <span class="free-delivery-tag">Locked</span>
+          <span class="free-delivery-tag">Delivery Included</span>
         </div>
       </div>
     </div>
 
-    <form id="checkoutForm" onsubmit="return false;">
-      <div class="form-section-title">01. Customer Details</div>
+    <div class="error-banner" id="errorBanner"></div>
+
+    <form id="checkoutForm" autocomplete="on">
+      
+      <!-- ================= 01. SELECT LIMITED EDITION ================= -->
+      <div class="form-section-title">01. Select Edition</div>
+
+      <div class="editions-container">
+        
+        <!-- Option 1: Blood Red Limited Edition -->
+        <div class="edition-card selected" id="cardBloodRed" onclick="selectEdition('Blood Red Limited Edition')">
+          <div class="edition-top-row">
+            <div class="edition-radio-wrapper">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="edition-title">Blood Red Edition</span>
+            </div>
+            <span class="edition-badge badge-red" id="badgeRed">Limited (50 Max)</span>
+          </div>
+          <p class="edition-desc">Crimson Flame foil stamping + Founding 500 numbered certificate.</p>
+          <div class="stock-meter-box">
+            <div class="stock-info-row">
+              <span id="stockTextRed">Checking live inventory...</span>
+              <span id="leftTextRed">50 Left</span>
+            </div>
+            <div class="stock-bar-bg">
+              <div class="stock-bar-fill fill-red" id="stockFillRed" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option 2: Void Black Limited Edition -->
+        <div class="edition-card" id="cardVoidBlack" onclick="selectEdition('Void Black Limited Edition')">
+          <div class="edition-top-row">
+            <div class="edition-radio-wrapper">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="edition-title">Void Black Edition</span>
+            </div>
+            <span class="edition-badge badge-black" id="badgeBlack">Limited (50 Max)</span>
+          </div>
+          <p class="edition-desc">Pitch-black matte silhouette + dark metallic finish.</p>
+          <div class="stock-meter-box">
+            <div class="stock-info-row">
+              <span id="stockTextBlack">Checking live inventory...</span>
+              <span id="leftTextBlack">50 Left</span>
+            </div>
+            <div class="stock-bar-bg">
+              <div class="stock-bar-fill fill-black" id="stockFillBlack" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option 3: Standard Base Edition (Fallback) -->
+        <div class="edition-card" id="cardBase" onclick="selectEdition('Standard Base Edition')">
+          <div class="edition-top-row">
+            <div class="edition-radio-wrapper">
+              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+              <span class="edition-title">Standard Base Edition</span>
+            </div>
+            <span class="edition-badge badge-base">General Run</span>
+          </div>
+          <p class="edition-desc">Standard high-density physical print edition (General Release).</p>
+        </div>
+
+      </div>
+
+      <!-- ================= 02. CUSTOMER DETAILS ================= -->
+      <div class="form-section-title">02. Customer Details</div>
 
       <div class="field">
-        <label for="fullName">Full Name</label>
-        <input type="text" id="fullName" placeholder="Orders currently locked" disabled>
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" required>
       </div>
 
       <div class="grid-2">
         <div class="field">
-          <label for="mobileNumber">Mobile Number</label>
-          <input type="tel" id="mobileNumber" placeholder="10-digit number" disabled>
+          <label for="mobileNumber">Mobile Number *</label>
+          <input type="tel" id="mobileNumber" placeholder="10-digit number" maxlength="10" required>
+          <div class="helper-text">Starts with 6, 7, 8, or 9</div>
         </div>
         <div class="field">
-          <label for="emailAddress">Email Address</label>
-          <input type="email" id="emailAddress" placeholder="you@email.com" disabled>
+          <label for="emailAddress">Email Address *</label>
+          <input type="email" id="emailAddress" placeholder="you@email.com" required>
         </div>
       </div>
 
-      <div class="form-section-title" style="margin-top: 24px;">02. Delivery Address</div>
+      <!-- ================= 03. DELIVERY ADDRESS ================= -->
+      <div class="form-section-title" style="margin-top: 24px;">03. Delivery Address</div>
 
       <div class="field">
-        <label for="pincode">Pincode</label>
-        <input type="text" id="pincode" placeholder="6-digit Indian Pincode" disabled>
+        <label for="pincode">Pincode *</label>
+        <input type="text" id="pincode" placeholder="6-digit Indian Pincode" maxlength="6" required>
+        <span class="pincode-status" id="pincodeStatus"></span>
       </div>
 
       <div class="grid-2">
         <div class="field">
-          <label for="city">City / District</label>
-          <input type="text" id="city" placeholder="Auto-fills on launch" disabled>
+          <label for="city">City / District *</label>
+          <input type="text" id="city" placeholder="Auto-fills (Editable)" required>
         </div>
         <div class="field">
-          <label for="state">State</label>
-          <input type="text" id="state" placeholder="Auto-fills on launch" disabled>
+          <label for="state">State *</label>
+          <input type="text" id="state" placeholder="Auto-fills (Editable)" required>
         </div>
       </div>
 
       <div class="field">
-        <label for="fullAddress">Street Address / House No / Landmark</label>
-        <textarea id="fullAddress" rows="3" placeholder="Shipping destination address..." disabled></textarea>
+        <label for="fullAddress">Street Address / House No / Landmark *</label>
+        <textarea id="fullAddress" rows="3" placeholder="House/Flat No., Building, Street Name, Nearby Landmark..." required></textarea>
       </div>
 
-      <button type="button" class="btn-locked" disabled>
+      <!-- Currently locked for pre-launch safety -->
+      <button type="button" class="btn-locked" id="submitBtn" disabled>
         🔒 PRE-ORDERS OPEN SOON (₹239)
       </button>
-      <div class="helper-text" style="text-align: center; margin-top: 12px;">
-        Follow our official handles to be notified the second orders open.
+      
+      <div class="helper-text" style="text-align: center; margin-top: 10px;">
+        🔒 Cash On Delivery / Pre-Order Confirmation with Live Tracking ID.
       </div>
     </form>
   </div>
 
+  <div class="success-modal" id="successModal">
+    <div class="success-card">
+      <div class="success-icon">🔥</div>
+      <h2 class="success-title">Pre-Order Confirmed!</h2>
+      <p class="success-p" id="successMsg">Your copy of <strong>AURA: Chapter 1</strong> has been reserved.</p>
+      <div class="order-badge-id" id="displayOrderId">AU-2026-0000</div>
+      <a href="track.html" class="btn-submit" style="display: block; text-decoration: none; margin-bottom: 12px;">Track Your Order</a>
+      <a href="index.html" style="color: var(--dim); font-size: 12px; text-decoration: none;">← Return to Home</a>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Initialize EmailJS
+    emailjs.init('TGw12lqRT0rI-KQ5I');
+
+    let currentSelectedEdition = "Blood Red Limited Edition";
+    let isRedSoldOut = false;
+    let isBlackSoldOut = false;
+
+    const pincodeInput = document.getElementById('pincode');
+    const pincodeStatus = document.getElementById('pincodeStatus');
+    const cityInput = document.getElementById('city');
+    const stateInput = document.getElementById('state');
+    const mobileInput = document.getElementById('mobileNumber');
+    const form = document.getElementById('checkoutForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const errorBanner = document.getElementById('errorBanner');
+    const successModal = document.getElementById('successModal');
+    const displayOrderId = document.getElementById('displayOrderId');
+    const summaryBookTitle = document.getElementById('summaryBookTitle');
+
+    // ================= REAL-TIME INVENTORY CAP ENGINE (50 COPIES EACH) =================
+    async function syncEditionInventory() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('orders')
+          .select('edition');
+
+        let redCount = 0;
+        let blackCount = 0;
+
+        if (!error && data) {
+          data.forEach(order => {
+            const ed = (order.edition || '').toLowerCase();
+            if (ed.includes('blood red') || ed.includes('red')) redCount++;
+            else if (ed.includes('void black') || ed.includes('black')) blackCount++;
+          });
+        }
+
+        const maxCap = 50;
+
+        // 1. Blood Red State Update
+        const redLeft = Math.max(0, maxCap - redCount);
+        const redPercent = Math.min(100, (redCount / maxCap) * 100);
+        document.getElementById('stockTextRed').textContent = `${redCount} / ${maxCap} Claimed`;
+        document.getElementById('leftTextRed').textContent = `${redLeft} Left`;
+        document.getElementById('stockFillRed').style.width = `${redPercent}%`;
+
+        if (redCount >= maxCap) {
+          isRedSoldOut = true;
+          const card = document.getElementById('cardBloodRed');
+          card.classList.add('sold-out');
+          document.getElementById('badgeRed').className = 'edition-badge badge-soldout';
+          document.getElementById('badgeRed').textContent = 'SOLD OUT';
+        }
+
+        // 2. Void Black State Update
+        const blackLeft = Math.max(0, maxCap - blackCount);
+        const blackPercent = Math.min(100, (blackCount / maxCap) * 100);
+        document.getElementById('stockTextBlack').textContent = `${blackCount} / ${maxCap} Claimed`;
+        document.getElementById('leftTextBlack').textContent = `${blackLeft} Left`;
+        document.getElementById('stockFillBlack').style.width = `${blackPercent}%`;
+
+        if (blackCount >= maxCap) {
+          isBlackSoldOut = true;
+          const card = document.getElementById('cardVoidBlack');
+          card.classList.add('sold-out');
+          document.getElementById('badgeBlack').className = 'edition-badge badge-soldout';
+          document.getElementById('badgeBlack').textContent = 'SOLD OUT';
+        }
+
+        // Auto Switch Selection if initial selected edition is sold out
+        if (isRedSoldOut && currentSelectedEdition === 'Blood Red Limited Edition') {
+          if (!isBlackSoldOut) {
+            selectEdition('Void Black Limited Edition');
+          } else {
+            selectEdition('Standard Base Edition');
+          }
+        }
+
+      } catch (err) {
+        console.error('Inventory check error:', err);
+      }
+    }
+
+    function selectEdition(editionName) {
+      if (editionName === 'Blood Red Limited Edition' && isRedSoldOut) {
+        showError('Blood Red Edition is SOLD OUT (50/50 Claimed). Please choose Void Black or Base Edition.');
+        return;
+      }
+      if (editionName === 'Void Black Limited Edition' && isBlackSoldOut) {
+        showError('Void Black Edition is SOLD OUT (50/50 Claimed). Please choose Blood Red or Base Edition.');
+        return;
+      }
+
+      currentSelectedEdition = editionName;
+
+      // Update card UI classes
+      document.getElementById('cardBloodRed').classList.remove('selected');
+      document.getElementById('cardVoidBlack').classList.remove('selected');
+      document.getElementById('cardBase').classList.remove('selected');
+
+      if (editionName === 'Blood Red Limited Edition') {
+        document.getElementById('cardBloodRed').classList.add('selected');
+        summaryBookTitle.textContent = 'AURA: Power of Shadow (Blood Red)';
+      } else if (editionName === 'Void Black Limited Edition') {
+        document.getElementById('cardVoidBlack').classList.add('selected');
+        summaryBookTitle.textContent = 'AURA: Power of Shadow (Void Black)';
+      } else {
+        document.getElementById('cardBase').classList.add('selected');
+        summaryBookTitle.textContent = 'AURA: Power of Shadow (Base Edition)';
+      }
+    }
+
+    syncEditionInventory();
+
+    // Input Sanitization
+    [pincodeInput, mobileInput].forEach(input => {
+      input.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '');
+      });
+    });
+
+    // Pincode Auto-Detect API
+    let lastFetchedPin = "";
+    pincodeInput.addEventListener('input', async () => {
+      const pin = pincodeInput.value.trim();
+
+      if (pin.length === 6) {
+        if (pin === lastFetchedPin) return;
+        lastFetchedPin = pin;
+
+        pincodeStatus.className = 'pincode-status loading';
+        pincodeStatus.textContent = 'Verifying pincode with India Post...';
+
+        try {
+          const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+          const data = await res.json();
+
+          if (data && data[0] && data[0].Status === 'Success') {
+            const postOffice = data[0].PostOffice[0];
+            cityInput.value = postOffice.District || postOffice.Block || postOffice.Name;
+            stateInput.value = postOffice.State;
+            pincodeStatus.className = 'pincode-status success';
+            pincodeStatus.textContent = `✓ Auto-filled: ${cityInput.value}, ${stateInput.value}`;
+          } else {
+            pincodeStatus.className = 'pincode-status error';
+            pincodeStatus.textContent = '⚠️ Pincode not found. Enter City & State manually.';
+          }
+        } catch (err) {
+          pincodeStatus.className = 'pincode-status error';
+          pincodeStatus.textContent = 'Network error. Enter City & State manually.';
+        }
+      } else {
+        lastFetchedPin = "";
+        pincodeStatus.textContent = pin.length > 0 ? `${6 - pin.length} digits remaining` : '';
+        pincodeStatus.className = 'pincode-status';
+      }
+    });
+
+    function validateInputs() {
+      errorBanner.style.display = 'none';
+      const name = document.getElementById('fullName').value.trim();
+      const mobile = mobileInput.value.trim();
+      const email = document.getElementById('emailAddress').value.trim();
+      const pin = pincodeInput.value.trim();
+      const city = cityInput.value.trim();
+      const state = stateInput.value.trim();
+      const address = document.getElementById('fullAddress').value.trim();
+
+      if (name.length < 3) {
+        showError('Please enter a valid full name.');
+        return false;
+      }
+      const phoneRegex = /^(?!(\d)\1{9})[6-9]\d{9}$/;
+      if (!phoneRegex.test(mobile)) {
+        showError('Please enter a valid 10-digit Indian mobile number.');
+        return false;
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showError('Please enter a valid email address.');
+        return false;
+      }
+      if (pin.length !== 6) {
+        showError('Pincode must be exactly 6 digits.');
+        return false;
+      }
+      if (!city || !state) {
+        showError('City and State are required.');
+        return false;
+      }
+      if (address.length < 10) {
+        showError('Please enter a complete delivery address.');
+        return false;
+      }
+      return true;
+    }
+
+    function showError(msg) {
+      errorBanner.textContent = msg;
+      errorBanner.style.display = 'block';
+      errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus, qty, totalAmt, edition) {
+      if (!toEmail) return;
+      try {
+        await emailjs.send('service_q7g4hrc', 'template_5252v5i', {
+          to_email: toEmail,
+          email: toEmail,
+          name: customerName,
+          customer_name: customerName,
+          order_id: orderId,
+          order_status: orderStatus,
+          quantity: qty,
+          total_amount: totalAmt,
+          edition: edition
+        });
+      } catch (err) {
+        console.error('EmailJS error:', err);
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateInputs()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Reserving Order...';
+
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const generatedId = `AU-2026-${randomDigits}`;
+
+      const name = document.getElementById('fullName').value.trim();
+      const mobile = mobileInput.value.trim();
+      const email = document.getElementById('emailAddress').value.trim();
+      const pin = pincodeInput.value.trim();
+      const city = cityInput.value.trim();
+      const state = stateInput.value.trim();
+      const address = document.getElementById('fullAddress').value.trim();
+
+      const orderQty = 1;
+      const orderTotal = 239;
+
+      try {
+        const { error } = await supabaseClient
+          .from('orders')
+          .insert([{
+            order_id: generatedId,
+            full_name: name,
+            mobile_number: mobile,
+            email: email,
+            shipping_address: address,
+            pincode: pin,
+            city: city,
+            state: state,
+            edition: currentSelectedEdition,
+            quantity: orderQty,
+            total_amount: orderTotal,
+            order_status: 'Pending',
+            payment_status: 'Pre-Order Confirmed'
+          }]);
+
+        if (error) {
+          showError('Unable to place order: ' + error.message);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirm Pre-Order (₹239)';
+          return;
+        }
+
+        // Trigger Email Notification
+        await triggerOrderEmail(email, name, generatedId, 'Order Confirmed', orderQty, orderTotal, currentSelectedEdition);
+
+        document.getElementById('successMsg').innerHTML = `Your copy of <strong>AURA: Chapter 1 (${currentSelectedEdition})</strong> has been reserved.`;
+        displayOrderId.textContent = generatedId;
+        successModal.classList.add('active');
+        form.reset();
+        pincodeStatus.textContent = '';
+        syncEditionInventory();
+
+      } catch (err) {
+        showError('An unexpected error occurred. Please try again.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirm Pre-Order (₹239)';
+      }
+    });
+  </script>
 </body>
 </html>
