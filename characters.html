@@ -10,10 +10,9 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --bg: #0a0a0c;
-    --card-bg: #111116;
+    --bg: #070709;
     --line: rgba(255, 255, 255, 0.12);
-    --white: #fafafa;
+    --white: #f4f4f5;
     --dim: #9ca3af;
   }
 
@@ -26,7 +25,7 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .brand, .char-name, .card-front-title {
+  h1, h2, h3, .brand, .char-name, .card-front-title, .placeholder-name {
     font-family: 'Cinzel', serif;
   }
 
@@ -54,20 +53,20 @@
   .header-box {
     text-align: center;
     padding: 40px 20px 20px;
-    max-width: 600px;
+    max-width: 650px;
     margin: 0 auto;
   }
-  .tag { font-size: 11px; letter-spacing: 4px; color: #ef4444; text-transform: uppercase; font-weight: 700; }
+  .tag { font-size: 11px; letter-spacing: 4px; color: #38bdf8; text-transform: uppercase; font-weight: 700; }
   .header-box h1 { font-size: 32px; letter-spacing: 2px; margin: 8px 0 12px; }
   .header-box p { font-size: 14px; color: var(--dim); line-height: 1.6; }
 
   /* Grid Layout */
   .cards-grid {
-    max-width: 1080px;
+    max-width: 1180px;
     margin: 30px auto 0;
     padding: 0 20px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 32px;
     justify-content: center;
   }
@@ -75,8 +74,9 @@
   /* 3D Flip Card Container */
   .card-scene {
     perspective: 1200px;
-    height: 480px;
+    height: 520px;
     cursor: pointer;
+    position: relative;
   }
 
   .card-flipper {
@@ -84,10 +84,9 @@
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
   }
 
-  /* Active Flip State */
   .card-scene.is-flipped .card-flipper {
     transform: rotateY(180deg);
   }
@@ -100,26 +99,26 @@
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     border-radius: 8px;
-    border: 1px solid var(--line);
     overflow: hidden;
   }
 
-  /* ================= FRONT FACE (UNFLIPPED) ================= */
+  /* ================= FRONT FACE (UNFLIPPED: STRICTLY NO AURA) ================= */
   .card-front {
-    background: radial-gradient(circle at center, #171720 0%, #0c0c10 100%);
+    background: #0d0d12;
+    border: 1px solid var(--line);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 30px 20px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.8);
   }
 
   .card-front-border {
     position: absolute;
     inset: 12px;
-    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border: 1px dashed rgba(255, 255, 255, 0.12);
     border-radius: 6px;
     pointer-events: none;
   }
@@ -127,13 +126,12 @@
   .emblem {
     width: 60px;
     height: 60px;
-    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
     transform: rotate(45deg);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 26px;
-    transition: border-color 0.3s, transform 0.3s;
   }
 
   .emblem span {
@@ -144,63 +142,99 @@
     font-weight: 700;
   }
 
-  .card-scene:hover .emblem {
-    border-color: var(--aura-color, #ef4444);
-    transform: rotate(45deg) scale(1.08);
-  }
-
   .card-front-title {
     font-size: 16px;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     color: var(--white);
-    line-height: 1.4;
+    line-height: 1.5;
     text-transform: uppercase;
   }
 
   .hint-click {
-    font-size: 11px;
+    font-size: 10.5px;
     letter-spacing: 2px;
     color: var(--dim);
     margin-top: 24px;
     text-transform: uppercase;
   }
 
-  /* ================= BACK FACE (CHARACTER REVEALED) ================= */
+  /* ================= BACK FACE (FLIPPED: DYNAMIC AURA RELEASE) ================= */
   .card-back {
     transform: rotateY(180deg);
-    background: #0d0d12;
+    background: #000;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     position: relative;
-    border-color: var(--aura-color, #ef4444);
+    border: 1.5px solid var(--aura-color, #38bdf8);
+    box-shadow: 0 0 35px var(--aura-glow, rgba(56, 189, 248, 0.35));
   }
 
-  /* Dynamic Aura Release Background Glow */
-  .aura-release {
+  /* 1. Smoke Effect (Uno & Father) */
+  .vfx-smoke {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140%;
+    height: 100%;
+    background: radial-gradient(circle, var(--aura-color) 0%, rgba(0,0,0,0.85) 60%, transparent 80%);
+    filter: blur(36px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.8s ease;
+  }
+  .card-scene.is-flipped .vfx-smoke {
+    opacity: 0.85;
+    animation: smokePulse 3s infinite alternate ease-in-out;
+  }
+  @keyframes smokePulse {
+    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+    100% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.9; }
+  }
+
+  /* 2. Lightning Effect (Shoho & Aura) */
+  .vfx-lightning {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 60% 40%, var(--aura-color) 0%, transparent 65%);
+    filter: blur(28px);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .card-scene.is-flipped .vfx-lightning {
+    animation: lightningFlash 1.6s infinite steps(2, start);
+  }
+  @keyframes lightningFlash {
+    0%, 100% { opacity: 0.4; filter: blur(28px); }
+    25% { opacity: 0.95; filter: blur(18px) brightness(1.4); }
+    50% { opacity: 0.3; }
+    75% { opacity: 0.85; filter: blur(22px); }
+  }
+
+  /* 3. Healing Waves Effect (Mother & Eira) */
+  .vfx-healing {
     position: absolute;
     top: 30%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 130%;
     height: 100%;
-    background: radial-gradient(circle, var(--aura-color, rgba(239, 68, 68, 0.8)) 0%, transparent 68%);
-    filter: blur(36px);
+    background: radial-gradient(ellipse at center, var(--aura-color) 0%, transparent 70%);
+    filter: blur(32px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.8s ease;
     z-index: 1;
   }
-
-  /* Trigger Aura Release when flipped */
-  .card-scene.is-flipped .aura-release {
-    opacity: 0.85;
-    animation: auraPulse 2.8s infinite alternate ease-in-out;
+  .card-scene.is-flipped .vfx-healing {
+    opacity: 0.8;
+    animation: healingWave 3.5s infinite ease-in-out alternate;
   }
-
-  @keyframes auraPulse {
-    0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.65; }
-    100% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.95; }
+  @keyframes healingWave {
+    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.5; }
+    100% { transform: translate(-50%, -50%) scale(1.15) rotate(5deg); opacity: 0.85; }
   }
 
   .char-img-box {
@@ -209,6 +243,7 @@
     width: 100%;
     height: 100%;
     z-index: 2;
+    background: #08080c;
   }
 
   .char-img-box img {
@@ -217,14 +252,64 @@
     object-fit: cover;
     object-position: top center;
     display: block;
-    filter: contrast(1.05) brightness(0.95);
+    filter: contrast(1.06) brightness(0.95);
+  }
+
+  /* Fallback Display if Image Not Uploaded */
+  .char-placeholder-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    height: 100%;
+    width: 100%;
+    margin-bottom: 70px;
+  }
+
+  .placeholder-rune {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 2px dashed var(--aura-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    box-shadow: 0 0 25px var(--aura-glow);
+    background: rgba(0,0,0,0.6);
+  }
+
+  .placeholder-rune span {
+    font-size: 26px;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .placeholder-name {
+    font-size: 19px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px var(--aura-glow);
+  }
+
+  .placeholder-status {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--dim);
+    margin-top: 6px;
+    text-transform: uppercase;
   }
 
   .char-info-overlay {
     position: relative;
     z-index: 3;
-    padding: 24px 18px 18px;
-    background: linear-gradient(0deg, rgba(10, 10, 14, 0.98) 0%, rgba(10, 10, 14, 0.75) 60%, transparent 100%);
+    padding: 22px 18px 16px;
+    background: linear-gradient(0deg, rgba(7, 7, 10, 0.98) 0%, rgba(7, 7, 10, 0.85) 65%, transparent 100%);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -234,22 +319,28 @@
     font-size: 10px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--aura-color, #ef4444);
+    color: var(--aura-color);
     font-weight: 700;
   }
 
   .char-name {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     color: #fff;
     letter-spacing: 1px;
   }
 
+  .char-meta-row {
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.5px;
+    margin: 2px 0 4px;
+  }
+
   .lore-text {
-    font-size: 14px;
-    color: #d1d5db;
-    line-height: 1.5;
-    margin-top: 4px;
+    font-size: 13.5px;
+    color: #e4e4e7;
+    line-height: 1.45;
     font-style: italic;
   }
 </style>
@@ -258,66 +349,107 @@
 
   <div class="nav">
     <a href="index.html" class="brand" style="font-weight:700; letter-spacing:2px; color:#fff;">Aura Universe</a>
-    <a href="product.html">Pre-Order Release ↗</a>
+    <a href="product.html">Pre-Order Chapter 1 ↗</a>
   </div>
 
   <div class="header-box">
-    <div class="tag">Character Archive</div>
-    <h1>The Awakening</h1>
-    <p>Select a card to awaken the character's aura frequency and uncover their place in the dark fantasy canon.</p>
+    <div class="tag">Lore Archive</div>
+    <h1>The Origin Cast</h1>
+    <p>Select any character card to awaken their elemental frequency and unlock their stats &amp; archive lore.</p>
   </div>
 
   <div class="cards-grid">
 
-    <!-- CHARACTER 1: AURA (Crimson Red Aura) -->
-    <div class="card-scene" style="--aura-color: #ef4444;" onclick="flipCard(this)">
+    <!-- 1. UNO (Crimson Red / Blood Shadow) -->
+    <div class="card-scene" style="--aura-color: #ef4444; --aura-glow: rgba(239, 68, 68, 0.5);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
           <div class="card-front-border"></div>
-          <div class="emblem"><span>A</span></div>
+          <div class="emblem"><span>U</span></div>
           <div class="card-front-title">Aura Universe<br>Character</div>
           <div class="hint-click">Tap to Reveal</div>
         </div>
         <div class="card-face card-back">
-          <div class="aura-release"></div>
-          <div class="char-img-box">
-            <img src="cover.jpg" alt="Aura">
-          </div>
+          <div class="vfx-smoke"></div>
+          <div class="char-img-box" data-image="char-uno.jpg" data-symbol="U" data-title="UNO" data-sub="Mentor / Master Trainer"></div>
           <div class="char-info-overlay">
-            <span class="char-tag">Shadow Origin</span>
-            <div class="char-name">AURA</div>
-            <p class="lore-text">"The vessel awakened by an forbidden ancient flame that devours light itself."</p>
+            <span class="char-tag">Mentor / Master Trainer</span>
+            <div class="char-name">UNO</div>
+            <div class="char-meta-row">Age: 34 &nbsp;·&nbsp; Height: 188cm &nbsp;·&nbsp; Weight: 84kg</div>
+            <p class="lore-text">"One of the most feared warriors in the world. Calm on the surface, hiding immense kinetic destruction."</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CHARACTER 2: VYOM (Violet / Purple Flame Aura) -->
-    <div class="card-scene" style="--aura-color: #a855f7;" onclick="flipCard(this)">
+    <!-- 2. AURA'S MOTHER (Emerald Green / Healing Waves) -->
+    <div class="card-scene" style="--aura-color: #10b981; --aura-glow: rgba(16, 185, 129, 0.5);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
           <div class="card-front-border"></div>
-          <div class="emblem"><span>V</span></div>
+          <div class="emblem"><span>M</span></div>
           <div class="card-front-title">Aura Universe<br>Character</div>
           <div class="hint-click">Tap to Reveal</div>
         </div>
         <div class="card-face card-back">
-          <div class="aura-release"></div>
-          <div class="char-img-box">
-            <!-- Replace with Vyom artwork -->
-            <img src="cover.jpg" alt="Vyom">
-          </div>
+          <div class="vfx-healing"></div>
+          <div class="char-img-box" data-image="char-mother.jpg" data-symbol="M" data-title="AURA'S MOTHER" data-sub="Matriarch & Caregiver"></div>
           <div class="char-info-overlay">
-            <span class="char-tag">Eclipse Order</span>
-            <div class="char-name">VYOM</div>
-            <p class="lore-text">"Master of atmospheric pressure and violet ethereal energy currents."</p>
+            <span class="char-tag">Shadow Silk Weaving</span>
+            <div class="char-name">AURA'S MOTHER</div>
+            <div class="char-meta-row">Age: 30 &nbsp;·&nbsp; Height: 165cm &nbsp;·&nbsp; Weight: 50kg</div>
+            <p class="lore-text">"Master of healing aura and shadow silk. The silent heart and gentle protector of the family."</p>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CHARACTER 3: SHADOW COMMANDER (Cyan / Electric Blue Aura) -->
-    <div class="card-scene" style="--aura-color: #06b6d4;" onclick="flipCard(this)">
+    <!-- 3. EIRA (Mint Cyan-Green / Ethereal Flame) -->
+    <div class="card-scene" style="--aura-color: #2dd4bf; --aura-glow: rgba(45, 212, 191, 0.5);" onclick="flipCard(this)">
+      <div class="card-flipper">
+        <div class="card-face card-front">
+          <div class="card-front-border"></div>
+          <div class="emblem"><span>E</span></div>
+          <div class="card-front-title">Aura Universe<br>Character</div>
+          <div class="hint-click">Tap to Reveal</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="vfx-healing"></div>
+          <div class="char-img-box" data-image="char-eira.jpg" data-symbol="E" data-title="EIRA" data-sub="Aura Wielder"></div>
+          <div class="char-info-overlay">
+            <span class="char-tag">Aura Wielder</span>
+            <div class="char-name">EIRA</div>
+            <div class="char-meta-row">Age: 18 &nbsp;·&nbsp; Height: 167cm &nbsp;·&nbsp; Weight: 52kg</div>
+            <p class="lore-text">"Possesses deep connection to celestial aura. Tranquil nature that awakens fierce power when loved ones are threatened."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. AURA'S FATHER (Corrupted Deep Blue Fire / Shadow) -->
+    <div class="card-scene" style="--aura-color: #3b82f6; --aura-glow: rgba(59, 130, 246, 0.5);" onclick="flipCard(this)">
+      <div class="card-flipper">
+        <div class="card-face card-front">
+          <div class="card-front-border"></div>
+          <div class="emblem"><span>F</span></div>
+          <div class="card-front-title">Aura Universe<br>Character</div>
+          <div class="hint-click">Tap to Reveal</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="vfx-smoke"></div>
+          <div class="char-img-box" data-image="char-father.jpg" data-symbol="F" data-title="AURA'S FATHER" data-sub="Wielder of Shadow"></div>
+          <div class="char-info-overlay">
+            <span class="char-tag">Corrupted Blue-LF Fire</span>
+            <div class="char-name">AURA'S FATHER</div>
+            <div class="char-meta-row">Age: 35 &nbsp;·&nbsp; Height: 182cm &nbsp;·&nbsp; Weight: 72kg</div>
+            <p class="lore-text">"Ancient shadow mastery corrupted by deep blue flame. A formidable protector training his son in secrecy."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SHOHO (Electric Orange / Lightning Energy) -->
+    <div class="card-scene" style="--aura-color: #f97316; --aura-glow: rgba(249, 115, 22, 0.5);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
           <div class="card-front-border"></div>
@@ -326,15 +458,35 @@
           <div class="hint-click">Tap to Reveal</div>
         </div>
         <div class="card-face card-back">
-          <div class="aura-release"></div>
-          <div class="char-img-box">
-            <!-- Replace with third character artwork -->
-            <img src="cover.jpg" alt="Shadow Guardian">
-          </div>
+          <div class="vfx-lightning"></div>
+          <div class="char-img-box" data-image="char-shoho.jpg" data-symbol="S" data-title="SHOHO" data-sub="Lightning Control"></div>
           <div class="char-info-overlay">
-            <span class="char-tag">The Watcher</span>
-            <div class="char-name">KAGE NO RYU</div>
-            <p class="lore-text">"Silent guardian executing the decrees of the Forgotten Sanctuary."</p>
+            <span class="char-tag">Lightning Control</span>
+            <div class="char-name">SHOHO</div>
+            <div class="char-meta-row">Age: 18 &nbsp;·&nbsp; Height: 178cm &nbsp;·&nbsp; Weight: 67kg</div>
+            <p class="lore-text">"Aura's closest ally. Confident and fearless spirit commanding raw voltage and lightning bursts."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. AURA (Electric Blue Orb / Celestial Pulse) -->
+    <div class="card-scene" style="--aura-color: #00d2ff; --aura-glow: rgba(0, 210, 255, 0.6);" onclick="flipCard(this)">
+      <div class="card-flipper">
+        <div class="card-face card-front">
+          <div class="card-front-border"></div>
+          <div class="emblem"><span>A</span></div>
+          <div class="card-front-title">Aura Universe<br>Character</div>
+          <div class="hint-click">Tap to Reveal</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="vfx-lightning"></div>
+          <div class="char-img-box" data-image="char-aura.jpg" data-symbol="A" data-title="AURA" data-sub="Aura Wielder"></div>
+          <div class="char-info-overlay">
+            <span class="char-tag">Shadow Origin</span>
+            <div class="char-name">AURA</div>
+            <div class="char-meta-row">Age: 18 &nbsp;·&nbsp; Height: 176cm &nbsp;·&nbsp; Weight: 68kg</div>
+            <p class="lore-text">"Manipulates and controls raw celestial energy orbs. Driven by destiny to reshape the balance of light and shadow."</p>
           </div>
         </div>
       </div>
@@ -346,6 +498,31 @@
     function flipCard(element) {
       element.classList.toggle('is-flipped');
     }
+
+    // Auto Image Detector Engine
+    document.querySelectorAll('.char-img-box').forEach(box => {
+      const imgPath = box.getAttribute('data-image');
+      const symbol = box.getAttribute('data-symbol');
+      const title = box.getAttribute('data-title');
+      const sub = box.getAttribute('data-sub');
+
+      const img = new Image();
+      img.src = imgPath;
+
+      img.onload = () => {
+        box.innerHTML = `<img src="${imgPath}" alt="${title}">`;
+      };
+
+      img.onerror = () => {
+        box.innerHTML = `
+          <div class="char-placeholder-art">
+            <div class="placeholder-rune"><span>${symbol}</span></div>
+            <div class="placeholder-name">${title}</div>
+            <div class="placeholder-status">${sub}</div>
+          </div>
+        `;
+      };
+    });
   </script>
 </body>
 </html>
