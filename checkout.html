@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pre-Order Checkout | AURA UNIVERSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- Library for generating instant downloadable images -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -31,7 +33,7 @@
     padding-bottom: 70px;
   }
 
-  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .edition-title { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .edition-title, .pass-title, .pass-rank { font-family: 'Cinzel', serif; }
 
   .navbar {
     position: sticky;
@@ -84,37 +86,6 @@
     font-size: 26px;
     font-weight: 700;
     letter-spacing: 1px;
-  }
-
-  /* Locked Notice Glowing Banner */
-  .locked-notice-box {
-    background: rgba(239, 68, 68, 0.08);
-    border: 1px solid rgba(239, 68, 68, 0.45);
-    padding: 14px 16px;
-    border-radius: 4px;
-    margin-bottom: 24px;
-    text-align: center;
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
-    animation: noticePulse 2.4s infinite alternate ease-in-out;
-  }
-  .locked-notice-title {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 1.5px;
-    color: #fca5a5;
-    font-weight: 700;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-  }
-  .locked-notice-desc {
-    font-size: 12px;
-    color: var(--dim);
-    line-height: 1.5;
-  }
-
-  @keyframes noticePulse {
-    0% { border-color: rgba(239, 68, 68, 0.35); box-shadow: 0 0 12px rgba(239, 68, 68, 0.15); }
-    100% { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 28px rgba(239, 68, 68, 0.4); }
   }
 
   .order-summary-card {
@@ -188,7 +159,7 @@
     background: var(--line-soft);
   }
 
-  /* ================= EDITION SELECTION CARDS ================= */
+  /* Editions Container */
   .editions-container {
     display: flex;
     flex-direction: column;
@@ -248,28 +219,11 @@
     justify-content: center;
   }
 
-  .edition-card.selected .custom-radio {
-    border-color: var(--red);
-  }
+  .edition-card.selected .custom-radio { border-color: var(--red); }
+  .custom-radio-dot { width: 8px; height: 8px; border-radius: 50%; background: transparent; }
+  .edition-card.selected .custom-radio-dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-  .custom-radio-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: transparent;
-  }
-
-  .edition-card.selected .custom-radio-dot {
-    background: var(--red);
-    box-shadow: 0 0 8px var(--red);
-  }
-
-  .edition-title {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #fff;
-  }
+  .edition-title { font-size: 14px; font-weight: 700; letter-spacing: 1px; color: #fff; }
 
   .edition-badge {
     font-size: 10px;
@@ -285,59 +239,18 @@
   .badge-base { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
   .badge-soldout { background: rgba(239, 68, 68, 0.3); color: #ef4444; border: 1px solid #ef4444; font-weight: 900; }
 
-  .edition-desc {
-    font-size: 12px;
-    color: var(--dim);
-    margin-left: 26px;
-    margin-bottom: 8px;
-    line-height: 1.4;
-  }
+  .edition-desc { font-size: 12px; color: var(--dim); margin-left: 26px; margin-bottom: 8px; line-height: 1.4; }
 
-  /* Mini Stock Progress Meter */
-  .stock-meter-box {
-    margin-left: 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .stock-info-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--dim);
-  }
-
-  .stock-bar-bg {
-    width: 100%;
-    height: 4px;
-    background: #202028;
-    border-radius: 2px;
-    overflow: hidden;
-  }
-
-  .stock-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    transition: width 0.6s ease;
-  }
+  .stock-meter-box { margin-left: 26px; display: flex; flex-direction: column; gap: 4px; }
+  .stock-info-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
+  .stock-bar-bg { width: 100%; height: 4px; background: #202028; border-radius: 2px; overflow: hidden; }
+  .stock-bar-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
   .fill-red { background: linear-gradient(90deg, #ef4444, #ff8080); }
   .fill-black { background: linear-gradient(90deg, #64748b, #cbd5e1); }
 
-  /* Fields & Form */
-  .field {
-    margin-bottom: 18px;
-    position: relative;
-  }
-
-  label {
-    display: block;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--dim);
-    margin-bottom: 8px;
-  }
+  /* Fields */
+  .field { margin-bottom: 18px; position: relative; }
+  label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
 
   input, textarea {
     width: 100%;
@@ -357,28 +270,12 @@
     box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
   }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .pincode-status {
-    font-size: 11px;
-    margin-top: 6px;
-    display: block;
-    min-height: 16px;
-  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pincode-status { font-size: 11px; margin-top: 6px; display: block; min-height: 16px; }
   .pincode-status.loading { color: #facc15; }
   .pincode-status.success { color: #4ade80; }
   .pincode-status.error { color: #f87171; }
-
-  .helper-text {
-    font-size: 10.5px;
-    color: var(--dim);
-    margin-top: 4px;
-    line-height: 1.4;
-  }
+  .helper-text { font-size: 10.5px; color: var(--dim); margin-top: 4px; line-height: 1.4; }
 
   .btn-submit {
     width: 100%;
@@ -395,42 +292,6 @@
     border-radius: 3px;
     box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
   }
-  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-
-  /* Locked State Button */
-  .btn-locked {
-    width: 100%;
-    padding: 18px;
-    background: linear-gradient(135deg, #18181f 0%, #101014 100%);
-    color: #ffffff;
-    border: 1.5px solid rgba(239, 68, 68, 0.6);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: not-allowed;
-    margin-top: 14px;
-    border-radius: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
-    animation: btnGlowPulse 2.2s infinite alternate ease-in-out;
-  }
-
-  @keyframes btnGlowPulse {
-    0% {
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-    }
-    100% {
-      box-shadow: 0 0 30px rgba(239, 68, 68, 0.85), 0 0 45px rgba(245, 158, 11, 0.3);
-      border-color: rgba(248, 113, 113, 0.95);
-      color: #ffffff;
-    }
-  }
 
   .error-banner {
     display: none;
@@ -444,44 +305,140 @@
     text-align: center;
   }
 
+  /* ================= SUCCESS MODAL & HOLOGRAPHIC COLLECTOR PASS ================= */
   .success-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.9);
+    background: rgba(0,0,0,0.92);
     z-index: 1000;
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    backdrop-filter: blur(8px);
+    padding: 16px;
+    overflow-y: auto;
+    backdrop-filter: blur(10px);
   }
   .success-modal.active { display: flex; }
 
   .success-card {
-    background: #0e0e12;
-    border: 1px solid rgba(239, 68, 68, 0.6);
-    box-shadow: 0 0 45px rgba(220, 38, 38, 0.4);
-    max-width: 420px;
+    background: #0b0b0f;
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    box-shadow: 0 0 45px rgba(220, 38, 38, 0.35);
+    max-width: 440px;
     width: 100%;
-    padding: 32px 24px;
+    padding: 24px 20px;
     text-align: center;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
-  .success-icon { font-size: 38px; margin-bottom: 12px; }
-  .success-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-  .success-p { font-size: 13px; color: var(--dim); line-height: 1.6; margin-bottom: 20px; }
-  .order-badge-id {
-    background: #18181f;
-    border: 1px dashed var(--line);
-    padding: 12px;
-    font-family: 'Cinzel', serif;
-    font-size: 16px;
-    letter-spacing: 2px;
-    color: #fff;
-    margin-bottom: 24px;
-    border-radius: 3px;
+  /* 9:16 Story Size Holographic Collector Pass Card */
+  .pass-canvas-wrap {
+    width: 100%;
+    max-width: 310px;
+    height: 520px;
+    margin: 16px auto;
+    background: #09090d;
+    border: 2px solid rgba(239, 68, 68, 0.7);
+    border-radius: 12px;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.4), inset 0 0 25px rgba(239, 68, 68, 0.2);
+    text-align: center;
   }
+
+  /* Holographic Shimmer Streak Layer */
+  .pass-hologram-streak {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      125deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.05) 30%,
+      rgba(239, 68, 68, 0.25) 48%,
+      rgba(56, 189, 248, 0.25) 52%,
+      rgba(255, 255, 255, 0.05) 70%,
+      transparent 100%
+    );
+    pointer-events: none;
+    animation: holoMove 4s infinite linear;
+  }
+
+  @keyframes holoMove {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  .pass-top { position: relative; z-index: 2; }
+  .pass-studio-tag { font-size: 9px; letter-spacing: 3px; color: #f87171; text-transform: uppercase; font-weight: 700; }
+  .pass-title { font-size: 19px; font-weight: 900; letter-spacing: 1.5px; color: #fff; margin-top: 4px; }
+
+  .pass-center { position: relative; z-index: 2; margin: 10px 0; }
+  .pass-rune {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+  }
+
+  .pass-holder-name { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+  .pass-edition-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .pass-bottom {
+    position: relative;
+    z-index: 2;
+    background: rgba(15, 15, 20, 0.85);
+    border: 1px solid var(--line);
+    padding: 10px;
+    border-radius: 6px;
+  }
+  .pass-meta-label { font-size: 8.5px; letter-spacing: 1.5px; color: var(--dim); text-transform: uppercase; }
+  .pass-order-num { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 1.5px; }
+
+  .pass-actions-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .btn-download-pass {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 12px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+    transition: transform 0.2s ease;
+  }
+  .btn-download-pass:active { transform: scale(0.97); }
 </style>
 </head>
 <body>
@@ -495,12 +452,6 @@
     <div class="page-header">
       <div class="page-eyebrow">Collector Print Run</div>
       <h1 class="page-title">Pre-Order Chapter 1</h1>
-    </div>
-
-    <!-- Locked Notice Banner (Remove or hide once live launch happens) -->
-    <div class="locked-notice-box">
-      <div class="locked-notice-title">🔒 Pre-Orders Open Soon</div>
-      <p class="locked-notice-desc">Limited Edition Batch 1 (50 Blood Red / 50 Void Black) unlocks on 26 Sept. Pre-orders are currently preview-only.</p>
     </div>
 
     <div class="order-summary-card">
@@ -519,12 +470,11 @@
 
     <form id="checkoutForm" autocomplete="on">
       
-      <!-- ================= 01. SELECT LIMITED EDITION ================= -->
+      <!-- 01. SELECT LIMITED EDITION -->
       <div class="form-section-title">01. Select Edition</div>
 
       <div class="editions-container">
         
-        <!-- Option 1: Blood Red Limited Edition -->
         <div class="edition-card selected" id="cardBloodRed" onclick="selectEdition('Blood Red Limited Edition')">
           <div class="edition-top-row">
             <div class="edition-radio-wrapper">
@@ -545,7 +495,6 @@
           </div>
         </div>
 
-        <!-- Option 2: Void Black Limited Edition -->
         <div class="edition-card" id="cardVoidBlack" onclick="selectEdition('Void Black Limited Edition')">
           <div class="edition-top-row">
             <div class="edition-radio-wrapper">
@@ -566,7 +515,6 @@
           </div>
         </div>
 
-        <!-- Option 3: Standard Base Edition (Fallback) -->
         <div class="edition-card" id="cardBase" onclick="selectEdition('Standard Base Edition')">
           <div class="edition-top-row">
             <div class="edition-radio-wrapper">
@@ -580,7 +528,7 @@
 
       </div>
 
-      <!-- ================= 02. CUSTOMER DETAILS ================= -->
+      <!-- 02. CUSTOMER DETAILS -->
       <div class="form-section-title">02. Customer Details</div>
 
       <div class="field">
@@ -600,7 +548,7 @@
         </div>
       </div>
 
-      <!-- ================= 03. DELIVERY ADDRESS ================= -->
+      <!-- 03. DELIVERY ADDRESS -->
       <div class="form-section-title" style="margin-top: 24px;">03. Delivery Address</div>
 
       <div class="field">
@@ -625,9 +573,8 @@
         <textarea id="fullAddress" rows="3" placeholder="House/Flat No., Building, Street Name, Nearby Landmark..." required></textarea>
       </div>
 
-      <!-- Currently locked for pre-launch safety -->
-      <button type="button" class="btn-locked" id="submitBtn" disabled>
-        🔒 PRE-ORDERS OPEN SOON (₹239)
+      <button type="submit" class="btn-submit" id="submitBtn">
+        Confirm Pre-Order (₹239)
       </button>
       
       <div class="helper-text" style="text-align: center; margin-top: 10px;">
@@ -636,14 +583,38 @@
     </form>
   </div>
 
+  <!-- ================= SUCCESS MODAL WITH INSTAGRAM STORY PASS ================= -->
   <div class="success-modal" id="successModal">
     <div class="success-card">
-      <div class="success-icon">🔥</div>
-      <h2 class="success-title">Pre-Order Confirmed!</h2>
-      <p class="success-p" id="successMsg">Your copy of <strong>AURA: Chapter 1</strong> has been reserved.</p>
-      <div class="order-badge-id" id="displayOrderId">AU-2026-0000</div>
-      <a href="track.html" class="btn-submit" style="display: block; text-decoration: none; margin-bottom: 12px;">Track Your Order</a>
-      <a href="index.html" style="color: var(--dim); font-size: 12px; text-decoration: none;">← Return to Home</a>
+      <h2 class="page-title" style="font-size:20px; margin-bottom:4px;">Initiate Verified</h2>
+      <p style="font-size:12px; color:var(--dim);">Your collector allocation pass is ready.</p>
+
+      <!-- HOLOGRAPHIC STORY PASS TARGET FOR DOWNLOAD -->
+      <div class="pass-canvas-wrap" id="holographicPass">
+        <div class="pass-hologram-streak"></div>
+        <div class="pass-top">
+          <div class="pass-studio-tag">Aura Universe · Genesis Batch</div>
+          <div class="pass-title">FOUNDING INITIATE</div>
+        </div>
+        <div class="pass-center">
+          <div class="pass-rune">🔥</div>
+          <div class="pass-holder-name" id="passName">RAHUL SHARMA</div>
+          <div class="pass-edition-badge" id="passEdition">BLOOD RED EDITION</div>
+        </div>
+        <div class="pass-bottom">
+          <div class="pass-meta-label">Collector Pass Key</div>
+          <div class="pass-order-num" id="passOrderId">AU-2026-0000</div>
+          <div style="font-size:9px; color:var(--dim); margin-top:4px;">Status: Reserved &amp; Authenticated</div>
+        </div>
+      </div>
+
+      <div class="pass-actions-row">
+        <button type="button" class="btn-download-pass" onclick="downloadCollectorPass()">
+          📥 Download Story Pass (9:16)
+        </button>
+        <a href="track.html" class="btn-submit" style="display:block; text-decoration:none; padding:12px; font-size:12px; margin-top:0;">Track Order</a>
+        <a href="index.html" style="color: var(--dim); font-size: 11px; text-decoration: none; margin-top:4px;">← Return to Home</a>
+      </div>
     </div>
   </div>
 
@@ -652,7 +623,6 @@
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Initialize EmailJS
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
     let currentSelectedEdition = "Blood Red Limited Edition";
@@ -668,10 +638,8 @@
     const submitBtn = document.getElementById('submitBtn');
     const errorBanner = document.getElementById('errorBanner');
     const successModal = document.getElementById('successModal');
-    const displayOrderId = document.getElementById('displayOrderId');
     const summaryBookTitle = document.getElementById('summaryBookTitle');
 
-    // ================= REAL-TIME INVENTORY CAP ENGINE (50 COPIES EACH) =================
     async function syncEditionInventory() {
       try {
         const { data, error } = await supabaseClient
@@ -691,7 +659,6 @@
 
         const maxCap = 50;
 
-        // 1. Blood Red State Update
         const redLeft = Math.max(0, maxCap - redCount);
         const redPercent = Math.min(100, (redCount / maxCap) * 100);
         document.getElementById('stockTextRed').textContent = `${redCount} / ${maxCap} Claimed`;
@@ -700,13 +667,11 @@
 
         if (redCount >= maxCap) {
           isRedSoldOut = true;
-          const card = document.getElementById('cardBloodRed');
-          card.classList.add('sold-out');
+          document.getElementById('cardBloodRed').classList.add('sold-out');
           document.getElementById('badgeRed').className = 'edition-badge badge-soldout';
           document.getElementById('badgeRed').textContent = 'SOLD OUT';
         }
 
-        // 2. Void Black State Update
         const blackLeft = Math.max(0, maxCap - blackCount);
         const blackPercent = Math.min(100, (blackCount / maxCap) * 100);
         document.getElementById('stockTextBlack').textContent = `${blackCount} / ${maxCap} Claimed`;
@@ -715,19 +680,13 @@
 
         if (blackCount >= maxCap) {
           isBlackSoldOut = true;
-          const card = document.getElementById('cardVoidBlack');
-          card.classList.add('sold-out');
+          document.getElementById('cardVoidBlack').classList.add('sold-out');
           document.getElementById('badgeBlack').className = 'edition-badge badge-soldout';
           document.getElementById('badgeBlack').textContent = 'SOLD OUT';
         }
 
-        // Auto Switch Selection if initial selected edition is sold out
         if (isRedSoldOut && currentSelectedEdition === 'Blood Red Limited Edition') {
-          if (!isBlackSoldOut) {
-            selectEdition('Void Black Limited Edition');
-          } else {
-            selectEdition('Standard Base Edition');
-          }
+          selectEdition(!isBlackSoldOut ? 'Void Black Limited Edition' : 'Standard Base Edition');
         }
 
       } catch (err) {
@@ -746,8 +705,6 @@
       }
 
       currentSelectedEdition = editionName;
-
-      // Update card UI classes
       document.getElementById('cardBloodRed').classList.remove('selected');
       document.getElementById('cardVoidBlack').classList.remove('selected');
       document.getElementById('cardBase').classList.remove('selected');
@@ -766,14 +723,12 @@
 
     syncEditionInventory();
 
-    // Input Sanitization
     [pincodeInput, mobileInput].forEach(input => {
       input.addEventListener('input', (e) => {
         e.target.value = e.target.value.replace(/\D/g, '');
       });
     });
 
-    // Pincode Auto-Detect API
     let lastFetchedPin = "";
     pincodeInput.addEventListener('input', async () => {
       const pin = pincodeInput.value.trim();
@@ -921,11 +876,13 @@
           return;
         }
 
-        // Trigger Email Notification
         await triggerOrderEmail(email, name, generatedId, 'Order Confirmed', orderQty, orderTotal, currentSelectedEdition);
 
-        document.getElementById('successMsg').innerHTML = `Your copy of <strong>AURA: Chapter 1 (${currentSelectedEdition})</strong> has been reserved.`;
-        displayOrderId.textContent = generatedId;
+        // Update Instant Holographic Pass Details
+        document.getElementById('passName').textContent = name.toUpperCase();
+        document.getElementById('passEdition').textContent = currentSelectedEdition.toUpperCase();
+        document.getElementById('passOrderId').textContent = generatedId;
+
         successModal.classList.add('active');
         form.reset();
         pincodeStatus.textContent = '';
@@ -937,6 +894,20 @@
         submitBtn.textContent = 'Confirm Pre-Order (₹239)';
       }
     });
+
+    // 1-Click Story Pass Downloader
+    function downloadCollectorPass() {
+      const passElement = document.getElementById('holographicPass');
+      html2canvas(passElement, {
+        backgroundColor: '#09090d',
+        scale: 2
+      }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = `AURA-COLLECTOR-PASS-${document.getElementById('passOrderId').textContent}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
   </script>
 </body>
 </html>
