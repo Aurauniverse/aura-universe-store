@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/</loc>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/immortals.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/unboxing.html</loc>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/community.html</loc>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/product.html</loc>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/catalogue.html</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/track.html</loc>
+    <priority>0.60</priority>
+  </url>
+</urlset>
+
