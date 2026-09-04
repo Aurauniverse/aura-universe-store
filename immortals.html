@@ -28,18 +28,56 @@
 
   /* Navbar */
   .nav {
-    padding: 18px 24px;
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--line);
-    background: rgba(10,10,12,0.92);
+    background: rgba(10,10,12,0.94);
     position: sticky;
     top: 0;
     z-index: 100;
     backdrop-filter: blur(10px);
   }
-  .nav a { color: var(--dim); text-decoration: none; font-size: 13px; }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-back-btn {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease;
+  }
+  .nav-back-btn:hover {
+    color: #fff;
+  }
+  .nav a.brand { color: #fff; text-decoration: none; font-size: 14px; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 2px; }
+
+  .nav-locked-tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #fca5a5;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    padding: 5px 12px;
+    border-radius: 3px;
+    background: rgba(239, 68, 68, 0.12);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
+    animation: navLockedPulse 2.2s infinite alternate ease-in-out;
+    user-select: none;
+  }
+
+  @keyframes navLockedPulse {
+    0% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 8px rgba(239, 68, 68, 0.2); }
+    100% { border-color: rgba(248, 113, 113, 0.9); box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); color: #fff; }
+  }
 
   /* Header */
   .header-box {
@@ -104,8 +142,11 @@
 <body>
 
   <div class="nav">
-    <a href="index.html" class="brand" style="font-weight:700; letter-spacing:2px; color:#fff;">Aura Universe</a>
-    <a href="product.html">Pre-Order Now ↗</a>
+    <div class="nav-left">
+      <a href="index.html" class="nav-back-btn">← Home</a>
+      <a href="index.html" class="brand">Aura Universe</a>
+    </div>
+    <span class="nav-locked-tag">🔒 Pre-Order Soon</span>
   </div>
 
   <div class="header-box">
@@ -145,7 +186,7 @@
 
         if (error || !data || data.length === 0) {
           countText.innerHTML = `<span>0</span> / 500 Initiates Claimed`;
-          wall.innerHTML = '<div class="empty-box">Be the first founding initiate to claim your rank.</div>';
+          wall.innerHTML = '<div class="empty-box">Be the first founding initiate to claim your rank once orders open.</div>';
           return;
         }
 
@@ -179,4 +220,3 @@
   </script>
 </body>
 </html>
-
