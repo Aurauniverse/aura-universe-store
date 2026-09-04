@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pre-Order Checkout | AURA UNIVERSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;900&family=Creepster&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -84,6 +84,37 @@
     font-size: 26px;
     font-weight: 700;
     letter-spacing: 1px;
+  }
+
+  /* Locked Notice Banner */
+  .locked-notice-box {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    padding: 14px 16px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+    animation: noticePulse 2.4s infinite alternate ease-in-out;
+  }
+  .locked-notice-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: #fca5a5;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .locked-notice-desc {
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+
+  @keyframes noticePulse {
+    0% { border-color: rgba(239, 68, 68, 0.35); box-shadow: 0 0 12px rgba(239, 68, 68, 0.15); }
+    100% { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 28px rgba(239, 68, 68, 0.4); }
   }
 
   .order-summary-card {
@@ -291,6 +322,41 @@
     box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
   }
 
+  /* Pre-Order Soon Glowing Locked Button */
+  .btn-locked {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #18181f 0%, #101014 100%);
+    color: #fca5a5 !important;
+    border: 1.5px solid rgba(239, 68, 68, 0.6);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: not-allowed;
+    margin-top: 14px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
+    animation: btnGlowPulse 2.2s infinite alternate ease-in-out;
+  }
+
+  @keyframes btnGlowPulse {
+    0% {
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    100% {
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.85), 0 0 45px rgba(245, 158, 11, 0.3);
+      border-color: rgba(248, 113, 113, 0.95);
+      color: #ffffff;
+    }
+  }
+
   .error-banner {
     display: none;
     background: rgba(239, 68, 68, 0.12);
@@ -390,26 +456,24 @@
 
   .pass-center { position: relative; z-index: 2; margin: 10px 0; }
   
-  /* ================= HORROR-THEMED DUAL RED & BLUE GLOWING AU EMBLEM ================= */
-  .pass-au-emblem {
-    font-family: 'Creepster', 'Cinzel Decorative', cursive, serif;
-    font-size: 64px;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 4px;
-    margin: 4px auto 14px;
-    display: inline-block;
-    background: linear-gradient(135deg, #38bdf8 0%, #ffffff 40%, #ef4444 80%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.95)) drop-shadow(0 0 28px rgba(56, 189, 248, 0.85));
-    animation: auGlowPulse 2.8s infinite alternate ease-in-out;
+  /* ================= EXACT LINEAR FUTURISTIC AU GLOW EMBLEM ================= */
+  .linear-au-emblem-wrap {
+    margin: 6px auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  @keyframes auGlowPulse {
+  .linear-au-svg {
+    width: 110px;
+    height: 60px;
+    filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.95)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.85));
+    animation: linearAuPulse 2.8s infinite alternate ease-in-out;
+  }
+
+  @keyframes linearAuPulse {
     0% {
-      filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.8)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.6));
+      filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.8)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.6));
       transform: scale(0.98);
     }
     100% {
@@ -494,6 +558,12 @@
     <div class="page-header">
       <div class="page-eyebrow">Collector Print Run</div>
       <h1 class="page-title">Pre-Order Chapter 1</h1>
+    </div>
+
+    <!-- Glowing Locked Notice Banner (Auto-hidden on release) -->
+    <div class="locked-notice-box" id="lockedNotice">
+      <div class="locked-notice-title">🔒 Pre-Orders Open Soon</div>
+      <p class="locked-notice-desc">Limited Edition Batch 1 (50 Blood Red / 50 Void Black) unlocks automatically on 26 Sept 2026. Pre-orders are currently preview-only.</p>
     </div>
 
     <div class="order-summary-card">
@@ -615,8 +685,9 @@
         <textarea id="fullAddress" rows="3" placeholder="House/Flat No., Building, Street Name, Nearby Landmark..." required></textarea>
       </div>
 
-      <button type="submit" class="btn-submit" id="submitBtn">
-        Confirm Pre-Order (₹239)
+      <!-- AUTO-UNLOCK SUBMIT BUTTON (Managed by Scheduler) -->
+      <button type="submit" class="btn-locked" id="submitBtn" disabled>
+        🔒 PRE-ORDERS OPEN SOON
       </button>
       
       <div class="helper-text" style="text-align: center; margin-top: 10px;">
@@ -631,7 +702,7 @@
       <h2 class="page-title" style="font-size:20px; margin-bottom:4px;">Initiate Verified</h2>
       <p style="font-size:12px; color:var(--dim);">Your collector allocation pass is ready.</p>
 
-      <!-- HOLOGRAPHIC 9:16 PASS WITH HORROR AU EMBLEM & GLOWING TYPOGRAPHY -->
+      <!-- HOLOGRAPHIC 9:16 PASS WITH EXACT LINEAR FUTURISTIC AU & GLOW -->
       <div class="pass-canvas-wrap" id="holographicPass">
         <div class="pass-corner-accent corner-tl"></div>
         <div class="pass-corner-accent corner-tr"></div>
@@ -645,8 +716,25 @@
         </div>
 
         <div class="pass-center">
-          <!-- Horror-Themed Dual Glow AU Emblem (No circles) -->
-          <div class="pass-au-emblem">AU</div>
+          <!-- Exact Linear Futuristic Typeface (A: Triangle / U: Curve) with Dual Red & Blue Glow -->
+          <div class="linear-au-emblem-wrap">
+            <svg class="linear-au-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="auGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="50%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#ef4444" />
+                </linearGradient>
+              </defs>
+              <!-- Letter 'A': Minimal Triangle with Horizontal Bar -->
+              <polygon points="28,8 8,52 48,52" stroke="url(#auGrad)" stroke-width="3.5" stroke-linejoin="round" fill="none" />
+              <line x1="16" y1="36" x2="40" y2="36" stroke="url(#auGrad)" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Letter 'U': Minimal Futuristic Outline U-Curve -->
+              <path d="M72,12 L72,36 A20,20 0 0,0 112,36 L112,12" stroke="url(#auGrad)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+
           <div class="pass-holder-name" id="passName">RAHUL SHARMA</div>
           <div class="pass-edition-badge" id="passEdition">BLOOD RED EDITION</div>
         </div>
@@ -678,6 +766,7 @@
     let currentSelectedEdition = "Blood Red Limited Edition";
     let isRedSoldOut = false;
     let isBlackSoldOut = false;
+    let isOrdersLive = false;
 
     const pincodeInput = document.getElementById('pincode');
     const pincodeStatus = document.getElementById('pincodeStatus');
@@ -689,6 +778,37 @@
     const errorBanner = document.getElementById('errorBanner');
     const successModal = document.getElementById('successModal');
     const summaryBookTitle = document.getElementById('summaryBookTitle');
+    const lockedNotice = document.getElementById('lockedNotice');
+
+    // ================= AUTO-UNLOCK SCHEDULER ENGINE (26 SEPT 2026, 00:00 IST) =================
+    function checkReleaseSchedule() {
+      const targetReleaseDate = new Date('2026-09-26T00:00:00+05:30').getTime();
+      const now = new Date().getTime();
+
+      if (now >= targetReleaseDate) {
+        isOrdersLive = true;
+        if (submitBtn) {
+          submitBtn.classList.remove('btn-locked');
+          submitBtn.classList.add('btn-submit');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirm Pre-Order (₹239)';
+        }
+        if (lockedNotice) {
+          lockedNotice.style.display = 'none';
+        }
+      } else {
+        isOrdersLive = false;
+        if (submitBtn) {
+          submitBtn.classList.add('btn-locked');
+          submitBtn.classList.remove('btn-submit');
+          submitBtn.disabled = true;
+          submitBtn.textContent = '🔒 PRE-ORDERS OPEN SOON';
+        }
+      }
+    }
+
+    checkReleaseSchedule();
+    setInterval(checkReleaseSchedule, 1000);
 
     async function syncEditionInventory() {
       try {
