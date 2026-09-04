@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARACTERS | Lore Archive — AURA UNIVERSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0c;
+    --card-bg: #111116;
+    --line: rgba(255, 255, 255, 0.12);
+    --white: #fafafa;
+    --dim: #9ca3af;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 80px;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .brand, .char-name, .card-front-title {
+    font-family: 'Cinzel', serif;
+  }
+
+  .lore-text {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Navbar */
+  .nav {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10, 10, 12, 0.94);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .nav a { color: var(--dim); text-decoration: none; font-size: 13px; font-family: 'Cinzel', serif; transition: color 0.2s; }
+  .nav a:hover { color: #fff; }
+
+  /* Header */
+  .header-box {
+    text-align: center;
+    padding: 40px 20px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .tag { font-size: 11px; letter-spacing: 4px; color: #ef4444; text-transform: uppercase; font-weight: 700; }
+  .header-box h1 { font-size: 32px; letter-spacing: 2px; margin: 8px 0 12px; }
+  .header-box p { font-size: 14px; color: var(--dim); line-height: 1.6; }
+
+  /* Grid Layout */
+  .cards-grid {
+    max-width: 1080px;
+    margin: 30px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    justify-content: center;
+  }
+
+  /* 3D Flip Card Container */
+  .card-scene {
+    perspective: 1200px;
+    height: 480px;
+    cursor: pointer;
+  }
+
+  .card-flipper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  }
+
+  /* Active Flip State */
+  .card-scene.is-flipped .card-flipper {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  /* ================= FRONT FACE (UNFLIPPED) ================= */
+  .card-front {
+    background: radial-gradient(circle at center, #171720 0%, #0c0c10 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  .card-front-border {
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  .emblem {
+    width: 60px;
+    height: 60px;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    transform: rotate(45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .emblem span {
+    transform: rotate(-45deg);
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .card-scene:hover .emblem {
+    border-color: var(--aura-color, #ef4444);
+    transform: rotate(45deg) scale(1.08);
+  }
+
+  .card-front-title {
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hint-click {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    margin-top: 24px;
+    text-transform: uppercase;
+  }
+
+  /* ================= BACK FACE (CHARACTER REVEALED) ================= */
+  .card-back {
+    transform: rotateY(180deg);
+    background: #0d0d12;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    border-color: var(--aura-color, #ef4444);
+  }
+
+  /* Dynamic Aura Release Background Glow */
+  .aura-release {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 130%;
+    height: 100%;
+    background: radial-gradient(circle, var(--aura-color, rgba(239, 68, 68, 0.8)) 0%, transparent 68%);
+    filter: blur(36px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    z-index: 1;
+  }
+
+  /* Trigger Aura Release when flipped */
+  .card-scene.is-flipped .aura-release {
+    opacity: 0.85;
+    animation: auraPulse 2.8s infinite alternate ease-in-out;
+  }
+
+  @keyframes auraPulse {
+    0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.65; }
+    100% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.95; }
+  }
+
+  .char-img-box {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .char-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    filter: contrast(1.05) brightness(0.95);
+  }
+
+  .char-info-overlay {
+    position: relative;
+    z-index: 3;
+    padding: 24px 18px 18px;
+    background: linear-gradient(0deg, rgba(10, 10, 14, 0.98) 0%, rgba(10, 10, 14, 0.75) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .char-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--aura-color, #ef4444);
+    font-weight: 700;
+  }
+
+  .char-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  .lore-text {
+    font-size: 14px;
+    color: #d1d5db;
+    line-height: 1.5;
+    margin-top: 4px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+  <div class="nav">
+    <a href="index.html" class="brand" style="font-weight:700; letter-spacing:2px; color:#fff;">Aura Universe</a>
+    <a href="product.html">Pre-Order Release ↗</a>
+  </div>
+
+  <div class="header-box">
+    <div class="tag">Character Archive</div>
+    <h1>The Awakening</h1>
+    <p>Select a card to awaken the character's aura frequency and uncover their place in the dark fantasy canon.</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- CHARACTER 1: AURA (Crimson Red Aura) -->
+    <div class="card-scene" style="--aura-color: #ef4444;" onclick="flipCard(this)">
+      <div class="card-flipper">
+        <div class="card-face card-front">
+          <div class="card-front-border"></div>
+          <div class="emblem"><span>A</span></div>
+          <div class="card-front-title">Aura Universe<br>Character</div>
+          <div class="hint-click">Tap to Reveal</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="aura-release"></div>
+          <div class="char-img-box">
+            <img src="cover.jpg" alt="Aura">
+          </div>
+          <div class="char-info-overlay">
+            <span class="char-tag">Shadow Origin</span>
+            <div class="char-name">AURA</div>
+            <p class="lore-text">"The vessel awakened by an forbidden ancient flame that devours light itself."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARACTER 2: VYOM (Violet / Purple Flame Aura) -->
+    <div class="card-scene" style="--aura-color: #a855f7;" onclick="flipCard(this)">
+      <div class="card-flipper">
+        <div class="card-face card-front">
+          <div class="card-front-border"></div>
+          <div class="emblem"><span>V</span></div>
+          <div class="card-front-title">Aura Universe<br>Character</div>
+          <div class="hint-click">Tap to Reveal</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="aura-release"></div>
+          <div class="char-img-box">
+            <!-- Replace with Vyom artwork -->
+            <img src="cover.jpg" alt="Vyom">
+          </div>
+          <div class="char-info-overlay">
+            <span class="char-tag">Eclipse Order</span>
+            <div class="char-name">VYOM</div>
+            <p class="lore-text">"Master of atmospheric pressure and violet ethereal energy currents."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARACTER 3: SHADOW COMMANDER (Cyan / Electric Blue Aura) -->
+    <div class="card-scene" style="--aura-color: #06b6d4;" onclick="flipCard(this)">
+      <div class="card-flipper">
+        <div class="card-face card-front">
+          <div class="card-front-border"></div>
+          <div class="emblem"><span>S</span></div>
+          <div class="card-front-title">Aura Universe<br>Character</div>
+          <div class="hint-click">Tap to Reveal</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="aura-release"></div>
+          <div class="char-img-box">
+            <!-- Replace with third character artwork -->
+            <img src="cover.jpg" alt="Shadow Guardian">
+          </div>
+          <div class="char-info-overlay">
+            <span class="char-tag">The Watcher</span>
+            <div class="char-name">KAGE NO RYU</div>
+            <p class="lore-text">"Silent guardian executing the decrees of the Forgotten Sanctuary."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function flipCard(element) {
+      element.classList.toggle('is-flipped');
+    }
+  </script>
+</body>
+</html>
