@@ -5,6 +5,10 @@
     <priority>1.00</priority>
   </url>
   <url>
+    <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/characters.html</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://aura-universe-store.aurapowerofshadow.workers.dev/immortals.html</loc>
     <priority>0.80</priority>
   </url>
@@ -29,4 +33,3 @@
     <priority>0.60</priority>
   </url>
 </urlset>
-
