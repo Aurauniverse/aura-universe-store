@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aura-universe-store.aurapowerofshadow.workers.dev/sitemap.xml
+
