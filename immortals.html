@@ -24,7 +24,7 @@
     min-height: 100vh;
     padding-bottom: 90px;
   }
-  h1, h2, h3, .brand, .rank-num { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand, .rank-num, .edition-tab-btn { font-family: 'Cinzel', serif; }
 
   /* Navbar */
   .nav {
@@ -82,7 +82,7 @@
   /* Header */
   .header-box {
     text-align: center;
-    padding: 40px 20px 20px;
+    padding: 36px 20px 16px;
     max-width: 600px;
     margin: 0 auto;
   }
@@ -90,23 +90,66 @@
   .header-box h1 { font-size: 30px; letter-spacing: 2px; margin: 8px 0 14px; text-shadow: 0 0 20px rgba(239,68,68,0.6); }
   .header-box p { font-size: 14px; color: var(--dim); line-height: 1.6; }
 
+  /* ================= EDITION SECTIONS TABS ================= */
+  .edition-tabs-container {
+    max-width: 820px;
+    margin: 10px auto 20px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .edition-tab-btn {
+    background: #111116;
+    color: var(--dim);
+    border: 1px solid var(--line);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .edition-tab-btn:hover {
+    border-color: rgba(255,255,255,0.4);
+    color: #fff;
+  }
+
+  .edition-tab-btn.active {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: var(--red);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+  }
+
+  .edition-tab-btn.tab-black.active {
+    background: rgba(148, 163, 184, 0.15);
+    border-color: #94a3b8;
+    box-shadow: 0 0 18px rgba(148, 163, 184, 0.35);
+  }
+
   /* Progress Counter */
   .meter-container {
     max-width: 440px;
-    margin: 16px auto 24px;
-    padding: 16px 20px;
+    margin: 0 auto 24px;
+    padding: 14px 20px;
     background: #111116;
     border: 1px solid var(--line-red);
     border-radius: 6px;
     text-align: center;
     box-shadow: 0 0 25px rgba(239,68,68,0.15);
   }
-  .meter-val { font-family: 'Cinzel', serif; font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .meter-val { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 8px; }
   .meter-val span { color: var(--red); }
   .progress-bar { width: 100%; height: 6px; background: #222; border-radius: 3px; overflow: hidden; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #ff6b6b); width: 0%; transition: width 0.8s ease; }
 
-  /* ================= SEARCH & STATE FILTER SECTION ================= */
+  /* Controls Section */
   .controls-box {
     max-width: 820px;
     margin: 0 auto 28px;
@@ -189,8 +232,8 @@
     margin: 0 auto;
     padding: 0 16px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
   }
   .immortal-card {
     background: #0e0e13;
@@ -199,14 +242,35 @@
     border-radius: 4px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 10px;
     transition: transform 0.2s ease, border-color 0.2s ease;
   }
   .immortal-card:hover { transform: translateY(-2px); border-color: var(--line-red); }
-  .rank-num { font-size: 13px; font-weight: 700; color: var(--red); }
+  
+  .card-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .rank-num { font-size: 13px; font-weight: 700; color: var(--red); flex-shrink: 0; }
   .name-box { overflow: hidden; }
   .name-box .name { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .name-box .location { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .edition-tag {
+    font-size: 8.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .tag-red-edition { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+  .tag-black-edition { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
+  .tag-base-edition { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
 
   .empty-box {
     grid-column: 1 / -1;
@@ -231,6 +295,13 @@
     <div class="tag">Exclusive Genesis Batch</div>
     <h1>The Wall of Immortals</h1>
     <p>Permanent archive of the first 500 founding readers securing Chapter 1 physical print edition across India.</p>
+  </div>
+
+  <!-- ================= TOP EDITION TABS ================= -->
+  <div class="edition-tabs-container">
+    <button class="edition-tab-btn active" onclick="switchEditionCategory('ALL', this)">All Initiates (500)</button>
+    <button class="edition-tab-btn" onclick="switchEditionCategory('Blood Red', this)">Blood Red Edition (50)</button>
+    <button class="edition-tab-btn tab-black" onclick="switchEditionCategory('Void Black', this)">Void Black Edition (50)</button>
   </div>
 
   <!-- Live Counter Strip -->
@@ -264,6 +335,7 @@
 
     let allInitiates = [];
     let selectedState = "ALL";
+    let selectedEditionCategory = "ALL";
 
     const searchInput = document.getElementById('searchInput');
     const stateFiltersContainer = document.getElementById('stateFilters');
@@ -285,20 +357,22 @@
         }
 
         allInitiates = data;
-        const totalClaimed = data.length;
-        countText.innerHTML = `<span>${totalClaimed}</span> / 500 Initiates Claimed`;
-        progressFill.style.width = `${Math.min(100, (totalClaimed / 500) * 100)}%`;
-
         buildStateFilters(data);
-        renderWall();
+        updateCountersAndRender();
 
       } catch (err) {
         console.error('Wall fetch error:', err);
       }
     }
 
+    function switchEditionCategory(category, btnElement) {
+      selectedEditionCategory = category;
+      document.querySelectorAll('.edition-tab-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      updateCountersAndRender();
+    }
+
     function buildStateFilters(data) {
-      // Extract unique states
       const statesSet = new Set();
       data.forEach(item => {
         if (item.state && item.state.trim() !== '') {
@@ -315,7 +389,6 @@
 
       stateFiltersContainer.innerHTML = filterHTML;
 
-      // Event listener for state filter pills
       document.querySelectorAll('.state-pill').forEach(btn => {
         btn.addEventListener('click', (e) => {
           document.querySelectorAll('.state-pill').forEach(b => b.classList.remove('active'));
@@ -326,6 +399,28 @@
       });
     }
 
+    function updateCountersAndRender() {
+      let maxCap = 500;
+      let matchingCount = 0;
+
+      if (selectedEditionCategory === 'ALL') {
+        maxCap = 500;
+        matchingCount = allInitiates.length;
+        countText.innerHTML = `<span>${matchingCount}</span> / ${maxCap} Initiates Claimed`;
+      } else if (selectedEditionCategory === 'Blood Red') {
+        maxCap = 50;
+        matchingCount = allInitiates.filter(item => (item.edition || '').toLowerCase().includes('red')).length;
+        countText.innerHTML = `<span>${matchingCount}</span> / ${maxCap} Blood Red Editions Claimed`;
+      } else if (selectedEditionCategory === 'Void Black') {
+        maxCap = 50;
+        matchingCount = allInitiates.filter(item => (item.edition || '').toLowerCase().includes('black')).length;
+        countText.innerHTML = `<span>${matchingCount}</span> / ${maxCap} Void Black Editions Claimed`;
+      }
+
+      progressFill.style.width = `${Math.min(100, (matchingCount / maxCap) * 100)}%`;
+      renderWall();
+    }
+
     function renderWall() {
       const query = (searchInput.value || '').trim().toLowerCase();
 
@@ -334,6 +429,7 @@
         const nameStr = (item.customer_name || '').toLowerCase();
         const cityStr = (item.city || '').toLowerCase();
         const stateStr = (item.state || '').toLowerCase();
+        const editionStr = (item.edition || '').toLowerCase();
 
         // 1. Search Query Match
         const matchesQuery = !query || 
@@ -346,11 +442,19 @@
         // 2. State Filter Match
         const matchesState = selectedState === 'ALL' || (item.state && item.state.trim() === selectedState);
 
-        return matchesQuery && matchesState;
+        // 3. Edition Category Match
+        let matchesEdition = true;
+        if (selectedEditionCategory === 'Blood Red') {
+          matchesEdition = editionStr.includes('red');
+        } else if (selectedEditionCategory === 'Void Black') {
+          matchesEdition = editionStr.includes('black');
+        }
+
+        return matchesQuery && matchesState && matchesEdition;
       });
 
       if (filtered.length === 0) {
-        wall.innerHTML = '<div class="empty-box">No initiates found matching your search.</div>';
+        wall.innerHTML = '<div class="empty-box">No initiates found matching your selected filters.</div>';
         return;
       }
 
@@ -360,13 +464,24 @@
         const safeName = nameParts.length > 1 ? `${nameParts[0]} ${nameParts[1].charAt(0)}.` : nameParts[0];
         const locationText = [item.city, item.state].filter(Boolean).join(', ') || 'India';
 
+        const edition = (item.edition || '').toLowerCase();
+        let badgeHTML = '<span class="edition-tag tag-base-edition">Base</span>';
+        if (edition.includes('red')) {
+          badgeHTML = '<span class="edition-tag tag-red-edition">Blood Red</span>';
+        } else if (edition.includes('black')) {
+          badgeHTML = '<span class="edition-tag tag-black-edition">Void Black</span>';
+        }
+
         return `
           <div class="immortal-card">
-            <div class="rank-num">#${rankFormatted}</div>
-            <div class="name-box">
-              <div class="name" title="${item.customer_name}">${safeName}</div>
-              <div class="location">${locationText}</div>
+            <div class="card-left">
+              <div class="rank-num">#${rankFormatted}</div>
+              <div class="name-box">
+                <div class="name" title="${item.customer_name}">${safeName}</div>
+                <div class="location">${locationText}</div>
+              </div>
             </div>
+            ${badgeHTML}
           </div>
         `;
       }).join('');
