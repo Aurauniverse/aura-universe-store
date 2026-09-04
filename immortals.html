@@ -5,17 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE FIRST 500 | Wall of Immortals — AURA UNIVERSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
     --bg: #0a0a0c;
     --line: rgba(255,255,255,0.12);
-    --line-red: rgba(239, 68, 68, 0.4);
+    --line-red: rgba(239, 68, 68, 0.45);
+    --line-blue: rgba(56, 189, 248, 0.45);
+    --line-black: rgba(148, 163, 184, 0.4);
     --white: #fafafa;
     --dim: #a1a1aa;
     --red: #ef4444;
+    --blue: #38bdf8;
+    --silver: #cbd5e1;
   }
   body {
     background: var(--bg);
@@ -24,7 +28,7 @@
     min-height: 100vh;
     padding-bottom: 90px;
   }
-  h1, h2, h3, .brand, .rank-num, .edition-tab-btn { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand, .rank-num, .edition-tab-btn, .modal-rank, .modal-title { font-family: 'Cinzel', serif; }
 
   /* Navbar */
   .nav {
@@ -54,9 +58,7 @@
     gap: 6px;
     transition: color 0.2s ease;
   }
-  .nav-back-btn:hover {
-    color: #fff;
-  }
+  .nav-back-btn:hover { color: #fff; }
   .nav a.brand { color: #fff; text-decoration: none; font-size: 14px; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 2px; }
 
   .nav-locked-tag {
@@ -90,7 +92,7 @@
   .header-box h1 { font-size: 30px; letter-spacing: 2px; margin: 8px 0 14px; text-shadow: 0 0 20px rgba(239,68,68,0.6); }
   .header-box p { font-size: 14px; color: var(--dim); line-height: 1.6; }
 
-  /* ================= EDITION SECTIONS TABS ================= */
+  /* Edition Filter Tabs */
   .edition-tabs-container {
     max-width: 820px;
     margin: 10px auto 20px;
@@ -115,22 +117,22 @@
     transition: all 0.25s ease;
   }
 
-  .edition-tab-btn:hover {
-    border-color: rgba(255,255,255,0.4);
-    color: #fff;
-  }
-
+  .edition-tab-btn:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
   .edition-tab-btn.active {
     background: rgba(239, 68, 68, 0.15);
     border-color: var(--red);
     color: #fff;
     box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
   }
-
   .edition-tab-btn.tab-black.active {
     background: rgba(148, 163, 184, 0.15);
     border-color: #94a3b8;
     box-shadow: 0 0 18px rgba(148, 163, 184, 0.35);
+  }
+  .edition-tab-btn.tab-base.active {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
   }
 
   /* Progress Counter */
@@ -151,7 +153,7 @@
 
   /* Controls Section */
   .controls-box {
-    max-width: 820px;
+    max-width: 840px;
     margin: 0 auto 28px;
     padding: 0 20px;
     display: flex;
@@ -159,11 +161,7 @@
     gap: 14px;
   }
 
-  .search-wrapper {
-    position: relative;
-    width: 100%;
-  }
-
+  .search-wrapper { position: relative; width: 100%; }
   .search-input {
     width: 100%;
     background: #111116;
@@ -176,21 +174,8 @@
     outline: none;
     transition: all 0.25s ease;
   }
-
-  .search-input:focus {
-    border-color: var(--red);
-    box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--dim);
-    font-size: 15px;
-    pointer-events: none;
-  }
+  .search-input:focus { border-color: var(--red); box-shadow: 0 0 16px rgba(239, 68, 68, 0.35); }
+  .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--dim); font-size: 15px; pointer-events: none; }
 
   .state-filters-scroll {
     display: flex;
@@ -212,12 +197,7 @@
     transition: all 0.2s ease;
     font-family: 'Inter', sans-serif;
   }
-
-  .state-pill:hover {
-    border-color: rgba(239, 68, 68, 0.5);
-    color: #fff;
-  }
-
+  .state-pill:hover { border-color: rgba(239, 68, 68, 0.5); color: #fff; }
   .state-pill.active {
     background: rgba(239, 68, 68, 0.15);
     border-color: var(--red);
@@ -232,45 +212,77 @@
     margin: 0 auto;
     padding: 0 16px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 14px;
   }
+
+  /* ================= EDITION BASED THEME CARDS ================= */
   .immortal-card {
     background: #0e0e13;
-    border: 1px solid var(--line);
-    padding: 12px 14px;
-    border-radius: 4px;
+    border: 1.5px solid var(--line);
+    padding: 14px 16px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    user-select: none;
   }
-  .immortal-card:hover { transform: translateY(-2px); border-color: var(--line-red); }
-  
-  .card-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    overflow: hidden;
+  .immortal-card:hover { transform: translateY(-3px); }
+
+  /* 1. Blood Red Primary Card */
+  .immortal-card.card-edition-red {
+    border-color: rgba(239, 68, 68, 0.4);
+    background: radial-gradient(circle at 10% 50%, rgba(239, 68, 68, 0.1) 0%, #0e0e13 85%);
   }
-  .rank-num { font-size: 13px; font-weight: 700; color: var(--red); flex-shrink: 0; }
+  .immortal-card.card-edition-red:hover {
+    border-color: var(--red);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+  }
+  .immortal-card.card-edition-red .rank-num { color: var(--red); text-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
+
+  /* 2. Void Black Primary Card */
+  .immortal-card.card-edition-black {
+    border-color: rgba(148, 163, 184, 0.35);
+    background: radial-gradient(circle at 10% 50%, rgba(148, 163, 184, 0.08) 0%, #08080c 85%);
+  }
+  .immortal-card.card-edition-black:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 0 20px rgba(148, 163, 184, 0.3);
+  }
+  .immortal-card.card-edition-black .rank-num { color: #cbd5e1; text-shadow: 0 0 10px rgba(203, 213, 225, 0.4); }
+
+  /* 3. Base Edition Primary Card */
+  .immortal-card.card-edition-base {
+    border-color: rgba(56, 189, 248, 0.35);
+    background: radial-gradient(circle at 10% 50%, rgba(56, 189, 248, 0.08) 0%, #0e0e13 85%);
+  }
+  .immortal-card.card-edition-base:hover {
+    border-color: var(--blue);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+  }
+  .immortal-card.card-edition-base .rank-num { color: var(--blue); text-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+
+  .card-left { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+  .rank-num { font-size: 14px; font-weight: 900; flex-shrink: 0; letter-spacing: 0.5px; }
   .name-box { overflow: hidden; }
-  .name-box .name { font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .name-box .location { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; }
+  .name-box .name { font-size: 13.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
+  .name-box .location { font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
 
   .edition-tag {
-    font-size: 8.5px;
+    font-size: 9px;
     letter-spacing: 1px;
     text-transform: uppercase;
     font-weight: 700;
-    padding: 3px 6px;
-    border-radius: 2px;
+    padding: 3px 7px;
+    border-radius: 3px;
     flex-shrink: 0;
   }
-  .tag-red-edition { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+  .tag-red-edition { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
   .tag-black-edition { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
-  .tag-base-edition { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .tag-base-edition { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
 
   .empty-box {
     grid-column: 1 / -1;
@@ -279,6 +291,87 @@
     color: var(--dim);
     font-size: 13px;
   }
+
+  /* ================= INITIATE FULL PASSPORT MODAL ================= */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal-card {
+    background: #0d0d12;
+    border: 2px solid var(--modal-border, rgba(239, 68, 68, 0.6));
+    box-shadow: 0 0 45px var(--modal-glow, rgba(239, 68, 68, 0.4));
+    max-width: 380px;
+    width: 100%;
+    border-radius: 12px;
+    padding: 28px 22px;
+    text-align: center;
+    position: relative;
+    animation: modalPop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes modalPop {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--dim);
+    font-size: 18px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+  }
+  .modal-close-btn:hover { color: #fff; }
+
+  .modal-eyebrow { font-size: 10px; letter-spacing: 3px; color: var(--modal-accent, #f87171); text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .modal-rank { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 14px; }
+
+  .modal-details-box {
+    background: #121218;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .detail-row { display: flex; justify-content: space-between; align-items: center; }
+  .detail-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
+  .detail-val { font-size: 13px; font-weight: 600; color: #fff; }
+  .detail-val.accent-text { color: var(--modal-accent, #fca5a5); font-weight: 700; }
+
+  .btn-modal-close {
+    width: 100%;
+    padding: 12px;
+    background: #181822;
+    border: 1px solid var(--line);
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-modal-close:hover { background: #222230; border-color: rgba(255,255,255,0.3); }
 </style>
 </head>
 <body>
@@ -297,11 +390,12 @@
     <p>Permanent archive of the first 500 founding readers securing Chapter 1 physical print edition across India.</p>
   </div>
 
-  <!-- ================= TOP EDITION TABS ================= -->
+  <!-- TOP EDITION TABS -->
   <div class="edition-tabs-container">
     <button class="edition-tab-btn active" onclick="switchEditionCategory('ALL', this)">All Initiates (500)</button>
     <button class="edition-tab-btn" onclick="switchEditionCategory('Blood Red', this)">Blood Red Edition (50)</button>
     <button class="edition-tab-btn tab-black" onclick="switchEditionCategory('Void Black', this)">Void Black Edition (50)</button>
+    <button class="edition-tab-btn tab-base" onclick="switchEditionCategory('Base', this)">Base Edition</button>
   </div>
 
   <!-- Live Counter Strip -->
@@ -316,7 +410,7 @@
   <div class="controls-box">
     <div class="search-wrapper">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="Search by name, city, or rank # (e.g. 001, Delhi)...">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by Name, Order ID (AU-2026-...), Position (#001), or City...">
     </div>
     <div class="state-filters-scroll" id="stateFilters">
       <button class="state-pill active" data-state="ALL">All Regions (All India)</button>
@@ -326,6 +420,44 @@
   <!-- Grid of Names -->
   <div class="wall-grid" id="immortalsWall">
     <div class="empty-box">Connecting to studio archives...</div>
+  </div>
+
+  <!-- ================= INITIATE PASSPORT TAG CARD MODAL ================= -->
+  <div class="modal-overlay" id="initiateModal">
+    <div class="modal-card" id="modalCardBox">
+      <button class="modal-close-btn" onclick="closeInitiateModal()">✕</button>
+      <div class="modal-eyebrow">FOUNDING 500 INITIATE</div>
+      <div class="modal-rank" id="mRank">POSITION #001</div>
+
+      <div class="modal-details-box">
+        <div class="detail-row">
+          <span class="detail-label">Initiate Name</span>
+          <span class="detail-val" id="mName">Yuvraj Singh</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Order Key</span>
+          <span class="detail-val accent-text" id="mOrderId">AU-2026-0000</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Reserved Edition</span>
+          <span class="detail-val" id="mEdition">Blood Red Limited Edition</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Location / Origin</span>
+          <span class="detail-val" id="mLocation">Delhi, India</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Initiated On</span>
+          <span class="detail-val" id="mDate">04 Sept 2026</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Archive Status</span>
+          <span class="detail-val" style="color:#4ade80;">✓ Pre-Order Confirmed</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-modal-close" onclick="closeInitiateModal()">Close Tag Card</button>
+    </div>
   </div>
 
   <script>
@@ -342,6 +474,9 @@
     const wall = document.getElementById('immortalsWall');
     const countText = document.getElementById('countText');
     const progressFill = document.getElementById('progressFill');
+
+    const initiateModal = document.getElementById('initiateModal');
+    const modalCardBox = document.getElementById('modalCardBox');
 
     async function loadWall() {
       try {
@@ -415,6 +550,13 @@
         maxCap = 50;
         matchingCount = allInitiates.filter(item => (item.edition || '').toLowerCase().includes('black')).length;
         countText.innerHTML = `<span>${matchingCount}</span> / ${maxCap} Void Black Editions Claimed`;
+      } else if (selectedEditionCategory === 'Base') {
+        maxCap = 400;
+        matchingCount = allInitiates.filter(item => {
+          const ed = (item.edition || '').toLowerCase();
+          return !ed.includes('red') && !ed.includes('black');
+        }).length;
+        countText.innerHTML = `<span>${matchingCount}</span> Base Editions Claimed`;
       }
 
       progressFill.style.width = `${Math.min(100, (matchingCount / maxCap) * 100)}%`;
@@ -422,7 +564,7 @@
     }
 
     function renderWall() {
-      const query = (searchInput.value || '').trim().toLowerCase();
+      const query = (searchInput.value || '').trim().toLowerCase().replace('#', '');
 
       const filtered = allInitiates.filter(item => {
         const rankStr = String(item.initiate_rank).padStart(3, '0');
@@ -430,14 +572,16 @@
         const cityStr = (item.city || '').toLowerCase();
         const stateStr = (item.state || '').toLowerCase();
         const editionStr = (item.edition || '').toLowerCase();
+        const orderIdStr = (item.order_id || '').toLowerCase();
 
-        // 1. Search Query Match
+        // 1. Search Query Match (Name, Order ID, Position/Rank, City)
         const matchesQuery = !query || 
           nameStr.includes(query) || 
           cityStr.includes(query) || 
           stateStr.includes(query) || 
+          orderIdStr.includes(query) ||
           rankStr.includes(query) ||
-          String(item.initiate_rank).includes(query);
+          String(item.initiate_rank) === query;
 
         // 2. State Filter Match
         const matchesState = selectedState === 'ALL' || (item.state && item.state.trim() === selectedState);
@@ -448,36 +592,43 @@
           matchesEdition = editionStr.includes('red');
         } else if (selectedEditionCategory === 'Void Black') {
           matchesEdition = editionStr.includes('black');
+        } else if (selectedEditionCategory === 'Base') {
+          matchesEdition = !editionStr.includes('red') && !editionStr.includes('black');
         }
 
         return matchesQuery && matchesState && matchesEdition;
       });
 
       if (filtered.length === 0) {
-        wall.innerHTML = '<div class="empty-box">No initiates found matching your selected filters.</div>';
+        wall.innerHTML = '<div class="empty-box">No initiates found matching your search.</div>';
         return;
       }
 
       wall.innerHTML = filtered.map(item => {
         const rankFormatted = String(item.initiate_rank).padStart(3, '0');
-        const nameParts = (item.customer_name || 'Anonymous Initiate').trim().split(' ');
+        const fullName = item.customer_name || 'Anonymous Initiate';
+        const nameParts = fullName.trim().split(' ');
         const safeName = nameParts.length > 1 ? `${nameParts[0]} ${nameParts[1].charAt(0)}.` : nameParts[0];
         const locationText = [item.city, item.state].filter(Boolean).join(', ') || 'India';
 
         const edition = (item.edition || '').toLowerCase();
+        let cardThemeClass = 'card-edition-base';
         let badgeHTML = '<span class="edition-tag tag-base-edition">Base</span>';
+
         if (edition.includes('red')) {
+          cardThemeClass = 'card-edition-red';
           badgeHTML = '<span class="edition-tag tag-red-edition">Blood Red</span>';
         } else if (edition.includes('black')) {
+          cardThemeClass = 'card-edition-black';
           badgeHTML = '<span class="edition-tag tag-black-edition">Void Black</span>';
         }
 
         return `
-          <div class="immortal-card">
+          <div class="immortal-card ${cardThemeClass}" onclick="openInitiateModal(${item.initiate_rank})">
             <div class="card-left">
               <div class="rank-num">#${rankFormatted}</div>
               <div class="name-box">
-                <div class="name" title="${item.customer_name}">${safeName}</div>
+                <div class="name" title="${fullName}">${safeName}</div>
                 <div class="location">${locationText}</div>
               </div>
             </div>
@@ -486,6 +637,56 @@
         `;
       }).join('');
     }
+
+    // Modal Details Engine
+    function openInitiateModal(rank) {
+      const initiate = allInitiates.find(i => i.initiate_rank === rank);
+      if (!initiate) return;
+
+      const rankFormatted = String(initiate.initiate_rank).padStart(3, '0');
+      const edition = (initiate.edition || 'Standard Base Edition').toLowerCase();
+      
+      document.getElementById('mRank').textContent = `POSITION #${rankFormatted}`;
+      document.getElementById('mName').textContent = initiate.customer_name || 'Initiate';
+      document.getElementById('mOrderId').textContent = initiate.order_id || `AU-2026-${1000 + rank}`;
+      document.getElementById('mLocation').textContent = [initiate.city, initiate.state].filter(Boolean).join(', ') || 'India';
+
+      // Date Formatter
+      if (initiate.created_at) {
+        const d = new Date(initiate.created_at);
+        document.getElementById('mDate').textContent = d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+      } else {
+        document.getElementById('mDate').textContent = '04 Sept 2026';
+      }
+
+      // Theme styling on modal
+      if (edition.includes('red')) {
+        document.getElementById('mEdition').textContent = 'Blood Red Limited Edition';
+        modalCardBox.style.setProperty('--modal-border', 'rgba(239, 68, 68, 0.7)');
+        modalCardBox.style.setProperty('--modal-glow', 'rgba(239, 68, 68, 0.45)');
+        modalCardBox.style.setProperty('--modal-accent', '#fca5a5');
+      } else if (edition.includes('black')) {
+        document.getElementById('mEdition').textContent = 'Void Black Limited Edition';
+        modalCardBox.style.setProperty('--modal-border', 'rgba(203, 213, 225, 0.6)');
+        modalCardBox.style.setProperty('--modal-glow', 'rgba(148, 163, 184, 0.35)');
+        modalCardBox.style.setProperty('--modal-accent', '#cbd5e1');
+      } else {
+        document.getElementById('mEdition').textContent = 'Standard Base Edition';
+        modalCardBox.style.setProperty('--modal-border', 'rgba(56, 189, 248, 0.6)');
+        modalCardBox.style.setProperty('--modal-glow', 'rgba(56, 189, 248, 0.4)');
+        modalCardBox.style.setProperty('--modal-accent', '#38bdf8');
+      }
+
+      initiateModal.classList.add('active');
+    }
+
+    function closeInitiateModal() {
+      initiateModal.classList.remove('active');
+    }
+
+    initiateModal.addEventListener('click', (e) => {
+      if (e.target === initiateModal) closeInitiateModal();
+    });
 
     searchInput.addEventListener('input', renderWall);
 
