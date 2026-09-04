@@ -46,8 +46,27 @@
     z-index: 100;
     backdrop-filter: blur(10px);
   }
-  .nav a { color: var(--dim); text-decoration: none; font-size: 13px; font-family: 'Cinzel', serif; transition: color 0.2s; }
-  .nav a:hover { color: #fff; }
+  .nav a.brand { color: #fff; text-decoration: none; font-size: 14px; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 2px; }
+
+  .nav-locked-tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #fca5a5;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    padding: 5px 12px;
+    border-radius: 3px;
+    background: rgba(239, 68, 68, 0.12);
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
+    animation: navLockedPulse 2.2s infinite alternate ease-in-out;
+    user-select: none;
+  }
+
+  @keyframes navLockedPulse {
+    0% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 8px rgba(239, 68, 68, 0.2); }
+    100% { border-color: rgba(248, 113, 113, 0.9); box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); color: #fff; }
+  }
 
   /* Header */
   .header-box {
@@ -380,8 +399,8 @@
 <body>
 
   <div class="nav">
-    <a href="index.html" class="brand" style="font-weight:700; letter-spacing:2px; color:#fff;">Aura Universe</a>
-    <a href="product.html">Pre-Order Chapter 1 ↗</a>
+    <a href="index.html" class="brand">Aura Universe</a>
+    <span class="nav-locked-tag">🔒 Pre-Order Soon</span>
   </div>
 
   <div class="header-box">
