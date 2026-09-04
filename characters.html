@@ -46,6 +46,24 @@
     z-index: 100;
     backdrop-filter: blur(10px);
   }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-back-btn {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease;
+  }
+  .nav-back-btn:hover {
+    color: #fff;
+  }
   .nav a.brand { color: #fff; text-decoration: none; font-size: 14px; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 2px; }
 
   .nav-locked-tag {
@@ -399,7 +417,10 @@
 <body>
 
   <div class="nav">
-    <a href="index.html" class="brand">Aura Universe</a>
+    <div class="nav-left">
+      <a href="index.html" class="nav-back-btn">← Home</a>
+      <a href="index.html" class="brand">Aura Universe</a>
+    </div>
     <span class="nav-locked-tag">🔒 Pre-Order Soon</span>
   </div>
 
