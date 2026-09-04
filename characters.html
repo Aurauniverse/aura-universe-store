@@ -14,6 +14,8 @@
     --line: rgba(255, 255, 255, 0.12);
     --white: #f4f4f5;
     --dim: #9ca3af;
+    --electric-cyan: #38bdf8;
+    --electric-glow: rgba(56, 189, 248, 0.55);
   }
 
   body {
@@ -102,63 +104,149 @@
     overflow: hidden;
   }
 
-  /* ================= FRONT FACE (UNFLIPPED: STRICTLY NO AURA) ================= */
+  /* ================= FRONT FACE (CUSTOM COVER + CRACKLING LIGHTNING) ================= */
   .card-front {
-    background: #0d0d12;
-    border: 1px solid var(--line);
+    background: #0d0d14;
+    border: 1.5px solid rgba(56, 189, 248, 0.4);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 30px 20px;
+    padding: 24px;
     text-align: center;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.8);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(56, 189, 248, 0.25);
+    overflow: hidden;
   }
 
-  .card-front-border {
+  /* Background Universal Cover Photo */
+  .card-cover-bg {
     position: absolute;
-    inset: 12px;
-    border: 1px dashed rgba(255, 255, 255, 0.12);
-    border-radius: 6px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: brightness(0.65) contrast(1.15);
+    transition: transform 0.4s ease;
+  }
+
+  .card-scene:hover .card-cover-bg {
+    transform: scale(1.04);
+  }
+
+  .card-cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(10, 10, 15, 0.3) 0%, rgba(5, 5, 8, 0.85) 90%);
+    z-index: 2;
+  }
+
+  /* Crackling Lightning & Voltage Sparks Layer */
+  .cover-lightning-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
     pointer-events: none;
+    opacity: 0.85;
+    mix-blend-mode: screen;
+  }
+
+  .cover-lightning-glow {
+    position: absolute;
+    inset: -5px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(56, 189, 248, 0.6);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.6), inset 0 0 15px rgba(56, 189, 248, 0.3);
+    z-index: 4;
+    pointer-events: none;
+    animation: borderLightningFlicker 2s infinite ease-in-out;
+  }
+
+  @keyframes borderLightningFlicker {
+    0%, 100% {
+      opacity: 0.4;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4), inset 0 0 8px rgba(56, 189, 248, 0.2);
+    }
+    15% {
+      opacity: 1;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.95), inset 0 0 18px rgba(56, 189, 248, 0.6);
+    }
+    30% {
+      opacity: 0.3;
+    }
+    45% {
+      opacity: 0.9;
+      box-shadow: 0 0 35px rgba(255, 255, 255, 0.9), 0 0 20px rgba(56, 189, 248, 0.8);
+    }
+    70% {
+      opacity: 0.5;
+    }
+    85% {
+      opacity: 0.95;
+    }
+  }
+
+  .front-content {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .emblem {
-    width: 60px;
-    height: 60px;
-    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    width: 58px;
+    height: 58px;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
     transform: rotate(45deg);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 26px;
+    margin-bottom: 22px;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 18px var(--electric-glow);
+    animation: emblemPulse 2.5s infinite alternate ease-in-out;
   }
 
   .emblem span {
     transform: rotate(-45deg);
     font-family: 'Cinzel', serif;
-    font-size: 20px;
+    font-size: 22px;
     color: #fff;
     font-weight: 700;
+    text-shadow: 0 0 8px #38bdf8;
+  }
+
+  @keyframes emblemPulse {
+    0% { transform: rotate(45deg) scale(0.96); box-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
+    100% { transform: rotate(45deg) scale(1.05); box-shadow: 0 0 24px rgba(56, 189, 248, 0.9), 0 0 40px rgba(255, 255, 255, 0.6); }
   }
 
   .card-front-title {
-    font-size: 16px;
+    font-size: 17px;
     letter-spacing: 2.5px;
     color: var(--white);
-    line-height: 1.5;
+    line-height: 1.4;
     text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
   }
 
   .hint-click {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 2px;
-    color: var(--dim);
-    margin-top: 24px;
+    color: #bae6fd;
+    margin-top: 22px;
     text-transform: uppercase;
+    background: rgba(0,0,0,0.6);
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
   }
 
-  /* ================= BACK FACE (FLIPPED: DYNAMIC AURA RELEASE) ================= */
+  /* ================= BACK FACE (FLIPPED: CHARACTER REVEAL) ================= */
   .card-back {
     transform: rotateY(180deg);
     background: #000;
@@ -170,7 +258,7 @@
     box-shadow: 0 0 35px var(--aura-glow, rgba(56, 189, 248, 0.35));
   }
 
-  /* 1. Smoke Effect (Uno & Father) */
+  /* 1. Smoke Effect */
   .vfx-smoke {
     position: absolute;
     top: 25%;
@@ -194,7 +282,7 @@
     100% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.9; }
   }
 
-  /* 2. Lightning Effect (Shoho & Aura) */
+  /* 2. Lightning Effect */
   .vfx-lightning {
     position: absolute;
     inset: 0;
@@ -214,7 +302,7 @@
     75% { opacity: 0.85; filter: blur(22px); }
   }
 
-  /* 3. Healing Waves Effect (Mother & Eira) */
+  /* 3. Healing Waves Effect */
   .vfx-healing {
     position: absolute;
     top: 30%;
@@ -255,7 +343,6 @@
     filter: contrast(1.06) brightness(0.95);
   }
 
-  /* Fallback Display if Image Not Uploaded */
   .char-placeholder-art {
     display: flex;
     flex-direction: column;
@@ -360,14 +447,19 @@
 
   <div class="cards-grid">
 
-    <!-- 1. UNO (Crimson Red / Blood Shadow) -->
+    <!-- 1. UNO -->
     <div class="card-scene" style="--aura-color: #ef4444; --aura-glow: rgba(239, 68, 68, 0.5);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
-          <div class="card-front-border"></div>
-          <div class="emblem"><span>U</span></div>
-          <div class="card-front-title">Aura Universe<br>Character</div>
-          <div class="hint-click">Tap to Reveal</div>
+          <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
+          <div class="card-cover-overlay"></div>
+          <canvas class="cover-lightning-canvas"></canvas>
+          <div class="cover-lightning-glow"></div>
+          <div class="front-content">
+            <div class="emblem"><span>U</span></div>
+            <div class="card-front-title">Aura Universe<br>Character</div>
+            <div class="hint-click">⚡ Tap to Awaken</div>
+          </div>
         </div>
         <div class="card-face card-back">
           <div class="vfx-smoke"></div>
@@ -382,14 +474,19 @@
       </div>
     </div>
 
-    <!-- 2. AURA'S MOTHER (Emerald Green / Healing Waves) -->
+    <!-- 2. AURA'S MOTHER -->
     <div class="card-scene" style="--aura-color: #10b981; --aura-glow: rgba(16, 185, 129, 0.5);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
-          <div class="card-front-border"></div>
-          <div class="emblem"><span>M</span></div>
-          <div class="card-front-title">Aura Universe<br>Character</div>
-          <div class="hint-click">Tap to Reveal</div>
+          <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
+          <div class="card-cover-overlay"></div>
+          <canvas class="cover-lightning-canvas"></canvas>
+          <div class="cover-lightning-glow"></div>
+          <div class="front-content">
+            <div class="emblem"><span>M</span></div>
+            <div class="card-front-title">Aura Universe<br>Character</div>
+            <div class="hint-click">⚡ Tap to Awaken</div>
+          </div>
         </div>
         <div class="card-face card-back">
           <div class="vfx-healing"></div>
@@ -404,14 +501,19 @@
       </div>
     </div>
 
-    <!-- 3. EIRA (Mint Cyan-Green / Ethereal Flame) -->
+    <!-- 3. EIRA -->
     <div class="card-scene" style="--aura-color: #2dd4bf; --aura-glow: rgba(45, 212, 191, 0.5);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
-          <div class="card-front-border"></div>
-          <div class="emblem"><span>E</span></div>
-          <div class="card-front-title">Aura Universe<br>Character</div>
-          <div class="hint-click">Tap to Reveal</div>
+          <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
+          <div class="card-cover-overlay"></div>
+          <canvas class="cover-lightning-canvas"></canvas>
+          <div class="cover-lightning-glow"></div>
+          <div class="front-content">
+            <div class="emblem"><span>E</span></div>
+            <div class="card-front-title">Aura Universe<br>Character</div>
+            <div class="hint-click">⚡ Tap to Awaken</div>
+          </div>
         </div>
         <div class="card-face card-back">
           <div class="vfx-healing"></div>
@@ -426,14 +528,19 @@
       </div>
     </div>
 
-    <!-- 4. AURA'S FATHER (Corrupted Deep Blue Fire / Shadow) -->
+    <!-- 4. AURA'S FATHER -->
     <div class="card-scene" style="--aura-color: #3b82f6; --aura-glow: rgba(59, 130, 246, 0.5);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
-          <div class="card-front-border"></div>
-          <div class="emblem"><span>F</span></div>
-          <div class="card-front-title">Aura Universe<br>Character</div>
-          <div class="hint-click">Tap to Reveal</div>
+          <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
+          <div class="card-cover-overlay"></div>
+          <canvas class="cover-lightning-canvas"></canvas>
+          <div class="cover-lightning-glow"></div>
+          <div class="front-content">
+            <div class="emblem"><span>F</span></div>
+            <div class="card-front-title">Aura Universe<br>Character</div>
+            <div class="hint-click">⚡ Tap to Awaken</div>
+          </div>
         </div>
         <div class="card-face card-back">
           <div class="vfx-smoke"></div>
@@ -448,14 +555,19 @@
       </div>
     </div>
 
-    <!-- 5. SHOHO (Electric Orange / Lightning Energy) -->
+    <!-- 5. SHOHO -->
     <div class="card-scene" style="--aura-color: #f97316; --aura-glow: rgba(249, 115, 22, 0.5);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
-          <div class="card-front-border"></div>
-          <div class="emblem"><span>S</span></div>
-          <div class="card-front-title">Aura Universe<br>Character</div>
-          <div class="hint-click">Tap to Reveal</div>
+          <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
+          <div class="card-cover-overlay"></div>
+          <canvas class="cover-lightning-canvas"></canvas>
+          <div class="cover-lightning-glow"></div>
+          <div class="front-content">
+            <div class="emblem"><span>S</span></div>
+            <div class="card-front-title">Aura Universe<br>Character</div>
+            <div class="hint-click">⚡ Tap to Awaken</div>
+          </div>
         </div>
         <div class="card-face card-back">
           <div class="vfx-lightning"></div>
@@ -470,14 +582,19 @@
       </div>
     </div>
 
-    <!-- 6. AURA (Electric Blue Orb / Celestial Pulse) -->
+    <!-- 6. AURA -->
     <div class="card-scene" style="--aura-color: #00d2ff; --aura-glow: rgba(0, 210, 255, 0.6);" onclick="flipCard(this)">
       <div class="card-flipper">
         <div class="card-face card-front">
-          <div class="card-front-border"></div>
-          <div class="emblem"><span>A</span></div>
-          <div class="card-front-title">Aura Universe<br>Character</div>
-          <div class="hint-click">Tap to Reveal</div>
+          <img src="card-cover.jpg" alt="Aura Card Cover" class="card-cover-bg" onerror="this.style.display='none'">
+          <div class="card-cover-overlay"></div>
+          <canvas class="cover-lightning-canvas"></canvas>
+          <div class="cover-lightning-glow"></div>
+          <div class="front-content">
+            <div class="emblem"><span>A</span></div>
+            <div class="card-front-title">Aura Universe<br>Character</div>
+            <div class="hint-click">⚡ Tap to Awaken</div>
+          </div>
         </div>
         <div class="card-face card-back">
           <div class="vfx-lightning"></div>
@@ -499,7 +616,7 @@
       element.classList.toggle('is-flipped');
     }
 
-    // Auto Image Detector Engine
+    // Auto Image Detector Engine for Back Reveal
     document.querySelectorAll('.char-img-box').forEach(box => {
       const imgPath = box.getAttribute('data-image');
       const symbol = box.getAttribute('data-symbol');
@@ -522,6 +639,68 @@
           </div>
         `;
       };
+    });
+
+    // Real-Time Crackling Lightning Generator on Card Covers
+    document.querySelectorAll('.cover-lightning-canvas').forEach(canvas => {
+      const ctx = canvas.getContext('2d');
+      let animationFrame;
+
+      function resize() {
+        canvas.width = canvas.parentElement.offsetWidth || 300;
+        canvas.height = canvas.parentElement.offsetHeight || 520;
+      }
+      resize();
+
+      function drawLightningBolt(x1, y1, x2, y2, displace, branchProb) {
+        if (displace < 2) {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          return;
+        }
+
+        const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
+        const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
+
+        drawLightningBolt(x1, y1, midX, midY, displace / 2, branchProb);
+        drawLightningBolt(midX, midY, x2, y2, displace / 2, branchProb);
+
+        if (Math.random() < branchProb) {
+          const branchX = midX + (Math.random() - 0.5) * displace * 1.2;
+          const branchY = midY + (Math.random() - 0.5) * displace * 1.2;
+          drawLightningBolt(midX, midY, branchX, branchY, displace / 2.2, branchProb * 0.5);
+        }
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Strike probability per frame
+        if (Math.random() < 0.28) {
+          const startX = Math.random() * canvas.width;
+          const startY = 0;
+          const endX = startX + (Math.random() - 0.5) * 160;
+          const endY = canvas.height * (0.4 + Math.random() * 0.6);
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.6;
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = '#38bdf8';
+          drawLightningBolt(startX, startY, endX, endY, 65, 0.45);
+
+          // Subtle cyan sub-bolt
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.0;
+          drawLightningBolt(startX + 10, startY, endX - 15, endY, 50, 0.3);
+        }
+
+        animationFrame = requestAnimationFrame(loop);
+      }
+
+      loop();
+      window.addEventListener('resize', resize);
     });
   </script>
 </body>
