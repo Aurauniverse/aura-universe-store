@@ -86,7 +86,21 @@
     letter-spacing: 1px;
   }
 
-  /* Locked Notice Banner */
+  /* Referral Badge */
+  .referral-banner {
+    display: none;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    text-align: center;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
   .locked-notice-box {
     background: rgba(239, 68, 68, 0.08);
     border: 1px solid rgba(239, 68, 68, 0.45);
@@ -322,7 +336,6 @@
     box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
   }
 
-  /* Pre-Order Soon Glowing Locked Button */
   .btn-locked {
     width: 100%;
     padding: 18px;
@@ -369,7 +382,7 @@
     text-align: center;
   }
 
-  /* ================= HIGH-TIER DARK HOLOGRAPHIC PASS MODAL ================= */
+  /* Modal */
   .success-modal {
     position: fixed;
     inset: 0;
@@ -395,7 +408,6 @@
     border-radius: 8px;
   }
 
-  /* 9:16 Story Pass Container */
   .pass-canvas-wrap {
     width: 100%;
     max-width: 320px;
@@ -414,7 +426,6 @@
     text-align: center;
   }
 
-  /* Manga Framing Accents */
   .pass-corner-accent {
     position: absolute;
     width: 16px;
@@ -428,7 +439,6 @@
   .corner-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
   .corner-br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
 
-  /* Holographic Shimmer */
   .pass-hologram-streak {
     position: absolute;
     inset: 0;
@@ -456,7 +466,6 @@
 
   .pass-center { position: relative; z-index: 2; margin: 10px 0; }
   
-  /* ================= EXACT LINEAR FUTURISTIC AU GLOW EMBLEM ================= */
   .linear-au-emblem-wrap {
     margin: 6px auto 16px;
     display: flex;
@@ -482,7 +491,6 @@
     }
   }
 
-  /* Radiant Glowing Name */
   .pass-holder-name {
     font-size: 20px;
     font-weight: 900;
@@ -560,7 +568,9 @@
       <h1 class="page-title">Pre-Order Chapter 1</h1>
     </div>
 
-    <!-- Glowing Locked Notice Banner (Auto-hidden on release) -->
+    <!-- Referral Creator Banner -->
+    <div class="referral-banner" id="refBanner"></div>
+
     <div class="locked-notice-box" id="lockedNotice">
       <div class="locked-notice-title">🔒 Pre-Orders Open Soon</div>
       <p class="locked-notice-desc">Limited Edition Batch 1 (50 Blood Red / 50 Void Black) unlocks automatically on 26 Sept 2026. Pre-orders are currently preview-only.</p>
@@ -582,7 +592,6 @@
 
     <form id="checkoutForm" autocomplete="on">
       
-      <!-- 01. SELECT LIMITED EDITION -->
       <div class="form-section-title">01. Select Edition</div>
 
       <div class="editions-container">
@@ -640,7 +649,6 @@
 
       </div>
 
-      <!-- 02. CUSTOMER DETAILS -->
       <div class="form-section-title">02. Customer Details</div>
 
       <div class="field">
@@ -660,7 +668,6 @@
         </div>
       </div>
 
-      <!-- 03. DELIVERY ADDRESS -->
       <div class="form-section-title" style="margin-top: 24px;">03. Delivery Address</div>
 
       <div class="field">
@@ -685,7 +692,6 @@
         <textarea id="fullAddress" rows="3" placeholder="House/Flat No., Building, Street Name, Nearby Landmark..." required></textarea>
       </div>
 
-      <!-- AUTO-UNLOCK SUBMIT BUTTON (Managed by Scheduler) -->
       <button type="submit" class="btn-locked" id="submitBtn" disabled>
         🔒 PRE-ORDERS OPEN SOON
       </button>
@@ -696,13 +702,12 @@
     </form>
   </div>
 
-  <!-- ================= HIGH-TIER STORY PASS SUCCESS MODAL ================= -->
+  <!-- Story Pass Success Modal -->
   <div class="success-modal" id="successModal">
     <div class="success-card">
       <h2 class="page-title" style="font-size:20px; margin-bottom:4px;">Initiate Verified</h2>
       <p style="font-size:12px; color:var(--dim);">Your collector allocation pass is ready.</p>
 
-      <!-- HOLOGRAPHIC 9:16 PASS WITH EXACT LINEAR FUTURISTIC AU & GLOW -->
       <div class="pass-canvas-wrap" id="holographicPass">
         <div class="pass-corner-accent corner-tl"></div>
         <div class="pass-corner-accent corner-tr"></div>
@@ -716,7 +721,6 @@
         </div>
 
         <div class="pass-center">
-          <!-- Exact Linear Futuristic Typeface (A: Triangle / U: Curve) with Dual Red & Blue Glow -->
           <div class="linear-au-emblem-wrap">
             <svg class="linear-au-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -726,11 +730,8 @@
                   <stop offset="100%" stop-color="#ef4444" />
                 </linearGradient>
               </defs>
-              <!-- Letter 'A': Minimal Triangle with Horizontal Bar -->
               <polygon points="28,8 8,52 48,52" stroke="url(#auGrad)" stroke-width="3.5" stroke-linejoin="round" fill="none" />
               <line x1="16" y1="36" x2="40" y2="36" stroke="url(#auGrad)" stroke-width="3" stroke-linecap="round" />
-
-              <!-- Letter 'U': Minimal Futuristic Outline U-Curve -->
               <path d="M72,12 L72,36 A20,20 0 0,0 112,36 L112,12" stroke="url(#auGrad)" stroke-width="3.5" stroke-linecap="round" fill="none" />
             </svg>
           </div>
@@ -763,6 +764,24 @@
 
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
+    // ================= STEP 3: AFFILIATE/CREATOR TRACKING ENGINE =================
+    function getCreatorRef() {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref') || params.get('creator');
+      if (ref) {
+        localStorage.setItem('aura_creator_ref', ref.trim().toLowerCase());
+        return ref.trim().toLowerCase();
+      }
+      return localStorage.getItem('aura_creator_ref') || 'direct';
+    }
+
+    const activeCreatorRef = getCreatorRef();
+    const refBanner = document.getElementById('refBanner');
+    if (activeCreatorRef && activeCreatorRef !== 'direct' && refBanner) {
+      refBanner.textContent = `⚡ Creator Referral Code Applied: @${activeCreatorRef}`;
+      refBanner.style.display = 'block';
+    }
+
     let currentSelectedEdition = "Blood Red Limited Edition";
     let isRedSoldOut = false;
     let isBlackSoldOut = false;
@@ -780,7 +799,6 @@
     const summaryBookTitle = document.getElementById('summaryBookTitle');
     const lockedNotice = document.getElementById('lockedNotice');
 
-    // ================= AUTO-UNLOCK SCHEDULER ENGINE (26 SEPT 2026, 00:00 IST) =================
     function checkReleaseSchedule() {
       const targetReleaseDate = new Date('2026-09-26T00:00:00+05:30').getTime();
       const now = new Date().getTime();
@@ -1030,6 +1048,7 @@
         city: city,
         state: state,
         edition: currentSelectedEdition,
+        ref_creator: activeCreatorRef,
         quantity: orderQty,
         total_amount: orderTotal,
         order_status: 'Pending',
@@ -1041,7 +1060,8 @@
           .from('orders')
           .insert([orderPayload]);
 
-        if (error && (error.message.includes('edition') || error.message.includes('schema cache'))) {
+        if (error && (error.message.includes('ref_creator') || error.message.includes('edition') || error.message.includes('schema cache'))) {
+          delete orderPayload.ref_creator;
           delete orderPayload.edition;
           const retry = await supabaseClient.from('orders').insert([orderPayload]);
           error = retry.error;
