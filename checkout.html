@@ -31,7 +31,7 @@
     padding-bottom: 70px;
   }
 
-  h1, h2, h3, .brand-tag, .btn-submit, .edition-title, .pass-title, .pass-holder-name { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .edition-title, .pass-title, .pass-holder-name { font-family: 'Cinzel', serif; }
 
   .navbar {
     position: sticky;
@@ -86,6 +86,7 @@
     letter-spacing: 1px;
   }
 
+  /* Referral Badge */
   .referral-banner {
     display: none;
     background: rgba(56, 189, 248, 0.1);
@@ -98,6 +99,36 @@
     margin-bottom: 16px;
     letter-spacing: 1px;
     text-transform: uppercase;
+  }
+
+  .locked-notice-box {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    padding: 14px 16px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+    animation: noticePulse 2.4s infinite alternate ease-in-out;
+  }
+  .locked-notice-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: #fca5a5;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .locked-notice-desc {
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.5;
+  }
+
+  @keyframes noticePulse {
+    0% { border-color: rgba(239, 68, 68, 0.35); box-shadow: 0 0 12px rgba(239, 68, 68, 0.15); }
+    100% { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 28px rgba(239, 68, 68, 0.4); }
   }
 
   .order-summary-card {
@@ -171,6 +202,7 @@
     background: var(--line-soft);
   }
 
+  /* Editions Container */
   .editions-container {
     display: flex;
     flex-direction: column;
@@ -259,6 +291,7 @@
   .fill-red { background: linear-gradient(90deg, #ef4444, #ff8080); }
   .fill-black { background: linear-gradient(90deg, #64748b, #cbd5e1); }
 
+  /* Fields */
   .field { margin-bottom: 18px; position: relative; }
   label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
 
@@ -301,10 +334,32 @@
     margin-top: 14px;
     border-radius: 3px;
     box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
-    transition: transform 0.2s;
   }
-  .btn-submit:hover {
-    box-shadow: 0 0 30px rgba(239, 68, 68, 0.8);
+
+  .btn-locked {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #18181f 0%, #101014 100%);
+    color: #fca5a5 !important;
+    border: 1.5px solid rgba(239, 68, 68, 0.6);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: not-allowed;
+    margin-top: 14px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
+    animation: btnGlowPulse 2.2s infinite alternate ease-in-out;
+  }
+
+  @keyframes btnGlowPulse {
+    0% { box-shadow: 0 0 14px rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    100% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.85); border-color: rgba(248, 113, 113, 0.95); color: #ffffff; }
   }
 
   .error-banner {
@@ -319,6 +374,7 @@
     text-align: center;
   }
 
+  /* Modal */
   .success-modal {
     position: fixed;
     inset: 0;
@@ -505,6 +561,11 @@
 
     <div class="referral-banner" id="refBanner"></div>
 
+    <div class="locked-notice-box" id="lockedNotice">
+      <div class="locked-notice-title">🔒 Pre-Orders Open Soon</div>
+      <p class="locked-notice-desc">Limited Edition Batch 1 (50 Blood Red / 50 Void Black) unlocks automatically on 26 Sept 2026. Pre-orders are currently preview-only.</p>
+    </div>
+
     <div class="order-summary-card">
       <img src="cover.jpg" alt="Manga Cover" class="summary-thumb">
       <div class="summary-info">
@@ -621,8 +682,8 @@
         <textarea id="fullAddress" rows="3" placeholder="House/Flat No., Building, Street Name, Nearby Landmark..." required></textarea>
       </div>
 
-      <button type="submit" class="btn-submit" id="submitBtn">
-        Proceed to Pay ₹239 &rarr;
+      <button type="submit" class="btn-locked" id="submitBtn" disabled>
+        🔒 PRE-ORDERS OPEN SOON
       </button>
       
       <div class="helper-text" style="text-align: center; margin-top: 10px;">
@@ -712,7 +773,8 @@
       refBanner.style.display = 'block';
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    // TRIGGER EMAIL & PASS ONLY AFTER SUCCESSFUL PAYMENT
+    window.addEventListener('DOMContentLoaded', async () => {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('payment') === 'success' || urlParams.get('status') === 'paid') {
         const lastOrder = JSON.parse(localStorage.getItem('aura_last_preorder') || '{}');
@@ -721,6 +783,12 @@
           document.getElementById('passEdition').textContent = (lastOrder.edition || 'BLOOD RED EDITION').toUpperCase();
           document.getElementById('passOrderId').textContent = lastOrder.order_id;
           document.getElementById('successModal').classList.add('active');
+
+          // Send confirmation email only after payment is done
+          if (!localStorage.getItem(`emailed_${lastOrder.order_id}`)) {
+            await triggerOrderEmail(lastOrder.email, lastOrder.full_name, lastOrder.order_id, 'Payment Confirmed', 1, 239, lastOrder.edition);
+            localStorage.setItem(`emailed_${lastOrder.order_id}`, 'true');
+          }
         }
       }
     });
@@ -738,6 +806,34 @@
     const submitBtn = document.getElementById('submitBtn');
     const errorBanner = document.getElementById('errorBanner');
     const summaryBookTitle = document.getElementById('summaryBookTitle');
+    const lockedNotice = document.getElementById('lockedNotice');
+
+    function checkReleaseSchedule() {
+      const targetReleaseDate = new Date('2026-09-26T00:00:00+05:30').getTime();
+      const now = new Date().getTime();
+
+      if (now >= targetReleaseDate) {
+        if (submitBtn) {
+          submitBtn.classList.remove('btn-locked');
+          submitBtn.classList.add('btn-submit');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Proceed to Pay ₹239 →';
+        }
+        if (lockedNotice) {
+          lockedNotice.style.display = 'none';
+        }
+      } else {
+        if (submitBtn) {
+          submitBtn.classList.add('btn-locked');
+          submitBtn.classList.remove('btn-submit');
+          submitBtn.disabled = true;
+          submitBtn.textContent = '🔒 PRE-ORDERS OPEN SOON';
+        }
+      }
+    }
+
+    checkReleaseSchedule();
+    setInterval(checkReleaseSchedule, 1000);
 
     async function syncEditionInventory() {
       try {
@@ -977,8 +1073,7 @@
           error = retry.error;
         }
 
-        await triggerOrderEmail(email, name, generatedId, 'Payment Pending', 1, 239, currentSelectedEdition);
-
+        // Direct Clean Redirect to Razorpay
         window.location.href = RAZORPAY_CLEAN_URL;
 
       } catch (err) {
