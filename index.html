@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Search Console Verification -->
 <meta name="google-site-verification" content="ghQMeQBb0eorPsCXw3H4SyZ7bNAY40ZFQOC7ILzXoZg" />
 
-<!-- Primary SEO Meta Tags -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AURA UNIVERSE | Enter the World of AURA</title>
@@ -13,7 +11,6 @@
 <meta name="author" content="Aura Universe Studio">
 <meta name="robots" content="index, follow">
 
-<!-- Open Graph / Social Media Sharing -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="AURA UNIVERSE | Enter the World of AURA">
 <meta property="og:description" content="A dark fantasy manga forged in shadow. An original story, an original world, made in India.">
@@ -23,6 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="module" src="https://unpkg.com/@model-viewer/public@v3.3.0/dist/model-viewer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script async src="//www.instagram.com/embed.js"></script>
+
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -399,7 +398,6 @@
     border-color: rgba(255, 180, 180, 0.9);
   }
 
-  /* Pre-Order Soon Glowing Locked Button */
   .btn-locked {
     background: linear-gradient(135deg, #1a1a22 0%, #0f0f13 100%);
     color: #fca5a5 !important;
@@ -437,7 +435,6 @@
   }
   .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.4); }
 
-  /* ================= SIMPLE CIRCULAR GLOWING ARROW ================= */
   .simple-arrow-cue {
     position: fixed;
     bottom: 24px;
@@ -522,7 +519,7 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* Manga Card Container with Red Smoke Glow Effect & Uncropped Image */
+  /* Manga Card Container */
   .manga-card {
     margin: 30px auto 0;
     max-width: 340px;
@@ -602,38 +599,64 @@
     margin-bottom: 20px;
   }
 
-  /* ================= DEDICATED VERIFIED CREATOR SHOWCASE STYLING ================= */
+  /* ================= VERIFIED CREATOR SHOWCASE (RED SMOKE & EMBED CONTAINER) ================= */
   .creators-grid {
     max-width: 1100px;
     margin: 36px auto 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
+    gap: 28px;
   }
 
   .creator-video-card {
     background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    border: 1.5px solid rgba(239, 68, 68, 0.4);
+    border-radius: 8px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(239, 68, 68, 0.2);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .creator-video-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(56, 189, 248, 0.4);
-    box-shadow: 0 15px 35px rgba(56, 189, 248, 0.12);
+    transform: translateY(-6px);
+    border-color: rgba(239, 68, 68, 0.85);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.9), 0 0 35px rgba(239, 68, 68, 0.45);
+  }
+
+  /* Inner Red Smoke Glow Layer */
+  .creator-inner-smoke {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 1;
+    box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.35), inset 0 0 15px rgba(220, 38, 38, 0.5);
+    animation: cardSmokeBreathe 3.5s infinite alternate ease-in-out;
+  }
+
+  @keyframes cardSmokeBreathe {
+    0% {
+      box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.25), inset 0 0 8px rgba(220, 38, 38, 0.3);
+    }
+    100% {
+      box-shadow: inset 0 0 45px rgba(239, 68, 68, 0.55), inset 0 0 22px rgba(255, 77, 77, 0.7);
+    }
   }
 
   .creator-media-box {
     width: 100%;
-    height: 420px;
+    height: 480px;
     background: #000;
     position: relative;
+    z-index: 2;
+    overflow: hidden;
     border-bottom: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .creator-media-box iframe {
@@ -649,7 +672,9 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background: var(--card);
+    background: #111116;
+    position: relative;
+    z-index: 2;
   }
 
   .creator-badge-row {
@@ -713,15 +738,16 @@
     font-family: 'Cormorant Garamond', serif;
   }
 
-  /* Multi-Hub Navigation CTA Card */
+  /* Community Hub Card */
   .community-cta-box {
     margin: 40px auto 0;
     max-width: 680px;
     background: #0d0d12;
-    border: 1px dashed rgba(255,255,255,0.2);
+    border: 1px dashed rgba(239, 68, 68, 0.35);
     padding: 28px 20px;
     border-radius: 6px;
     text-align: center;
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
   }
 
   .cta-buttons-row {
@@ -911,7 +937,7 @@
     .sticky-price { font-size: 15px; }
     .sticky-btn { padding: 8px 14px; font-size: 10px; }
 
-    .creator-media-box { height: 380px; }
+    .creator-media-box { height: 440px; }
 
     .timer-num { font-size: 24px; }
     .timer-units-row { gap: 10px; }
@@ -929,7 +955,6 @@
 </head>
 <body>
 
-  <!-- Static Navbar -->
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
@@ -941,7 +966,6 @@
 
   <div class="nav-overlay" id="navOverlay"></div>
   
-  <!-- Slide Drawer Menu (All Dedicated Pages Separated) -->
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html" class="active-link">Home</a>
@@ -955,14 +979,11 @@
     <a href="contact.html">Contact</a>
   </div>
 
-  <!-- SIMPLE GLOWING DOWN ARROW -->
   <button class="simple-arrow-cue" id="simpleArrowCue" onclick="scrollToCreators()" title="Scroll Down">
     ↓
   </button>
 
-  <!-- Dynamic Swup Container -->
   <main id="swup">
-    <!-- Hero Section with Custom Background Video -->
     <div class="hero">
       <video class="hero-video-bg" autoplay muted loop playsinline>
         <source src="aura-bg.mp4" type="video/mp4">
@@ -975,7 +996,6 @@
       <div class="hero-rule" style="z-index: 4;"></div>
       <p style="z-index: 4;">A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- ================= ZERO-BORDER FLOATING COUNTDOWN ================= -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
         <div class="timer-units-row">
@@ -1037,15 +1057,14 @@
       </div>
     </section>
 
-    <!-- ================= DEDICATED VERIFIED CREATOR SHOWCASE SECTION ================= -->
     <section class="tone-b" id="creators">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
       <p class="section-text">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
-        <!-- Live Verified Creator Card 1 -->
         <div class="creator-video-card">
+          <div class="creator-inner-smoke"></div>
           <div class="creator-media-box">
             <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
@@ -1059,8 +1078,8 @@
           </div>
         </div>
 
-        <!-- Live Verified Creator Card 2 -->
         <div class="creator-video-card">
+          <div class="creator-inner-smoke"></div>
           <div class="creator-media-box">
             <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
@@ -1075,7 +1094,6 @@
         </div>
       </div>
 
-      <!-- Links to Separate Hub Pages -->
       <div class="community-cta-box">
         <h4 style="font-family:'Cinzel', serif; font-size:16px; margin-bottom:8px; color:var(--white);">Explore Reader Community &amp; Immortals</h4>
         <p style="font-size:13px; color:var(--dim); line-height:1.6;">Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
@@ -1141,7 +1159,6 @@
     </footer>
   </main>
 
-  <!-- Sticky Buy Bar -->
   <div id="stickyBuyBar" class="sticky-buy-bar">
     <div class="sticky-container">
       <div class="sticky-details">
@@ -1155,12 +1172,10 @@
     </div>
   </div>
 
-  <!-- Ambient Audio -->
   <audio id="auraAmbientAudio" loop preload="none">
     <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=dark-ambient-soundscape-111425.mp3" type="audio/mp3">
   </audio>
 
-  <!-- Audio Player Button -->
   <button class="ambient-player-btn" id="ambientToggleBtn" type="button" title="Play Ambient Theme">
     <div class="sound-bars">
       <span></span>
@@ -1320,7 +1335,7 @@
       }
     });
 
-    // Dynamic Embed Parser
+    // ================= ENHANCED IN-PAGE MEDIA EMBEDDER =================
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1360,12 +1375,24 @@
               const shortId = url.split('/shorts/')[1]?.split('?')[0];
               embedUrl = `https://www.youtube.com/embed/${shortId}`;
             }
-            mediaHTML = `<iframe src="${embedUrl}" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            mediaHTML = `<iframe src="${embedUrl}?rel=0&modestbranding=1" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
           } 
           else if (url.includes('instagram.com')) {
+            // Instagram In-App Direct Player Format
             let cleanInsta = url.split('?')[0].replace(/\/$/, '');
-            let embedInsta = cleanInsta + '/embed';
-            mediaHTML = `<iframe src="${embedInsta}" title="Instagram Reel" scrolling="no" allowtransparency="true" allowfullscreen></iframe>`;
+            let embedInsta = cleanInsta + '/embed/captioned/';
+            mediaHTML = `
+              <iframe 
+                src="${embedInsta}" 
+                title="Instagram Reel" 
+                scrolling="no" 
+                allowtransparency="true" 
+                allowfullscreen="true"
+                frameborder="0"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-presentation"
+                style="width: 100%; height: 100%; border: none;">
+              </iframe>
+            `;
           } 
           else {
             mediaHTML = `
@@ -1378,6 +1405,7 @@
 
           return `
             <div class="creator-video-card">
+              <div class="creator-inner-smoke"></div>
               <div class="creator-media-box">
                 ${mediaHTML}
               </div>
@@ -1392,6 +1420,11 @@
             </div>
           `;
         }).join('');
+
+        // Process Instagram embeds if script is loaded
+        if (window.instgrm && window.instgrm.Embeds) {
+          window.instgrm.Embeds.process();
+        }
       } catch (err) {
         console.log('Creator videos sync error:', err);
       }
