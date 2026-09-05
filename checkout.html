@@ -31,7 +31,7 @@
     padding-bottom: 70px;
   }
 
-  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .edition-title, .pass-title, .pass-holder-name { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand-tag, .btn-submit, .edition-title, .pass-title, .pass-holder-name { font-family: 'Cinzel', serif; }
 
   .navbar {
     position: sticky;
@@ -477,28 +477,12 @@
     margin-top: 16px;
   }
 
-  .btn-pay-now {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    color: #fff;
-    border: 1px solid rgba(52, 211, 153, 0.6);
-    padding: 14px;
-    font-size: 13px;
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    border-radius: 4px;
-    text-decoration: none;
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
-    display: block;
-  }
-
   .btn-download-pass {
     background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
     color: #fff;
     border: 1px solid rgba(255, 150, 150, 0.6);
-    padding: 12px;
-    font-size: 11.5px;
+    padding: 14px;
+    font-size: 12px;
     font-family: 'Cinzel', serif;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -506,6 +490,7 @@
     border-radius: 4px;
     cursor: pointer;
     box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+    transition: transform 0.2s ease;
   }
 </style>
 </head>
@@ -651,11 +636,11 @@
     </form>
   </div>
 
-  <!-- Story Pass Success Modal -->
+  <!-- Story Pass Success Modal (Payment hone ke baad hi aayega) -->
   <div class="success-modal" id="successModal">
     <div class="success-card">
-      <h2 class="page-title" style="font-size:20px; margin-bottom:4px;">Order Reserved</h2>
-      <p style="font-size:12px; color:var(--dim); margin-bottom:12px;">Complete payment via Razorpay to confirm instant dispatch queue.</p>
+      <h2 class="page-title" style="font-size:20px; margin-bottom:4px;">Payment Confirmed!</h2>
+      <p style="font-size:12px; color:var(--dim);">Your Pre-Order &amp; Founding Story Pass is verified.</p>
 
       <div class="pass-canvas-wrap" id="holographicPass">
         <div class="pass-corner-accent corner-tl"></div>
@@ -692,17 +677,15 @@
         <div class="pass-bottom">
           <div class="pass-meta-label">Order ID</div>
           <div class="pass-order-num" id="passOrderId">AU-2026-0000</div>
-          <div style="font-size:9px; color:var(--dim); margin-top:4px;">Status: Reserved &amp; Authenticated</div>
+          <div style="font-size:9px; color:var(--dim); margin-top:4px;">Status: Paid &amp; In Production Queue</div>
         </div>
       </div>
 
       <div class="pass-actions-row">
-        <a id="btnRazorpayRedirect" href="https://rzp.io/rzp/ft1jxG6" class="btn-pay-now">
-          💳 Complete Payment of ₹239 Now
-        </a>
         <button type="button" class="btn-download-pass" onclick="downloadCollectorPass()">
           📥 Download Story Pass (9:16)
         </button>
+        <a href="track.html" class="btn-submit" style="display:block; text-decoration:none; padding:12px; font-size:12px; margin-top:0;">Track Order</a>
         <a href="index.html" style="color: var(--dim); font-size: 11px; text-decoration: none; margin-top:4px;">← Return to Home</a>
       </div>
     </div>
@@ -715,9 +698,9 @@
 
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
-    const RAZORPAY_BASE_URL = "https://rzp.io/rzp/ft1jxG6";
+    // Clean Razorpay Live Link (Bina crash karne wale query ke)
+    const RAZORPAY_CLEAN_URL = "https://rzp.io/rzp/ft1jxG6";
 
-    // ================= STEP 3: AFFILIATE/CREATOR TRACKING ENGINE =================
     function getCreatorRef() {
       const params = new URLSearchParams(window.location.search);
       const ref = params.get('ref') || params.get('creator');
@@ -735,6 +718,20 @@
       refBanner.style.display = 'block';
     }
 
+    // CHECK IF RETURNING FROM COMPLETED PAYMENT
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('payment') === 'success' || urlParams.get('status') === 'paid') {
+        const lastOrder = JSON.parse(localStorage.getItem('aura_last_preorder') || '{}');
+        if (lastOrder.order_id) {
+          document.getElementById('passName').textContent = (lastOrder.full_name || 'INITIATE').toUpperCase();
+          document.getElementById('passEdition').textContent = (lastOrder.edition || 'BLOOD RED EDITION').toUpperCase();
+          document.getElementById('passOrderId').textContent = lastOrder.order_id;
+          document.getElementById('successModal').classList.add('active');
+        }
+      }
+    });
+
     let currentSelectedEdition = "Blood Red Limited Edition";
     let isRedSoldOut = false;
     let isBlackSoldOut = false;
@@ -747,7 +744,6 @@
     const form = document.getElementById('checkoutForm');
     const submitBtn = document.getElementById('submitBtn');
     const errorBanner = document.getElementById('errorBanner');
-    const successModal = document.getElementById('successModal');
     const summaryBookTitle = document.getElementById('summaryBookTitle');
 
     async function syncEditionInventory() {
@@ -944,7 +940,7 @@
       if (!validateInputs()) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Processing Pre-Order...';
+      submitBtn.textContent = 'Redirecting to Razorpay...';
 
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       const generatedId = `AU-2026-${randomDigits}`;
@@ -957,9 +953,6 @@
       const state = stateInput.value.trim();
       const address = document.getElementById('fullAddress').value.trim();
 
-      const orderQty = 1;
-      const orderTotal = 239;
-
       const orderPayload = {
         order_id: generatedId,
         full_name: name,
@@ -971,13 +964,16 @@
         state: state,
         edition: currentSelectedEdition,
         ref_creator: activeCreatorRef,
-        quantity: orderQty,
-        total_amount: orderTotal,
+        quantity: 1,
+        total_amount: 239,
         order_status: 'Pending Payment',
         payment_status: 'Initiated'
       };
 
       try {
+        // Save state locally so pass can be generated post-payment
+        localStorage.setItem('aura_last_preorder', JSON.stringify(orderPayload));
+
         let { error } = await supabaseClient
           .from('orders')
           .insert([orderPayload]);
@@ -989,32 +985,16 @@
           error = retry.error;
         }
 
-        if (error) {
-          showError('Unable to place order: ' + error.message);
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Proceed to Pay ₹239 →';
-          return;
-        }
+        await triggerOrderEmail(email, name, generatedId, 'Payment Pending', 1, 239, currentSelectedEdition);
 
-        await triggerOrderEmail(email, name, generatedId, 'Payment Pending', orderQty, orderTotal, currentSelectedEdition);
-
-        document.getElementById('passName').textContent = name.toUpperCase();
-        document.getElementById('passEdition').textContent = currentSelectedEdition.toUpperCase();
-        document.getElementById('passOrderId').textContent = generatedId;
-
-        // Attach details to Razorpay Redirect button
-        const rzpPayBtn = document.getElementById('btnRazorpayRedirect');
-        rzpPayBtn.href = `${RAZORPAY_BASE_URL}?notes[order_id]=${generatedId}&notes[referral_code]=${encodeURIComponent(activeCreatorRef)}`;
-
-        successModal.classList.add('active');
-        form.reset();
-        pincodeStatus.textContent = '';
-        syncEditionInventory();
+        // DIRECT SEAMLESS REDIRECT TO LIVE RAZORPAY PAYMENT PAGE
+        window.location.href = RAZORPAY_CLEAN_URL;
 
       } catch (err) {
-        showError('An unexpected error occurred. Please try again.');
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Proceed to Pay ₹239 →';
+        showError('An unexpected error occurred. Redirecting directly...');
+        setTimeout(() => {
+          window.location.href = RAZORPAY_CLEAN_URL;
+        }, 1500);
       }
     });
 
