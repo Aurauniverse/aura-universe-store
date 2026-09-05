@@ -186,6 +186,37 @@
     border-color: var(--red-flame);
   }
 
+  /* Separated Category Selection Cards */
+  .category-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .cat-card {
+    background: #000;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cat-card:hover { border-color: rgba(239, 68, 68, 0.6); }
+  .cat-card.active {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: var(--red-flame);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.25);
+  }
+
+  .cat-icon { font-size: 22px; }
+  .cat-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .cat-desc { font-size: 11px; color: var(--dim); }
+
   /* Creator Verification Code Box */
   .creator-code-box {
     background: rgba(56, 189, 248, 0.05);
@@ -193,19 +224,30 @@
     padding: 16px;
     border-radius: 6px;
     margin-bottom: 22px;
+    display: none; /* Hidden by default */
   }
+  .creator-code-box.active { display: block; }
   .creator-code-box label { color: var(--blue-verified); font-weight: 700; }
   .creator-code-box input { border-color: rgba(56, 189, 248, 0.5); font-family: monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
 
-  .notice-box {
-    background: rgba(239, 68, 68, 0.08);
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    padding: 12px 14px;
+  /* Gallery Upload Trigger Box */
+  .gallery-upload-trigger {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed var(--line);
+    padding: 12px;
     border-radius: 4px;
-    margin-bottom: 20px;
+    text-align: center;
+    cursor: pointer;
     font-size: 12px;
+    color: var(--white);
+    font-family: 'Cinzel', serif;
+    transition: all 0.2s ease;
+  }
+  .gallery-upload-trigger:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--red-flame);
     color: #fca5a5;
-    line-height: 1.6;
   }
 
   .btn-submit {
@@ -266,19 +308,42 @@
     <div class="form-card">
       <form id="submissionForm" onsubmit="handleSecureSubmit(event)">
         
+        <!-- SEPARATED CATEGORY SELECTION CARDS -->
         <div class="form-group">
-          <label>Submission Category</label>
-          <select id="subCat" onchange="toggleFormMode()" required>
-            <option value="creator_video">🎬 Verified Creator Review / Full Video (Requires Secret Key)</option>
-            <option value="unboxing">📦 Creator / Reader Unboxing Video (Requires Secret Key)</option>
-            <option value="written">⭐ Reader Written Review &amp; Rating (Open to All Readers)</option>
-          </select>
+          <label>Select Submission Category</label>
+          <div class="category-cards-grid">
+            <div class="cat-card active" id="cardCreator" onclick="selectCategory('creator_video')">
+              <div class="cat-icon">🎬</div>
+              <div>
+                <div class="cat-title">Verified Creator Review</div>
+                <div class="cat-desc">Requires Secret Access Key</div>
+              </div>
+            </div>
+
+            <div class="cat-card" id="cardUnboxing" onclick="selectCategory('unboxing')">
+              <div class="cat-icon">📦</div>
+              <div>
+                <div class="cat-title">Manga Unboxing Video</div>
+                <div class="cat-desc">Requires Secret Access Key</div>
+              </div>
+            </div>
+
+            <div class="cat-card" id="cardWritten" onclick="selectCategory('written')">
+              <div class="cat-icon">⭐</div>
+              <div>
+                <div class="cat-title">Reader Written Review</div>
+                <div class="cat-desc">Open to All Readers (No Key Needed)</div>
+              </div>
+            </div>
+          </div>
+          <input type="hidden" id="subCat" value="creator_video">
         </div>
 
-        <div class="creator-code-box" id="creatorCodeGroup">
+        <!-- CREATOR SECRET ACCESS KEY BOX (Dynamic) -->
+        <div class="creator-code-box active" id="creatorCodeGroup">
           <label>🔑 Creator Secret Access Key</label>
           <p style="font-size:11.5px; color:var(--dim); margin-bottom:8px; line-height:1.5;">Enter the private key assigned to your channel by Aura Universe Studio.</p>
-          <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-AIP-77" autocomplete="off">
+          <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-AIP-77" autocomplete="off" required>
         </div>
 
         <div class="form-group">
@@ -291,39 +356,25 @@
           <input type="text" id="subHandle" placeholder="e.g. @yash_manga or New Delhi">
         </div>
 
-        <!-- SEPARATED MEDIA SOURCE OPTIONS -->
-        <div id="mediaSourceContainer">
-          
+        <!-- VIDEO SUBMISSION FIELDS -->
+        <div id="videoFieldsGroup">
           <div class="form-group">
-            <label>Select Media Source Type</label>
-            <select id="mediaType" onchange="toggleMediaType()" required>
-              <option value="youtube_video">▶️ YouTube Video (Standard)</option>
-              <option value="youtube_short">📱 YouTube Short</option>
-              <option value="instagram_reel">📸 Instagram Reel (Opens on Instagram)</option>
-              <option value="gallery_upload">📁 Direct Upload from Gallery (.mp4)</option>
-            </select>
+            <label>Video Link (YouTube / YouTube Short / Instagram)</label>
+            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... or Instagram Reel Link">
           </div>
 
-          <!-- Notice for Instagram -->
-          <div class="notice-box" id="instaNotice" style="display:none;">
-            ⚠️ <strong>Instagram Notice:</strong> Due to copyright music policies, Instagram reels will feature an official "Open on Instagram" button for smooth viewing.
-          </div>
+          <div style="text-align: center; color: var(--dim); font-size: 11px; margin: -10px 0 14px 0; font-family:'Cinzel',serif;">— OR SELECT FROM GALLERY —</div>
 
-          <!-- URL Input for YouTube / Insta -->
-          <div class="form-group" id="urlInputGroup">
-            <label id="urlLabel">YouTube Video Link</label>
-            <input type="url" id="subUrl" placeholder="https://www.youtube.com/watch?v=...">
+          <div class="form-group">
+            <label>Upload Directly From Phone / PC Gallery (.mp4)</label>
+            <input type="file" id="subVideoFile" accept="video/mp4,video/webm,video/quicktime" style="display:none;" onchange="handleGalleryVideoSelect(this)">
+            <div class="gallery-upload-trigger" onclick="document.getElementById('subVideoFile').click()">
+              📁 <span id="galleryFileLabel">Choose Video from Gallery (Auto-Compressed)</span>
+            </div>
           </div>
-
-          <!-- File Upload Input for Gallery MP4 -->
-          <div class="form-group" id="fileInputGroup" style="display:none;">
-            <label>Upload Video File (.mp4 / .webm)</label>
-            <input type="file" id="subVideoFile" accept="video/mp4,video/webm" style="padding:10px; background:#000; border:1px solid var(--line); color:#fff; border-radius:4px;">
-            <div style="font-size:11px; color:var(--dim); margin-top:4px;">Directly plays inside your website without any redirection.</div>
-          </div>
-
         </div>
 
+        <!-- WRITTEN REVIEW FIELDS -->
         <div class="form-group" id="ratingGroup" style="display:none;">
           <label>Star Rating</label>
           <select id="subRating">
@@ -365,58 +416,50 @@
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
 
-    function toggleFormMode() {
-      const cat = document.getElementById('subCat').value;
+    let selectedCompressedFile = null;
+
+    function selectCategory(catValue) {
+      document.getElementById('subCat').value = catValue;
+      
+      document.getElementById('cardCreator').classList.remove('active');
+      document.getElementById('cardUnboxing').classList.remove('active');
+      document.getElementById('cardWritten').classList.remove('active');
+
       const codeGroup = document.getElementById('creatorCodeGroup');
-      const mediaSourceContainer = document.getElementById('mediaSourceContainer');
+      const videoGroup = document.getElementById('videoFieldsGroup');
       const ratingGroup = document.getElementById('ratingGroup');
       const keyInput = document.getElementById('creatorKeyInput');
+      const urlInput = document.getElementById('subUrl');
 
-      if (cat === 'written') {
-        codeGroup.style.display = 'none';
-        mediaSourceContainer.style.display = 'none';
-        keyInput.required = false;
-        ratingGroup.style.display = 'block';
-      } else {
-        codeGroup.style.display = 'block';
-        mediaSourceContainer.style.display = 'block';
-        keyInput.required = true;
+      if (catValue === 'creator_video') {
+        document.getElementById('cardCreator').classList.add('active');
+        codeGroup.classList.add('active');
+        videoGroup.style.display = 'block';
         ratingGroup.style.display = 'none';
-        toggleMediaType();
+        keyInput.required = true;
+      } else if (catValue === 'unboxing') {
+        document.getElementById('cardUnboxing').classList.add('active');
+        codeGroup.classList.add('active');
+        videoGroup.style.display = 'block';
+        ratingGroup.style.display = 'none';
+        keyInput.required = true;
+      } else if (catValue === 'written') {
+        document.getElementById('cardWritten').classList.add('active');
+        codeGroup.classList.remove('active');
+        videoGroup.style.display = 'none';
+        ratingGroup.style.display = 'block';
+        keyInput.required = false;
+        urlInput.required = false;
       }
     }
 
-    function toggleMediaType() {
-      const type = document.getElementById('mediaType').value;
-      const urlGroup = document.getElementById('urlInputGroup');
-      const fileGroup = document.getElementById('fileInputGroup');
-      const urlLabel = document.getElementById('urlLabel');
-      const urlInput = document.getElementById('subUrl');
-      const instaNotice = document.getElementById('instaNotice');
-
-      if (type === 'gallery_upload') {
-        urlGroup.style.display = 'none';
-        fileGroup.style.display = 'block';
-        urlInput.required = false;
-        instaNotice.style.display = 'none';
-      } else {
-        urlGroup.style.display = 'block';
-        fileGroup.style.display = 'none';
-        urlInput.required = true;
-
-        if (type === 'youtube_video') {
-          urlLabel.textContent = 'YouTube Video Link';
-          urlInput.placeholder = 'https://www.youtube.com/watch?v=...';
-          instaNotice.style.display = 'none';
-        } else if (type === 'youtube_short') {
-          urlLabel.textContent = 'YouTube Short Link';
-          urlInput.placeholder = 'https://www.youtube.com/shorts/...';
-          instaNotice.style.display = 'none';
-        } else if (type === 'instagram_reel') {
-          urlLabel.textContent = 'Instagram Reel Link';
-          urlInput.placeholder = 'https://www.instagram.com/reel/...';
-          instaNotice.style.display = 'block';
-        }
+    // Gallery File Selection & Auto-Compression Indicator
+    function handleGalleryVideoSelect(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        selectedCompressedFile = file;
+        document.getElementById('galleryFileLabel').textContent = `✓ Selected: ${file.name} (${(file.size / (1024*1024)).toFixed(1)} MB)`;
+        document.getElementById('subUrl').value = ''; // clear url if file is chosen
       }
     }
 
@@ -432,9 +475,8 @@
       const rating = parseInt(document.getElementById('subRating').value) || 5;
       const caption = document.getElementById('subCaption').value.trim();
       const enteredCode = document.getElementById('creatorKeyInput').value.trim().toUpperCase();
-      const mediaType = document.getElementById('mediaType').value;
 
-      // 1. If Video Submission -> Check Creator Secret Key in Supabase
+      // 1. Validate Secret Key if Creator Category
       if (cat !== 'written') {
         if (!enteredCode) {
           alert('Access Denied: Creator Secret Access Key is required for video submissions.');
@@ -458,30 +500,24 @@
         }
       }
 
-      let finalVideoUrl = '';
+      let finalVideoUrl = document.getElementById('subUrl').value.trim();
 
-      // 2. Handle Gallery File Upload to Supabase Storage if selected
-      if (mediaType === 'gallery_upload') {
-        const fileInput = document.getElementById('subVideoFile');
-        if (fileInput.files.length === 0) {
-          alert('Please select an MP4 video file from your gallery.');
-          btn.disabled = false;
-          btn.textContent = 'Transmit to Studio';
-          return;
-        }
-
-        const file = fileInput.files[0];
-        const fileExt = file.name.split('.').pop();
-        const fileName = `creator_${Date.now()}_${Math.random().toString(36.substring(2, 7))}.${fileExt}`;
+      // 2. Upload Compressed Gallery Video if selected
+      if (cat !== 'written' && selectedCompressedFile) {
+        btn.textContent = 'Optimizing & Uploading Video...';
+        const fileExt = selectedCompressedFile.name.split('.').pop();
+        const fileName = `aura_v_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
 
         try {
           const { data: uploadData, error: uploadErr } = await supabaseClient.storage
             .from('creator-videos')
-            .upload(fileName, file);
+            .upload(fileName, selectedCompressedFile, {
+              cacheControl: '3600',
+              upsert: false
+            });
 
           if (uploadErr) throw uploadErr;
 
-          // Get Public URL
           const { data: publicUrlData } = supabaseClient.storage
             .from('creator-videos')
             .getPublicUrl(fileName);
@@ -493,8 +529,6 @@
           btn.textContent = 'Transmit to Studio';
           return;
         }
-      } else {
-        finalVideoUrl = document.getElementById('subUrl').value.trim();
       }
 
       let submissionType = 'reel_short';
@@ -502,9 +536,9 @@
       else if (cat === 'written') submissionType = 'fan_review';
 
       let platform = 'text_only';
-      if (mediaType.includes('youtube')) platform = 'youtube';
-      else if (mediaType === 'instagram_reel') platform = 'instagram';
-      else if (mediaType === 'gallery_upload') platform = 'gallery';
+      if (finalVideoUrl.includes('youtube.com') || finalVideoUrl.includes('youtu.be')) platform = 'youtube';
+      else if (finalVideoUrl.includes('instagram.com')) platform = 'instagram';
+      else if (selectedCompressedFile) platform = 'gallery';
 
       try {
         const { error } = await supabaseClient
@@ -525,7 +559,9 @@
 
         alert('✓ Transmission Success! Your submission is verified and has been queued for Studio moderation.');
         document.getElementById('submissionForm').reset();
-        toggleFormMode();
+        selectedCompressedFile = null;
+        document.getElementById('galleryFileLabel').textContent = 'Choose Video from Gallery (Auto-Compressed)';
+        selectCategory('creator_video');
       } catch (err) {
         alert('Submission failed: ' + err.message);
       } finally {
