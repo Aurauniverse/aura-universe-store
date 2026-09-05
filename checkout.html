@@ -86,7 +86,6 @@
     letter-spacing: 1px;
   }
 
-  /* Referral Badge */
   .referral-banner {
     display: none;
     background: rgba(56, 189, 248, 0.1);
@@ -172,7 +171,6 @@
     background: var(--line-soft);
   }
 
-  /* Editions Container */
   .editions-container {
     display: flex;
     flex-direction: column;
@@ -261,7 +259,6 @@
   .fill-red { background: linear-gradient(90deg, #ef4444, #ff8080); }
   .fill-black { background: linear-gradient(90deg, #64748b, #cbd5e1); }
 
-  /* Fields */
   .field { margin-bottom: 18px; position: relative; }
   label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
 
@@ -322,7 +319,6 @@
     text-align: center;
   }
 
-  /* Modal */
   .success-modal {
     position: fixed;
     inset: 0;
@@ -507,7 +503,6 @@
       <h1 class="page-title">Pre-Order Chapter 1</h1>
     </div>
 
-    <!-- Referral Creator Banner -->
     <div class="referral-banner" id="refBanner"></div>
 
     <div class="order-summary-card">
@@ -636,7 +631,6 @@
     </form>
   </div>
 
-  <!-- Story Pass Success Modal (Payment hone ke baad hi aayega) -->
   <div class="success-modal" id="successModal">
     <div class="success-card">
       <h2 class="page-title" style="font-size:20px; margin-bottom:4px;">Payment Confirmed!</h2>
@@ -698,8 +692,8 @@
 
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
-    // Clean Razorpay Live Link (Bina crash karne wale query ke)
-    const RAZORPAY_CLEAN_URL = "https://rzp.io/rzp/ft1jxG6";
+    // Clean Live Razorpay Link
+    const RAZORPAY_CLEAN_URL = "https://rzp.io/l/lt1Jx56";
 
     function getCreatorRef() {
       const params = new URLSearchParams(window.location.search);
@@ -718,7 +712,6 @@
       refBanner.style.display = 'block';
     }
 
-    // CHECK IF RETURNING FROM COMPLETED PAYMENT
     window.addEventListener('DOMContentLoaded', () => {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('payment') === 'success' || urlParams.get('status') === 'paid') {
@@ -971,7 +964,6 @@
       };
 
       try {
-        // Save state locally so pass can be generated post-payment
         localStorage.setItem('aura_last_preorder', JSON.stringify(orderPayload));
 
         let { error } = await supabaseClient
@@ -987,14 +979,10 @@
 
         await triggerOrderEmail(email, name, generatedId, 'Payment Pending', 1, 239, currentSelectedEdition);
 
-        // DIRECT SEAMLESS REDIRECT TO LIVE RAZORPAY PAYMENT PAGE
         window.location.href = RAZORPAY_CLEAN_URL;
 
       } catch (err) {
-        showError('An unexpected error occurred. Redirecting directly...');
-        setTimeout(() => {
-          window.location.href = RAZORPAY_CLEAN_URL;
-        }, 1500);
+        window.location.href = RAZORPAY_CLEAN_URL;
       }
     });
 
