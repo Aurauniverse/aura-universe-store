@@ -13,7 +13,7 @@
   :root {
     --bg: #0a0a0a;
     --bg-alt: #111115;
-    --card: #16161c;
+    --card: #15151b;
     --line: rgba(255,255,255,0.14);
     --line-soft: rgba(255,255,255,0.07);
     --white: #f4f4f2;
@@ -32,7 +32,7 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .nav-brand, .btn, label { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .nav-brand, .btn, label, .submit-header h1 { font-family: 'Cinzel', serif; }
 
   .navbar {
     position: sticky;
@@ -180,6 +180,7 @@
     font-size: 13px;
     border-radius: 4px;
     outline: none;
+    font-family: 'Inter', sans-serif;
   }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
     border-color: var(--red-flame);
@@ -196,12 +197,24 @@
   .creator-code-box label { color: var(--blue-verified); font-weight: 700; }
   .creator-code-box input { border-color: rgba(56, 189, 248, 0.5); font-family: monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
 
+  .notice-box {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 12px 14px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: #fca5a5;
+    line-height: 1.6;
+  }
+
   .btn-submit {
     width: 100%;
     padding: 16px;
     background: linear-gradient(135deg, #e11d48, #dc2626);
     color: #fff;
     border: none;
+    font-family: 'Cinzel', serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -256,8 +269,8 @@
         <div class="form-group">
           <label>Submission Category</label>
           <select id="subCat" onchange="toggleFormMode()" required>
-            <option value="creator_video">🎬 Verified Creator Review / Breakdown (Requires Secret Passcode)</option>
-            <option value="unboxing">📦 Creator / Reader Unboxing Video (Requires Secret Passcode)</option>
+            <option value="creator_video">🎬 Verified Creator Review / Full Video (Requires Secret Key)</option>
+            <option value="unboxing">📦 Creator / Reader Unboxing Video (Requires Secret Key)</option>
             <option value="written">⭐ Reader Written Review &amp; Rating (Open to All Readers)</option>
           </select>
         </div>
@@ -278,9 +291,37 @@
           <input type="text" id="subHandle" placeholder="e.g. @yash_manga or New Delhi">
         </div>
 
-        <div class="form-group" id="urlGroup">
-          <label>Video URL (Instagram Reel / YouTube)</label>
-          <input type="url" id="subUrl" placeholder="https://instagram.com/reel/... or https://youtu.be/...">
+        <!-- SEPARATED MEDIA SOURCE OPTIONS -->
+        <div id="mediaSourceContainer">
+          
+          <div class="form-group">
+            <label>Select Media Source Type</label>
+            <select id="mediaType" onchange="toggleMediaType()" required>
+              <option value="youtube_video">▶️ YouTube Video (Standard)</option>
+              <option value="youtube_short">📱 YouTube Short</option>
+              <option value="instagram_reel">📸 Instagram Reel (Opens on Instagram)</option>
+              <option value="gallery_upload">📁 Direct Upload from Gallery (.mp4)</option>
+            </select>
+          </div>
+
+          <!-- Notice for Instagram -->
+          <div class="notice-box" id="instaNotice" style="display:none;">
+            ⚠️ <strong>Instagram Notice:</strong> Due to copyright music policies, Instagram reels will feature an official "Open on Instagram" button for smooth viewing.
+          </div>
+
+          <!-- URL Input for YouTube / Insta -->
+          <div class="form-group" id="urlInputGroup">
+            <label id="urlLabel">YouTube Video Link</label>
+            <input type="url" id="subUrl" placeholder="https://www.youtube.com/watch?v=...">
+          </div>
+
+          <!-- File Upload Input for Gallery MP4 -->
+          <div class="form-group" id="fileInputGroup" style="display:none;">
+            <label>Upload Video File (.mp4 / .webm)</label>
+            <input type="file" id="subVideoFile" accept="video/mp4,video/webm" style="padding:10px; background:#000; border:1px solid var(--line); color:#fff; border-radius:4px;">
+            <div style="font-size:11px; color:var(--dim); margin-top:4px;">Directly plays inside your website without any redirection.</div>
+          </div>
+
         </div>
 
         <div class="form-group" id="ratingGroup" style="display:none;">
@@ -327,23 +368,55 @@
     function toggleFormMode() {
       const cat = document.getElementById('subCat').value;
       const codeGroup = document.getElementById('creatorCodeGroup');
-      const urlGroup = document.getElementById('urlGroup');
+      const mediaSourceContainer = document.getElementById('mediaSourceContainer');
       const ratingGroup = document.getElementById('ratingGroup');
-      const urlInput = document.getElementById('subUrl');
       const keyInput = document.getElementById('creatorKeyInput');
 
       if (cat === 'written') {
         codeGroup.style.display = 'none';
-        urlGroup.style.display = 'none';
-        urlInput.required = false;
+        mediaSourceContainer.style.display = 'none';
         keyInput.required = false;
         ratingGroup.style.display = 'block';
       } else {
         codeGroup.style.display = 'block';
-        urlGroup.style.display = 'block';
-        urlInput.required = true;
+        mediaSourceContainer.style.display = 'block';
         keyInput.required = true;
         ratingGroup.style.display = 'none';
+        toggleMediaType();
+      }
+    }
+
+    function toggleMediaType() {
+      const type = document.getElementById('mediaType').value;
+      const urlGroup = document.getElementById('urlInputGroup');
+      const fileGroup = document.getElementById('fileInputGroup');
+      const urlLabel = document.getElementById('urlLabel');
+      const urlInput = document.getElementById('subUrl');
+      const instaNotice = document.getElementById('instaNotice');
+
+      if (type === 'gallery_upload') {
+        urlGroup.style.display = 'none';
+        fileGroup.style.display = 'block';
+        urlInput.required = false;
+        instaNotice.style.display = 'none';
+      } else {
+        urlGroup.style.display = 'block';
+        fileGroup.style.display = 'none';
+        urlInput.required = true;
+
+        if (type === 'youtube_video') {
+          urlLabel.textContent = 'YouTube Video Link';
+          urlInput.placeholder = 'https://www.youtube.com/watch?v=...';
+          instaNotice.style.display = 'none';
+        } else if (type === 'youtube_short') {
+          urlLabel.textContent = 'YouTube Short Link';
+          urlInput.placeholder = 'https://www.youtube.com/shorts/...';
+          instaNotice.style.display = 'none';
+        } else if (type === 'instagram_reel') {
+          urlLabel.textContent = 'Instagram Reel Link';
+          urlInput.placeholder = 'https://www.instagram.com/reel/...';
+          instaNotice.style.display = 'block';
+        }
       }
     }
 
@@ -356,13 +429,13 @@
       const cat = document.getElementById('subCat').value;
       const author = document.getElementById('subAuthor').value.trim();
       const handle = document.getElementById('subHandle').value.trim();
-      const url = document.getElementById('subUrl').value.trim();
       const rating = parseInt(document.getElementById('subRating').value) || 5;
       const caption = document.getElementById('subCaption').value.trim();
       const enteredCode = document.getElementById('creatorKeyInput').value.trim().toUpperCase();
+      const mediaType = document.getElementById('mediaType').value;
 
       // 1. If Video Submission -> Check Creator Secret Key in Supabase
-      if (cat === 'creator_video' || cat === 'unboxing') {
+      if (cat !== 'written') {
         if (!enteredCode) {
           alert('Access Denied: Creator Secret Access Key is required for video submissions.');
           btn.disabled = false;
@@ -385,13 +458,53 @@
         }
       }
 
+      let finalVideoUrl = '';
+
+      // 2. Handle Gallery File Upload to Supabase Storage if selected
+      if (mediaType === 'gallery_upload') {
+        const fileInput = document.getElementById('subVideoFile');
+        if (fileInput.files.length === 0) {
+          alert('Please select an MP4 video file from your gallery.');
+          btn.disabled = false;
+          btn.textContent = 'Transmit to Studio';
+          return;
+        }
+
+        const file = fileInput.files[0];
+        const fileExt = file.name.split('.').pop();
+        const fileName = `creator_${Date.now()}_${Math.random().toString(36.substring(2, 7))}.${fileExt}`;
+
+        try {
+          const { data: uploadData, error: uploadErr } = await supabaseClient.storage
+            .from('creator-videos')
+            .upload(fileName, file);
+
+          if (uploadErr) throw uploadErr;
+
+          // Get Public URL
+          const { data: publicUrlData } = supabaseClient.storage
+            .from('creator-videos')
+            .getPublicUrl(fileName);
+
+          finalVideoUrl = publicUrlData.publicUrl;
+        } catch (upErr) {
+          alert('Video Storage Upload Failed: ' + upErr.message);
+          btn.disabled = false;
+          btn.textContent = 'Transmit to Studio';
+          return;
+        }
+      } else {
+        finalVideoUrl = document.getElementById('subUrl').value.trim();
+      }
+
       let submissionType = 'reel_short';
       if (cat === 'creator_video') submissionType = 'full_video';
       else if (cat === 'written') submissionType = 'fan_review';
 
       let platform = 'text_only';
-      if (url.includes('youtube.com') || url.includes('youtu.be')) platform = 'youtube';
-      if (url.includes('instagram.com')) platform = 'instagram';
+      if (mediaType.includes('youtube')) platform = 'youtube';
+      else if (mediaType === 'instagram_reel') platform = 'instagram';
+      else if (mediaType === 'gallery_upload') platform = 'gallery';
 
       try {
         const { error } = await supabaseClient
@@ -401,7 +514,7 @@
             author_name: author,
             channel_handle: handle,
             platform: platform,
-            video_url: url || null,
+            video_url: finalVideoUrl || null,
             rating: rating,
             review_text: caption,
             status: 'Pending',
