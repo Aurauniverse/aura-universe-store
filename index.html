@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Search Console Verification -->
 <meta name="google-site-verification" content="ghQMeQBb0eorPsCXw3H4SyZ7bNAY40ZFQOC7ILzXoZg" />
 
+<!-- Primary SEO Meta Tags -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AURA UNIVERSE | Enter the World of AURA</title>
@@ -11,16 +13,16 @@
 <meta name="author" content="Aura Universe Studio">
 <meta name="robots" content="index, follow">
 
+<!-- Open Graph / Social Media Sharing -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="AURA UNIVERSE | Enter the World of AURA">
 <meta property="og:description" content="A dark fantasy manga forged in shadow. An original story, an original world, made in India.">
 <meta property="og:image" content="cover.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="module" src="https://unpkg.com/@model-viewer/public@v3.3.0/dist/model-viewer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script async src="//www.instagram.com/embed.js"></script>
 
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -47,7 +49,7 @@
     overflow-x: hidden;
   }
 
-  h1, h2, .brand-tag, .btn, .timer-num, .timer-phase-title {
+  h1, h2, .brand-tag, .btn, .timer-num, .timer-phase-title, .cinema-title {
     font-family: 'Cinzel', serif;
   }
 
@@ -281,7 +283,7 @@
     font-style: italic;
   }
 
-  /* ================= ZERO-BORDER LIVE COUNTDOWN ================= */
+  /* Countdown */
   .countdown-section {
     z-index: 4;
     margin: 22px 0 10px;
@@ -392,12 +394,6 @@
     animation: buttonFlamePulse 2.4s infinite alternate ease-in-out;
   }
 
-  .btn-primary:hover {
-    background: linear-gradient(135deg, #f43f5e 0%, #ef4444 50%, #b91c1c 100%);
-    box-shadow: 0 0 30px rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.3);
-    border-color: rgba(255, 180, 180, 0.9);
-  }
-
   .btn-locked {
     background: linear-gradient(135deg, #1a1a22 0%, #0f0f13 100%);
     color: #fca5a5 !important;
@@ -459,15 +455,8 @@
     transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
   }
 
-  .simple-arrow-cue:active {
-    transform: translateX(-50%) scale(0.92);
-  }
-
-  .simple-arrow-cue.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+  .simple-arrow-cue:active { transform: translateX(-50%) scale(0.92); }
+  .simple-arrow-cue.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
   @keyframes arrowBouncePulse {
     0%, 100% {
@@ -481,11 +470,7 @@
     }
   }
 
-  section {
-    padding: 60px 24px;
-    position: relative;
-  }
-
+  section { padding: 60px 24px; position: relative; }
   section + section { border-top: 1px solid var(--line-soft); }
 
   .section-eyebrow {
@@ -519,7 +504,7 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* Manga Card Container */
+  /* Manga Card */
   .manga-card {
     margin: 30px auto 0;
     max-width: 340px;
@@ -599,41 +584,43 @@
     margin-bottom: 20px;
   }
 
-  /* ================= VERIFIED CREATOR SHOWCASE (RED SMOKE & EMBED CONTAINER) ================= */
+  /* ================= ULTRA-RICH CREATOR SHOWCASE CARDS WITH RED SMOKE ================= */
   .creators-grid {
     max-width: 1100px;
     margin: 36px auto 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 28px;
+    position: relative;
+    z-index: 10;
   }
 
   .creator-video-card {
     background: var(--card);
-    border: 1.5px solid rgba(239, 68, 68, 0.4);
-    border-radius: 8px;
+    border: 1.5px solid rgba(239, 68, 68, 0.45);
+    border-radius: 10px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     position: relative;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(239, 68, 68, 0.2);
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.85), 0 0 25px rgba(239, 68, 68, 0.25);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .creator-video-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(239, 68, 68, 0.85);
-    box-shadow: 0 16px 40px rgba(0,0,0,0.9), 0 0 35px rgba(239, 68, 68, 0.45);
+    border-color: rgba(239, 68, 68, 0.9);
+    box-shadow: 0 16px 45px rgba(0,0,0,0.95), 0 0 35px rgba(239, 68, 68, 0.5);
   }
 
-  /* Inner Red Smoke Glow Layer */
+  /* Animated Crimson Aura Smoke Border Layer */
   .creator-inner-smoke {
     position: absolute;
     inset: 0;
-    border-radius: 8px;
+    border-radius: 10px;
     pointer-events: none;
-    z-index: 1;
-    box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.35), inset 0 0 15px rgba(220, 38, 38, 0.5);
+    z-index: 5;
+    box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.4), inset 0 0 15px rgba(220, 38, 38, 0.6);
     animation: cardSmokeBreathe 3.5s infinite alternate ease-in-out;
   }
 
@@ -642,7 +629,7 @@
       box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.25), inset 0 0 8px rgba(220, 38, 38, 0.3);
     }
     100% {
-      box-shadow: inset 0 0 45px rgba(239, 68, 68, 0.55), inset 0 0 22px rgba(255, 77, 77, 0.7);
+      box-shadow: inset 0 0 45px rgba(239, 68, 68, 0.6), inset 0 0 22px rgba(255, 77, 77, 0.8);
     }
   }
 
@@ -674,7 +661,7 @@
     gap: 10px;
     background: #111116;
     position: relative;
-    z-index: 2;
+    z-index: 6;
   }
 
   .creator-badge-row {
@@ -738,7 +725,111 @@
     font-family: 'Cormorant Garamond', serif;
   }
 
-  /* Community Hub Card */
+  /* Play Trigger CTA on Card */
+  .btn-theater-trigger {
+    background: linear-gradient(135deg, rgba(239,68,68,0.2) 0%, rgba(185,28,28,0.1) 100%);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-theater-trigger:hover {
+    background: rgba(239, 68, 68, 0.4);
+    color: #fff;
+    border-color: var(--red-flame);
+  }
+
+  /* ================= STUDIO THEATER MODAL (IN-PAGE POPUP PLAYER) ================= */
+  .cinema-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.94);
+    backdrop-filter: blur(14px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .cinema-modal-backdrop.active { display: flex; }
+
+  .cinema-theater-box {
+    width: 100%;
+    max-width: 440px;
+    height: 82vh;
+    max-height: 720px;
+    background: #09090d;
+    border: 2px solid rgba(239, 68, 68, 0.75);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 50px rgba(239, 68, 68, 0.45);
+    animation: cinemaPop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes cinemaPop {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .cinema-modal-header {
+    padding: 12px 16px;
+    background: #111116;
+    border-bottom: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+  }
+
+  .cinema-title { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 1.5px; }
+
+  .cinema-close-btn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--dim);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cinema-close-btn:hover { color: #fff; border-color: var(--red-flame); }
+
+  .cinema-player-frame {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    position: relative;
+  }
+
+  .cinema-player-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  /* Community CTA Box */
   .community-cta-box {
     margin: 40px auto 0;
     max-width: 680px;
@@ -955,6 +1046,7 @@
 </head>
 <body>
 
+  <!-- Static Navbar -->
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
@@ -966,6 +1058,7 @@
 
   <div class="nav-overlay" id="navOverlay"></div>
   
+  <!-- Slide Drawer Menu -->
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html" class="active-link">Home</a>
@@ -979,11 +1072,14 @@
     <a href="contact.html">Contact</a>
   </div>
 
+  <!-- SIMPLE GLOWING DOWN ARROW -->
   <button class="simple-arrow-cue" id="simpleArrowCue" onclick="scrollToCreators()" title="Scroll Down">
     ↓
   </button>
 
+  <!-- Dynamic Swup Container -->
   <main id="swup">
+    <!-- Hero Section -->
     <div class="hero">
       <video class="hero-video-bg" autoplay muted loop playsinline>
         <source src="aura-bg.mp4" type="video/mp4">
@@ -996,6 +1092,7 @@
       <div class="hero-rule" style="z-index: 4;"></div>
       <p style="z-index: 4;">A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
+      <!-- ZERO-BORDER FLOATING COUNTDOWN -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
         <div class="timer-units-row">
@@ -1057,16 +1154,18 @@
       </div>
     </section>
 
+    <!-- ================= DEDICATED VERIFIED CREATOR SHOWCASE SECTION ================= -->
     <section class="tone-b" id="creators">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
       <p class="section-text">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
+        <!-- Live Fallback Card -->
         <div class="creator-video-card">
           <div class="creator-inner-smoke"></div>
           <div class="creator-media-box">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="creator-info-box">
             <div class="creator-badge-row">
@@ -1077,23 +1176,9 @@
             <div class="creator-quote">"The panel pacing and shadow choreography is something Indian manga hasn't seen before."</div>
           </div>
         </div>
-
-        <div class="creator-video-card">
-          <div class="creator-inner-smoke"></div>
-          <div class="creator-media-box">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="creator-info-box">
-            <div class="creator-badge-row">
-              <span class="verified-badge">✓ VERIFIED CREATOR</span>
-              <span class="platform-tag tag-reel">Instagram Reel</span>
-            </div>
-            <div class="creator-name">@MangaRealm_Offcl <span class="creator-handle">· Manga Critic</span></div>
-            <div class="creator-quote">"Original dark fantasy lore built with top tier inkwork. Pre-ordered my collector copy!"</div>
-          </div>
-        </div>
       </div>
 
+      <!-- Links to Separate Hub Pages -->
       <div class="community-cta-box">
         <h4 style="font-family:'Cinzel', serif; font-size:16px; margin-bottom:8px; color:var(--white);">Explore Reader Community &amp; Immortals</h4>
         <p style="font-size:13px; color:var(--dim); line-height:1.6;">Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
@@ -1159,6 +1244,7 @@
     </footer>
   </main>
 
+  <!-- Sticky Buy Bar -->
   <div id="stickyBuyBar" class="sticky-buy-bar">
     <div class="sticky-container">
       <div class="sticky-details">
@@ -1172,10 +1258,12 @@
     </div>
   </div>
 
+  <!-- Ambient Audio -->
   <audio id="auraAmbientAudio" loop preload="none">
     <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=dark-ambient-soundscape-111425.mp3" type="audio/mp3">
   </audio>
 
+  <!-- Audio Player Button -->
   <button class="ambient-player-btn" id="ambientToggleBtn" type="button" title="Play Ambient Theme">
     <div class="sound-bars">
       <span></span>
@@ -1185,6 +1273,19 @@
     </div>
     <span id="ambientBtnText">Play Theme</span>
   </button>
+
+  <!-- ================= STUDIO THEATER IN-PAGE LIGHTBOX ================= -->
+  <div class="cinema-modal-backdrop" id="cinemaModalBackdrop" onclick="closeCinemaTheater(event)">
+    <div class="cinema-theater-box" id="cinemaTheaterBox">
+      <div class="cinema-modal-header">
+        <div class="cinema-title" id="cinemaCreatorTitle">STUDIO THEATER · PREVIEW</div>
+        <button class="cinema-close-btn" onclick="forceCloseCinema()">✕</button>
+      </div>
+      <div class="cinema-player-frame" id="cinemaPlayerFrame">
+        <!-- Live Stream Injected Here -->
+      </div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/swup@4"></script>
 
@@ -1262,7 +1363,7 @@
             btn.classList.remove('btn-locked');
             btn.classList.add('btn-primary');
             btn.textContent = 'Pre-Order Now';
-            btn.href = 'product.html';
+            btn.href = 'checkout.html';
           }
         });
       }
@@ -1335,7 +1436,7 @@
       }
     });
 
-    // ================= ENHANCED IN-PAGE MEDIA EMBEDDER =================
+    // ================= ENHANCED HYBRID VIDEO PARSER & SHIELD ENGINE =================
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1349,7 +1450,9 @@
 
         if (error || !data || data.length === 0) return;
 
-        container.innerHTML = data.map(item => {
+        window.auraCreatorsData = data;
+
+        container.innerHTML = data.map((item, idx) => {
           let tagClass = 'tag-short';
           let tagText = 'YouTube Short';
 
@@ -1364,23 +1467,33 @@
           let mediaHTML = '';
           const url = (item.video_url || '').trim();
 
+          // 1. YouTube / Shorts Handling
           if (url.includes('youtube.com') || url.includes('youtu.be')) {
-            let embedUrl = url;
-            if (url.includes('watch?v=')) {
-              embedUrl = url.replace('watch?v=', 'embed/');
+            let videoId = '';
+            if (url.includes('/shorts/')) {
+              videoId = url.split('/shorts/')[1]?.split('?')[0];
             } else if (url.includes('youtu.be/')) {
-              const videoId = url.split('youtu.be/')[1]?.split('?')[0];
-              embedUrl = `https://www.youtube.com/embed/${videoId}`;
-            } else if (url.includes('/shorts/')) {
-              const shortId = url.split('/shorts/')[1]?.split('?')[0];
-              embedUrl = `https://www.youtube.com/embed/${shortId}`;
+              videoId = url.split('youtu.be/')[1]?.split('?')[0];
+            } else if (url.includes('watch?v=')) {
+              videoId = url.split('watch?v=')[1]?.split('&')[0];
             }
-            mediaHTML = `<iframe src="${embedUrl}?rel=0&modestbranding=1" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+
+            const embedSrc = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&playsinline=1`;
+            mediaHTML = `
+              <iframe 
+                src="${embedSrc}" 
+                title="Creator Video" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+              </iframe>
+            `;
           } 
+          // 2. Instagram In-App Direct Embed with Anti-Top Navigation Redirection Shield
           else if (url.includes('instagram.com')) {
-            // Instagram In-App Direct Player Format
             let cleanInsta = url.split('?')[0].replace(/\/$/, '');
             let embedInsta = cleanInsta + '/embed/captioned/';
+            
+            // Note: Omitting 'allow-top-navigation' prevents iframe from redirecting the parent page
             mediaHTML = `
               <iframe 
                 src="${embedInsta}" 
@@ -1389,16 +1502,17 @@
                 allowtransparency="true" 
                 allowfullscreen="true"
                 frameborder="0"
-                sandbox="allow-scripts allow-same-origin allow-popups allow-presentation"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
                 style="width: 100%; height: 100%; border: none;">
               </iframe>
             `;
           } 
+          // 3. Fallback Embed
           else {
             mediaHTML = `
               <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#141418; padding:20px; text-align:center;">
                 <div style="font-family:'Cinzel', serif; font-size:12px; color:var(--dim); margin-bottom:8px;">CREATOR SPOTLIGHT</div>
-                <a href="${url}" target="_blank" style="background:var(--red-flame); color:#fff; padding:8px 14px; font-size:11px; text-decoration:none; border-radius:3px; font-family:'Cinzel',serif;">▶ Open Video Link</a>
+                <button onclick="openCinemaTheater(${idx})" class="btn-theater-trigger">▶ Play Inside Theater</button>
               </div>
             `;
           }
@@ -1416,19 +1530,60 @@
                 </div>
                 <div class="creator-name">${item.author_name} <span class="creator-handle">${item.channel_handle ? '· ' + item.channel_handle : ''}</span></div>
                 <div class="creator-quote">"${item.review_text || 'Featured studio creator collaboration.'}"</div>
+                <button type="button" class="btn-theater-trigger" onclick="openCinemaTheater(${idx})">
+                  <span>🎬</span> Expand Studio Cinema
+                </button>
               </div>
             </div>
           `;
         }).join('');
-
-        // Process Instagram embeds if script is loaded
-        if (window.instgrm && window.instgrm.Embeds) {
-          window.instgrm.Embeds.process();
-        }
       } catch (err) {
         console.log('Creator videos sync error:', err);
       }
     }
+
+    // ================= POPUP THEATER CONTROLLER =================
+    window.openCinemaTheater = function(index) {
+      const item = window.auraCreatorsData ? window.auraCreatorsData[index] : null;
+      if (!item) return;
+
+      const modal = document.getElementById('cinemaModalBackdrop');
+      const frame = document.getElementById('cinemaPlayerFrame');
+      const title = document.getElementById('cinemaCreatorTitle');
+
+      title.textContent = `${item.author_name.toUpperCase()} · STUDIO THEATER`;
+
+      const url = (item.video_url || '').trim();
+      let innerHTML = '';
+
+      if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        let videoId = '';
+        if (url.includes('/shorts/')) videoId = url.split('/shorts/')[1]?.split('?')[0];
+        else if (url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1]?.split('?')[0];
+        else if (url.includes('watch?v=')) videoId = url.split('watch?v=')[1]?.split('&')[0];
+
+        innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
+      } else if (url.includes('instagram.com')) {
+        let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
+        innerHTML = `<iframe src="${cleanInsta}" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" style="width:100%; height:100%; border:none;"></iframe>`;
+      }
+
+      frame.innerHTML = innerHTML;
+      modal.classList.add('active');
+    };
+
+    window.closeCinemaTheater = function(e) {
+      if (e.target.id === 'cinemaModalBackdrop') {
+        forceCloseCinema();
+      }
+    };
+
+    window.forceCloseCinema = function() {
+      const modal = document.getElementById('cinemaModalBackdrop');
+      const frame = document.getElementById('cinemaPlayerFrame');
+      modal.classList.remove('active');
+      frame.innerHTML = ''; // Stops playback instantly
+    };
 
     loadVerifiedCreatorVideos();
 
