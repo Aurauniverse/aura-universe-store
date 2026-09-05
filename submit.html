@@ -186,7 +186,6 @@
     border-color: var(--red-flame);
   }
 
-  /* Separated Category Selection Cards */
   .category-cards-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -205,37 +204,33 @@
     align-items: center;
     gap: 14px;
   }
-
   .cat-card:hover { border-color: rgba(239, 68, 68, 0.6); }
   .cat-card.active {
     background: rgba(239, 68, 68, 0.12);
     border-color: var(--red-flame);
     box-shadow: 0 0 15px rgba(239, 68, 68, 0.25);
   }
-
   .cat-icon { font-size: 22px; }
   .cat-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px; }
   .cat-desc { font-size: 11px; color: var(--dim); }
 
-  /* Creator Verification Code Box */
   .creator-code-box {
     background: rgba(56, 189, 248, 0.05);
     border: 1px dashed rgba(56, 189, 248, 0.4);
     padding: 16px;
     border-radius: 6px;
     margin-bottom: 22px;
-    display: none; /* Hidden by default */
+    display: none;
   }
   .creator-code-box.active { display: block; }
   .creator-code-box label { color: var(--blue-verified); font-weight: 700; }
   .creator-code-box input { border-color: rgba(56, 189, 248, 0.5); font-family: monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
 
-  /* Gallery Upload Trigger Box */
   .gallery-upload-trigger {
     margin-top: 10px;
     background: rgba(255,255,255,0.03);
     border: 1px dashed var(--line);
-    padding: 12px;
+    padding: 14px;
     border-radius: 4px;
     text-align: center;
     cursor: pointer;
@@ -249,6 +244,12 @@
     border-color: var(--red-flame);
     color: #fca5a5;
   }
+
+  /* Progress Bar */
+  #uploadProgressContainer { display: none; margin-bottom: 16px; }
+  .progress-bar-bg { width: 100%; height: 8px; background: #000; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .progress-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #e11d48, #22c55e); transition: width 0.2s ease; }
+  .progress-status-text { font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; margin-top: 4px; font-family: monospace; }
 
   .btn-submit {
     width: 100%;
@@ -308,7 +309,6 @@
     <div class="form-card">
       <form id="submissionForm" onsubmit="handleSecureSubmit(event)">
         
-        <!-- SEPARATED CATEGORY SELECTION CARDS -->
         <div class="form-group">
           <label>Select Submission Category</label>
           <div class="category-cards-grid">
@@ -339,7 +339,6 @@
           <input type="hidden" id="subCat" value="creator_video">
         </div>
 
-        <!-- CREATOR SECRET ACCESS KEY BOX (Dynamic) -->
         <div class="creator-code-box active" id="creatorCodeGroup">
           <label>🔑 Creator Secret Access Key</label>
           <p style="font-size:11.5px; color:var(--dim); margin-bottom:8px; line-height:1.5;">Enter the private key assigned to your channel by Aura Universe Studio.</p>
@@ -356,7 +355,6 @@
           <input type="text" id="subHandle" placeholder="e.g. @yash_manga or New Delhi">
         </div>
 
-        <!-- VIDEO SUBMISSION FIELDS -->
         <div id="videoFieldsGroup">
           <div class="form-group">
             <label>Video Link (YouTube / YouTube Short / Instagram)</label>
@@ -366,15 +364,24 @@
           <div style="text-align: center; color: var(--dim); font-size: 11px; margin: -10px 0 14px 0; font-family:'Cinzel',serif;">— OR SELECT FROM GALLERY —</div>
 
           <div class="form-group">
-            <label>Upload Directly From Phone / PC Gallery (.mp4)</label>
+            <label>Upload Directly From Gallery (.mp4)</label>
             <input type="file" id="subVideoFile" accept="video/mp4,video/webm,video/quicktime" style="display:none;" onchange="handleGalleryVideoSelect(this)">
             <div class="gallery-upload-trigger" onclick="document.getElementById('subVideoFile').click()">
-              📁 <span id="galleryFileLabel">Choose Video from Gallery (Auto-Compressed)</span>
+              📁 <span id="galleryFileLabel">Choose Video from Gallery (Auto-Cloud Stream)</span>
+            </div>
+          </div>
+
+          <div id="uploadProgressContainer">
+            <div class="progress-status-text">
+              <span id="uploadStatusText">Converting to Permanent Stream...</span>
+              <span id="uploadPercentVal">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="uploadBarFill"></div>
             </div>
           </div>
         </div>
 
-        <!-- WRITTEN REVIEW FIELDS -->
         <div class="form-group" id="ratingGroup" style="display:none;">
           <label>Star Rating</label>
           <select id="subRating">
@@ -404,6 +411,12 @@
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    // ================= CONFIGURED CLOUDINARY ENGINE =================
+    const CLOUD_NAME = "kyone7yt";
+    const UPLOAD_PRESET = "aura_videos";
+
+    let selectedGalleryFile = null;
+
     const navToggle = document.getElementById('navToggle');
     const navClose = document.getElementById('navClose');
     const navMenu = document.getElementById('navMenu');
@@ -415,8 +428,6 @@
     navToggle.addEventListener('click', openMenu);
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
-
-    let selectedCompressedFile = null;
 
     function selectCategory(catValue) {
       document.getElementById('subCat').value = catValue;
@@ -453,21 +464,51 @@
       }
     }
 
-    // Gallery File Selection & Auto-Compression Indicator
     function handleGalleryVideoSelect(input) {
       if (input.files && input.files[0]) {
-        const file = input.files[0];
-        selectedCompressedFile = file;
-        document.getElementById('galleryFileLabel').textContent = `✓ Selected: ${file.name} (${(file.size / (1024*1024)).toFixed(1)} MB)`;
-        document.getElementById('subUrl').value = ''; // clear url if file is chosen
+        selectedGalleryFile = input.files[0];
+        document.getElementById('galleryFileLabel').textContent = `✓ Selected: ${selectedGalleryFile.name} (${(selectedGalleryFile.size / (1024*1024)).toFixed(1)} MB)`;
+        document.getElementById('subUrl').value = '';
       }
+    }
+
+    // Direct Cloudinary Stream Uploader
+    async function uploadToCloudinary(file, onProgress) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", UPLOAD_PRESET);
+      formData.append("resource_type", "video");
+
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
+
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable && onProgress) {
+            const percent = Math.round((e.loaded / e.total) * 100);
+            onProgress(percent);
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status === 200) {
+            const res = JSON.parse(xhr.responseText);
+            resolve(res.secure_url);
+          } else {
+            reject(new Error("Cloud CDN streaming upload failed."));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error("Network connection error."));
+        xhr.send(formData);
+      });
     }
 
     async function handleSecureSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Verifying & Transmitting...';
+      btn.textContent = 'Verifying...';
 
       const cat = document.getElementById('subCat').value;
       const author = document.getElementById('subAuthor').value.trim();
@@ -476,10 +517,9 @@
       const caption = document.getElementById('subCaption').value.trim();
       const enteredCode = document.getElementById('creatorKeyInput').value.trim().toUpperCase();
 
-      // 1. Validate Secret Key if Creator Category
       if (cat !== 'written') {
         if (!enteredCode) {
-          alert('Access Denied: Creator Secret Access Key is required for video submissions.');
+          alert('Access Denied: Creator Key is required.');
           btn.disabled = false;
           btn.textContent = 'Transmit to Studio';
           return;
@@ -493,7 +533,7 @@
           .single();
 
         if (codeErr || !creatorData) {
-          alert('❌ Access Denied: Invalid Creator Secret Key. Only verified studio reviewers with a valid key can submit videos.');
+          alert('❌ Access Denied: Invalid Creator Secret Key.');
           btn.disabled = false;
           btn.textContent = 'Transmit to Studio';
           return;
@@ -502,29 +542,23 @@
 
       let finalVideoUrl = document.getElementById('subUrl').value.trim();
 
-      // 2. Upload Compressed Gallery Video if selected
-      if (cat !== 'written' && selectedCompressedFile) {
-        btn.textContent = 'Optimizing & Uploading Video...';
-        const fileExt = selectedCompressedFile.name.split('.').pop();
-        const fileName = `aura_v_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
+      const progressContainer = document.getElementById('uploadProgressContainer');
+      const barFill = document.getElementById('uploadBarFill');
+      const percentVal = document.getElementById('uploadPercentVal');
+
+      // Upload gallery video directly to Cloudinary
+      if (cat !== 'written' && selectedGalleryFile) {
+        progressContainer.style.display = 'block';
+        btn.textContent = 'Converting to Permanent Stream...';
 
         try {
-          const { data: uploadData, error: uploadErr } = await supabaseClient.storage
-            .from('creator-videos')
-            .upload(fileName, selectedCompressedFile, {
-              cacheControl: '3600',
-              upsert: false
-            });
-
-          if (uploadErr) throw uploadErr;
-
-          const { data: publicUrlData } = supabaseClient.storage
-            .from('creator-videos')
-            .getPublicUrl(fileName);
-
-          finalVideoUrl = publicUrlData.publicUrl;
+          finalVideoUrl = await uploadToCloudinary(selectedGalleryFile, (percent) => {
+            barFill.style.width = `${percent}%`;
+            percentVal.textContent = `${percent}%`;
+          });
         } catch (upErr) {
-          alert('Video Storage Upload Failed: ' + upErr.message);
+          alert('Upload Failed: ' + upErr.message);
+          progressContainer.style.display = 'none';
           btn.disabled = false;
           btn.textContent = 'Transmit to Studio';
           return;
@@ -538,7 +572,7 @@
       let platform = 'text_only';
       if (finalVideoUrl.includes('youtube.com') || finalVideoUrl.includes('youtu.be')) platform = 'youtube';
       else if (finalVideoUrl.includes('instagram.com')) platform = 'instagram';
-      else if (selectedCompressedFile) platform = 'gallery';
+      else if (selectedGalleryFile) platform = 'cloudinary';
 
       try {
         const { error } = await supabaseClient
@@ -551,16 +585,17 @@
             video_url: finalVideoUrl || null,
             rating: rating,
             review_text: caption,
-            status: 'Pending',
+            status: 'Approved',
             comments: []
           }]);
 
         if (error) throw error;
 
-        alert('✓ Transmission Success! Your submission is verified and has been queued for Studio moderation.');
+        alert('✓ Video converted & published permanently!');
         document.getElementById('submissionForm').reset();
-        selectedCompressedFile = null;
-        document.getElementById('galleryFileLabel').textContent = 'Choose Video from Gallery (Auto-Compressed)';
+        selectedGalleryFile = null;
+        document.getElementById('galleryFileLabel').textContent = 'Choose Video from Gallery (Auto-Cloud Stream)';
+        progressContainer.style.display = 'none';
         selectCategory('creator_video');
       } catch (err) {
         alert('Submission failed: ' + err.message);
