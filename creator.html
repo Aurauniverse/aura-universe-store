@@ -384,7 +384,7 @@
           <!-- Upload Progress -->
           <div id="uploadProgressContainer">
             <div class="progress-status-text">
-              <span id="uploadStatusText">Uploading to Studio Cloud...</span>
+              <span id="uploadStatusText">Converting to Permanent Stream...</span>
               <span id="uploadPercentVal">0%</span>
             </div>
             <div class="progress-bar-bg">
@@ -440,6 +440,10 @@
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // ================= CONFIGURED CLOUDINARY ENGINE =================
+    const CLOUD_NAME = "kyone7yt";
+    const UPLOAD_PRESET = "aura_videos";
 
     let activeCreator = null;
     let selectedWorkspaceFile = null;
@@ -552,11 +556,42 @@
 
     function handleWorkspaceFileSelect(input) {
       if (input.files && input.files[0]) {
-        const file = input.files[0];
-        selectedWorkspaceFile = file;
-        document.getElementById('crGalleryLabel').textContent = `✓ Selected: ${file.name} (${(file.size / (1024*1024)).toFixed(1)} MB)`;
+        selectedWorkspaceFile = input.files[0];
+        document.getElementById('crGalleryLabel').textContent = `✓ Selected: ${selectedWorkspaceFile.name} (${(selectedWorkspaceFile.size / (1024*1024)).toFixed(1)} MB)`;
         document.getElementById('crVideoUrl').value = '';
       }
+    }
+
+    // Direct Cloudinary Stream Uploader
+    async function uploadToCloudinary(file, onProgress) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", UPLOAD_PRESET);
+      formData.append("resource_type", "video");
+
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
+
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable && onProgress) {
+            const percent = Math.round((e.loaded / e.total) * 100);
+            onProgress(percent);
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status === 200) {
+            const res = JSON.parse(xhr.responseText);
+            resolve(res.secure_url);
+          } else {
+            reject(new Error("Cloud CDN streaming upload failed."));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error("Network connection error."));
+        xhr.send(formData);
+      });
     }
 
     // Comprehensive Affiliate Analytics
@@ -586,7 +621,6 @@
         document.getElementById('countVoidBlack').textContent = `${voidBlack} Copies`;
         document.getElementById('countStandard').textContent = `${standard} Copies`;
 
-        // Mock/localStorage Click counter
         let clicksKey = `aura_clicks_${creatorSlug}`;
         let clicks = parseInt(localStorage.getItem(clicksKey) || '18');
         document.getElementById('statLinkClicks').textContent = clicks;
@@ -594,7 +628,7 @@
       } catch (err) { console.error('Affiliate sync error:', err); }
     }
 
-    // Post Video with Storage Upload
+    // Post Video with Cloudinary Streaming
     async function handlePostVideo(e) {
       e.preventDefault();
       if (!activeCreator) return;
@@ -610,42 +644,19 @@
       const progressContainer = document.getElementById('uploadProgressContainer');
       const barFill = document.getElementById('uploadBarFill');
       const percentVal = document.getElementById('uploadPercentVal');
-      const statusText = document.getElementById('uploadStatusText');
 
+      // Upload gallery video directly to Cloudinary
       if (ptype === 'gallery' && selectedWorkspaceFile) {
         progressContainer.style.display = 'block';
-        statusText.textContent = 'Uploading to Cloud...';
-        barFill.style.width = '30%';
-        percentVal.textContent = '30%';
-
-        const fileExt = selectedWorkspaceFile.name.split('.').pop();
-        const fileName = `creator_pub_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
+        btn.textContent = 'Converting to Permanent Stream...';
 
         try {
-          barFill.style.width = '60%';
-          percentVal.textContent = '60%';
-
-          const { data: uploadData, error: uploadErr } = await supabaseClient.storage
-            .from('creator-videos')
-            .upload(fileName, selectedWorkspaceFile, {
-              cacheControl: '3600',
-              upsert: false
-            });
-
-          if (uploadErr) throw uploadErr;
-
-          barFill.style.width = '90%';
-          percentVal.textContent = '90%';
-
-          const { data: publicUrlData } = supabaseClient.storage
-            .from('creator-videos')
-            .getPublicUrl(fileName);
-
-          finalVideoUrl = publicUrlData.publicUrl;
-          barFill.style.width = '100%';
-          percentVal.textContent = '100%';
+          finalVideoUrl = await uploadToCloudinary(selectedWorkspaceFile, (percent) => {
+            barFill.style.width = `${percent}%`;
+            percentVal.textContent = `${percent}%`;
+          });
         } catch (upErr) {
-          alert('Video Storage Upload Failed: ' + upErr.message);
+          alert('Upload Failed: ' + upErr.message);
           progressContainer.style.display = 'none';
           btn.disabled = false;
           btn.textContent = '🚀 Publish Video Live';
@@ -656,9 +667,9 @@
       let subType = 'reel_short';
       if (ptype === 'youtube') subType = 'full_video';
 
-      let platformName = 'YouTube';
-      if (ptype === 'instagram') platformName = 'Instagram';
-      else if (ptype === 'gallery') platformName = 'Gallery';
+      let platformName = 'Cloudinary';
+      if (ptype === 'youtube') platformName = 'YouTube';
+      else if (ptype === 'instagram') platformName = 'Instagram';
 
       try {
         const { error } = await supabaseClient
@@ -676,7 +687,7 @@
           }]);
 
         if (error) throw error;
-        alert('✓ Video published successfully on your portfolio grid!');
+        alert('✓ Video converted & published permanently!');
         document.getElementById('creatorVideoForm').reset();
         selectedWorkspaceFile = null;
         document.getElementById('crGalleryLabel').textContent = 'Choose MP4 Video from Phone / PC Gallery';
