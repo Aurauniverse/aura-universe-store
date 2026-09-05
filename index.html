@@ -652,7 +652,7 @@
     border: none;
     display: block;
     background: #000;
-    object-fit: cover;
+    object-fit: contain; /* Preserves original 16:9, 9:16 or custom ratios without cropping */
   }
 
   .creator-info-box {
@@ -824,10 +824,11 @@
     position: relative;
   }
 
-  .cinema-player-frame iframe {
+  .cinema-player-frame iframe, .cinema-player-frame video {
     width: 100%;
     height: 100%;
     border: none;
+    object-fit: contain;
   }
 
   /* Community CTA Box */
@@ -1453,7 +1454,7 @@
       }
     });
 
-    // ================= ROBUST HYBRID VIDEO PARSER & PLAYBACK ENGINE =================
+    // ================= ROBUST HYBRID VIDEO PARSER & ASPECT RATIO ENGINE =================
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1480,9 +1481,9 @@
           } else if (item.submission_type === 'full_video') {
             tagClass = 'tag-video';
             tagText = 'Full Video';
-          } else if (url.startsWith('blob:') || url.endsWith('.mp4') || url.includes('supabase.co')) {
+          } else {
             tagClass = 'tag-short';
-            tagText = 'Studio Gallery';
+            tagText = 'Studio Media';
           }
 
           let mediaHTML = '';
@@ -1508,7 +1509,7 @@
               </iframe>
             `;
           } 
-          // 2. Instagram In-App Direct Embed
+          // 2. Instagram Reels
           else if (url.includes('instagram.com')) {
             let cleanInsta = url.split('?')[0].replace(/\/$/, '');
             let embedInsta = cleanInsta + '/embed/captioned/';
@@ -1534,7 +1535,7 @@
                 controls 
                 playsinline 
                 preload="metadata"
-                style="width: 100%; height: 100%; object-fit: cover; background: #000;">
+                style="width: 100%; height: 100%; object-fit: contain; background: #000;">
               </video>
             `;
           }
@@ -1589,7 +1590,7 @@
         let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
         innerHTML = `<iframe src="${cleanInsta}" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" style="width:100%; height:100%; border:none;"></iframe>`;
       } else {
-        innerHTML = `<video src="${url}" controls autoplay playsinline style="width:100%; height:100%; object-fit:cover; background:#000;"></video>`;
+        innerHTML = `<video src="${url}" controls autoplay playsinline style="width:100%; height:100%; object-fit:contain; background:#000;"></video>`;
       }
 
       frame.innerHTML = innerHTML;
