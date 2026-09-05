@@ -37,6 +37,7 @@
     font-family: 'Cinzel', serif; 
   }
 
+  /* 1. Login View */
   #creatorLoginView {
     min-height: 100vh;
     display: flex;
@@ -84,6 +85,7 @@
   #authError { color: #f87171; font-size: 12.5px; margin-top: 14px; display: none; font-weight: 600; }
   #creatorDashboardView { display: none; }
 
+  /* Topbar */
   .topbar {
     padding: 16px 24px;
     display: flex;
@@ -120,6 +122,7 @@
   }
   .btn-topbar:hover { color: #fff; border-color: var(--red-flame); }
 
+  /* Affiliate Share Box */
   .affiliate-section { max-width: 1140px; margin: 24px auto 0; padding: 0 20px; }
   .affiliate-box {
     background: linear-gradient(135deg, #13131c, #0d0d14); border: 1px solid rgba(56, 189, 248, 0.4);
@@ -137,6 +140,7 @@
     text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: opacity 0.2s;
   }
 
+  /* Performance Analytics Strip */
   .stats-strip {
     max-width: 1140px; margin: 20px auto 0; padding: 0 20px;
     display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
@@ -155,8 +159,13 @@
   .stat-card .val { font-size: 24px; font-weight: 900; color: #fff; }
   .stat-card .subtext { font-size: 11.5px; color: var(--blue-verified); }
 
-  .editions-breakdown-card { max-width: 1140px; margin: 20px auto 0; padding: 0 20px; }
-  .editions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+  /* Edition Purchases Breakdown */
+  .editions-breakdown-card {
+    max-width: 1140px; margin: 20px auto 0; padding: 0 20px;
+  }
+  .editions-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;
+  }
   .edition-box {
     background: #0d0d12; border: 1px solid var(--line-soft); padding: 14px 16px; border-radius: 6px;
     display: flex; justify-content: space-between; align-items: center;
@@ -164,6 +173,7 @@
   .edition-name { font-size: 12px; font-weight: 600; color: var(--white); }
   .edition-count { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: var(--gold); }
 
+  /* Workspace */
   .studio-workspace {
     max-width: 1140px; margin: 24px auto; padding: 0 20px;
     display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;
@@ -186,6 +196,7 @@
   }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red-flame); }
 
+  /* Progress Bar */
   #uploadProgressContainer { display: none; margin-bottom: 16px; }
   .progress-bar-bg { width: 100%; height: 8px; background: #000; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
   .progress-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #e11d48, #22c55e); transition: width 0.2s ease; }
@@ -204,6 +215,7 @@
     text-transform: uppercase; cursor: pointer; border-radius: 6px; box-shadow: 0 0 20px rgba(220, 38, 38, 0.4); transition: all 0.2s;
   }
 
+  /* Video Portfolio Grid Section */
   .portfolio-section { max-width: 1140px; margin: 24px auto; padding: 0 20px; }
   .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 16px; }
   
@@ -229,12 +241,13 @@
     max-height: 480px;
     border: none;
     display: block;
-    object-fit: contain;
+    object-fit: contain; /* Preserves 16:9, 9:16 aspect ratios without distortion */
   }
 
   .portfolio-card-info { padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--card); }
   .portfolio-caption { font-size: 13.5px; color: #e4e4e7; line-height: 1.5; font-style: italic; font-family: 'Cormorant Garamond', serif; }
 
+  /* Manager Lists */
   .manager-container { max-width: 1140px; margin: 24px auto; padding: 0 20px; }
   .content-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
   .content-item-card { background: #0d0d12; border: 1px solid var(--line-soft); padding: 16px 18px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -248,6 +261,7 @@
 </head>
 <body>
 
+  <!-- 1. LOGIN VIEW -->
   <div id="creatorLoginView">
     <div class="creator-login-box">
       <div style="font-size:11px; letter-spacing:4px; color:var(--red-flame); font-weight:700; margin-bottom:12px; font-family:'Cinzel',serif;">AURA STUDIO DESK</div>
@@ -261,6 +275,7 @@
     </div>
   </div>
 
+  <!-- 2. DASHBOARD VIEW -->
   <div id="creatorDashboardView">
     <div class="topbar">
       <div class="creator-profile-header">
@@ -276,6 +291,7 @@
       </div>
     </div>
 
+    <!-- Unique Affiliate Tracking Link Section -->
     <div class="affiliate-section">
       <div class="affiliate-box">
         <div>
@@ -289,6 +305,7 @@
       </div>
     </div>
 
+    <!-- Performance Analytics Strip -->
     <div class="stats-strip">
       <div class="stat-card">
         <div class="label">Total Link Clicks</div>
@@ -312,6 +329,7 @@
       </div>
     </div>
 
+    <!-- Editions Purchases Breakdown -->
     <div class="editions-breakdown-card">
       <div class="desk-card" style="padding:20px;">
         <h3 style="font-size:14px;"><span>📊</span> Purchases Breakdown by Manga Edition</h3>
@@ -332,7 +350,9 @@
       </div>
     </div>
 
+    <!-- Publishing Workspace -->
     <div class="studio-workspace">
+      <!-- Video Publish Desk -->
       <div class="desk-card">
         <h3><span>🎬</span> Publish Video / Reel</h3>
         <p class="desk-subtitle">Upload MP4 video from gallery or paste YouTube / Instagram links with native aspect ratios.</p>
@@ -361,6 +381,7 @@
             </div>
           </div>
 
+          <!-- Upload Progress -->
           <div id="uploadProgressContainer">
             <div class="progress-status-text">
               <span id="uploadStatusText">Converting to Permanent Stream...</span>
@@ -380,6 +401,7 @@
         </form>
       </div>
 
+      <!-- Studio Pulse (Twitter Feed) -->
       <div class="desk-card">
         <h3><span>💬</span> Studio Pulse (Tweet Update)</h3>
         <p class="desk-subtitle">Broadcast quick chapter thoughts, panel reactions, and lore theories.</p>
@@ -392,6 +414,7 @@
       </div>
     </div>
 
+    <!-- DEDICATED SEPARATE VIDEO PORTFOLIO GRID SECTION -->
     <div class="portfolio-section">
       <div class="desk-card">
         <h3><span>🎞️</span> My Video Portfolio Grid</h3>
@@ -402,6 +425,7 @@
       </div>
     </div>
 
+    <!-- Manage Publications -->
     <div class="manager-container">
       <div class="desk-card">
         <h3><span>📁</span> Manage &amp; Delete Publications</h3>
@@ -466,9 +490,13 @@
       document.getElementById('creatorDisplayName').textContent = creator.creator_name;
       document.getElementById('creatorInitialBadge').textContent = (creator.creator_name || 'C').charAt(0).toUpperCase();
 
-      const siteBase = window.location.href.split('creator.html')[0];
-      const creatorSlug = (creator.creator_name || 'creator').toLowerCase().replace(/\s+/g, '-');
-      const affiliateUrl = `${siteBase}index.html?ref=${creatorSlug}`;
+      // ================= 100% BULLETPROOF LIVE URL GENERATOR =================
+      const creatorSlug = (creator.creator_name || 'creator').toLowerCase().trim().replace(/\s+/g, '-');
+      
+      let baseUrl = window.location.origin + window.location.pathname.replace(/\/creator(\.html)?$/i, '');
+      if (!baseUrl.endsWith('/')) baseUrl += '/';
+      
+      const affiliateUrl = `${baseUrl}index.html?ref=${creatorSlug}`;
       document.getElementById('creatorAffiliateUrl').value = affiliateUrl;
 
       loadAffiliateAnalytics(creator.secret_code, creatorSlug);
@@ -537,6 +565,7 @@
       }
     }
 
+    // Direct Cloudinary Stream Uploader
     async function uploadToCloudinary(file, onProgress) {
       const formData = new FormData();
       formData.append("file", file);
@@ -568,6 +597,7 @@
       });
     }
 
+    // Comprehensive Affiliate Analytics
     async function loadAffiliateAnalytics(refCode, creatorSlug) {
       try {
         const { data: orders } = await supabaseClient
@@ -601,6 +631,7 @@
       } catch (err) { console.error('Affiliate sync error:', err); }
     }
 
+    // Post Video with Cloudinary Streaming
     async function handlePostVideo(e) {
       e.preventDefault();
       if (!activeCreator) return;
@@ -616,11 +647,11 @@
       const progressContainer = document.getElementById('uploadProgressContainer');
       const barFill = document.getElementById('uploadBarFill');
       const percentVal = document.getElementById('uploadPercentVal');
-      const statusText = document.getElementById('uploadStatusText');
 
+      // Upload gallery video directly to Cloudinary
       if (ptype === 'gallery' && selectedWorkspaceFile) {
         progressContainer.style.display = 'block';
-        statusText.textContent = 'Converting to Permanent Stream...';
+        btn.textContent = 'Converting to Permanent Stream...';
 
         try {
           finalVideoUrl = await uploadToCloudinary(selectedWorkspaceFile, (percent) => {
