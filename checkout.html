@@ -86,7 +86,6 @@
     letter-spacing: 1px;
   }
 
-  /* Referral Badge */
   .referral-banner {
     display: none;
     background: rgba(56, 189, 248, 0.1);
@@ -139,15 +138,17 @@
     gap: 16px;
     align-items: center;
     margin-bottom: 24px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   .summary-thumb {
-    width: 60px;
-    height: 85px;
+    width: 68px;
+    height: 96px;
     object-fit: cover;
-    border-radius: 2px;
-    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease;
   }
 
   .summary-info { flex: 1; }
@@ -202,23 +203,25 @@
     background: var(--line-soft);
   }
 
-  /* Editions Container */
   .editions-container {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     margin-bottom: 24px;
   }
 
   .edition-card {
     background: #111116;
     border: 1.5px solid var(--line);
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 14px 16px;
     cursor: pointer;
     transition: all 0.25s ease;
     position: relative;
     user-select: none;
+    display: flex;
+    gap: 14px;
+    align-items: center;
   }
 
   .edition-card:hover:not(.sold-out) {
@@ -228,8 +231,8 @@
 
   .edition-card.selected {
     border-color: var(--red);
-    background: radial-gradient(circle at 80% 50%, rgba(239, 68, 68, 0.15) 0%, #111116 100%);
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+    background: radial-gradient(circle at 90% 50%, rgba(239, 68, 68, 0.18) 0%, #111116 100%);
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
   }
 
   .edition-card.sold-out {
@@ -239,17 +242,31 @@
     background: #09090b;
   }
 
+  .edition-preview-img {
+    width: 55px;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+  }
+
+  .edition-content {
+    flex: 1;
+  }
+
   .edition-top-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .edition-radio-wrapper {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .custom-radio {
@@ -260,19 +277,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   .edition-card.selected .custom-radio { border-color: var(--red); }
   .custom-radio-dot { width: 8px; height: 8px; border-radius: 50%; background: transparent; }
   .edition-card.selected .custom-radio-dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-  .edition-title { font-size: 14px; font-weight: 700; letter-spacing: 1px; color: #fff; }
+  .edition-title { font-size: 13.5px; font-weight: 700; letter-spacing: 0.8px; color: #fff; }
 
   .edition-badge {
-    font-size: 10px;
+    font-size: 9.5px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    padding: 3px 8px;
+    padding: 3px 7px;
     border-radius: 3px;
     font-weight: 700;
   }
@@ -282,16 +300,15 @@
   .badge-base { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
   .badge-soldout { background: rgba(239, 68, 68, 0.3); color: #ef4444; border: 1px solid #ef4444; font-weight: 900; }
 
-  .edition-desc { font-size: 12px; color: var(--dim); margin-left: 26px; margin-bottom: 8px; line-height: 1.4; }
+  .edition-desc { font-size: 11.5px; color: var(--dim); margin-bottom: 6px; line-height: 1.35; }
 
-  .stock-meter-box { margin-left: 26px; display: flex; flex-direction: column; gap: 4px; }
-  .stock-info-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
+  .stock-meter-box { display: flex; flex-direction: column; gap: 3px; }
+  .stock-info-row { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); }
   .stock-bar-bg { width: 100%; height: 4px; background: #202028; border-radius: 2px; overflow: hidden; }
   .stock-bar-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
   .fill-red { background: linear-gradient(90deg, #ef4444, #ff8080); }
   .fill-black { background: linear-gradient(90deg, #64748b, #cbd5e1); }
 
-  /* Fields */
   .field { margin-bottom: 18px; position: relative; }
   label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
 
@@ -374,7 +391,6 @@
     text-align: center;
   }
 
-  /* Modal */
   .success-modal {
     position: fixed;
     inset: 0;
@@ -567,7 +583,7 @@
     </div>
 
     <div class="order-summary-card">
-      <img src="cover.jpg" alt="Manga Cover" class="summary-thumb">
+      <img src="blood-red-cover.png" id="summaryThumb" alt="Manga Cover" class="summary-thumb">
       <div class="summary-info">
         <div class="summary-title" id="summaryBookTitle">AURA: Power of Shadow (Blood Red)</div>
         <div class="summary-meta">Chapter 1 · 60 Pages Physical Book</div>
@@ -586,55 +602,67 @@
 
       <div class="editions-container">
         
-        <div class="edition-card selected" id="cardBloodRed" onclick="selectEdition('Blood Red Limited Edition')">
-          <div class="edition-top-row">
-            <div class="edition-radio-wrapper">
-              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
-              <span class="edition-title">Blood Red Edition</span>
+        <!-- Blood Red Edition Card -->
+        <div class="edition-card selected" id="cardBloodRed" onclick="selectEdition('Blood Red Limited Edition', 'blood-red-cover.png')">
+          <img src="blood-red-cover.png" alt="Blood Red Cover" class="edition-preview-img">
+          <div class="edition-content">
+            <div class="edition-top-row">
+              <div class="edition-radio-wrapper">
+                <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+                <span class="edition-title">Blood Red Edition</span>
+              </div>
+              <span class="edition-badge badge-red" id="badgeRed">Limited (50 Max)</span>
             </div>
-            <span class="edition-badge badge-red" id="badgeRed">Limited (50 Max)</span>
-          </div>
-          <p class="edition-desc">Crimson Flame foil stamping + Founding 500 numbered certificate.</p>
-          <div class="stock-meter-box">
-            <div class="stock-info-row">
-              <span id="stockTextRed">Checking live inventory...</span>
-              <span id="leftTextRed">50 Left</span>
-            </div>
-            <div class="stock-bar-bg">
-              <div class="stock-bar-fill fill-red" id="stockFillRed" style="width: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="edition-card" id="cardVoidBlack" onclick="selectEdition('Void Black Limited Edition')">
-          <div class="edition-top-row">
-            <div class="edition-radio-wrapper">
-              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
-              <span class="edition-title">Void Black Edition</span>
-            </div>
-            <span class="edition-badge badge-black" id="badgeBlack">Limited (50 Max)</span>
-          </div>
-          <p class="edition-desc">Pitch-black matte silhouette + dark metallic finish.</p>
-          <div class="stock-meter-box">
-            <div class="stock-info-row">
-              <span id="stockTextBlack">Checking live inventory...</span>
-              <span id="leftTextBlack">50 Left</span>
-            </div>
-            <div class="stock-bar-bg">
-              <div class="stock-bar-fill fill-black" id="stockFillBlack" style="width: 0%;"></div>
+            <p class="edition-desc">Crimson Flame foil stamping + Founding 500 numbered certificate.</p>
+            <div class="stock-meter-box">
+              <div class="stock-info-row">
+                <span id="stockTextRed">Checking live inventory...</span>
+                <span id="leftTextRed">50 Left</span>
+              </div>
+              <div class="stock-bar-bg">
+                <div class="stock-bar-fill fill-red" id="stockFillRed" style="width: 0%;"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="edition-card" id="cardBase" onclick="selectEdition('Standard Base Edition')">
-          <div class="edition-top-row">
-            <div class="edition-radio-wrapper">
-              <div class="custom-radio"><div class="custom-radio-dot"></div></div>
-              <span class="edition-title">Standard Base Edition</span>
+        <!-- Void Black Edition Card -->
+        <div class="edition-card" id="cardVoidBlack" onclick="selectEdition('Void Black Limited Edition', 'void-black-cover.png')">
+          <img src="void-black-cover.png" alt="Void Black Cover" class="edition-preview-img">
+          <div class="edition-content">
+            <div class="edition-top-row">
+              <div class="edition-radio-wrapper">
+                <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+                <span class="edition-title">Void Black Edition</span>
+              </div>
+              <span class="edition-badge badge-black" id="badgeBlack">Limited (50 Max)</span>
             </div>
-            <span class="edition-badge badge-base">General Run</span>
+            <p class="edition-desc">Pitch-black matte silhouette + dark metallic finish.</p>
+            <div class="stock-meter-box">
+              <div class="stock-info-row">
+                <span id="stockTextBlack">Checking live inventory...</span>
+                <span id="leftTextBlack">50 Left</span>
+              </div>
+              <div class="stock-bar-bg">
+                <div class="stock-bar-fill fill-black" id="stockFillBlack" style="width: 0%;"></div>
+              </div>
+            </div>
           </div>
-          <p class="edition-desc">Standard high-density physical print edition (General Release).</p>
+        </div>
+
+        <!-- Standard Base Edition Card -->
+        <div class="edition-card" id="cardBase" onclick="selectEdition('Standard Base Edition', 'blood-red-cover.png')">
+          <img src="blood-red-cover.png" alt="Base Cover" class="edition-preview-img" style="opacity:0.8;">
+          <div class="edition-content">
+            <div class="edition-top-row">
+              <div class="edition-radio-wrapper">
+                <div class="custom-radio"><div class="custom-radio-dot"></div></div>
+                <span class="edition-title">Standard Base Edition</span>
+              </div>
+              <span class="edition-badge badge-base">General Run</span>
+            </div>
+            <p class="edition-desc">Standard high-density physical print edition (General Release).</p>
+          </div>
         </div>
 
       </div>
@@ -753,8 +781,7 @@
 
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
-    // Clean Razorpay Live Link
-    const RAZORPAY_CLEAN_URL = "https://rzp.io/rzp/lt1Jx56";
+    const RAZORPAY_CLEAN_URL = "https://rzp.io/l/lt1Jx56";
 
     function getCreatorRef() {
       const params = new URLSearchParams(window.location.search);
@@ -773,7 +800,6 @@
       refBanner.style.display = 'block';
     }
 
-    // TRIGGER EMAIL & PASS ONLY AFTER SUCCESSFUL PAYMENT
     window.addEventListener('DOMContentLoaded', async () => {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('payment') === 'success' || urlParams.get('status') === 'paid') {
@@ -784,7 +810,6 @@
           document.getElementById('passOrderId').textContent = lastOrder.order_id;
           document.getElementById('successModal').classList.add('active');
 
-          // Send confirmation email only after payment is done
           if (!localStorage.getItem(`emailed_${lastOrder.order_id}`)) {
             await triggerOrderEmail(lastOrder.email, lastOrder.full_name, lastOrder.order_id, 'Payment Confirmed', 1, 239, lastOrder.edition);
             localStorage.setItem(`emailed_${lastOrder.order_id}`, 'true');
@@ -806,6 +831,7 @@
     const submitBtn = document.getElementById('submitBtn');
     const errorBanner = document.getElementById('errorBanner');
     const summaryBookTitle = document.getElementById('summaryBookTitle');
+    const summaryThumb = document.getElementById('summaryThumb');
     const lockedNotice = document.getElementById('lockedNotice');
 
     function checkReleaseSchedule() {
@@ -881,7 +907,7 @@
         }
 
         if (isRedSoldOut && currentSelectedEdition === 'Blood Red Limited Edition') {
-          selectEdition(!isBlackSoldOut ? 'Void Black Limited Edition' : 'Standard Base Edition');
+          selectEdition(!isBlackSoldOut ? 'Void Black Limited Edition' : 'Standard Base Edition', !isBlackSoldOut ? 'void-black-cover.png' : 'blood-red-cover.png');
         }
 
       } catch (err) {
@@ -889,7 +915,7 @@
       }
     }
 
-    function selectEdition(editionName) {
+    function selectEdition(editionName, imageSrc) {
       if (editionName === 'Blood Red Limited Edition' && isRedSoldOut) {
         showError('Blood Red Edition is SOLD OUT (50/50 Claimed). Please choose Void Black or Base Edition.');
         return;
@@ -903,6 +929,10 @@
       document.getElementById('cardBloodRed').classList.remove('selected');
       document.getElementById('cardVoidBlack').classList.remove('selected');
       document.getElementById('cardBase').classList.remove('selected');
+
+      if (imageSrc && summaryThumb) {
+        summaryThumb.src = imageSrc;
+      }
 
       if (editionName === 'Blood Red Limited Edition') {
         document.getElementById('cardBloodRed').classList.add('selected');
@@ -1073,7 +1103,6 @@
           error = retry.error;
         }
 
-        // Direct Clean Redirect to Razorpay
         window.location.href = RAZORPAY_CLEAN_URL;
 
       } catch (err) {
