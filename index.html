@@ -307,13 +307,14 @@
 
   .btn:active { transform: scale(0.98); }
 
-  /* PRE-ORDER BUTTON: DARK GREY BACKGROUND + CRYSTAL WHITE TEXT */
+  /* FLAT PRE-ORDER BUTTON (EFFECTS REMOVED) */
   .btn-primary {
     background: var(--dark-grey-btn) !important;
     color: var(--crystal-white) !important;
-    border: 1.5px solid #141416 !important;
+    border: 1.5px solid var(--dark-grey-btn) !important;
     font-weight: 900 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: none !important;
+    animation: none !important;
   }
   .btn-primary:hover {
     background: var(--dark-grey-hover) !important;
@@ -323,13 +324,14 @@
   .btn-locked {
     background: var(--dark-grey-btn) !important;
     color: var(--crystal-white) !important;
-    border: 1.5px solid #141416 !important;
+    border: 1.5px solid var(--dark-grey-btn) !important;
     cursor: not-allowed;
     letter-spacing: 2px;
     pointer-events: none;
     user-select: none;
     font-weight: 900 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: none !important;
+    animation: none !important;
   }
 
   /* PAPER POSTER BUTTON STYLE */
