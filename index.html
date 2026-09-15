@@ -30,19 +30,22 @@
   :root {
     --bg: #fcfbf7;
     --bg-alt: #f4f1ea;
-    --card: #ffffff;
-    --text-main: #1c1917;
-    --text-muted: #57534e;
-    --line: #e7e5e4;
-    --line-soft: #f0eee6;
-    --dark-btn: #1c1917;
-    --dark-btn-hover: #292524;
-    --accent-red: #991b1b;
+    --box-black: #0d0d11;
+    --box-inner: #15151b;
+    --line-black-box: #24242e;
+    --line: #e2ded5;
+    --line-soft: #ece9e0;
+    --text-cream-main: #1c1917;
+    --text-cream-muted: #57534e;
+    --white: #ffffff;
+    --text-box-muted: #c4c4cc;
+    --red-cta: #ef4444;
+    --red-cta-hover: #dc2626;
   }
 
   body {
     background: var(--bg);
-    color: var(--text-main);
+    color: var(--text-cream-main);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
   }
@@ -68,7 +71,7 @@
     top: 0;
     z-index: 100;
     background: rgba(252, 251, 247, 0.95);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
     padding: 16px 20px;
     display: flex;
@@ -81,7 +84,7 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
-    color: var(--text-main);
+    color: var(--text-cream-main);
     text-decoration: none;
   }
 
@@ -101,7 +104,7 @@
   .nav-toggle span {
     width: 16px;
     height: 1.5px;
-    background: var(--text-main);
+    background: var(--text-cream-main);
     display: block;
   }
 
@@ -113,8 +116,8 @@
     width: 78%;
     max-width: 320px;
     height: 100vh;
-    background: #ffffff;
-    border-left: 1px solid var(--line);
+    background: #0d0d11;
+    border-left: 1px solid var(--line-black-box);
     z-index: 200;
     transition: right 0.3s ease;
     padding: 28px 24px;
@@ -128,10 +131,10 @@
   .nav-menu-close {
     align-self: flex-end;
     background: none;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-black-box);
     width: 34px;
     height: 34px;
-    color: var(--text-main);
+    color: var(--white);
     font-size: 16px;
     cursor: pointer;
     margin-bottom: 30px;
@@ -140,23 +143,23 @@
 
   .nav-menu a {
     display: block;
-    color: var(--text-main);
+    color: var(--white);
     text-decoration: none;
     font-family: 'Cinzel', serif;
     font-size: 13px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     padding: 16px 0;
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid #1c1c24;
     transition: color 0.2s ease;
   }
 
-  .nav-menu a:hover, .nav-menu a.active-link { color: var(--accent-red); }
+  .nav-menu a:hover, .nav-menu a.active-link { color: var(--red-cta); }
 
   .nav-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.3);
+    background: rgba(0,0,0,0.5);
     z-index: 150;
     display: none;
   }
@@ -179,37 +182,37 @@
     letter-spacing: 6px;
     font-size: 11px;
     font-weight: 700;
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     text-transform: uppercase;
     margin-bottom: 16px;
   }
 
   .hero h1 {
     font-size: 38px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.25;
     letter-spacing: 2px;
     max-width: 92%;
-    color: var(--text-main);
+    color: var(--text-cream-main);
   }
 
   .hero-rule {
     width: 50px;
-    height: 1.5px;
-    background: var(--text-main);
+    height: 2px;
+    background: var(--text-cream-main);
     margin: 20px 0;
   }
 
   .hero p {
     max-width: 360px;
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     font-size: 16px;
     line-height: 1.7;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
   }
 
-  /* Countdown Section */
+  /* Countdown Box in Hero */
   .countdown-section {
     margin: 28px 0 10px;
     display: flex;
@@ -219,9 +222,9 @@
 
   .timer-phase-title {
     font-size: 11px;
-    letter-spacing: 2.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--text-main);
+    color: var(--text-cream-main);
     margin-bottom: 12px;
     font-weight: 700;
   }
@@ -241,9 +244,9 @@
   }
 
   .timer-num {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--text-main);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-cream-main);
     line-height: 1;
   }
 
@@ -251,7 +254,7 @@
     font-size: 9px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     margin-top: 4px;
     font-family: 'Inter', sans-serif;
   }
@@ -259,13 +262,13 @@
   .timer-colon {
     font-family: 'Cinzel', serif;
     font-size: 20px;
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     margin-top: -8px;
   }
 
   .timer-subtext {
     font-size: 11px;
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     margin-top: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -279,38 +282,41 @@
     flex-direction: column;
     gap: 12px;
     width: 100%;
-    max-width: 280px;
+    max-width: 290px;
   }
 
+  /* BUTTONS: RED COLUMN WITH BLACK TEXT */
   .btn {
-    padding: 14px 20px;
-    font-size: 12px;
-    font-weight: 700;
+    padding: 15px 20px;
+    font-size: 12.5px;
+    font-weight: 800;
     letter-spacing: 2px;
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
     display: block;
     transition: all 0.2s ease;
-    border-radius: 2px;
+    border-radius: 4px;
     cursor: pointer;
   }
 
   .btn:active { transform: scale(0.98); }
 
   .btn-primary {
-    background: var(--dark-btn);
-    color: #ffffff;
-    border: 1px solid var(--dark-btn);
+    background: var(--red-cta) !important;
+    color: #000000 !important; /* RED COLUMN WITH BLACK TEXT */
+    border: 1px solid var(--red-cta) !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
   }
   .btn-primary:hover {
-    background: var(--dark-btn-hover);
+    background: var(--red-cta-hover) !important;
+    color: #000000 !important;
   }
 
   .btn-locked {
-    background: var(--bg-alt);
-    color: var(--text-muted) !important;
-    border: 1px solid var(--line);
+    background: #e5e5e5 !important;
+    color: #444444 !important;
+    border: 1px solid #d4d4d4 !important;
     cursor: not-allowed;
     letter-spacing: 2px;
     pointer-events: none;
@@ -319,10 +325,10 @@
 
   .btn-secondary {
     background: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--line);
+    color: var(--text-cream-main);
+    border: 1.5px solid var(--text-cream-main);
   }
-  .btn-secondary:hover { border-color: var(--text-main); }
+  .btn-secondary:hover { background: rgba(0,0,0,0.05); }
 
   section { padding: 70px 24px; position: relative; }
   section + section { border-top: 1px solid var(--line); }
@@ -330,7 +336,7 @@
   .section-eyebrow {
     font-size: 11px;
     letter-spacing: 4px;
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     text-transform: uppercase;
     text-align: center;
     margin-bottom: 12px;
@@ -344,11 +350,11 @@
     text-align: center;
     margin-bottom: 20px;
     letter-spacing: 1px;
-    color: var(--text-main);
+    color: var(--text-cream-main);
   }
 
   .section-text {
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     text-align: center;
     max-width: 440px;
     margin: 0 auto;
@@ -359,21 +365,23 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* Manga Card */
+  /* ================= BLACK BOX: MANGA CARD ================= */
   .manga-card {
     margin: 32px auto 0;
-    max-width: 320px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    max-width: 340px;
+    background: var(--box-black);
+    border: 1px solid var(--line-black-box);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
   }
 
   .manga-static-cover-wrapper {
     position: relative;
     width: 100%;
-    background: #f0eee6;
-    padding: 16px;
-    border-bottom: 1px solid var(--line);
+    background: #050507;
+    padding: 18px;
+    border-bottom: 1px solid var(--line-black-box);
   }
 
   .manga-static-cover {
@@ -386,57 +394,59 @@
   }
 
   .manga-card-body {
-    padding: 22px 20px;
-    background: var(--card);
+    padding: 24px 20px;
+    background: var(--box-black);
     text-align: center;
   }
 
   .manga-card-body h3 {
     font-family: 'Cinzel', serif;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 6px;
+    color: var(--white); /* WHITE TEXT */
+    letter-spacing: 0.5px;
   }
 
   .manga-card-body .meta {
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-box-muted); /* WHITE MUTED TEXT */
     margin-bottom: 14px;
   }
 
   .manga-card-body .price {
     font-family: 'Cinzel', serif;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 18px;
+    color: var(--white); /* WHITE TEXT */
+    margin-bottom: 20px;
   }
 
-  /* Clean Creator Cards */
+  /* ================= BLACK BOXES: CREATOR CARDS ================= */
   .creators-grid {
-    max-width: 1000px;
+    max-width: 1050px;
     margin: 36px auto 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
     gap: 24px;
   }
 
   .creator-video-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    background: var(--box-black);
+    border: 1px solid var(--line-black-box);
+    border-radius: 6px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
   }
 
   .creator-media-box {
     width: 100%;
     height: 440px;
-    background: #000;
+    background: #000000;
     position: relative;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-black-box);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -452,11 +462,11 @@
   }
 
   .creator-info-box {
-    padding: 16px 18px;
+    padding: 18px 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: var(--card);
+    background: var(--box-black);
   }
 
   .creator-badge-row {
@@ -468,9 +478,10 @@
   }
 
   .verified-badge {
-    color: var(--text-main);
-    border: 1px solid var(--line);
-    padding: 2px 6px;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 3px 7px;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -480,69 +491,85 @@
 
   .platform-tag {
     font-size: 9px;
-    padding: 2px 6px;
+    padding: 3px 7px;
     border-radius: 2px;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 600;
-    border: 1px solid var(--line);
-    color: var(--text-muted);
+    border: 1px solid var(--line-black-box);
+    background: #181822;
+    color: var(--text-box-muted);
   }
 
   .creator-name {
     font-family: 'Cinzel', serif;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 700;
-    color: var(--text-main);
+    color: var(--white); /* WHITE TEXT */
   }
 
   .creator-handle {
-    font-size: 11px;
-    color: var(--text-muted);
+    font-size: 11.5px;
+    color: var(--text-box-muted);
     font-weight: 400;
     font-family: 'Inter', sans-serif;
   }
 
   .creator-quote {
-    font-size: 13px;
-    color: var(--text-muted);
+    font-size: 13.5px;
+    color: #e2e2e8; /* WHITE TEXT */
     line-height: 1.5;
     font-style: italic;
     font-family: 'Cormorant Garamond', serif;
   }
 
   .btn-theater-trigger {
-    background: var(--bg-alt);
-    color: var(--text-main);
-    border: 1px solid var(--line);
-    padding: 8px 12px;
-    border-radius: 2px;
-    font-size: 10px;
+    background: var(--box-inner);
+    color: var(--white);
+    border: 1px solid var(--line-black-box);
+    padding: 9px 12px;
+    border-radius: 3px;
+    font-size: 10.5px;
     font-family: 'Cinzel', serif;
     letter-spacing: 1.5px;
     font-weight: 700;
     cursor: pointer;
-    margin-top: 4px;
+    margin-top: 6px;
     text-transform: uppercase;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
+    transition: background 0.2s;
   }
 
   .btn-theater-trigger:hover {
-    background: var(--line);
+    background: #20202a;
   }
 
-  /* Community CTA Box */
+  /* ================= BLACK BOX: COMMUNITY CTA ================= */
   .community-cta-box {
     margin: 40px auto 0;
-    max-width: 640px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    padding: 28px 20px;
-    border-radius: 4px;
+    max-width: 680px;
+    background: var(--box-black);
+    border: 1px solid var(--line-black-box);
+    padding: 32px 24px;
+    border-radius: 6px;
     text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  .community-cta-box h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--white); /* WHITE TEXT */
+  }
+
+  .community-cta-box p {
+    font-size: 13.5px;
+    color: var(--text-box-muted); /* WHITE MUTED TEXT */
+    line-height: 1.6;
   }
 
   .cta-buttons-row {
@@ -550,11 +577,22 @@
     justify-content: center;
     gap: 10px;
     flex-wrap: wrap;
-    margin-top: 16px;
+    margin-top: 18px;
   }
 
+  .cta-buttons-row .btn-secondary {
+    background: var(--box-inner);
+    border-color: var(--line-black-box);
+    color: var(--white);
+  }
+  .cta-buttons-row .btn-secondary:hover {
+    background: #20202a;
+    border-color: #444;
+  }
+
+  /* Why Grid */
   .why-grid {
-    max-width: 440px;
+    max-width: 460px;
     margin: 28px auto 0;
     display: flex;
     flex-direction: column;
@@ -573,14 +611,14 @@
   .why-index {
     font-family: 'Cinzel', serif;
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     padding-top: 2px;
     flex-shrink: 0;
     width: 24px;
   }
 
-  .why-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
-  .why-item p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .why-item h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; color: var(--text-cream-main); }
+  .why-item p { font-size: 13px; color: var(--text-cream-muted); line-height: 1.5; }
 
   .shipping-flow {
     max-width: 420px;
@@ -595,7 +633,7 @@
     font-size: 10px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-cream-muted);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -605,7 +643,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--text-main);
+    background: var(--text-cream-main);
     margin-bottom: 10px;
   }
 
@@ -622,10 +660,10 @@
     font-size: 14px;
     letter-spacing: 3px;
     margin-bottom: 8px;
-    color: var(--text-main);
+    color: var(--text-cream-main);
   }
 
-  footer p { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+  footer p { color: var(--text-cream-muted); font-size: 12px; line-height: 1.6; }
 
   /* Sticky Buy Bar */
   .sticky-buy-bar {
@@ -633,8 +671,8 @@
     bottom: -100px;
     left: 0;
     width: 100%;
-    background: rgba(252, 251, 247, 0.98);
-    border-top: 1px solid var(--line);
+    background: rgba(13, 13, 17, 0.96); /* Dark Bar */
+    border-top: 1px solid var(--line-black-box);
     padding: 12px 20px;
     z-index: 99;
     transition: bottom 0.3s ease-in-out;
@@ -652,17 +690,17 @@
   }
 
   .sticky-details { display: flex; flex-direction: column; }
-  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--text-main); }
-  .sticky-meta { font-size: 11px; color: var(--text-muted); }
+  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--white); }
+  .sticky-meta { font-size: 11px; color: var(--text-box-muted); }
   .sticky-action { display: flex; align-items: center; gap: 14px; }
-  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-main); }
-  .sticky-btn { padding: 8px 16px; font-size: 11px; }
+  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--white); }
+  .sticky-btn { padding: 9px 18px; font-size: 11px; }
 
   /* Cinema Modal */
   .cinema-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.88);
     z-index: 2000;
     display: none;
     align-items: center;
@@ -678,6 +716,7 @@
     height: 80vh;
     max-height: 700px;
     background: #000000;
+    border: 1px solid var(--line-black-box);
     border-radius: 6px;
     overflow: hidden;
     position: relative;
@@ -687,8 +726,8 @@
 
   .cinema-modal-header {
     padding: 12px 16px;
-    background: #111111;
-    border-bottom: 1px solid #222222;
+    background: #111116;
+    border-bottom: 1px solid #22222a;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -700,8 +739,8 @@
     background: none;
     border: 1px solid #444;
     color: #ccc;
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     cursor: pointer;
     font-family: 'Cinzel', serif;
@@ -768,7 +807,7 @@
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- Clean Minimal Countdown -->
+      <!-- Minimal Countdown -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
         <div class="timer-units-row">
@@ -810,6 +849,7 @@
       </p>
     </section>
 
+    <!-- FEATURED MANGA: BLACK BOX -->
     <section class="tone-a" id="manga">
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
@@ -828,7 +868,7 @@
       </div>
     </section>
 
-    <!-- Creator Showcase Section -->
+    <!-- CREATORS SECTION: BLACK BOXES -->
     <section class="tone-b" id="creators">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
@@ -847,20 +887,23 @@
             </div>
             <div class="creator-name">@AnimeIndiaPulse <span class="creator-handle">· Reviewer</span></div>
             <div class="creator-quote">"The panel pacing and shadow choreography is something Indian manga hasn't seen before."</div>
+            <button type="button" class="btn-theater-trigger" onclick="openCinemaTheater(0)">
+              Expand Video
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- Links to Separate Hub Pages -->
+      <!-- Links to Separate Hub Pages: BLACK BOX -->
       <div class="community-cta-box">
-        <h4 style="font-family:'Cinzel', serif; font-size:15px; margin-bottom:6px; color:var(--text-main);">Explore Reader Community &amp; Immortals</h4>
-        <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
+        <h4>Explore Reader Community &amp; Immortals</h4>
+        <p>Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
         
         <div class="cta-buttons-row">
-          <a href="immortals.html" class="btn btn-secondary" style="padding:8px 14px; font-size:10px;">The First 500</a>
-          <a href="unboxing.html" class="btn btn-secondary" style="padding:8px 14px; font-size:10px;">Watch Unboxings</a>
-          <a href="community.html" class="btn btn-secondary" style="padding:8px 14px; font-size:10px;">Read Fan Reviews</a>
-          <a href="submit.html" class="btn btn-primary" style="padding:8px 14px; font-size:10px;">+ Submit Your Video</a>
+          <a href="immortals.html" class="btn btn-secondary" style="padding:10px 16px; font-size:10.5px;">The First 500</a>
+          <a href="unboxing.html" class="btn btn-secondary" style="padding:10px 16px; font-size:10.5px;">Watch Unboxings</a>
+          <a href="community.html" class="btn btn-secondary" style="padding:10px 16px; font-size:10.5px;">Read Fan Reviews</a>
+          <a href="submit.html" class="btn btn-primary" style="padding:10px 16px; font-size:10.5px;">+ Submit Video</a>
         </div>
       </div>
     </section>
@@ -980,7 +1023,7 @@
       }
     });
 
-    // Countdown Logic
+    // Countdown & Dynamic Red Pre-Order Button Activator
     function initCountdown() {
       const targetPhase1 = new Date('2026-09-26T00:00:00+05:30').getTime();
       const targetPhase2 = new Date('2026-10-07T00:00:00+05:30').getTime();
@@ -1002,7 +1045,7 @@
         buttons.forEach(btn => {
           if (btn) {
             btn.classList.remove('btn-locked');
-            btn.classList.add('btn-primary');
+            btn.classList.add('btn-primary'); // Activates RED COLUMN WITH BLACK TEXT
             btn.textContent = 'Pre-Order Now';
             btn.href = 'checkout.html';
           }
