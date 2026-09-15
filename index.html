@@ -28,28 +28,26 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --bg: #0a0a0a;
-    --bg-alt: #111111;
-    --card: #15151b;
-    --line: rgba(255,255,255,0.14);
-    --line-soft: rgba(255,255,255,0.07);
-    --white: #f4f4f2;
-    --dim: #9a9a94;
-    --silver: #c9c9c2;
-    --red-flame: #ef4444;
-    --red-dark: #991b1b;
-    --purple-flame: #a855f7;
-    --blue-verified: #38bdf8;
+    --bg: #fcfbf7;
+    --bg-alt: #f4f1ea;
+    --card: #ffffff;
+    --text-main: #1c1917;
+    --text-muted: #57534e;
+    --line: #e7e5e4;
+    --line-soft: #f0eee6;
+    --dark-btn: #1c1917;
+    --dark-btn-hover: #292524;
+    --accent-red: #991b1b;
   }
 
   body {
     background: var(--bg);
-    color: var(--white);
+    color: var(--text-main);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
   }
 
-  h1, h2, .brand-tag, .btn, .timer-num, .timer-phase-title, .cinema-title {
+  h1, h2, h3, .brand-tag, .btn, .timer-num, .timer-phase-title, .cinema-title {
     font-family: 'Cinzel', serif;
   }
 
@@ -69,9 +67,9 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(10,10,10,0.92);
+    background: rgba(252, 251, 247, 0.95);
     backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line);
     padding: 16px 20px;
     display: flex;
     align-items: center;
@@ -83,7 +81,7 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
-    color: var(--white);
+    color: var(--text-main);
     text-decoration: none;
   }
 
@@ -102,8 +100,8 @@
 
   .nav-toggle span {
     width: 16px;
-    height: 1px;
-    background: var(--white);
+    height: 1.5px;
+    background: var(--text-main);
     display: block;
   }
 
@@ -115,7 +113,7 @@
     width: 78%;
     max-width: 320px;
     height: 100vh;
-    background: #0d0d0d;
+    background: #ffffff;
     border-left: 1px solid var(--line);
     z-index: 200;
     transition: right 0.3s ease;
@@ -133,7 +131,7 @@
     border: 1px solid var(--line);
     width: 34px;
     height: 34px;
-    color: var(--white);
+    color: var(--text-main);
     font-size: 16px;
     cursor: pointer;
     margin-bottom: 30px;
@@ -142,10 +140,10 @@
 
   .nav-menu a {
     display: block;
-    color: var(--white);
+    color: var(--text-main);
     text-decoration: none;
     font-family: 'Cinzel', serif;
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     padding: 16px 0;
@@ -153,13 +151,12 @@
     transition: color 0.2s ease;
   }
 
-  .nav-menu a:hover { color: var(--red-flame); }
-  .nav-menu a.active-link { color: var(--red-flame); }
+  .nav-menu a:hover, .nav-menu a.active-link { color: var(--accent-red); }
 
   .nav-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.3);
     z-index: 150;
     display: none;
   }
@@ -167,142 +164,66 @@
 
   /* Hero Section */
   .hero {
-    min-height: 92svh;
+    min-height: 85svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 40px 24px;
-    position: relative;
-    overflow: hidden;
+    padding: 60px 24px;
     background: var(--bg);
-  }
-
-  .hero-video-bg {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: cover;
-    z-index: 1;
-    opacity: 0.65; 
-    filter: brightness(1.2) contrast(1.1);
-    pointer-events: none;
-  }
-
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.82) 90%);
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .hero-frame {
-    position: absolute;
-    inset: 18px;
-    border: 1px solid var(--line-soft);
-    pointer-events: none;
-    z-index: 3;
+    border-bottom: 1px solid var(--line);
   }
 
   .brand-tag {
     letter-spacing: 6px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    color: var(--silver);
+    color: var(--text-muted);
     text-transform: uppercase;
-    margin-bottom: 18px;
-    z-index: 4;
+    margin-bottom: 16px;
   }
 
   .hero h1 {
     font-size: 38px;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.25;
     letter-spacing: 2px;
-    z-index: 4;
     max-width: 92%;
-    background: linear-gradient(
-      90deg,
-      #ffffff 0%,
-      #ff4d4d 20%,
-      #ff9900 40%,
-      #c084fc 60%,
-      #ef4444 80%,
-      #ffffff 100%
-    );
-    background-size: 250% auto;
-    color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: fireGradientMove 4s linear infinite, flameFlicker 2.6s ease-in-out infinite alternate;
-  }
-
-  @keyframes fireGradientMove {
-    0% { background-position: 0% center; }
-    100% { background-position: 250% center; }
-  }
-
-  @keyframes flameFlicker {
-    0% {
-      filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6)) drop-shadow(0 0 20px rgba(168, 85, 247, 0.3));
-      transform: scale(0.995);
-    }
-    50% {
-      filter: drop-shadow(0 0 18px rgba(255, 77, 77, 0.95)) drop-shadow(0 0 35px rgba(239, 68, 68, 0.75));
-      transform: scale(1.008);
-    }
-    100% {
-      filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.7)) drop-shadow(0 0 25px rgba(220, 38, 38, 0.5));
-      transform: scale(1);
-    }
+    color: var(--text-main);
   }
 
   .hero-rule {
-    width: 60px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #ef4444, transparent);
-    margin: 18px 0;
-    z-index: 4;
-    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+    width: 50px;
+    height: 1.5px;
+    background: var(--text-main);
+    margin: 20px 0;
   }
 
   .hero p {
-    max-width: 320px;
-    color: var(--dim);
-    font-size: 15px;
+    max-width: 360px;
+    color: var(--text-muted);
+    font-size: 16px;
     line-height: 1.7;
-    z-index: 4;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
   }
 
-  /* Countdown */
+  /* Countdown Section */
   .countdown-section {
-    z-index: 4;
-    margin: 22px 0 10px;
+    margin: 28px 0 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: transparent;
-    border: none;
   }
 
   .timer-phase-title {
-    font-size: 12.5px;
+    font-size: 11px;
     letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: #fca5a5;
+    color: var(--text-main);
     margin-bottom: 12px;
     font-weight: 700;
-    text-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
-    line-height: 1.4;
   }
 
   .timer-units-row {
@@ -320,184 +241,118 @@
   }
 
   .timer-num {
-    font-size: 28px;
-    font-weight: 900;
-    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-main);
     line-height: 1;
-    text-shadow: 0 0 16px rgba(239, 68, 68, 0.85), 0 0 30px rgba(245, 158, 11, 0.4);
   }
 
   .timer-lbl {
     font-size: 9px;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--dim);
+    color: var(--text-muted);
     margin-top: 4px;
     font-family: 'Inter', sans-serif;
   }
 
   .timer-colon {
     font-family: 'Cinzel', serif;
-    font-size: 24px;
-    color: rgba(239, 68, 68, 0.8);
-    margin-top: -12px;
-    animation: colonFlicker 1.5s infinite alternate ease-in-out;
-  }
-
-  @keyframes colonFlicker {
-    0% { opacity: 0.3; }
-    100% { opacity: 1; }
+    font-size: 20px;
+    color: var(--text-muted);
+    margin-top: -8px;
   }
 
   .timer-subtext {
-    font-size: 12px;
-    color: #d4d4d8;
+    font-size: 11px;
+    color: var(--text-muted);
     margin-top: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     font-weight: 600;
     font-family: 'Inter', sans-serif;
-    text-shadow: 0 0 10px rgba(0,0,0,0.8);
   }
 
   .hero-buttons {
-    margin-top: 24px;
+    margin-top: 28px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
-    max-width: 300px;
-    z-index: 4;
+    max-width: 280px;
   }
 
   .btn {
-    padding: 16px 20px;
-    font-size: 13px;
+    padding: 14px 20px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
     display: block;
-    transition: all 0.25s ease;
+    transition: all 0.2s ease;
     border-radius: 2px;
     cursor: pointer;
   }
 
-  .btn:active { transform: scale(0.97); }
+  .btn:active { transform: scale(0.98); }
 
   .btn-primary {
-    background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
+    background: var(--dark-btn);
     color: #ffffff;
-    border: 1px solid rgba(255, 120, 120, 0.5);
-    box-shadow: 0 0 18px rgba(220, 38, 38, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
-    animation: buttonFlamePulse 2.4s infinite alternate ease-in-out;
+    border: 1px solid var(--dark-btn);
+  }
+  .btn-primary:hover {
+    background: var(--dark-btn-hover);
   }
 
   .btn-locked {
-    background: linear-gradient(135deg, #1a1a22 0%, #0f0f13 100%);
-    color: #fca5a5 !important;
-    border: 1.5px solid rgba(239, 68, 68, 0.55);
-    box-shadow: 0 0 16px rgba(239, 68, 68, 0.4), inset 0 0 8px rgba(239, 68, 68, 0.2);
+    background: var(--bg-alt);
+    color: var(--text-muted) !important;
+    border: 1px solid var(--line);
     cursor: not-allowed;
     letter-spacing: 2px;
-    animation: lockedGlowPulse 2.2s infinite alternate ease-in-out;
     pointer-events: none;
     user-select: none;
   }
 
-  @keyframes lockedGlowPulse {
-    0% {
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-    100% {
-      box-shadow: 0 0 26px rgba(239, 68, 68, 0.85), 0 0 40px rgba(245, 158, 11, 0.25);
-      border-color: rgba(248, 113, 113, 0.95);
-      color: #ffffff;
-    }
-  }
-
-  @keyframes buttonFlamePulse {
-    0% { box-shadow: 0 0 12px rgba(220, 38, 38, 0.4), inset 0 0 6px rgba(255, 255, 255, 0.1); }
-    100% { box-shadow: 0 0 28px rgba(239, 68, 68, 0.8), 0 0 45px rgba(168, 85, 247, 0.3), inset 0 0 12px rgba(255, 255, 255, 0.3); }
-  }
-
   .btn-secondary {
     background: transparent;
-    color: var(--white);
+    color: var(--text-main);
     border: 1px solid var(--line);
   }
-  .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.4); }
+  .btn-secondary:hover { border-color: var(--text-main); }
 
-  .simple-arrow-cue {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 95;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: rgba(14, 14, 18, 0.88);
-    border: 1.5px solid rgba(239, 68, 68, 0.7);
-    color: #ef4444;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 0 18px rgba(239, 68, 68, 0.5), 0 8px 24px rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(10px);
-    animation: arrowBouncePulse 2s infinite ease-in-out;
-    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
-  }
-
-  .simple-arrow-cue:active { transform: translateX(-50%) scale(0.92); }
-  .simple-arrow-cue.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-
-  @keyframes arrowBouncePulse {
-    0%, 100% {
-      transform: translateX(-50%) translateY(0);
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
-    }
-    50% {
-      transform: translateX(-50%) translateY(-8px);
-      box-shadow: 0 0 26px rgba(239, 68, 68, 0.8), 0 0 40px rgba(220, 38, 38, 0.4);
-      border-color: rgba(255, 100, 100, 1);
-    }
-  }
-
-  section { padding: 60px 24px; position: relative; }
-  section + section { border-top: 1px solid var(--line-soft); }
+  section { padding: 70px 24px; position: relative; }
+  section + section { border-top: 1px solid var(--line); }
 
   .section-eyebrow {
     font-size: 11px;
     letter-spacing: 4px;
-    color: var(--dim);
+    color: var(--text-muted);
     text-transform: uppercase;
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     font-weight: 600;
   }
 
   .section-title {
     font-family: 'Cinzel', serif;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     letter-spacing: 1px;
+    color: var(--text-main);
   }
 
   .section-text {
-    color: var(--dim);
+    color: var(--text-muted);
     text-align: center;
-    max-width: 420px;
+    max-width: 440px;
     margin: 0 auto;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.8;
   }
 
@@ -506,141 +361,82 @@
 
   /* Manga Card */
   .manga-card {
-    margin: 30px auto 0;
-    max-width: 340px;
-    background: #0d0d0d;
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    overflow: visible;
-    box-shadow: 0 0 30px rgba(239, 68, 68, 0.25), 0 0 60px rgba(220, 38, 38, 0.15);
-    position: relative;
-  }
-
-  .aura-glow-layer {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    height: 92%;
-    background: radial-gradient(circle, rgba(239, 68, 68, 0.75) 0%, rgba(185, 28, 28, 0.45) 50%, rgba(0, 0, 0, 0) 80%);
-    filter: blur(28px);
-    z-index: 1;
-    pointer-events: none;
-    animation: redSmokePulse 3s ease-in-out infinite alternate;
-  }
-
-  @keyframes redSmokePulse {
-    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.6; filter: blur(24px); }
-    100% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.95; filter: blur(36px); }
+    margin: 32px auto 0;
+    max-width: 320px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
   }
 
   .manga-static-cover-wrapper {
     position: relative;
     width: 100%;
-    background: #000;
-    padding: 12px;
-    z-index: 2;
-    border-bottom: 1px solid var(--line-soft);
+    background: #f0eee6;
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
   }
 
   .manga-static-cover {
     width: 100%;
     height: auto;
-    max-height: 440px;
+    max-height: 400px;
     object-fit: contain; 
     display: block;
     margin: 0 auto;
-    position: relative;
-    z-index: 2;
   }
 
   .manga-card-body {
-    padding: 24px 20px;
-    position: relative;
-    z-index: 3;
-    background: #0d0d0d;
+    padding: 22px 20px;
+    background: var(--card);
+    text-align: center;
   }
 
   .manga-card-body h3 {
     font-family: 'Cinzel', serif;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 600;
-    margin-bottom: 8px;
-    letter-spacing: 0.5px;
+    margin-bottom: 6px;
   }
 
   .manga-card-body .meta {
-    font-size: 13px;
-    color: var(--dim);
-    margin-bottom: 18px;
-    letter-spacing: 0.5px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
   }
 
   .manga-card-body .price {
     font-family: 'Cinzel', serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
-    color: var(--white);
-    margin-bottom: 20px;
+    color: var(--text-main);
+    margin-bottom: 18px;
   }
 
-  /* ================= ULTRA-RICH CREATOR SHOWCASE CARDS WITH RED SMOKE ================= */
+  /* Clean Creator Cards */
   .creators-grid {
-    max-width: 1100px;
+    max-width: 1000px;
     margin: 36px auto 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 28px;
-    position: relative;
-    z-index: 10;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
   }
 
   .creator-video-card {
     background: var(--card);
-    border: 1.5px solid rgba(239, 68, 68, 0.45);
-    border-radius: 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    position: relative;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.85), 0 0 25px rgba(239, 68, 68, 0.25);
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .creator-video-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(239, 68, 68, 0.9);
-    box-shadow: 0 16px 45px rgba(0,0,0,0.95), 0 0 35px rgba(239, 68, 68, 0.5);
-  }
-
-  /* Animated Crimson Aura Smoke Border Layer */
-  .creator-inner-smoke {
-    position: absolute;
-    inset: 0;
-    border-radius: 10px;
-    pointer-events: none;
-    z-index: 5;
-    box-shadow: inset 0 0 30px rgba(239, 68, 68, 0.4), inset 0 0 15px rgba(220, 38, 38, 0.6);
-    animation: cardSmokeBreathe 3.5s infinite alternate ease-in-out;
-  }
-
-  @keyframes cardSmokeBreathe {
-    0% {
-      box-shadow: inset 0 0 20px rgba(239, 68, 68, 0.25), inset 0 0 8px rgba(220, 38, 38, 0.3);
-    }
-    100% {
-      box-shadow: inset 0 0 45px rgba(239, 68, 68, 0.6), inset 0 0 22px rgba(255, 77, 77, 0.8);
-    }
+    box-shadow: 0 4px 14px rgba(0,0,0,0.03);
   }
 
   .creator-media-box {
     width: 100%;
-    height: 480px;
+    height: 440px;
     background: #000;
     position: relative;
-    z-index: 2;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -652,17 +448,15 @@
     border: none;
     display: block;
     background: #000;
-    object-fit: contain; /* Preserves original 16:9, 9:16 or custom ratios without cropping */
+    object-fit: contain;
   }
 
   .creator-info-box {
-    padding: 18px 20px;
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    background: #111116;
-    position: relative;
-    z-index: 6;
+    gap: 8px;
+    background: var(--card);
   }
 
   .creator-badge-row {
@@ -674,66 +468,56 @@
   }
 
   .verified-badge {
-    background: rgba(56, 189, 248, 0.12);
-    color: var(--blue-verified);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    padding: 3px 8px;
-    font-size: 10px;
+    color: var(--text-main);
+    border: 1px solid var(--line);
+    padding: 2px 6px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
     border-radius: 2px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
   }
 
   .platform-tag {
-    font-size: 10px;
-    padding: 3px 7px;
+    font-size: 9px;
+    padding: 2px 6px;
     border-radius: 2px;
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-weight: 700;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    color: var(--text-muted);
   }
-
-  .tag-reel { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-  .tag-video { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
-  .tag-short { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
 
   .creator-name {
     font-family: 'Cinzel', serif;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    color: var(--text-main);
   }
 
   .creator-handle {
-    font-size: 12px;
-    color: var(--dim);
+    font-size: 11px;
+    color: var(--text-muted);
     font-weight: 400;
     font-family: 'Inter', sans-serif;
   }
 
   .creator-quote {
-    font-size: 13.5px;
-    color: #d4d4d8;
-    line-height: 1.6;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
     font-style: italic;
     font-family: 'Cormorant Garamond', serif;
   }
 
-  /* Play Trigger CTA on Card */
   .btn-theater-trigger {
-    background: linear-gradient(135deg, rgba(239,68,68,0.2) 0%, rgba(185,28,28,0.1) 100%);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.4);
+    background: var(--bg-alt);
+    color: var(--text-main);
+    border: 1px solid var(--line);
     padding: 8px 12px;
-    border-radius: 4px;
-    font-size: 11px;
+    border-radius: 2px;
+    font-size: 10px;
     font-family: 'Cinzel', serif;
     letter-spacing: 1.5px;
     font-weight: 700;
@@ -744,21 +528,141 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: all 0.2s ease;
   }
 
   .btn-theater-trigger:hover {
-    background: rgba(239, 68, 68, 0.4);
-    color: #fff;
-    border-color: var(--red-flame);
+    background: var(--line);
   }
 
-  /* ================= STUDIO THEATER MODAL (IN-PAGE POPUP PLAYER) ================= */
+  /* Community CTA Box */
+  .community-cta-box {
+    margin: 40px auto 0;
+    max-width: 640px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 28px 20px;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .cta-buttons-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .why-grid {
+    max-width: 440px;
+    margin: 28px auto 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .why-item {
+    padding: 18px 4px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .why-item:last-child { border-bottom: 1px solid var(--line); }
+
+  .why-index {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-top: 2px;
+    flex-shrink: 0;
+    width: 24px;
+  }
+
+  .why-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .why-item p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  .shipping-flow {
+    max-width: 420px;
+    margin: 32px auto 0;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .shipping-step {
+    flex: 1;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .shipping-step .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-main);
+    margin-bottom: 10px;
+  }
+
+  footer {
+    background: var(--bg-alt);
+    padding: 50px 24px 100px 24px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  footer .foot-brand {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    color: var(--text-main);
+  }
+
+  footer p { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+
+  /* Sticky Buy Bar */
+  .sticky-buy-bar {
+    position: fixed;
+    bottom: -100px;
+    left: 0;
+    width: 100%;
+    background: rgba(252, 251, 247, 0.98);
+    border-top: 1px solid var(--line);
+    padding: 12px 20px;
+    z-index: 99;
+    transition: bottom 0.3s ease-in-out;
+  }
+
+  .sticky-buy-bar.visible { bottom: 0; }
+
+  .sticky-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .sticky-details { display: flex; flex-direction: column; }
+  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--text-main); }
+  .sticky-meta { font-size: 11px; color: var(--text-muted); }
+  .sticky-action { display: flex; align-items: center; gap: 14px; }
+  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-main); }
+  .sticky-btn { padding: 8px 16px; font-size: 11px; }
+
+  /* Cinema Modal */
   .cinema-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.94);
-    backdrop-filter: blur(14px);
+    background: rgba(0,0,0,0.8);
     z-index: 2000;
     display: none;
     align-items: center;
@@ -771,42 +675,33 @@
   .cinema-theater-box {
     width: 100%;
     max-width: 440px;
-    height: 82vh;
-    max-height: 720px;
-    background: #09090d;
-    border: 2px solid rgba(239, 68, 68, 0.75);
-    border-radius: 12px;
+    height: 80vh;
+    max-height: 700px;
+    background: #000000;
+    border-radius: 6px;
     overflow: hidden;
     position: relative;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 0 50px rgba(239, 68, 68, 0.45);
-    animation: cinemaPop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  @keyframes cinemaPop {
-    0% { transform: scale(0.92); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
   }
 
   .cinema-modal-header {
     padding: 12px 16px;
-    background: #111116;
-    border-bottom: 1px solid var(--line-soft);
+    background: #111111;
+    border-bottom: 1px solid #222222;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    z-index: 10;
   }
 
-  .cinema-title { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 1.5px; }
+  .cinema-title { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 1px; }
 
   .cinema-close-btn {
     background: none;
-    border: 1px solid var(--line);
-    color: var(--dim);
-    width: 28px;
-    height: 28px;
+    border: 1px solid #444;
+    color: #ccc;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     cursor: pointer;
     font-family: 'Cinzel', serif;
@@ -814,14 +709,12 @@
     align-items: center;
     justify-content: center;
   }
-  .cinema-close-btn:hover { color: #fff; border-color: var(--red-flame); }
 
   .cinema-player-frame {
     flex: 1;
     width: 100%;
     height: 100%;
     background: #000;
-    position: relative;
   }
 
   .cinema-player-frame iframe, .cinema-player-frame video {
@@ -831,218 +724,10 @@
     object-fit: contain;
   }
 
-  /* Community CTA Box */
-  .community-cta-box {
-    margin: 40px auto 0;
-    max-width: 680px;
-    background: #0d0d12;
-    border: 1px dashed rgba(239, 68, 68, 0.35);
-    padding: 28px 20px;
-    border-radius: 6px;
-    text-align: center;
-    box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
-  }
-
-  .cta-buttons-row {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 18px;
-  }
-
-  .why-grid {
-    max-width: 440px;
-    margin: 28px auto 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .why-item {
-    padding: 20px 4px;
-    border-top: 1px solid var(--line-soft);
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .why-item:last-child { border-bottom: 1px solid var(--line-soft); }
-
-  .why-index {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    color: var(--dim);
-    padding-top: 2px;
-    flex-shrink: 0;
-    width: 24px;
-  }
-
-  .why-item h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.3px; }
-  .why-item p { font-size: 13.5px; color: var(--dim); line-height: 1.6; }
-
-  .shipping-flow {
-    max-width: 420px;
-    margin: 32px auto 0;
-    display: flex;
-    justify-content: space-between;
-    text-align: center;
-  }
-
-  .shipping-step {
-    flex: 1;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--dim);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .shipping-step .step-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #222;
-    border: 1.5px solid var(--white);
-    margin-bottom: 12px;
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
-  }
-
-  footer {
-    background: #050505;
-    padding: 50px 24px 150px 24px;
-    text-align: center;
-    border-top: 1px solid var(--line-soft);
-  }
-
-  footer .foot-brand {
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 4px;
-    margin-bottom: 12px;
-  }
-
-  footer p { color: var(--dim); font-size: 12px; line-height: 1.7; letter-spacing: 0.3px; }
-
-  /* Sticky Buy Bar */
-  .sticky-buy-bar {
-    position: fixed;
-    bottom: -100px;
-    left: 0;
-    width: 100%;
-    background: rgba(10, 10, 10, 0.96);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid var(--line);
-    padding: 12px 20px;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
-    z-index: 99;
-    transition: bottom 0.35s ease-in-out;
-    box-sizing: border-box;
-  }
-
-  .sticky-buy-bar.visible { bottom: 0; }
-
-  .sticky-container {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-  }
-
-  .sticky-details { display: flex; flex-direction: column; gap: 2px; }
-  .sticky-title { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--white); }
-  .sticky-meta { font-size: 11px; color: var(--dim); letter-spacing: 0.5px; }
-  .sticky-action { display: flex; align-items: center; gap: 16px; }
-  .sticky-price { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: var(--white); }
-  .sticky-btn { padding: 10px 18px; font-size: 11px; letter-spacing: 1.5px; }
-
-  /* Ambient Audio Player Button */
-  .ambient-player-btn {
-    position: fixed;
-    bottom: 24px;
-    left: 20px;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(13, 13, 13, 0.85);
-    border: 1px solid var(--line);
-    padding: 8px 14px;
-    border-radius: 30px;
-    backdrop-filter: blur(10px);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    color: var(--white);
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-
-  .ambient-player-btn:hover {
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-  }
-
-  .sound-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 2.5px;
-    height: 14px;
-  }
-
-  .sound-bars span {
-    width: 2px;
-    height: 4px;
-    background: var(--dim);
-    border-radius: 1px;
-    transition: height 0.2s ease, background 0.2s ease;
-  }
-
-  .ambient-player-btn.is-playing {
-    border-color: rgba(255, 255, 255, 0.5);
-    box-shadow: 0 0 20px rgba(180, 180, 200, 0.15);
-  }
-
-  .ambient-player-btn.is-playing .sound-bars span {
-    background: var(--white);
-    animation: barPulse 1.2s infinite ease-in-out;
-  }
-
-  .ambient-player-btn.is-playing .sound-bars span:nth-child(1) { animation-delay: 0.1s; }
-  .ambient-player-btn.is-playing .sound-bars span:nth-child(2) { animation-delay: 0.3s; }
-  .ambient-player-btn.is-playing .sound-bars span:nth-child(3) { animation-delay: 0.2s; }
-  .ambient-player-btn.is-playing .sound-bars span:nth-child(4) { animation-delay: 0.4s; }
-
-  @keyframes barPulse {
-    0%, 100% { height: 4px; }
-    50% { height: 14px; }
-  }
-
   @media (max-width: 600px) {
-    .sticky-buy-bar { padding: 10px 16px; }
-    .sticky-title { font-size: 11px; }
+    .hero h1 { font-size: 30px; }
     .sticky-meta { display: none; }
-    .sticky-price { font-size: 15px; }
-    .sticky-btn { padding: 8px 14px; font-size: 10px; }
-
-    .creator-media-box { height: 440px; }
-
-    .timer-num { font-size: 24px; }
-    .timer-units-row { gap: 10px; }
-
-    .ambient-player-btn {
-      bottom: 70px;
-      left: 14px;
-      padding: 7px 12px;
-      font-size: 10px;
-    }
-
-    footer { padding: 40px 20px 140px 20px; }
+    .creator-media-box { height: 400px; }
   }
 </style>
 </head>
@@ -1074,27 +759,16 @@
     <a href="contact.html">Contact</a>
   </div>
 
-  <!-- SIMPLE GLOWING DOWN ARROW -->
-  <button class="simple-arrow-cue" id="simpleArrowCue" onclick="scrollToCreators()" title="Scroll Down">
-    ↓
-  </button>
-
   <!-- Dynamic Swup Container -->
   <main id="swup">
     <!-- Hero Section -->
     <div class="hero">
-      <video class="hero-video-bg" id="heroVideo" autoplay muted loop playsinline preload="auto">
-        <source src="aura-bg.mp4" type="video/mp4">
-      </video>
-      <div class="hero-overlay"></div>
-      <div class="hero-frame"></div>
-
-      <div class="brand-tag" style="z-index: 4;">Aura Universe</div>
-      <h1 style="z-index: 4;">ENTER THE WORLD<br>OF AURA</h1>
-      <div class="hero-rule" style="z-index: 4;"></div>
-      <p style="z-index: 4;">A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
+      <div class="brand-tag">Aura Universe</div>
+      <h1>ENTER THE WORLD<br>OF AURA</h1>
+      <div class="hero-rule"></div>
+      <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- ZERO-BORDER FLOATING COUNTDOWN -->
+      <!-- Clean Minimal Countdown -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
         <div class="timer-units-row">
@@ -1121,7 +795,7 @@
         <div class="timer-subtext" id="timerSubtext">BATCH 1 · 50 BLOOD RED / 50 VOID BLACK</div>
       </div>
 
-      <div class="hero-buttons" style="z-index: 4;">
+      <div class="hero-buttons">
         <a href="javascript:void(0)" class="btn btn-locked" id="heroOrderBtn">🔒 Pre-Order Soon</a>
         <a href="#story" class="btn btn-secondary">Explore Universe</a>
       </div>
@@ -1141,8 +815,6 @@
       <div class="section-title">Chapter One</div>
       
       <div class="manga-card">
-        <div class="aura-glow-layer"></div>
-        
         <div class="manga-static-cover-wrapper">
           <img src="cover.jpg" alt="Aura Manga Cover" class="manga-static-cover">
         </div>
@@ -1156,7 +828,7 @@
       </div>
     </section>
 
-    <!-- ================= DEDICATED VERIFIED CREATOR SHOWCASE SECTION ================= -->
+    <!-- Creator Showcase Section -->
     <section class="tone-b" id="creators">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
@@ -1165,14 +837,13 @@
       <div class="creators-grid" id="verifiedCreatorsContainer">
         <!-- Live Fallback Card -->
         <div class="creator-video-card">
-          <div class="creator-inner-smoke"></div>
           <div class="creator-media-box">
             <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="creator-info-box">
             <div class="creator-badge-row">
               <span class="verified-badge">✓ VERIFIED CREATOR</span>
-              <span class="platform-tag tag-short">YouTube Short</span>
+              <span class="platform-tag">YouTube Short</span>
             </div>
             <div class="creator-name">@AnimeIndiaPulse <span class="creator-handle">· Reviewer</span></div>
             <div class="creator-quote">"The panel pacing and shadow choreography is something Indian manga hasn't seen before."</div>
@@ -1182,14 +853,14 @@
 
       <!-- Links to Separate Hub Pages -->
       <div class="community-cta-box">
-        <h4 style="font-family:'Cinzel', serif; font-size:16px; margin-bottom:8px; color:var(--white);">Explore Reader Community &amp; Immortals</h4>
-        <p style="font-size:13px; color:var(--dim); line-height:1.6;">Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
+        <h4 style="font-family:'Cinzel', serif; font-size:15px; margin-bottom:6px; color:var(--text-main);">Explore Reader Community &amp; Immortals</h4>
+        <p style="font-size:13px; color:var(--text-muted); line-height:1.6;">Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
         
         <div class="cta-buttons-row">
-          <a href="immortals.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">The First 500</a>
-          <a href="unboxing.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">Watch Unboxings</a>
-          <a href="community.html" class="btn btn-secondary" style="padding:10px 18px; font-size:11px;">Read Fan Reviews</a>
-          <a href="submit.html" class="btn btn-primary" style="padding:10px 18px; font-size:11px;">+ Submit Your Video</a>
+          <a href="immortals.html" class="btn btn-secondary" style="padding:8px 14px; font-size:10px;">The First 500</a>
+          <a href="unboxing.html" class="btn btn-secondary" style="padding:8px 14px; font-size:10px;">Watch Unboxings</a>
+          <a href="community.html" class="btn btn-secondary" style="padding:8px 14px; font-size:10px;">Read Fan Reviews</a>
+          <a href="submit.html" class="btn btn-primary" style="padding:8px 14px; font-size:10px;">+ Submit Your Video</a>
         </div>
       </div>
     </section>
@@ -1260,23 +931,7 @@
     </div>
   </div>
 
-  <!-- Ambient Audio -->
-  <audio id="auraAmbientAudio" loop preload="none">
-    <source src="https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3?filename=dark-ambient-soundscape-111425.mp3" type="audio/mp3">
-  </audio>
-
-  <!-- Audio Player Button -->
-  <button class="ambient-player-btn" id="ambientToggleBtn" type="button" title="Play Ambient Theme">
-    <div class="sound-bars">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    <span id="ambientBtnText">Play Theme</span>
-  </button>
-
-  <!-- ================= STUDIO THEATER IN-PAGE LIGHTBOX ================= -->
+  <!-- Studio Theater Modal -->
   <div class="cinema-modal-backdrop" id="cinemaModalBackdrop" onclick="closeCinemaTheater(event)">
     <div class="cinema-theater-box" id="cinemaTheaterBox">
       <div class="cinema-modal-header">
@@ -1284,7 +939,7 @@
         <button class="cinema-close-btn" onclick="forceCloseCinema()">✕</button>
       </div>
       <div class="cinema-player-frame" id="cinemaPlayerFrame">
-        <!-- Live Stream Injected Here -->
+        <!-- Media stream injected here -->
       </div>
     </div>
   </div>
@@ -1295,22 +950,6 @@
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    // ================= INSTANT HERO VIDEO AUTOPLAY KICK-START =================
-    window.addEventListener('DOMContentLoaded', () => {
-      const heroVideo = document.getElementById('heroVideo');
-      if (heroVideo) {
-        heroVideo.play().catch(() => {
-          const resumePlay = () => {
-            heroVideo.play();
-            window.removeEventListener('touchstart', resumePlay);
-            window.removeEventListener('click', resumePlay);
-          };
-          window.addEventListener('touchstart', resumePlay, { once: true });
-          window.addEventListener('click', resumePlay, { once: true });
-        });
-      }
-    });
 
     const navToggle = document.getElementById('navToggle');
     const navClose = document.getElementById('navClose');
@@ -1330,13 +969,6 @@
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
 
-    function scrollToCreators() {
-      const creatorsSection = document.getElementById('creators');
-      if (creatorsSection) {
-        creatorsSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
     window.addEventListener('scroll', () => {
       const bar = document.getElementById('stickyBuyBar');
       if (bar) {
@@ -1346,18 +978,9 @@
           bar.classList.remove('visible');
         }
       }
-
-      const arrowCue = document.getElementById('simpleArrowCue');
-      if (arrowCue) {
-        if (window.scrollY > 120) {
-          arrowCue.classList.add('hidden');
-        } else {
-          arrowCue.classList.remove('hidden');
-        }
-      }
     });
 
-    // ================= TWO-PHASE LIVE COUNTDOWN LOGIC =================
+    // Countdown Logic
     function initCountdown() {
       const targetPhase1 = new Date('2026-09-26T00:00:00+05:30').getTime();
       const targetPhase2 = new Date('2026-10-07T00:00:00+05:30').getTime();
@@ -1433,28 +1056,6 @@
 
     initCountdown();
 
-    const ambientAudio = document.getElementById('auraAmbientAudio');
-    const ambientBtn = document.getElementById('ambientToggleBtn');
-    const ambientText = document.getElementById('ambientBtnText');
-
-    ambientAudio.volume = 0.35;
-
-    ambientBtn.addEventListener('click', () => {
-      if (ambientAudio.paused) {
-        ambientAudio.play().then(() => {
-          ambientBtn.classList.add('is-playing');
-          ambientText.textContent = 'Mute Theme';
-        }).catch(err => {
-          console.log('Audio playback permission needed:', err);
-        });
-      } else {
-        ambientAudio.pause();
-        ambientBtn.classList.remove('is-playing');
-        ambientText.textContent = 'Play Theme';
-      }
-    });
-
-    // ================= ROBUST HYBRID VIDEO PARSER & ASPECT RATIO ENGINE =================
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1471,90 +1072,45 @@
         window.auraCreatorsData = data;
 
         container.innerHTML = data.map((item, idx) => {
-          let tagClass = 'tag-short';
           let tagText = 'YouTube Short';
           const url = (item.video_url || '').trim();
 
           if (item.submission_type === 'reel_short' || url.includes('instagram.com')) {
-            tagClass = 'tag-reel';
             tagText = 'Instagram Reel';
           } else if (item.submission_type === 'full_video') {
-            tagClass = 'tag-video';
             tagText = 'Full Video';
           } else {
-            tagClass = 'tag-short';
             tagText = 'Studio Media';
           }
 
           let mediaHTML = '';
 
-          // 1. YouTube / Shorts Handling
           if (url.includes('youtube.com') || url.includes('youtu.be')) {
             let videoId = '';
-            if (url.includes('/shorts/')) {
-              videoId = url.split('/shorts/')[1]?.split('?')[0];
-            } else if (url.includes('youtu.be/')) {
-              videoId = url.split('youtu.be/')[1]?.split('?')[0];
-            } else if (url.includes('watch?v=')) {
-              videoId = url.split('watch?v=')[1]?.split('&')[0];
-            }
+            if (url.includes('/shorts/')) videoId = url.split('/shorts/')[1]?.split('?')[0];
+            else if (url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1]?.split('?')[0];
+            else if (url.includes('watch?v=')) videoId = url.split('watch?v=')[1]?.split('&')[0];
 
-            const embedSrc = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&playsinline=1`;
-            mediaHTML = `
-              <iframe 
-                src="${embedSrc}" 
-                title="Creator Video" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                allowfullscreen>
-              </iframe>
-            `;
-          } 
-          // 2. Instagram Reels
-          else if (url.includes('instagram.com')) {
-            let cleanInsta = url.split('?')[0].replace(/\/$/, '');
-            let embedInsta = cleanInsta + '/embed/captioned/';
-            
-            mediaHTML = `
-              <iframe 
-                src="${embedInsta}" 
-                title="Instagram Reel" 
-                scrolling="no" 
-                allowtransparency="true" 
-                allowfullscreen="true"
-                frameborder="0"
-                sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
-                style="width: 100%; height: 100%; border: none;">
-              </iframe>
-            `;
-          } 
-          // 3. Direct Video / Blob / Gallery Upload Player
-          else {
-            mediaHTML = `
-              <video 
-                src="${url}" 
-                controls 
-                playsinline 
-                preload="metadata"
-                style="width: 100%; height: 100%; object-fit: contain; background: #000;">
-              </video>
-            `;
+            mediaHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&playsinline=1" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          } else if (url.includes('instagram.com')) {
+            let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
+            mediaHTML = `<iframe src="${cleanInsta}" title="Instagram Reel" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
+          } else {
+            mediaHTML = `<video src="${url}" controls playsinline preload="metadata" style="width:100%; height:100%; object-fit:contain; background:#000;"></video>`;
           }
 
           return `
             <div class="creator-video-card">
-              <div class="creator-inner-smoke"></div>
-              <div class="creator-media-box">
-                ${mediaHTML}
-              </div>
+              <div class="creator-media-box">${mediaHTML}</div>
               <div class="creator-info-box">
                 <div class="creator-badge-row">
                   <span class="verified-badge">✓ VERIFIED CREATOR</span>
-                  <span class="platform-tag ${tagClass}">${tagText}</span>
+                  <span class="platform-tag">${tagText}</span>
                 </div>
                 <div class="creator-name">${item.author_name} <span class="creator-handle">${item.channel_handle ? '· ' + item.channel_handle : ''}</span></div>
                 <div class="creator-quote">"${item.review_text || 'Featured studio creator collaboration.'}"</div>
                 <button type="button" class="btn-theater-trigger" onclick="openCinemaTheater(${idx})">
-                  <span>🎬</span> Expand Studio Cinema
+                  Expand Video
                 </button>
               </div>
             </div>
@@ -1565,7 +1121,6 @@
       }
     }
 
-    // ================= POPUP THEATER CONTROLLER =================
     window.openCinemaTheater = function(index) {
       const item = window.auraCreatorsData ? window.auraCreatorsData[index] : null;
       if (!item) return;
@@ -1574,7 +1129,7 @@
       const frame = document.getElementById('cinemaPlayerFrame');
       const title = document.getElementById('cinemaCreatorTitle');
 
-      title.textContent = `${item.author_name.toUpperCase()} · STUDIO THEATER`;
+      title.textContent = `${item.author_name.toUpperCase()} · PREVIEW`;
 
       const url = (item.video_url || '').trim();
       let innerHTML = '';
@@ -1588,7 +1143,7 @@
         innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
       } else if (url.includes('instagram.com')) {
         let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
-        innerHTML = `<iframe src="${cleanInsta}" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" style="width:100%; height:100%; border:none;"></iframe>`;
+        innerHTML = `<iframe src="${cleanInsta}" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
       } else {
         innerHTML = `<video src="${url}" controls autoplay playsinline style="width:100%; height:100%; object-fit:contain; background:#000;"></video>`;
       }
@@ -1598,9 +1153,7 @@
     };
 
     window.closeCinemaTheater = function(e) {
-      if (e.target.id === 'cinemaModalBackdrop') {
-        forceCloseCinema();
-      }
+      if (e.target.id === 'cinemaModalBackdrop') forceCloseCinema();
     };
 
     window.forceCloseCinema = function() {
