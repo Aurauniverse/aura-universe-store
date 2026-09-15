@@ -20,7 +20,7 @@
 <meta property="og:image" content="cover.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <script type="module" src="https://unpkg.com/@model-viewer/public@v3.3.0/dist/model-viewer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -31,21 +31,22 @@
     --bg: #fcfbf7;
     --bg-alt: #f4f1ea;
     --box-black: #0d0d11;
-    --box-inner: #15151b;
-    --line-black-box: #24242e;
-    --line: #e2ded5;
-    --line-soft: #ece9e0;
-    --text-cream-main: #1c1917;
-    --text-cream-muted: #57534e;
-    --white: #ffffff;
-    --text-box-muted: #c4c4cc;
-    --red-cta: #ef4444;
-    --red-cta-hover: #dc2626;
+    --box-inner: #141419;
+    --text-main: #1c1917;
+    --text-white: #ffffff;
+    --text-dim-white: #d4d4d8;
+    --line: #e7e5e4;
+    --line-dark: #27272a;
+    --red-btn: #dc2626;
+    --red-btn-hover: #b91c1c;
+    --poster-bg: #f5f2eb;
+    --poster-border: #d6d1c4;
+    --poster-ink: #1c1917;
   }
 
   body {
     background: var(--bg);
-    color: var(--text-cream-main);
+    color: var(--text-main);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
   }
@@ -70,8 +71,8 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(252, 251, 247, 0.95);
-    backdrop-filter: blur(8px);
+    background: rgba(252, 251, 247, 0.96);
+    backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
     padding: 16px 20px;
     display: flex;
@@ -84,13 +85,13 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
-    color: var(--text-cream-main);
+    color: var(--text-main);
     text-decoration: none;
   }
 
   .nav-toggle {
     background: none;
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--text-main);
     width: 38px;
     height: 38px;
     display: flex;
@@ -103,8 +104,8 @@
 
   .nav-toggle span {
     width: 16px;
-    height: 1.5px;
-    background: var(--text-cream-main);
+    height: 2px;
+    background: var(--text-main);
     display: block;
   }
 
@@ -113,11 +114,11 @@
     position: fixed;
     top: 0;
     right: -100%;
-    width: 78%;
+    width: 80%;
     max-width: 320px;
     height: 100vh;
-    background: #0d0d11;
-    border-left: 1px solid var(--line-black-box);
+    background: var(--box-black);
+    border-left: 1px solid var(--line-dark);
     z-index: 200;
     transition: right 0.3s ease;
     padding: 28px 24px;
@@ -131,10 +132,10 @@
   .nav-menu-close {
     align-self: flex-end;
     background: none;
-    border: 1px solid var(--line-black-box);
+    border: 1px solid var(--line-dark);
     width: 34px;
     height: 34px;
-    color: var(--white);
+    color: var(--text-white);
     font-size: 16px;
     cursor: pointer;
     margin-bottom: 30px;
@@ -143,18 +144,18 @@
 
   .nav-menu a {
     display: block;
-    color: var(--white);
+    color: var(--text-white);
     text-decoration: none;
     font-family: 'Cinzel', serif;
     font-size: 13px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     padding: 16px 0;
-    border-bottom: 1px solid #1c1c24;
+    border-bottom: 1px solid var(--line-dark);
     transition: color 0.2s ease;
   }
 
-  .nav-menu a:hover, .nav-menu a.active-link { color: var(--red-cta); }
+  .nav-menu a:hover, .nav-menu a.active-link { color: #f87171; }
 
   .nav-overlay {
     position: fixed;
@@ -182,39 +183,43 @@
     letter-spacing: 6px;
     font-size: 11px;
     font-weight: 700;
-    color: var(--text-cream-muted);
+    color: #78716c;
     text-transform: uppercase;
     margin-bottom: 16px;
   }
 
   .hero h1 {
     font-size: 38px;
-    font-weight: 800;
+    font-weight: 900;
     line-height: 1.25;
     letter-spacing: 2px;
     max-width: 92%;
-    color: var(--text-cream-main);
+    color: var(--text-main);
   }
 
   .hero-rule {
     width: 50px;
     height: 2px;
-    background: var(--text-cream-main);
+    background: var(--text-main);
     margin: 20px 0;
   }
 
   .hero p {
-    max-width: 360px;
-    color: var(--text-cream-muted);
+    max-width: 380px;
+    color: #57534e;
     font-size: 16px;
     line-height: 1.7;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
   }
 
-  /* Countdown Box in Hero */
+  /* Countdown in Black Box */
   .countdown-section {
-    margin: 28px 0 10px;
+    margin: 28px 0 14px;
+    padding: 18px 24px;
+    background: var(--box-black);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -224,7 +229,7 @@
     font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--text-cream-main);
+    color: #fca5a5;
     margin-bottom: 12px;
     font-weight: 700;
   }
@@ -240,13 +245,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 48px;
+    min-width: 46px;
   }
 
   .timer-num {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--text-cream-main);
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--text-white);
     line-height: 1;
   }
 
@@ -254,7 +259,7 @@
     font-size: 9px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--text-cream-muted);
+    color: var(--text-dim-white);
     margin-top: 4px;
     font-family: 'Inter', sans-serif;
   }
@@ -262,13 +267,13 @@
   .timer-colon {
     font-family: 'Cinzel', serif;
     font-size: 20px;
-    color: var(--text-cream-muted);
+    color: #ef4444;
     margin-top: -8px;
   }
 
   .timer-subtext {
-    font-size: 11px;
-    color: var(--text-cream-muted);
+    font-size: 10.5px;
+    color: #a1a1aa;
     margin-top: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -277,7 +282,7 @@
   }
 
   .hero-buttons {
-    margin-top: 28px;
+    margin-top: 24px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -285,50 +290,60 @@
     max-width: 290px;
   }
 
-  /* BUTTONS: RED COLUMN WITH BLACK TEXT */
+  /* BUTTON STYLES */
   .btn {
-    padding: 15px 20px;
+    padding: 15px 22px;
     font-size: 12.5px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 2px;
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
     display: block;
     transition: all 0.2s ease;
-    border-radius: 4px;
+    border-radius: 2px;
     cursor: pointer;
   }
 
   .btn:active { transform: scale(0.98); }
 
+  /* PRE-ORDER BUTTON: RED BACKGROUND + BOLD BLACK TEXT */
   .btn-primary {
-    background: var(--red-cta) !important;
-    color: #000000 !important; /* RED COLUMN WITH BLACK TEXT */
-    border: 1px solid var(--red-cta) !important;
-    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+    background: var(--red-btn) !important;
+    color: #000000 !important;
+    border: 1.5px solid #991b1b !important;
+    font-weight: 900 !important;
   }
   .btn-primary:hover {
-    background: var(--red-cta-hover) !important;
+    background: var(--red-btn-hover) !important;
     color: #000000 !important;
   }
 
   .btn-locked {
-    background: #e5e5e5 !important;
-    color: #444444 !important;
-    border: 1px solid #d4d4d4 !important;
+    background: var(--red-btn) !important;
+    color: #000000 !important;
+    border: 1.5px solid #991b1b !important;
     cursor: not-allowed;
     letter-spacing: 2px;
     pointer-events: none;
     user-select: none;
+    opacity: 0.9;
+    font-weight: 900 !important;
   }
 
-  .btn-secondary {
-    background: transparent;
-    color: var(--text-cream-main);
-    border: 1.5px solid var(--text-cream-main);
+  /* PAPER POSTER BUTTON STYLE FOR SECONDARY ACTIONS */
+  .btn-poster {
+    background: var(--poster-bg);
+    color: var(--poster-ink) !important;
+    border: 1.5px solid var(--poster-border);
+    box-shadow: 2px 3px 0px rgba(0,0,0,0.12);
+    font-weight: 700;
   }
-  .btn-secondary:hover { background: rgba(0,0,0,0.05); }
+  .btn-poster:hover {
+    background: #ebe7dc;
+    border-color: #b8b19f;
+    box-shadow: 3px 4px 0px rgba(0,0,0,0.18);
+  }
 
   section { padding: 70px 24px; position: relative; }
   section + section { border-top: 1px solid var(--line); }
@@ -336,11 +351,11 @@
   .section-eyebrow {
     font-size: 11px;
     letter-spacing: 4px;
-    color: var(--text-cream-muted);
+    color: #78716c;
     text-transform: uppercase;
     text-align: center;
     margin-bottom: 12px;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .section-title {
@@ -350,38 +365,45 @@
     text-align: center;
     margin-bottom: 20px;
     letter-spacing: 1px;
-    color: var(--text-cream-main);
+    color: var(--text-main);
   }
 
-  .section-text {
-    color: var(--text-cream-muted);
-    text-align: center;
-    max-width: 440px;
+  /* Story Box (Black Box with White Text) */
+  .story-card-box {
+    max-width: 480px;
     margin: 0 auto;
-    font-size: 16px;
+    background: var(--box-black);
+    border: 1px solid var(--line-dark);
+    padding: 30px 24px;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .story-card-box .section-text {
+    color: var(--text-dim-white);
+    font-size: 16.5px;
     line-height: 1.8;
   }
 
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* ================= BLACK BOX: MANGA CARD ================= */
+  /* Manga Card (Black Box + White Text) */
   .manga-card {
     margin: 32px auto 0;
-    max-width: 340px;
+    max-width: 320px;
     background: var(--box-black);
-    border: 1px solid var(--line-black-box);
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
   }
 
   .manga-static-cover-wrapper {
     position: relative;
     width: 100%;
-    background: #050507;
-    padding: 18px;
-    border-bottom: 1px solid var(--line-black-box);
+    background: #000000;
+    padding: 16px;
+    border-bottom: 1px solid var(--line-dark);
   }
 
   .manga-static-cover {
@@ -394,7 +416,7 @@
   }
 
   .manga-card-body {
-    padding: 24px 20px;
+    padding: 22px 20px;
     background: var(--box-black);
     text-align: center;
   }
@@ -404,171 +426,112 @@
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 6px;
-    color: var(--white); /* WHITE TEXT */
-    letter-spacing: 0.5px;
+    color: var(--text-white);
   }
 
   .manga-card-body .meta {
     font-size: 12px;
-    color: var(--text-box-muted); /* WHITE MUTED TEXT */
+    color: var(--text-dim-white);
     margin-bottom: 14px;
   }
 
   .manga-card-body .price {
     font-family: 'Cinzel', serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
-    color: var(--white); /* WHITE TEXT */
-    margin-bottom: 20px;
+    color: var(--text-white);
+    margin-bottom: 18px;
   }
 
-  /* ================= BLACK BOXES: CREATOR CARDS ================= */
-  .creators-grid {
-    max-width: 1050px;
-    margin: 36px auto 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 24px;
-  }
-
-  .creator-video-card {
-    background: var(--box-black);
-    border: 1px solid var(--line-black-box);
-    border-radius: 6px;
-    overflow: hidden;
+  /* Why Grid (Black Boxes + White Text) */
+  .why-grid {
+    max-width: 480px;
+    margin: 28px auto 0;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    gap: 12px;
   }
 
-  .creator-media-box {
-    width: 100%;
-    height: 440px;
-    background: #000000;
-    position: relative;
-    border-bottom: 1px solid var(--line-black-box);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .creator-media-box iframe, .creator-media-box video {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-    background: #000;
-    object-fit: contain;
-  }
-
-  .creator-info-box {
+  .why-item {
+    background: var(--box-black);
+    border: 1px solid var(--line-dark);
     padding: 18px 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .why-index {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: #ef4444;
+    font-weight: 700;
+    padding-top: 2px;
+    flex-shrink: 0;
+    width: 24px;
+  }
+
+  .why-item h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; color: var(--text-white); font-family: 'Cinzel', serif; }
+  .why-item p { font-size: 13px; color: var(--text-dim-white); line-height: 1.5; }
+
+  /* Shipping Box (Black Box + White Text) */
+  .shipping-container-box {
+    max-width: 480px;
+    margin: 28px auto 0;
+    background: var(--box-black);
+    border: 1px solid var(--line-dark);
+    padding: 26px 20px;
+    border-radius: 4px;
+  }
+
+  .shipping-flow {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .shipping-step {
+    flex: 1;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim-white);
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    background: var(--box-black);
-  }
-
-  .creator-badge-row {
-    display: flex;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .verified-badge {
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    padding: 3px 7px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border-radius: 2px;
-  }
-
-  .platform-tag {
-    font-size: 9px;
-    padding: 3px 7px;
-    border-radius: 2px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     font-weight: 600;
-    border: 1px solid var(--line-black-box);
-    background: #181822;
-    color: var(--text-box-muted);
   }
 
-  .creator-name {
-    font-family: 'Cinzel', serif;
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--white); /* WHITE TEXT */
+  .shipping-step .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    margin-bottom: 10px;
   }
 
-  .creator-handle {
-    font-size: 11.5px;
-    color: var(--text-box-muted);
-    font-weight: 400;
-    font-family: 'Inter', sans-serif;
-  }
-
-  .creator-quote {
-    font-size: 13.5px;
-    color: #e2e2e8; /* WHITE TEXT */
-    line-height: 1.5;
-    font-style: italic;
-    font-family: 'Cormorant Garamond', serif;
-  }
-
-  .btn-theater-trigger {
-    background: var(--box-inner);
-    color: var(--white);
-    border: 1px solid var(--line-black-box);
-    padding: 9px 12px;
-    border-radius: 3px;
-    font-size: 10.5px;
-    font-family: 'Cinzel', serif;
-    letter-spacing: 1.5px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 6px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: background 0.2s;
-  }
-
-  .btn-theater-trigger:hover {
-    background: #20202a;
-  }
-
-  /* ================= BLACK BOX: COMMUNITY CTA ================= */
+  /* Community Hub (Black Box + White Text + Poster Buttons) */
   .community-cta-box {
     margin: 40px auto 0;
     max-width: 680px;
     background: var(--box-black);
-    border: 1px solid var(--line-black-box);
-    padding: 32px 24px;
-    border-radius: 6px;
+    border: 1px solid var(--line-dark);
+    padding: 30px 24px;
+    border-radius: 4px;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
   }
 
   .community-cta-box h4 {
     font-family: 'Cinzel', serif;
-    font-size: 16px;
+    font-size: 15px;
     margin-bottom: 8px;
-    color: var(--white); /* WHITE TEXT */
+    color: var(--text-white);
   }
 
   .community-cta-box p {
-    font-size: 13.5px;
-    color: var(--text-box-muted); /* WHITE MUTED TEXT */
+    font-size: 13px;
+    color: var(--text-dim-white);
     line-height: 1.6;
   }
 
@@ -580,78 +543,11 @@
     margin-top: 18px;
   }
 
-  .cta-buttons-row .btn-secondary {
-    background: var(--box-inner);
-    border-color: var(--line-black-box);
-    color: var(--white);
-  }
-  .cta-buttons-row .btn-secondary:hover {
-    background: #20202a;
-    border-color: #444;
-  }
-
-  /* Why Grid */
-  .why-grid {
-    max-width: 460px;
-    margin: 28px auto 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .why-item {
-    padding: 18px 4px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .why-item:last-child { border-bottom: 1px solid var(--line); }
-
-  .why-index {
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    color: var(--text-cream-muted);
-    padding-top: 2px;
-    flex-shrink: 0;
-    width: 24px;
-  }
-
-  .why-item h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 2px; color: var(--text-cream-main); }
-  .why-item p { font-size: 13px; color: var(--text-cream-muted); line-height: 1.5; }
-
-  .shipping-flow {
-    max-width: 420px;
-    margin: 32px auto 0;
-    display: flex;
-    justify-content: space-between;
-    text-align: center;
-  }
-
-  .shipping-step {
-    flex: 1;
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--text-cream-muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .shipping-step .step-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--text-cream-main);
-    margin-bottom: 10px;
-  }
-
   footer {
-    background: var(--bg-alt);
-    padding: 50px 24px 100px 24px;
+    background: var(--box-black);
+    padding: 50px 24px 110px 24px;
     text-align: center;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--line-dark);
   }
 
   footer .foot-brand {
@@ -660,19 +556,19 @@
     font-size: 14px;
     letter-spacing: 3px;
     margin-bottom: 8px;
-    color: var(--text-cream-main);
+    color: var(--text-white);
   }
 
-  footer p { color: var(--text-cream-muted); font-size: 12px; line-height: 1.6; }
+  footer p { color: var(--text-dim-white); font-size: 12px; line-height: 1.6; }
 
-  /* Sticky Buy Bar */
+  /* Sticky Buy Bar (Black Container) */
   .sticky-buy-bar {
     position: fixed;
     bottom: -100px;
     left: 0;
     width: 100%;
-    background: rgba(13, 13, 17, 0.96); /* Dark Bar */
-    border-top: 1px solid var(--line-black-box);
+    background: rgba(13, 13, 17, 0.98);
+    border-top: 1px solid var(--line-dark);
     padding: 12px 20px;
     z-index: 99;
     transition: bottom 0.3s ease-in-out;
@@ -690,17 +586,135 @@
   }
 
   .sticky-details { display: flex; flex-direction: column; }
-  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--white); }
-  .sticky-meta { font-size: 11px; color: var(--text-box-muted); }
+  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--text-white); }
+  .sticky-meta { font-size: 11px; color: var(--text-dim-white); }
   .sticky-action { display: flex; align-items: center; gap: 14px; }
-  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--white); }
-  .sticky-btn { padding: 9px 18px; font-size: 11px; }
+  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-white); }
+  .sticky-btn { padding: 8px 16px; font-size: 11px; }
+
+  /* ================= CREATOR SHOWCASE SECTION (ORIGINAL & UNTOUCHED) ================= */
+  .creators-grid {
+    max-width: 1000px;
+    margin: 36px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .creator-video-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  }
+
+  .creator-media-box {
+    width: 100%;
+    height: 440px;
+    background: #000;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .creator-media-box iframe, .creator-media-box video {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background: #000;
+    object-fit: contain;
+  }
+
+  .creator-info-box {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #ffffff;
+  }
+
+  .creator-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .verified-badge {
+    color: var(--text-main);
+    border: 1px solid var(--line);
+    padding: 2px 6px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  .platform-tag {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    color: #78716c;
+  }
+
+  .creator-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .creator-handle {
+    font-size: 11px;
+    color: #78716c;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .creator-quote {
+    font-size: 13px;
+    color: #57534e;
+    line-height: 1.5;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .btn-theater-trigger {
+    background: var(--poster-bg);
+    color: var(--text-main);
+    border: 1px solid var(--poster-border);
+    padding: 8px 12px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
 
   /* Cinema Modal */
   .cinema-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.88);
+    background: rgba(0,0,0,0.85);
     z-index: 2000;
     display: none;
     align-items: center;
@@ -716,7 +730,6 @@
     height: 80vh;
     max-height: 700px;
     background: #000000;
-    border: 1px solid var(--line-black-box);
     border-radius: 6px;
     overflow: hidden;
     position: relative;
@@ -726,8 +739,8 @@
 
   .cinema-modal-header {
     padding: 12px 16px;
-    background: #111116;
-    border-bottom: 1px solid #22222a;
+    background: #111111;
+    border-bottom: 1px solid #222222;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -739,8 +752,8 @@
     background: none;
     border: 1px solid #444;
     color: #ccc;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     cursor: pointer;
     font-family: 'Cinzel', serif;
@@ -807,7 +820,7 @@
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- Minimal Countdown -->
+      <!-- Countdown in Solid Black Card -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
         <div class="timer-units-row">
@@ -836,20 +849,22 @@
 
       <div class="hero-buttons">
         <a href="javascript:void(0)" class="btn btn-locked" id="heroOrderBtn">🔒 Pre-Order Soon</a>
-        <a href="#story" class="btn btn-secondary">Explore Universe</a>
+        <a href="#story" class="btn btn-poster">Explore Universe</a>
       </div>
     </div>
 
     <section class="tone-b" id="story">
       <div class="section-eyebrow">The Story</div>
       <div class="section-title">Aura Power of Shadow</div>
-      <p class="section-text story-body">
-        In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
-        As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
-      </p>
+      
+      <div class="story-card-box">
+        <p class="section-text story-body">
+          In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
+          As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
+        </p>
+      </div>
     </section>
 
-    <!-- FEATURED MANGA: BLACK BOX -->
     <section class="tone-a" id="manga">
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
@@ -868,11 +883,11 @@
       </div>
     </section>
 
-    <!-- CREATORS SECTION: BLACK BOXES -->
+    <!-- Creator Showcase Section (Kept untouched) -->
     <section class="tone-b" id="creators">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
-      <p class="section-text">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
+      <p style="text-align:center; color:#57534e; max-width:440px; margin:0 auto 20px; font-size:15px;">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
         <!-- Live Fallback Card -->
@@ -887,23 +902,20 @@
             </div>
             <div class="creator-name">@AnimeIndiaPulse <span class="creator-handle">· Reviewer</span></div>
             <div class="creator-quote">"The panel pacing and shadow choreography is something Indian manga hasn't seen before."</div>
-            <button type="button" class="btn-theater-trigger" onclick="openCinemaTheater(0)">
-              Expand Video
-            </button>
           </div>
         </div>
       </div>
 
-      <!-- Links to Separate Hub Pages: BLACK BOX -->
+      <!-- Links to Separate Hub Pages -->
       <div class="community-cta-box">
         <h4>Explore Reader Community &amp; Immortals</h4>
         <p>Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
         
         <div class="cta-buttons-row">
-          <a href="immortals.html" class="btn btn-secondary" style="padding:10px 16px; font-size:10.5px;">The First 500</a>
-          <a href="unboxing.html" class="btn btn-secondary" style="padding:10px 16px; font-size:10.5px;">Watch Unboxings</a>
-          <a href="community.html" class="btn btn-secondary" style="padding:10px 16px; font-size:10.5px;">Read Fan Reviews</a>
-          <a href="submit.html" class="btn btn-primary" style="padding:10px 16px; font-size:10.5px;">+ Submit Video</a>
+          <a href="immortals.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">The First 500</a>
+          <a href="unboxing.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Watch Unboxings</a>
+          <a href="community.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Read Fan Reviews</a>
+          <a href="submit.html" class="btn btn-primary" style="padding:10px 16px; font-size:11px;">+ Submit Your Video</a>
         </div>
       </div>
     </section>
@@ -911,6 +923,7 @@
     <section class="tone-a">
       <div class="section-eyebrow">Why Aura</div>
       <div class="section-title">Built Different</div>
+      
       <div class="why-grid">
         <div class="why-item">
           <div class="why-index">01</div>
@@ -946,11 +959,14 @@
     <section class="tone-b">
       <div class="section-eyebrow">Shipping</div>
       <div class="section-title">Order to Doorstep</div>
-      <div class="shipping-flow">
-        <div class="shipping-step"><span class="step-dot"></span>Order</div>
-        <div class="shipping-step"><span class="step-dot"></span>Packed</div>
-        <div class="shipping-step"><span class="step-dot"></span>Shipped</div>
-        <div class="shipping-step"><span class="step-dot"></span>Delivered</div>
+      
+      <div class="shipping-container-box">
+        <div class="shipping-flow">
+          <div class="shipping-step"><span class="step-dot"></span>Order</div>
+          <div class="shipping-step"><span class="step-dot"></span>Packed</div>
+          <div class="shipping-step"><span class="step-dot"></span>Shipped</div>
+          <div class="shipping-step"><span class="step-dot"></span>Delivered</div>
+        </div>
       </div>
     </section>
 
@@ -981,9 +997,7 @@
         <div class="cinema-title" id="cinemaCreatorTitle">STUDIO THEATER · PREVIEW</div>
         <button class="cinema-close-btn" onclick="forceCloseCinema()">✕</button>
       </div>
-      <div class="cinema-player-frame" id="cinemaPlayerFrame">
-        <!-- Media stream injected here -->
-      </div>
+      <div class="cinema-player-frame" id="cinemaPlayerFrame"></div>
     </div>
   </div>
 
@@ -1023,7 +1037,7 @@
       }
     });
 
-    // Countdown & Dynamic Red Pre-Order Button Activator
+    // Countdown Logic
     function initCountdown() {
       const targetPhase1 = new Date('2026-09-26T00:00:00+05:30').getTime();
       const targetPhase2 = new Date('2026-10-07T00:00:00+05:30').getTime();
@@ -1045,7 +1059,7 @@
         buttons.forEach(btn => {
           if (btn) {
             btn.classList.remove('btn-locked');
-            btn.classList.add('btn-primary'); // Activates RED COLUMN WITH BLACK TEXT
+            btn.classList.add('btn-primary');
             btn.textContent = 'Pre-Order Now';
             btn.href = 'checkout.html';
           }
