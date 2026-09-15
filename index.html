@@ -35,9 +35,8 @@
     --text-muted: #57534e;
     --line: #e7e5e4;
     --line-soft: #f0eee6;
-    --bloody-red: #991b1b;
-    --bloody-red-hover: #7f1d1d;
-    --crystal-white: #ffffff;
+    --red-btn: #dc2626;
+    --red-btn-hover: #b91c1c;
     --poster-bg: #f5f2eb;
     --poster-border: #d6d1c4;
     --poster-ink: #1c1917;
@@ -116,8 +115,8 @@
     width: 80%;
     max-width: 320px;
     height: 100vh;
-    background: #ffffff;
-    border-left: 1px solid var(--line);
+    background: #1c1c20;
+    border-left: 1px solid #33333a;
     z-index: 200;
     transition: right 0.3s ease;
     padding: 28px 24px;
@@ -131,10 +130,10 @@
   .nav-menu-close {
     align-self: flex-end;
     background: none;
-    border: 1px solid var(--line);
+    border: 1px solid #44444e;
     width: 34px;
     height: 34px;
-    color: var(--text-main);
+    color: #ffffff;
     font-size: 16px;
     cursor: pointer;
     margin-bottom: 30px;
@@ -143,18 +142,18 @@
 
   .nav-menu a {
     display: block;
-    color: var(--text-main);
+    color: #ffffff;
     text-decoration: none;
     font-family: 'Cinzel', serif;
     font-size: 13px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     padding: 16px 0;
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid #2a2a30;
     transition: color 0.2s ease;
   }
 
-  .nav-menu a:hover, .nav-menu a.active-link { color: var(--bloody-red); }
+  .nav-menu a:hover, .nav-menu a.active-link { color: var(--red-btn); }
 
   .nav-overlay {
     position: fixed;
@@ -212,7 +211,7 @@
     font-style: italic;
   }
 
-  /* Clean Plain Timer */
+  /* Countdown */
   .countdown-section {
     margin: 32px 0 16px;
     display: flex;
@@ -307,32 +306,28 @@
 
   .btn:active { transform: scale(0.98); }
 
-  /* PRE-ORDER BUTTON: BLOODY RED BACKGROUND + CRYSTAL WHITE TEXT */
   .btn-primary {
-    background: var(--bloody-red) !important;
-    color: var(--crystal-white) !important;
-    border: 1.5px solid var(--bloody-red) !important;
+    background: var(--red-btn) !important;
+    color: #000000 !important;
+    border: 1.5px solid #991b1b !important;
     font-weight: 900 !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   }
   .btn-primary:hover {
-    background: var(--bloody-red-hover) !important;
-    color: var(--crystal-white) !important;
+    background: var(--red-btn-hover) !important;
+    color: #000000 !important;
   }
 
   .btn-locked {
-    background: var(--bloody-red) !important;
-    color: var(--crystal-white) !important;
-    border: 1.5px solid var(--bloody-red) !important;
+    background: var(--red-btn) !important;
+    color: #000000 !important;
+    border: 1.5px solid #991b1b !important;
     cursor: not-allowed;
     letter-spacing: 2px;
     pointer-events: none;
     user-select: none;
     font-weight: 900 !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   }
 
-  /* PAPER POSTER BUTTON STYLE */
   .btn-poster {
     background: var(--poster-bg);
     color: var(--poster-ink) !important;
@@ -381,23 +376,27 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* Clean White Manga Card */
+  /* PRE-ORDER MANGA CARD: DARK GREY WITH ROUGH TEXTURE & CRYSTAL WHITE TEXT */
   .manga-card {
     margin: 32px auto 0;
-    max-width: 320px;
-    background: var(--card);
-    border: 1px solid var(--line);
+    max-width: 340px;
+    background-color: #1a1a1e;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 2px, transparent 2px, transparent 4px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px);
+    border: 1.5px solid #2e2e36;
     border-radius: 4px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35), inset 0 0 20px rgba(0,0,0,0.4);
     overflow: hidden;
   }
 
   .manga-static-cover-wrapper {
     position: relative;
     width: 100%;
-    background: #f5f2eb;
+    background: #0d0d10;
     padding: 16px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid #2e2e36;
   }
 
   .manga-static-cover {
@@ -410,31 +409,35 @@
   }
 
   .manga-card-body {
-    padding: 22px 20px;
-    background: var(--card);
+    padding: 24px 20px;
     text-align: center;
+    background: transparent;
   }
 
   .manga-card-body h3 {
     font-family: 'Cinzel', serif;
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 700;
-    margin-bottom: 6px;
-    color: var(--text-main);
+    margin-bottom: 8px;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255,255,255,0.3);
+    letter-spacing: 1px;
   }
 
   .manga-card-body .meta {
     font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 14px;
+    color: #e4e4e7;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
   }
 
   .manga-card-body .price {
     font-family: 'Cinzel', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 18px;
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255,255,255,0.45);
+    margin-bottom: 20px;
   }
 
   /* WHY AURA GRID */
@@ -547,16 +550,20 @@
 
   footer p { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
 
-  /* STICKY BUY BAR */
+  /* STICKY BUY BAR: MATCHING DARK GREY ROUGH TEXTURE */
   .sticky-buy-bar {
     position: fixed;
     bottom: -100px;
     left: 0;
     width: 100%;
-    background: rgba(252, 251, 247, 0.98);
-    border-top: 1px solid var(--line);
+    background-color: #1a1a1e;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 2px, transparent 2px, transparent 4px);
+    border-top: 1.5px solid #2e2e36;
     padding: 12px 20px;
     z-index: 99;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.4);
     transition: bottom 0.3s ease-in-out;
   }
 
@@ -572,13 +579,13 @@
   }
 
   .sticky-details { display: flex; flex-direction: column; }
-  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--text-main); }
-  .sticky-meta { font-size: 11px; color: var(--text-muted); }
+  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: #ffffff; text-shadow: 0 0 6px rgba(255,255,255,0.25); }
+  .sticky-meta { font-size: 11px; color: #d4d4d8; }
   .sticky-action { display: flex; align-items: center; gap: 14px; }
-  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-main); }
+  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: #ffffff; text-shadow: 0 0 8px rgba(255,255,255,0.3); }
   .sticky-btn { padding: 8px 16px; font-size: 11px; }
 
-  /* CREATOR SHOWCASE (UNTOUCHED) */
+  /* ================= CREATOR SHOWCASE ================= */
   .creators-grid {
     max-width: 1000px;
     margin: 36px auto 0;
@@ -806,7 +813,7 @@
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- Clean Plain Countdown -->
+      <!-- Countdown -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
         <div class="timer-units-row">
@@ -849,7 +856,7 @@
       </p>
     </section>
 
-    <!-- Manga Release -->
+    <!-- Manga Release (Dark Grey Rough Textured Card + Crystal White Text) -->
     <section class="tone-a" id="manga">
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
@@ -875,6 +882,7 @@
       <p style="text-align:center; color:#57534e; max-width:440px; margin:0 auto 20px; font-size:15px;">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
+        <!-- Live Fallback Card -->
         <div class="creator-video-card">
           <div class="creator-media-box">
             <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -890,7 +898,7 @@
         </div>
       </div>
 
-      <!-- Links to Hub Pages -->
+      <!-- Links to Separate Hub Pages -->
       <div class="community-cta-box">
         <h4>Explore Reader Community &amp; Immortals</h4>
         <p>Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
@@ -943,7 +951,6 @@
     <section class="tone-b">
       <div class="section-eyebrow">Shipping</div>
       <div class="section-title">Order to Doorstep</div>
-      
       <div class="shipping-flow">
         <div class="shipping-step"><span class="step-dot"></span>Order</div>
         <div class="shipping-step"><span class="step-dot"></span>Packed</div>
