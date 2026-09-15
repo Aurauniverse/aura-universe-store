@@ -30,13 +30,11 @@
   :root {
     --bg: #fcfbf7;
     --bg-alt: #f4f1ea;
-    --box-black: #0d0d11;
-    --box-inner: #141419;
+    --card: #ffffff;
     --text-main: #1c1917;
-    --text-white: #ffffff;
-    --text-dim-white: #d4d4d8;
+    --text-muted: #57534e;
     --line: #e7e5e4;
-    --line-dark: #27272a;
+    --line-soft: #f0eee6;
     --red-btn: #dc2626;
     --red-btn-hover: #b91c1c;
     --poster-bg: #f5f2eb;
@@ -117,8 +115,8 @@
     width: 80%;
     max-width: 320px;
     height: 100vh;
-    background: var(--box-black);
-    border-left: 1px solid var(--line-dark);
+    background: #ffffff;
+    border-left: 1px solid var(--line);
     z-index: 200;
     transition: right 0.3s ease;
     padding: 28px 24px;
@@ -132,10 +130,10 @@
   .nav-menu-close {
     align-self: flex-end;
     background: none;
-    border: 1px solid var(--line-dark);
+    border: 1px solid var(--line);
     width: 34px;
     height: 34px;
-    color: var(--text-white);
+    color: var(--text-main);
     font-size: 16px;
     cursor: pointer;
     margin-bottom: 30px;
@@ -144,23 +142,23 @@
 
   .nav-menu a {
     display: block;
-    color: var(--text-white);
+    color: var(--text-main);
     text-decoration: none;
     font-family: 'Cinzel', serif;
     font-size: 13px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     padding: 16px 0;
-    border-bottom: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-soft);
     transition: color 0.2s ease;
   }
 
-  .nav-menu a:hover, .nav-menu a.active-link { color: #f87171; }
+  .nav-menu a:hover, .nav-menu a.active-link { color: var(--red-btn); }
 
   .nav-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.3);
     z-index: 150;
     display: none;
   }
@@ -174,7 +172,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 60px 24px;
+    padding: 60px 24px 40px;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
@@ -183,7 +181,7 @@
     letter-spacing: 6px;
     font-size: 11px;
     font-weight: 700;
-    color: #78716c;
+    color: var(--text-muted);
     text-transform: uppercase;
     margin-bottom: 16px;
   }
@@ -206,31 +204,30 @@
 
   .hero p {
     max-width: 380px;
-    color: #57534e;
+    color: var(--text-muted);
     font-size: 16px;
     line-height: 1.7;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
   }
 
-  /* Countdown in Black Box */
+  /* CLEAN PLAIN TIMER (NO BLACK BOX) */
   .countdown-section {
-    margin: 28px 0 14px;
-    padding: 18px 24px;
-    background: var(--box-black);
-    border: 1px solid var(--line-dark);
-    border-radius: 4px;
+    margin: 32px 0 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    background: transparent;
+    border: none;
+    padding: 0;
   }
 
   .timer-phase-title {
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: 11.5px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: #fca5a5;
-    margin-bottom: 12px;
+    color: var(--text-main);
+    margin-bottom: 14px;
     font-weight: 700;
   }
 
@@ -245,39 +242,41 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 46px;
+    min-width: 48px;
   }
 
   .timer-num {
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 900;
-    color: var(--text-white);
+    color: var(--text-main);
     line-height: 1;
   }
 
   .timer-lbl {
-    font-size: 9px;
+    font-size: 9.5px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--text-dim-white);
+    color: var(--text-muted);
     margin-top: 4px;
     font-family: 'Inter', sans-serif;
+    font-weight: 600;
   }
 
   .timer-colon {
     font-family: 'Cinzel', serif;
-    font-size: 20px;
-    color: #ef4444;
+    font-size: 22px;
+    color: var(--text-main);
     margin-top: -8px;
+    font-weight: 700;
   }
 
   .timer-subtext {
-    font-size: 10.5px;
-    color: #a1a1aa;
-    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 14px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 700;
     font-family: 'Inter', sans-serif;
   }
 
@@ -307,7 +306,7 @@
 
   .btn:active { transform: scale(0.98); }
 
-  /* PRE-ORDER BUTTON: RED BACKGROUND + BOLD BLACK TEXT */
+  /* PRE-ORDER BUTTON: SOLID RED BACKGROUND + BOLD BLACK TEXT */
   .btn-primary {
     background: var(--red-btn) !important;
     color: #000000 !important;
@@ -327,11 +326,10 @@
     letter-spacing: 2px;
     pointer-events: none;
     user-select: none;
-    opacity: 0.9;
     font-weight: 900 !important;
   }
 
-  /* PAPER POSTER BUTTON STYLE FOR SECONDARY ACTIONS */
+  /* PAPER POSTER BUTTON STYLE */
   .btn-poster {
     background: var(--poster-bg);
     color: var(--poster-ink) !important;
@@ -351,7 +349,7 @@
   .section-eyebrow {
     font-size: 11px;
     letter-spacing: 4px;
-    color: #78716c;
+    color: var(--text-muted);
     text-transform: uppercase;
     text-align: center;
     margin-bottom: 12px;
@@ -368,42 +366,36 @@
     color: var(--text-main);
   }
 
-  /* Story Box (Black Box with White Text) */
-  .story-card-box {
-    max-width: 480px;
-    margin: 0 auto;
-    background: var(--box-black);
-    border: 1px solid var(--line-dark);
-    padding: 30px 24px;
-    border-radius: 4px;
+  /* CLEAN EDITORIAL STORY SECTION (NO BLACK BOX) */
+  .section-text {
+    color: var(--text-muted);
     text-align: center;
-  }
-
-  .story-card-box .section-text {
-    color: var(--text-dim-white);
-    font-size: 16.5px;
+    max-width: 460px;
+    margin: 0 auto;
+    font-size: 17px;
     line-height: 1.8;
   }
 
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
-  /* Manga Card (Black Box + White Text) */
+  /* CLEAN WHITE MANGA CARD (NO BLACK BACKGROUND) */
   .manga-card {
     margin: 32px auto 0;
     max-width: 320px;
-    background: var(--box-black);
-    border: 1px solid var(--line-dark);
+    background: var(--card);
+    border: 1px solid var(--line);
     border-radius: 4px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    overflow: hidden;
   }
 
   .manga-static-cover-wrapper {
     position: relative;
     width: 100%;
-    background: #000000;
+    background: #f5f2eb;
     padding: 16px;
-    border-bottom: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line);
   }
 
   .manga-static-cover {
@@ -417,7 +409,7 @@
 
   .manga-card-body {
     padding: 22px 20px;
-    background: var(--box-black);
+    background: var(--card);
     text-align: center;
   }
 
@@ -426,12 +418,12 @@
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 6px;
-    color: var(--text-white);
+    color: var(--text-main);
   }
 
   .manga-card-body .meta {
     font-size: 12px;
-    color: var(--text-dim-white);
+    color: var(--text-muted);
     margin-bottom: 14px;
   }
 
@@ -439,53 +431,45 @@
     font-family: 'Cinzel', serif;
     font-size: 20px;
     font-weight: 700;
-    color: var(--text-white);
+    color: var(--text-main);
     margin-bottom: 18px;
   }
 
-  /* Why Grid (Black Boxes + White Text) */
+  /* WHY AURA GRID */
   .why-grid {
-    max-width: 480px;
+    max-width: 440px;
     margin: 28px auto 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
   }
 
   .why-item {
-    background: var(--box-black);
-    border: 1px solid var(--line-dark);
-    padding: 18px 20px;
-    border-radius: 4px;
+    padding: 18px 4px;
+    border-top: 1px solid var(--line);
     display: flex;
     align-items: flex-start;
     gap: 16px;
   }
 
+  .why-item:last-child { border-bottom: 1px solid var(--line); }
+
   .why-index {
     font-family: 'Cinzel', serif;
-    font-size: 13px;
-    color: #ef4444;
-    font-weight: 700;
+    font-size: 12px;
+    color: var(--text-muted);
     padding-top: 2px;
     flex-shrink: 0;
     width: 24px;
+    font-weight: 700;
   }
 
-  .why-item h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; color: var(--text-white); font-family: 'Cinzel', serif; }
-  .why-item p { font-size: 13px; color: var(--text-dim-white); line-height: 1.5; }
+  .why-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; color: var(--text-main); }
+  .why-item p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
-  /* Shipping Box (Black Box + White Text) */
-  .shipping-container-box {
-    max-width: 480px;
-    margin: 28px auto 0;
-    background: var(--box-black);
-    border: 1px solid var(--line-dark);
-    padding: 26px 20px;
-    border-radius: 4px;
-  }
-
+  /* SHIPPING STEP */
   .shipping-flow {
+    max-width: 420px;
+    margin: 32px auto 0;
     display: flex;
     justify-content: space-between;
     text-align: center;
@@ -493,10 +477,10 @@
 
   .shipping-step {
     flex: 1;
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--text-dim-white);
+    color: var(--text-muted);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -507,17 +491,17 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #ef4444;
+    background: var(--text-main);
     margin-bottom: 10px;
   }
 
-  /* Community Hub (Black Box + White Text + Poster Buttons) */
+  /* COMMUNITY CTA BOX (CLEAN WHITE/CREAM) */
   .community-cta-box {
     margin: 40px auto 0;
-    max-width: 680px;
-    background: var(--box-black);
-    border: 1px solid var(--line-dark);
-    padding: 30px 24px;
+    max-width: 640px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 28px 20px;
     border-radius: 4px;
     text-align: center;
   }
@@ -525,13 +509,13 @@
   .community-cta-box h4 {
     font-family: 'Cinzel', serif;
     font-size: 15px;
-    margin-bottom: 8px;
-    color: var(--text-white);
+    margin-bottom: 6px;
+    color: var(--text-main);
   }
 
   .community-cta-box p {
     font-size: 13px;
-    color: var(--text-dim-white);
+    color: var(--text-muted);
     line-height: 1.6;
   }
 
@@ -540,14 +524,14 @@
     justify-content: center;
     gap: 10px;
     flex-wrap: wrap;
-    margin-top: 18px;
+    margin-top: 16px;
   }
 
   footer {
-    background: var(--box-black);
-    padding: 50px 24px 110px 24px;
+    background: var(--bg-alt);
+    padding: 50px 24px 100px 24px;
     text-align: center;
-    border-top: 1px solid var(--line-dark);
+    border-top: 1px solid var(--line);
   }
 
   footer .foot-brand {
@@ -556,19 +540,19 @@
     font-size: 14px;
     letter-spacing: 3px;
     margin-bottom: 8px;
-    color: var(--text-white);
+    color: var(--text-main);
   }
 
-  footer p { color: var(--text-dim-white); font-size: 12px; line-height: 1.6; }
+  footer p { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
 
-  /* Sticky Buy Bar (Black Container) */
+  /* STICKY BUY BAR */
   .sticky-buy-bar {
     position: fixed;
     bottom: -100px;
     left: 0;
     width: 100%;
-    background: rgba(13, 13, 17, 0.98);
-    border-top: 1px solid var(--line-dark);
+    background: rgba(252, 251, 247, 0.98);
+    border-top: 1px solid var(--line);
     padding: 12px 20px;
     z-index: 99;
     transition: bottom 0.3s ease-in-out;
@@ -586,13 +570,13 @@
   }
 
   .sticky-details { display: flex; flex-direction: column; }
-  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--text-white); }
-  .sticky-meta { font-size: 11px; color: var(--text-dim-white); }
+  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--text-main); }
+  .sticky-meta { font-size: 11px; color: var(--text-muted); }
   .sticky-action { display: flex; align-items: center; gap: 14px; }
-  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-white); }
+  .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-main); }
   .sticky-btn { padding: 8px 16px; font-size: 11px; }
 
-  /* ================= CREATOR SHOWCASE SECTION (ORIGINAL & UNTOUCHED) ================= */
+  /* ================= CREATOR SHOWCASE (UNTOUCHED) ================= */
   .creators-grid {
     max-width: 1000px;
     margin: 36px auto 0;
@@ -820,7 +804,7 @@
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- Countdown in Solid Black Card -->
+      <!-- Clean Plain Countdown (No Black Box) -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
         <div class="timer-units-row">
@@ -853,18 +837,17 @@
       </div>
     </div>
 
+    <!-- Story Section (Plain Editorial Style) -->
     <section class="tone-b" id="story">
       <div class="section-eyebrow">The Story</div>
       <div class="section-title">Aura Power of Shadow</div>
-      
-      <div class="story-card-box">
-        <p class="section-text story-body">
-          In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
-          As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
-        </p>
-      </div>
+      <p class="section-text story-body">
+        In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
+        As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
+      </p>
     </section>
 
+    <!-- Manga Release (Clean White Card) -->
     <section class="tone-a" id="manga">
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
@@ -883,7 +866,7 @@
       </div>
     </section>
 
-    <!-- Creator Showcase Section (Kept untouched) -->
+    <!-- Creator Showcase Section (Untouched) -->
     <section class="tone-b" id="creators">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
@@ -959,14 +942,11 @@
     <section class="tone-b">
       <div class="section-eyebrow">Shipping</div>
       <div class="section-title">Order to Doorstep</div>
-      
-      <div class="shipping-container-box">
-        <div class="shipping-flow">
-          <div class="shipping-step"><span class="step-dot"></span>Order</div>
-          <div class="shipping-step"><span class="step-dot"></span>Packed</div>
-          <div class="shipping-step"><span class="step-dot"></span>Shipped</div>
-          <div class="shipping-step"><span class="step-dot"></span>Delivered</div>
-        </div>
+      <div class="shipping-flow">
+        <div class="shipping-step"><span class="step-dot"></span>Order</div>
+        <div class="shipping-step"><span class="step-dot"></span>Packed</div>
+        <div class="shipping-step"><span class="step-dot"></span>Shipped</div>
+        <div class="shipping-step"><span class="step-dot"></span>Delivered</div>
       </div>
     </section>
 
