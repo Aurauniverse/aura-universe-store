@@ -271,16 +271,6 @@
     font-weight: 700;
   }
 
-  .timer-subtext {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 14px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-family: 'Inter', sans-serif;
-  }
-
   .hero-buttons {
     margin-top: 24px;
     display: flex;
@@ -580,7 +570,7 @@
   .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-main); }
   .sticky-btn { padding: 8px 16px; font-size: 11px; }
 
-  /* CREATOR SHOWCASE (UNTOUCHED) */
+  /* CREATOR SHOWCASE */
   .creators-grid {
     max-width: 1000px;
     margin: 36px auto 0;
@@ -808,7 +798,7 @@
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- Clean Plain Countdown -->
+      <!-- Clean Plain Countdown (Subtitle Line Removed) -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
         <div class="timer-units-row">
@@ -832,7 +822,6 @@
             <div class="timer-lbl">Secs</div>
           </div>
         </div>
-        <div class="timer-subtext" id="timerSubtext">BATCH 1 · 50 BLOOD RED / 50 VOID BLACK</div>
       </div>
 
       <div class="hero-buttons">
@@ -1021,13 +1010,12 @@
       }
     });
 
-    // Countdown Logic (Updated to 30 September 2026)
+    // Countdown Logic (30 September 2026 Release)
     function initCountdown() {
       const targetPhase1 = new Date('2026-09-30T00:00:00+05:30').getTime();
       const targetPhase2 = new Date('2026-10-07T00:00:00+05:30').getTime();
 
       const phaseTitle = document.getElementById('phaseTitle');
-      const timerSubtext = document.getElementById('timerSubtext');
       const tDays = document.getElementById('tDays');
       const tHours = document.getElementById('tHours');
       const tMinutes = document.getElementById('tMinutes');
@@ -1063,7 +1051,6 @@
 
         if (diff <= 0) {
           if (phaseTitle) phaseTitle.textContent = "PHYSICAL EDITION OFFICIALLY LIVE";
-          if (timerSubtext) timerSubtext.textContent = "ALL BATCH RUNS RELEASED ACROSS INDIA";
           if (tDays) tDays.textContent = "00";
           if (tHours) tHours.textContent = "00";
           if (tMinutes) tMinutes.textContent = "00";
@@ -1074,10 +1061,8 @@
 
         if (isPhase1) {
           if (phaseTitle) phaseTitle.textContent = "LIMITED EDITION RELEASE (100 COPIES)";
-          if (timerSubtext) timerSubtext.textContent = "BATCH 1 · 50 BLOOD RED / 50 VOID BLACK";
         } else {
           if (phaseTitle) phaseTitle.textContent = "FINAL GENERAL RELEASE RUN";
-          if (timerSubtext) timerSubtext.textContent = "TARGET RELEASE: 07 OCT 2026 · STANDARD RUN";
         }
 
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
