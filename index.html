@@ -307,7 +307,7 @@
 
   .btn:active { transform: scale(0.98); }
 
-  /* FLAT PRE-ORDER BUTTON (EFFECTS REMOVED) */
+  /* FLAT PRE-ORDER BUTTON (NO EFFECTS) */
   .btn-primary {
     background: var(--dark-grey-btn) !important;
     color: var(--crystal-white) !important;
@@ -1021,9 +1021,9 @@
       }
     });
 
-    // Countdown Logic
+    // Countdown Logic (Updated to 30 September 2026)
     function initCountdown() {
-      const targetPhase1 = new Date('2026-09-26T00:00:00+05:30').getTime();
+      const targetPhase1 = new Date('2026-09-30T00:00:00+05:30').getTime();
       const targetPhase2 = new Date('2026-10-07T00:00:00+05:30').getTime();
 
       const phaseTitle = document.getElementById('phaseTitle');
