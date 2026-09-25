@@ -5,68 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shop | AURA UNIVERSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --bg: #0a0a0a;
-    --bg-alt: #111111;
-    --line: rgba(255,255,255,0.14);
-    --line-soft: rgba(255,255,255,0.07);
-    --white: #f4f4f2;
-    --dim: #9a9a94;
-    --blood: #ef4444;
+    --bg: #fcfbf7;
+    --bg-alt: #f4f1ea;
+    --card: #ffffff;
+    --line: #e7e5e4;
+    --line-soft: #f0eee6;
+    --text-main: #1c1917;
+    --text-muted: #57534e;
+    --dark-btn: #1f1f23;
+    --dark-btn-hover: #2e2e34;
+    --crystal-white: #ffffff;
   }
 
   body {
     background: var(--bg);
-    color: var(--white);
+    color: var(--text-main);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
-    position: relative;
     min-height: 100vh;
   }
 
-  /* Background Video */
-  .bg-video-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -2;
-    overflow: hidden;
-    pointer-events: none;
+  h1, h2, h3, .nav-brand, .price, .page-title { 
+    font-family: 'Cinzel', serif; 
   }
 
-  .bg-video-stream {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    opacity: 0.45;
-    transform: translateZ(0);
-  }
-
-  .bg-dark-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: radial-gradient(circle at center, rgba(10,10,12,0.65) 0%, rgba(10,10,10,0.92) 85%);
-    z-index: -1;
-    pointer-events: none;
-  }
-
+  /* Navbar */
   .navbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(10,10,12,0.85);
+    background: rgba(252, 251, 247, 0.96);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line);
     padding: 16px 20px;
     display: flex;
     align-items: center;
@@ -74,17 +49,16 @@
   }
 
   .navbar .nav-brand {
-    font-family: 'Cinzel', serif;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
-    color: var(--white);
+    color: var(--text-main);
     text-decoration: none;
   }
 
   .nav-toggle {
     background: none;
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--text-main);
     width: 38px;
     height: 38px;
     display: flex;
@@ -97,8 +71,8 @@
 
   .nav-toggle span {
     width: 16px;
-    height: 1px;
-    background: var(--white);
+    height: 2px;
+    background: var(--text-main);
     display: block;
   }
 
@@ -106,17 +80,17 @@
     position: fixed;
     top: 0;
     right: -100%;
-    width: 78%;
+    width: 80%;
     max-width: 320px;
     height: 100vh;
-    background: rgba(13, 13, 13, 0.96);
-    backdrop-filter: blur(12px);
+    background: #ffffff;
     border-left: 1px solid var(--line);
     z-index: 200;
     transition: right 0.3s ease;
     padding: 28px 24px;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
   }
 
   .nav-menu.open { right: 0; }
@@ -127,109 +101,108 @@
     border: 1px solid var(--line);
     width: 34px;
     height: 34px;
-    color: var(--white);
-    font-size: 16px;
+    color: var(--text-main);
     cursor: pointer;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
+    font-family: 'Cinzel', serif;
   }
 
   .nav-menu a {
     display: block;
-    color: var(--white);
+    color: var(--text-main);
     text-decoration: none;
     font-family: 'Cinzel', serif;
-    font-size: 15px;
+    font-size: 13px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line-soft);
   }
+
+  .nav-menu a:hover { color: var(--dark-btn); }
 
   .nav-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.3);
     z-index: 150;
     display: none;
   }
 
   .nav-overlay.open { display: block; }
 
+  /* Header */
   .page-header {
     text-align: center;
-    padding: 48px 24px 36px;
-    border-bottom: 1px solid var(--line-soft);
+    padding: 50px 24px 34px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
   }
 
   .page-eyebrow {
     font-size: 11px;
     letter-spacing: 4px;
-    color: var(--blood);
+    color: var(--text-muted);
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-weight: 700;
   }
 
   .page-title {
-    font-family: 'Cinzel', serif;
     font-size: 28px;
     font-weight: 700;
     letter-spacing: 2px;
-    text-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+    color: var(--text-main);
   }
 
   .grid {
     padding: 40px 20px 60px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    max-width: 480px;
+    gap: 20px;
+    max-width: 500px;
     margin: 0 auto;
   }
 
-  /* ================= ZERO-LAG LIGHTNING ELECTRIC CARD ================= */
+  /* Clean Minimal Product Card */
   .product-card {
-    position: relative;
-    background: rgba(13, 13, 18, 0.85);
-    border: 1.5px solid rgba(239, 68, 68, 0.7);
+    background: var(--card);
+    border: 1px solid var(--line);
     display: flex;
     text-decoration: none;
-    color: var(--white);
-    backdrop-filter: blur(8px);
+    color: var(--text-main);
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 0 16px rgba(239, 68, 68, 0.35), inset 0 0 12px rgba(239, 68, 68, 0.15);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.03);
     transition: transform 0.2s ease, border-color 0.2s ease;
-    animation: lightningCardPulse 2.4s infinite alternate ease-in-out;
   }
 
-  .product-card:active {
-    transform: scale(0.98);
+  .product-card:hover:not(.disabled) {
+    transform: translateY(-2px);
+    border-color: var(--text-main);
   }
 
   .product-card.disabled {
     opacity: 0.6;
     pointer-events: none;
-    border-color: var(--line);
-    box-shadow: none;
-    animation: none;
+    background: var(--bg-alt);
   }
 
   .product-thumb {
     width: 110px;
     flex-shrink: 0;
     aspect-ratio: 3/4;
-    background: #09090c;
+    background: #f0eee6;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--dim);
+    color: var(--text-muted);
     font-size: 10px;
     letter-spacing: 1px;
     text-transform: uppercase;
     text-align: center;
     padding: 6px;
-    border-right: 1px solid rgba(239, 68, 68, 0.3);
+    border-right: 1px solid var(--line);
   }
 
   .product-thumb img {
@@ -250,98 +223,67 @@
     font-size: 10px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #fca5a5;
+    color: var(--text-muted);
     margin-bottom: 6px;
     font-weight: 700;
   }
 
-  /* Crisp Electric Lightning Text (Zero Lag) */
   .product-info h3 {
-    font-family: 'Cinzel', serif;
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 8px;
     line-height: 1.35;
-    color: #ffffff;
-    text-shadow: 0 0 8px rgba(239, 68, 68, 0.9), 0 0 18px rgba(220, 38, 38, 0.6);
+    color: var(--text-main);
   }
 
   .product-info .price {
-    font-family: 'Cinzel', serif;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 900;
-    color: #ff4d4d;
-    text-shadow: 0 0 10px rgba(255, 77, 77, 0.8), 0 0 20px rgba(239, 68, 68, 0.5);
+    color: var(--text-main);
     letter-spacing: 1px;
   }
 
   .product-info .coming-soon {
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--dim);
-    border: 1px solid var(--line-soft);
+    color: var(--text-muted);
+    border: 1px solid var(--line);
     display: inline-block;
-    padding: 4px 10px;
+    padding: 3px 8px;
     margin-top: 4px;
     width: fit-content;
     border-radius: 3px;
-  }
-
-  /* Hardware-accelerated smooth pulse */
-  @keyframes lightningCardPulse {
-    0% {
-      border-color: rgba(239, 68, 68, 0.5);
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.3), inset 0 0 8px rgba(239, 68, 68, 0.15);
-    }
-    50% {
-      border-color: rgba(255, 100, 100, 0.95);
-      box-shadow: 0 0 26px rgba(239, 68, 68, 0.7), inset 0 0 14px rgba(239, 68, 68, 0.35);
-    }
-    100% {
-      border-color: rgba(239, 68, 68, 0.6);
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.4), inset 0 0 10px rgba(239, 68, 68, 0.2);
-    }
+    background: var(--card);
   }
 
   footer {
-    background: rgba(5, 5, 8, 0.88);
+    background: var(--bg-alt);
     padding: 50px 24px;
     text-align: center;
-    border-top: 1px solid var(--line-soft);
-    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
   }
 
   footer .foot-brand {
     font-family: 'Cinzel', serif;
     font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 4px;
-    margin-bottom: 12px;
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
   }
 
   footer p {
-    color: var(--dim);
+    color: var(--text-muted);
     font-size: 12px;
     line-height: 1.7;
-    letter-spacing: 0.3px;
   }
 </style>
 </head>
 <body>
 
-  <!-- BACKGROUND VIDEO STREAM -->
-  <div class="bg-video-container">
-    <video class="bg-video-stream" autoplay loop muted playsinline preload="auto">
-      <source src="aura-bg-3.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="bg-dark-overlay"></div>
-
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
-    <button class="nav-toggle" id="navToggle">
-      <span></span>
+    <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
       <span></span>
       <span></span>
     </button>
@@ -351,7 +293,10 @@
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html">Home</a>
-    <a href="catalogue.html">Shop</a>
+    <a href="characters.html">Characters</a>
+    <a href="immortals.html">The First 100</a>
+    <a href="unboxing.html">Manga Unboxings</a>
+    <a href="catalogue.html" style="font-weight:700;">Shop</a>
     <a href="track.html">Track Order</a>
     <a href="contact.html">Contact</a>
   </div>
@@ -363,15 +308,15 @@
 
   <div class="grid">
 
-    <!-- Active Chapter 1 (Clean & Optimized) -->
-    <a href="product.html" class="product-card">
+    <!-- Active Chapter 1 (Updated to ₹299 & 80 Pages) -->
+    <a href="checkout.html" class="product-card">
       <div class="product-thumb">
         <img src="cover.jpg" alt="AURA Chapter 1 Cover">
       </div>
       <div class="product-info">
-        <div class="tag">⚡ Physical Edition</div>
+        <div class="tag">Physical Collector Edition</div>
         <h3>AURA: Power of Shadow — Chapter 1</h3>
-        <div class="price">₹239</div>
+        <div class="price">₹299</div>
       </div>
     </a>
 
@@ -401,27 +346,27 @@
     <div class="foot-brand">AURA UNIVERSE</div>
     <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
   </footer>
- 
+
 <script>
   const navToggle = document.getElementById('navToggle');
   const navClose = document.getElementById('navClose');
   const navMenu = document.getElementById('navMenu');
   const navOverlay = document.getElementById('navOverlay');
 
-  function openMenu() {
+  navToggle.addEventListener('click', () => {
     navMenu.classList.add('open');
     navOverlay.classList.add('open');
-  }
-  function closeMenu() {
+  });
+
+  navClose.addEventListener('click', () => {
     navMenu.classList.remove('open');
     navOverlay.classList.remove('open');
-  }
+  });
 
-  navToggle.addEventListener('click', openMenu);
-  navClose.addEventListener('click', closeMenu);
-  navOverlay.addEventListener('click', closeMenu);
+  navOverlay.addEventListener('click', () => {
+    navMenu.classList.remove('open');
+    navOverlay.classList.remove('open');
+  });
 </script>
-<script src="secrets.js"></script>
-
 </body>
 </html>
