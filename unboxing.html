@@ -5,25 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AURA UNIVERSE | Manga Unboxing Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --bg: #0a0a0a;
-    --bg-alt: #111111;
-    --card: #15151b;
-    --line: rgba(255,255,255,0.14);
-    --line-soft: rgba(255,255,255,0.07);
-    --white: #f4f4f2;
-    --dim: #9a9a94;
-    --red-flame: #ef4444;
+    --bg: #fcfbf7;
+    --bg-alt: #f4f1ea;
+    --card: #ffffff;
+    --text-main: #1c1917;
+    --text-muted: #57534e;
+    --line: #e7e5e4;
+    --line-soft: #f0eee6;
+    --dark-btn: #1f1f23;
+    --dark-btn-hover: #2e2e34;
+    --crystal-white: #ffffff;
+    --poster-bg: #f5f2eb;
+    --poster-border: #d6d1c4;
+    --poster-ink: #1c1917;
   }
 
   body {
     background: var(--bg);
-    color: var(--white);
+    color: var(--text-main);
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
     padding-bottom: 90px;
@@ -37,9 +42,9 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(10,10,10,0.92);
+    background: rgba(252, 251, 247, 0.96);
     backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line);
     padding: 16px 20px;
     display: flex;
     align-items: center;
@@ -50,14 +55,14 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
-    color: var(--white);
+    color: var(--text-main);
     text-decoration: none;
     text-transform: uppercase;
   }
 
   .nav-toggle {
     background: none;
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--text-main);
     width: 38px;
     height: 38px;
     display: flex;
@@ -67,16 +72,16 @@
     gap: 4px;
     cursor: pointer;
   }
-  .nav-toggle span { width: 16px; height: 1px; background: var(--white); display: block; }
+  .nav-toggle span { width: 16px; height: 2px; background: var(--text-main); display: block; }
 
   .nav-menu {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 78%;
+    width: 80%;
     max-width: 320px;
     height: 100vh;
-    background: #0d0d0d;
+    background: #ffffff;
     border-left: 1px solid var(--line);
     z-index: 200;
     transition: right 0.3s ease;
@@ -92,46 +97,46 @@
     border: 1px solid var(--line);
     width: 34px;
     height: 34px;
-    color: var(--white);
+    color: var(--text-main);
     cursor: pointer;
     margin-bottom: 30px;
     font-family: 'Cinzel', serif;
   }
   .nav-menu a {
     display: block;
-    color: var(--white);
+    color: var(--text-main);
     text-decoration: none;
     font-family: 'Cinzel', serif;
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line-soft);
   }
-  .nav-menu a:hover { color: var(--red-flame); }
+  .nav-menu a:hover { color: #000; }
 
   .nav-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.3);
     z-index: 150;
     display: none;
   }
   .nav-overlay.open { display: block; }
 
-  /* Hero */
+  /* Header */
   .page-header {
-    padding: 60px 24px 30px;
+    padding: 60px 24px 34px;
     text-align: center;
-    background: radial-gradient(circle at center, #1b1215 0%, var(--bg) 90%);
-    border-bottom: 1px solid var(--line-soft);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
   }
   .page-tag {
     font-size: 11px;
     letter-spacing: 4px;
-    color: var(--red-flame);
+    color: var(--text-muted);
     text-transform: uppercase;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     font-weight: 700;
     font-family: 'Cinzel', serif;
   }
@@ -140,13 +145,35 @@
     font-weight: 900;
     letter-spacing: 2px;
     margin-bottom: 12px;
+    color: var(--text-main);
   }
   .page-header p {
-    color: var(--dim);
-    font-size: 14px;
+    color: var(--text-muted);
+    font-size: 15px;
     max-width: 520px;
     margin: 0 auto;
     line-height: 1.7;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  .btn-submit-unboxing {
+    display: inline-block;
+    margin-top: 22px;
+    background: var(--dark-btn);
+    color: var(--crystal-white);
+    padding: 14px 22px;
+    font-size: 11.5px;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background 0.2s ease;
+  }
+  .btn-submit-unboxing:hover {
+    background: var(--dark-btn-hover);
   }
 
   .unboxing-container {
@@ -157,44 +184,45 @@
 
   .video-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 24px;
   }
 
   .video-card {
-    background: #000;
+    background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
   }
 
   .player-wrapper {
     position: relative;
     width: 100%;
-    height: 420px;
+    height: 440px;
     background: #000;
   }
 
-  .player-wrapper iframe {
+  .player-wrapper iframe, .player-wrapper video {
     width: 100%;
     height: 100%;
     border: none;
     display: block;
+    object-fit: contain;
   }
 
   .meta-bar {
-    padding: 16px;
-    border-top: 1px solid var(--line-soft);
+    padding: 18px 16px;
+    border-top: 1px solid var(--line);
     background: var(--card);
   }
-  .meta-author { font-size: 14px; font-weight: 700; color: #fff; font-family: 'Cinzel', serif; }
-  .meta-sub { font-size: 11px; color: var(--dim); margin-top: 4px; }
-  .meta-caption { font-size: 13px; color: #d4d4d8; font-style: italic; font-family: 'Cormorant Garamond', serif; margin-top: 8px; line-height: 1.5; }
+  .meta-author { font-size: 14px; font-weight: 700; color: var(--text-main); font-family: 'Cinzel', serif; }
+  .meta-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .meta-caption { font-size: 13.5px; color: var(--text-muted); font-style: italic; font-family: 'Cormorant Garamond', serif; margin-top: 8px; line-height: 1.5; }
 
   .empty-note {
     text-align: center;
-    color: var(--dim);
+    color: var(--text-muted);
     padding: 60px 20px;
     font-family: 'Cinzel', serif;
     letter-spacing: 1.5px;
@@ -202,13 +230,13 @@
   }
 
   footer {
-    background: #050505;
+    background: var(--bg-alt);
     padding: 50px 24px 80px;
     text-align: center;
-    border-top: 1px solid var(--line-soft);
+    border-top: 1px solid var(--line);
     margin-top: 60px;
   }
-  footer p { color: var(--dim); font-size: 12px; line-height: 1.7; }
+  footer p { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 </style>
 </head>
 <body>
@@ -223,11 +251,12 @@
 
   <div class="nav-overlay" id="navOverlay"></div>
   
-  <!-- Separate Multi-Page Drawer Menu -->
+  <!-- Drawer Menu -->
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html">Home</a>
-    <a href="unboxing.html" style="color:var(--red-flame);">📦 Manga Unboxings</a>
+    <a href="immortals.html">The First 100</a>
+    <a href="unboxing.html" style="font-weight:700;">📦 Manga Unboxings</a>
     <a href="community.html">⭐ Fan Reviews</a>
     <a href="submit.html">📥 Submit Video / Review</a>
     <a href="catalogue.html">Shop</a>
@@ -239,7 +268,7 @@
     <div class="page-tag">Physical Edition Wall</div>
     <h1>Manga Unboxings</h1>
     <p>Watch readers unpack their physical Chapter 1 copies and share their real reactions across India.</p>
-    <a href="submit.html" style="display:inline-block; margin-top:16px; background:var(--red-flame); color:#fff; padding:10px 18px; font-size:11px; text-decoration:none; font-family:'Cinzel',serif; font-weight:700; border-radius:3px; letter-spacing:1.5px; text-transform:uppercase;">+ Submit Your Unboxing</a>
+    <a href="submit.html" class="btn-submit-unboxing">+ Submit Your Unboxing</a>
   </div>
 
   <div class="unboxing-container">
@@ -249,7 +278,7 @@
   </div>
 
   <footer>
-    <div style="font-family:'Cinzel', serif; font-size:15px; font-weight:700; margin-bottom:8px;">AURA UNIVERSE</div>
+    <div style="font-family:'Cinzel', serif; font-size:15px; font-weight:700; margin-bottom:8px; color:var(--text-main);">AURA UNIVERSE</div>
     <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
   </footer>
 
@@ -281,16 +310,16 @@
         else if (cleanUrl.includes('youtu.be/')) vid = cleanUrl.split('youtu.be/')[1]?.split('?')[0];
 
         if (vid) {
-          return `<div class="player-wrapper"><iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe></div>`;
+          return `<div class="player-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=0&rel=0" allowfullscreen></iframe></div>`;
         }
       }
 
       if (cleanUrl.includes('instagram.com')) {
         let clean = cleanUrl.split('?')[0].replace(/\/$/, '');
-        return `<div class="player-wrapper"><iframe src="${clean}/embed" scrolling="no" allowtransparency="true" allowfullscreen></iframe></div>`;
+        return `<div class="player-wrapper"><iframe src="${clean}/embed" scrolling="no" frameborder="0" allowfullscreen></iframe></div>`;
       }
 
-      return `<div style="padding:40px; text-align:center;"><a href="${cleanUrl}" target="_blank" style="color:var(--red-flame);">▶ Watch Unboxing Video</a></div>`;
+      return `<div class="player-wrapper"><video src="${cleanUrl}" controls playsinline preload="metadata"></video></div>`;
     }
 
     async function loadUnboxingData() {
