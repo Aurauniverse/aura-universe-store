@@ -13,33 +13,35 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --bg: #0a0a0a;
-    --bg-alt: #121214;
-    --card: #0d0d0f;
-    --line: rgba(255,255,255,0.14);
-    --line-soft: rgba(255,255,255,0.07);
-    --white: #f4f4f2;
-    --dim: #9a9a94;
-    --red: #ef4444;
+    --bg: #fcfbf7;
+    --bg-alt: #f4f1ea;
+    --card: #ffffff;
+    --line: #e7e5e4;
+    --line-soft: #f0eee6;
+    --text-main: #1c1917;
+    --text-muted: #57534e;
+    --dark-btn: #1f1f23;
+    --dark-btn-hover: #2e2e34;
+    --white: #ffffff;
   }
 
   body {
     background: var(--bg);
-    color: var(--white);
+    color: var(--text-main);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
     padding-bottom: 70px;
   }
 
-  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .edition-title, .pass-title, .pass-holder-name { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .pass-title, .pass-holder-name { font-family: 'Cinzel', serif; }
 
   .navbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(10,10,10,0.94);
+    background: rgba(252, 251, 247, 0.96);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line);
     padding: 16px 20px;
     display: flex;
     align-items: center;
@@ -51,12 +53,12 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
-    color: var(--white);
+    color: var(--text-main);
     text-decoration: none;
   }
 
   .nav-back {
-    color: var(--dim);
+    color: var(--text-muted);
     text-decoration: none;
     font-size: 13px;
     letter-spacing: 0.5px;
@@ -75,7 +77,7 @@
   .page-eyebrow {
     font-size: 11px;
     letter-spacing: 4px;
-    color: var(--red);
+    color: var(--text-muted);
     text-transform: uppercase;
     margin-bottom: 8px;
     font-weight: 700;
@@ -88,9 +90,9 @@
 
   .referral-banner {
     display: none;
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #38bdf8;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    color: var(--text-main);
     padding: 8px 12px;
     border-radius: 4px;
     font-size: 11px;
@@ -101,33 +103,26 @@
   }
 
   .locked-notice-box {
-    background: rgba(239, 68, 68, 0.08);
-    border: 1px solid rgba(239, 68, 68, 0.45);
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
     padding: 14px 16px;
     border-radius: 4px;
     margin-bottom: 24px;
     text-align: center;
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
-    animation: noticePulse 2.4s infinite alternate ease-in-out;
   }
   .locked-notice-title {
     font-family: 'Cinzel', serif;
     font-size: 13px;
     letter-spacing: 1.5px;
-    color: #fca5a5;
+    color: var(--text-main);
     font-weight: 700;
     margin-bottom: 4px;
     text-transform: uppercase;
   }
   .locked-notice-desc {
     font-size: 12px;
-    color: var(--dim);
+    color: var(--text-muted);
     line-height: 1.5;
-  }
-
-  @keyframes noticePulse {
-    0% { border-color: rgba(239, 68, 68, 0.35); box-shadow: 0 0 12px rgba(239, 68, 68, 0.15); }
-    100% { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 28px rgba(239, 68, 68, 0.4); }
   }
 
   .order-summary-card {
@@ -139,6 +134,7 @@
     align-items: center;
     margin-bottom: 24px;
     border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
 
   .summary-thumb {
@@ -146,9 +142,7 @@
     height: 96px;
     object-fit: cover;
     border-radius: 4px;
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.6);
-    transition: transform 0.3s ease;
+    border: 1px solid var(--line);
   }
 
   .summary-info { flex: 1; }
@@ -160,7 +154,7 @@
   }
   .summary-meta {
     font-size: 12px;
-    color: var(--dim);
+    color: var(--text-muted);
     margin-bottom: 6px;
   }
   .summary-price-row {
@@ -172,13 +166,13 @@
     font-family: 'Cinzel', serif;
     font-size: 18px;
     font-weight: 700;
-    color: var(--white);
+    color: var(--text-main);
   }
   .free-delivery-tag {
     font-size: 10px;
-    color: #4ade80;
-    border: 1px solid rgba(74, 222, 128, 0.3);
-    background: rgba(74, 222, 128, 0.08);
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
     padding: 2px 8px;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -189,7 +183,7 @@
     font-family: 'Cinzel', serif;
     font-size: 13px;
     letter-spacing: 2px;
-    color: var(--dim);
+    color: var(--text-muted);
     text-transform: uppercase;
     margin-bottom: 16px;
     display: flex;
@@ -200,167 +194,71 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: var(--line-soft);
+    background: var(--line);
   }
 
-  .editions-container {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 24px;
-  }
-
-  .edition-card {
-    background: #111116;
+  .edition-card-single {
+    background: var(--card);
     border: 1.5px solid var(--line);
-    border-radius: 8px;
+    border-radius: 6px;
     padding: 14px 16px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    position: relative;
-    user-select: none;
-    display: flex;
-    gap: 14px;
-    align-items: center;
-  }
-
-  .edition-card:hover:not(.sold-out) {
-    border-color: rgba(255, 255, 255, 0.4);
-    transform: translateY(-2px);
-  }
-
-  .edition-card.selected {
-    border-color: var(--red);
-    background: radial-gradient(circle at 90% 50%, rgba(239, 68, 68, 0.18) 0%, #111116 100%);
-    box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
-  }
-
-  .edition-card.sold-out {
-    opacity: 0.45;
-    cursor: not-allowed;
-    border-color: rgba(255,255,255,0.06);
-    background: #09090b;
-  }
-
-  .edition-preview-img {
-    width: 55px;
-    height: 78px;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
-    flex-shrink: 0;
-  }
-
-  .edition-content {
-    flex: 1;
-  }
-
-  .edition-top-row {
+    margin-bottom: 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 4px;
   }
-
-  .edition-radio-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .custom-radio {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 1.5px solid var(--dim);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .edition-card.selected .custom-radio { border-color: var(--red); }
-  .custom-radio-dot { width: 8px; height: 8px; border-radius: 50%; background: transparent; }
-  .edition-card.selected .custom-radio-dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
-
-  .edition-title { font-size: 13.5px; font-weight: 700; letter-spacing: 0.8px; color: #fff; }
-
-  .edition-badge {
-    font-size: 9.5px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 3px 7px;
-    border-radius: 3px;
-    font-weight: 700;
-  }
-
-  .badge-red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
-  .badge-black { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
-  .badge-base { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
-  .badge-soldout { background: rgba(239, 68, 68, 0.3); color: #ef4444; border: 1px solid #ef4444; font-weight: 900; }
-
-  .edition-desc { font-size: 11.5px; color: var(--dim); margin-bottom: 6px; line-height: 1.35; }
-
-  .stock-meter-box { display: flex; flex-direction: column; gap: 3px; }
-  .stock-info-row { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); }
-  .stock-bar-bg { width: 100%; height: 4px; background: #202028; border-radius: 2px; overflow: hidden; }
-  .stock-bar-fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
-  .fill-red { background: linear-gradient(90deg, #ef4444, #ff8080); }
-  .fill-black { background: linear-gradient(90deg, #64748b, #cbd5e1); }
 
   .field { margin-bottom: 18px; position: relative; }
-  label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+  label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
 
   input, textarea {
     width: 100%;
-    background: var(--bg-alt);
+    background: var(--card);
     border: 1px solid var(--line);
-    color: var(--white);
+    color: var(--text-main);
     padding: 14px;
     font-size: 14px;
     font-family: 'Inter', sans-serif;
     border-radius: 3px;
+    outline: none;
     transition: all 0.2s ease;
   }
 
   input:focus, textarea:focus {
-    outline: none;
-    border-color: var(--red);
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+    border-color: var(--text-main);
   }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .pincode-status { font-size: 11px; margin-top: 6px; display: block; min-height: 16px; }
-  .pincode-status.loading { color: #facc15; }
-  .pincode-status.success { color: #4ade80; }
-  .pincode-status.error { color: #f87171; }
-  .helper-text { font-size: 10.5px; color: var(--dim); margin-top: 4px; line-height: 1.4; }
+  .pincode-status.loading { color: #d97706; }
+  .pincode-status.success { color: #16a34a; }
+  .pincode-status.error { color: #dc2626; }
+  .helper-text { font-size: 10.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
 
   .btn-submit {
     width: 100%;
     padding: 18px;
-    background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
-    color: #ffffff;
-    border: 1px solid rgba(255, 120, 120, 0.5);
+    background: var(--dark-btn);
+    color: var(--white);
+    border: 1.5px solid var(--dark-btn);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
     cursor: pointer;
     margin-top: 14px;
     border-radius: 3px;
-    box-shadow: 0 0 20px rgba(220, 38, 38, 0.6);
   }
+  .btn-submit:hover { background: var(--dark-btn-hover); }
 
   .btn-locked {
     width: 100%;
     padding: 18px;
-    background: linear-gradient(135deg, #18181f 0%, #101014 100%);
-    color: #fca5a5 !important;
-    border: 1.5px solid rgba(239, 68, 68, 0.6);
+    background: var(--bg-alt);
+    color: var(--text-muted) !important;
+    border: 1.5px solid var(--line);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
     cursor: not-allowed;
@@ -370,20 +268,13 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
-    animation: btnGlowPulse 2.2s infinite alternate ease-in-out;
-  }
-
-  @keyframes btnGlowPulse {
-    0% { box-shadow: 0 0 14px rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
-    100% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.85); border-color: rgba(248, 113, 113, 0.95); color: #ffffff; }
   }
 
   .error-banner {
     display: none;
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #fca5a5;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
     padding: 12px 14px;
     font-size: 12px;
     margin-bottom: 20px;
@@ -394,21 +285,21 @@
   .success-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.95);
+    background: rgba(0,0,0,0.85);
     z-index: 1000;
     display: none;
     align-items: center;
     justify-content: center;
     padding: 16px;
     overflow-y: auto;
-    backdrop-filter: blur(14px);
+    backdrop-filter: blur(10px);
   }
   .success-modal.active { display: flex; }
 
   .success-card {
-    background: #08080c;
-    border: 1px solid rgba(239, 68, 68, 0.55);
-    box-shadow: 0 0 50px rgba(220, 38, 38, 0.45);
+    background: #0d0d12;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
     max-width: 420px;
     width: 100%;
     padding: 24px 18px;
@@ -419,123 +310,55 @@
   .pass-canvas-wrap {
     width: 100%;
     max-width: 320px;
-    height: 530px;
+    height: 520px;
     margin: 16px auto;
-    background: radial-gradient(circle at 50% 35%, #141018 0%, #060608 100%);
-    border: 2px solid rgba(239, 68, 68, 0.8);
-    border-radius: 14px;
-    padding: 26px 20px;
+    background: #111116;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 24px 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 35px rgba(239, 68, 68, 0.5), inset 0 0 30px rgba(239, 68, 68, 0.25);
     text-align: center;
   }
 
-  .pass-corner-accent {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border: 2px solid #ef4444;
-    pointer-events: none;
-    z-index: 3;
-  }
-  .corner-tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
-  .corner-tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
-  .corner-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
-  .corner-br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
-
-  .pass-hologram-streak {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      135deg,
-      transparent 15%,
-      rgba(255, 77, 77, 0.15) 45%,
-      rgba(56, 189, 248, 0.22) 50%,
-      rgba(192, 132, 252, 0.2) 55%,
-      transparent 85%
-    );
-    pointer-events: none;
-    animation: holoShine 3.8s infinite linear;
-    z-index: 1;
-  }
-
-  @keyframes holoShine {
-    0% { transform: translateY(-120%) rotate(15deg); }
-    100% { transform: translateY(120%) rotate(15deg); }
-  }
-
   .pass-top { position: relative; z-index: 2; }
-  .pass-studio-tag { font-size: 9px; letter-spacing: 3.5px; color: #f87171; text-transform: uppercase; font-weight: 700; }
-  .pass-title { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-top: 4px; text-shadow: 0 0 12px rgba(255,255,255,0.4); }
+  .pass-studio-tag { font-size: 9px; letter-spacing: 3.5px; color: #a1a1aa; text-transform: uppercase; font-weight: 700; }
+  .pass-title { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-top: 4px; }
 
   .pass-center { position: relative; z-index: 2; margin: 10px 0; }
-  
-  .linear-au-emblem-wrap {
-    margin: 6px auto 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .linear-au-svg {
-    width: 110px;
-    height: 60px;
-    filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.95)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.85));
-    animation: linearAuPulse 2.8s infinite alternate ease-in-out;
-  }
-
-  @keyframes linearAuPulse {
-    0% {
-      filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.8)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.6));
-      transform: scale(0.98);
-    }
-    100% {
-      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 1)) drop-shadow(0 0 35px rgba(239, 68, 68, 0.95));
-      transform: scale(1.04);
-    }
-  }
-
   .pass-holder-name {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #ffffff;
-    text-shadow: 
-      0 0 10px rgba(255, 255, 255, 0.9),
-      0 0 22px rgba(239, 68, 68, 0.95),
-      0 0 35px rgba(245, 158, 11, 0.65);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .pass-edition-badge {
     display: inline-block;
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #fef08a;
-    background: rgba(239, 68, 68, 0.25);
-    border: 1px solid rgba(239, 68, 68, 0.7);
+    color: #ffffff;
+    background: #1f1f23;
+    border: 1px solid rgba(255,255,255,0.2);
     padding: 4px 12px;
     border-radius: 20px;
     font-weight: 700;
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
   }
 
   .pass-bottom {
     position: relative;
     z-index: 2;
-    background: rgba(10, 10, 14, 0.92);
-    border: 1px solid var(--line);
+    background: #18181f;
+    border: 1px solid rgba(255,255,255,0.1);
     padding: 12px;
     border-radius: 6px;
-    box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
   }
-  .pass-meta-label { font-size: 9px; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; font-weight: 700; }
+  .pass-meta-label { font-size: 9px; letter-spacing: 2px; color: #a1a1aa; text-transform: uppercase; font-weight: 700; }
   .pass-order-num { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 2px; margin-top: 2px; }
 
   .pass-actions-row {
@@ -546,9 +369,9 @@
   }
 
   .btn-download-pass {
-    background: linear-gradient(135deg, #e11d48 0%, #dc2626 50%, #991b1b 100%);
+    background: var(--dark-btn);
     color: #fff;
-    border: 1px solid rgba(255, 150, 150, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 14px;
     font-size: 12px;
     font-family: 'Cinzel', serif;
@@ -557,8 +380,6 @@
     text-transform: uppercase;
     border-radius: 4px;
     cursor: pointer;
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
-    transition: transform 0.2s ease;
   }
 </style>
 </head>
@@ -579,16 +400,16 @@
 
     <div class="locked-notice-box" id="lockedNotice">
       <div class="locked-notice-title">🔒 Pre-Orders Open Soon</div>
-      <p class="locked-notice-desc">Limited Edition Batch 1 (50 Blood Red / 50 Void Black) unlocks automatically on 26 Sept 2026. Pre-orders are currently preview-only.</p>
+      <p class="locked-notice-desc">Chapter 1 Collector Edition unlocks automatically on 30 Sept 2026. Pre-orders are currently in preview mode.</p>
     </div>
 
     <div class="order-summary-card">
-      <img src="blood-red-cover.png" id="summaryThumb" alt="Manga Cover" class="summary-thumb">
+      <img src="cover.jpg" id="summaryThumb" alt="Manga Cover" class="summary-thumb">
       <div class="summary-info">
-        <div class="summary-title" id="summaryBookTitle">AURA: Power of Shadow (Blood Red)</div>
-        <div class="summary-meta">Chapter 1 · 60 Pages Physical Book</div>
+        <div class="summary-title" id="summaryBookTitle">AURA: Power of Shadow</div>
+        <div class="summary-meta">Chapter 1 · 80 Pages Physical Book</div>
         <div class="summary-price-row">
-          <span class="summary-price">₹239</span>
+          <span class="summary-price">₹299</span>
           <span class="free-delivery-tag">Delivery Included</span>
         </div>
       </div>
@@ -597,74 +418,13 @@
     <div class="error-banner" id="errorBanner"></div>
 
     <form id="checkoutForm" autocomplete="on">
-      
-      <div class="form-section-title">01. Select Edition</div>
-
-      <div class="editions-container">
-        
-        <!-- Blood Red Edition Card -->
-        <div class="edition-card selected" id="cardBloodRed" onclick="selectEdition('Blood Red Limited Edition', 'blood-red-cover.png')">
-          <img src="blood-red-cover.png" alt="Blood Red Cover" class="edition-preview-img">
-          <div class="edition-content">
-            <div class="edition-top-row">
-              <div class="edition-radio-wrapper">
-                <div class="custom-radio"><div class="custom-radio-dot"></div></div>
-                <span class="edition-title">Blood Red Edition</span>
-              </div>
-              <span class="edition-badge badge-red" id="badgeRed">Limited (50 Max)</span>
-            </div>
-            <p class="edition-desc">Crimson Flame foil stamping + Founding 500 numbered certificate.</p>
-            <div class="stock-meter-box">
-              <div class="stock-info-row">
-                <span id="stockTextRed">Checking live inventory...</span>
-                <span id="leftTextRed">50 Left</span>
-              </div>
-              <div class="stock-bar-bg">
-                <div class="stock-bar-fill fill-red" id="stockFillRed" style="width: 0%;"></div>
-              </div>
-            </div>
-          </div>
+      <div class="form-section-title">01. Edition Details</div>
+      <div class="edition-card-single">
+        <div>
+          <div style="font-weight:700; font-family:'Cinzel', serif; font-size:14px;">Physical Collector Edition</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">80 Pages Matte Art Print · Founding Pass Included</div>
         </div>
-
-        <!-- Void Black Edition Card -->
-        <div class="edition-card" id="cardVoidBlack" onclick="selectEdition('Void Black Limited Edition', 'void-black-cover.png')">
-          <img src="void-black-cover.png" alt="Void Black Cover" class="edition-preview-img">
-          <div class="edition-content">
-            <div class="edition-top-row">
-              <div class="edition-radio-wrapper">
-                <div class="custom-radio"><div class="custom-radio-dot"></div></div>
-                <span class="edition-title">Void Black Edition</span>
-              </div>
-              <span class="edition-badge badge-black" id="badgeBlack">Limited (50 Max)</span>
-            </div>
-            <p class="edition-desc">Pitch-black matte silhouette + dark metallic finish.</p>
-            <div class="stock-meter-box">
-              <div class="stock-info-row">
-                <span id="stockTextBlack">Checking live inventory...</span>
-                <span id="leftTextBlack">50 Left</span>
-              </div>
-              <div class="stock-bar-bg">
-                <div class="stock-bar-fill fill-black" id="stockFillBlack" style="width: 0%;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Standard Base Edition Card -->
-        <div class="edition-card" id="cardBase" onclick="selectEdition('Standard Base Edition', 'blood-red-cover.png')">
-          <img src="blood-red-cover.png" alt="Base Cover" class="edition-preview-img" style="opacity:0.8;">
-          <div class="edition-content">
-            <div class="edition-top-row">
-              <div class="edition-radio-wrapper">
-                <div class="custom-radio"><div class="custom-radio-dot"></div></div>
-                <span class="edition-title">Standard Base Edition</span>
-              </div>
-              <span class="edition-badge badge-base">General Run</span>
-            </div>
-            <p class="edition-desc">Standard high-density physical print edition (General Release).</p>
-          </div>
-        </div>
-
+        <div style="font-weight:700; font-size:14px;">₹299</div>
       </div>
 
       <div class="form-section-title">02. Customer Details</div>
@@ -722,45 +482,24 @@
 
   <div class="success-modal" id="successModal">
     <div class="success-card">
-      <h2 class="page-title" style="font-size:20px; margin-bottom:4px;">Payment Confirmed!</h2>
-      <p style="font-size:12px; color:var(--dim);">Your Pre-Order &amp; Founding Story Pass is verified.</p>
+      <h2 class="page-title" style="font-size:20px; margin-bottom:4px; color:#fff;">Payment Confirmed!</h2>
+      <p style="font-size:12px; color:#a1a1aa;">Your Pre-Order &amp; Founding Story Pass is verified.</p>
 
       <div class="pass-canvas-wrap" id="holographicPass">
-        <div class="pass-corner-accent corner-tl"></div>
-        <div class="pass-corner-accent corner-tr"></div>
-        <div class="pass-corner-accent corner-bl"></div>
-        <div class="pass-corner-accent corner-br"></div>
-        <div class="pass-hologram-streak"></div>
-
         <div class="pass-top">
-          <div class="pass-studio-tag">Aura Universe · Genesis Batch</div>
+          <div class="pass-studio-tag">Aura Universe · Chapter 1</div>
           <div class="pass-title">FOUNDING INITIATE</div>
         </div>
 
         <div class="pass-center">
-          <div class="linear-au-emblem-wrap">
-            <svg class="linear-au-svg" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="auGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="50%" stop-color="#ffffff" />
-                  <stop offset="100%" stop-color="#ef4444" />
-                </linearGradient>
-              </defs>
-              <polygon points="28,8 8,52 48,52" stroke="url(#auGrad)" stroke-width="3.5" stroke-linejoin="round" fill="none" />
-              <line x1="16" y1="36" x2="40" y2="36" stroke="url(#auGrad)" stroke-width="3" stroke-linecap="round" />
-              <path d="M72,12 L72,36 A20,20 0 0,0 112,36 L112,12" stroke="url(#auGrad)" stroke-width="3.5" stroke-linecap="round" fill="none" />
-            </svg>
-          </div>
-
           <div class="pass-holder-name" id="passName">RAHUL SHARMA</div>
-          <div class="pass-edition-badge" id="passEdition">BLOOD RED EDITION</div>
+          <div class="pass-edition-badge">COLLECTOR PRINT (80 PAGES)</div>
         </div>
 
         <div class="pass-bottom">
           <div class="pass-meta-label">Order ID</div>
           <div class="pass-order-num" id="passOrderId">AU-2026-0000</div>
-          <div style="font-size:9px; color:var(--dim); margin-top:4px;">Status: Paid &amp; In Production Queue</div>
+          <div style="font-size:9px; color:#a1a1aa; margin-top:4px;">Status: Paid &amp; In Production Queue</div>
         </div>
       </div>
 
@@ -768,8 +507,8 @@
         <button type="button" class="btn-download-pass" onclick="downloadCollectorPass()">
           📥 Download Story Pass (9:16)
         </button>
-        <a href="track.html" class="btn-submit" style="display:block; text-decoration:none; padding:12px; font-size:12px; margin-top:0;">Track Order</a>
-        <a href="index.html" style="color: var(--dim); font-size: 11px; text-decoration: none; margin-top:4px;">← Return to Home</a>
+        <a href="track.html" class="btn-submit" style="display:block; text-decoration:none; padding:12px; font-size:12px; margin-top:0; text-align:center;">Track Order</a>
+        <a href="index.html" style="color: #a1a1aa; font-size: 11px; text-decoration: none; margin-top:4px; text-align:center;">← Return to Home</a>
       </div>
     </div>
   </div>
@@ -806,21 +545,16 @@
         const lastOrder = JSON.parse(localStorage.getItem('aura_last_preorder') || '{}');
         if (lastOrder.order_id) {
           document.getElementById('passName').textContent = (lastOrder.full_name || 'INITIATE').toUpperCase();
-          document.getElementById('passEdition').textContent = (lastOrder.edition || 'BLOOD RED EDITION').toUpperCase();
           document.getElementById('passOrderId').textContent = lastOrder.order_id;
           document.getElementById('successModal').classList.add('active');
 
           if (!localStorage.getItem(`emailed_${lastOrder.order_id}`)) {
-            await triggerOrderEmail(lastOrder.email, lastOrder.full_name, lastOrder.order_id, 'Payment Confirmed', 1, 239, lastOrder.edition);
+            await triggerOrderEmail(lastOrder.email, lastOrder.full_name, lastOrder.order_id, 'Payment Confirmed', 1, 299, 'Collector Print Edition (80 Pages)');
             localStorage.setItem(`emailed_${lastOrder.order_id}`, 'true');
           }
         }
       }
     });
-
-    let currentSelectedEdition = "Blood Red Limited Edition";
-    let isRedSoldOut = false;
-    let isBlackSoldOut = false;
 
     const pincodeInput = document.getElementById('pincode');
     const pincodeStatus = document.getElementById('pincodeStatus');
@@ -830,12 +564,10 @@
     const form = document.getElementById('checkoutForm');
     const submitBtn = document.getElementById('submitBtn');
     const errorBanner = document.getElementById('errorBanner');
-    const summaryBookTitle = document.getElementById('summaryBookTitle');
-    const summaryThumb = document.getElementById('summaryThumb');
     const lockedNotice = document.getElementById('lockedNotice');
 
     function checkReleaseSchedule() {
-      const targetReleaseDate = new Date('2026-09-26T00:00:00+05:30').getTime();
+      const targetReleaseDate = new Date('2026-09-30T00:00:00+05:30').getTime();
       const now = new Date().getTime();
 
       if (now >= targetReleaseDate) {
@@ -843,7 +575,7 @@
           submitBtn.classList.remove('btn-locked');
           submitBtn.classList.add('btn-submit');
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Proceed to Pay ₹239 →';
+          submitBtn.textContent = 'Proceed to Pay ₹299 →';
         }
         if (lockedNotice) {
           lockedNotice.style.display = 'none';
@@ -860,93 +592,6 @@
 
     checkReleaseSchedule();
     setInterval(checkReleaseSchedule, 1000);
-
-    async function syncEditionInventory() {
-      try {
-        const { data, error } = await supabaseClient
-          .from('orders')
-          .select('edition');
-
-        let redCount = 0;
-        let blackCount = 0;
-
-        if (!error && data) {
-          data.forEach(order => {
-            const ed = (order.edition || '').toLowerCase();
-            if (ed.includes('blood red') || ed.includes('red')) redCount++;
-            else if (ed.includes('void black') || ed.includes('black')) blackCount++;
-          });
-        }
-
-        const maxCap = 50;
-
-        const redLeft = Math.max(0, maxCap - redCount);
-        const redPercent = Math.min(100, (redCount / maxCap) * 100);
-        document.getElementById('stockTextRed').textContent = `${redCount} / ${maxCap} Claimed`;
-        document.getElementById('leftTextRed').textContent = `${redLeft} Left`;
-        document.getElementById('stockFillRed').style.width = `${redPercent}%`;
-
-        if (redCount >= maxCap) {
-          isRedSoldOut = true;
-          document.getElementById('cardBloodRed').classList.add('sold-out');
-          document.getElementById('badgeRed').className = 'edition-badge badge-soldout';
-          document.getElementById('badgeRed').textContent = 'SOLD OUT';
-        }
-
-        const blackLeft = Math.max(0, maxCap - blackCount);
-        const blackPercent = Math.min(100, (blackCount / maxCap) * 100);
-        document.getElementById('stockTextBlack').textContent = `${blackCount} / ${maxCap} Claimed`;
-        document.getElementById('leftTextBlack').textContent = `${blackLeft} Left`;
-        document.getElementById('stockFillBlack').style.width = `${blackPercent}%`;
-
-        if (blackCount >= maxCap) {
-          isBlackSoldOut = true;
-          document.getElementById('cardVoidBlack').classList.add('sold-out');
-          document.getElementById('badgeBlack').className = 'edition-badge badge-soldout';
-          document.getElementById('badgeBlack').textContent = 'SOLD OUT';
-        }
-
-        if (isRedSoldOut && currentSelectedEdition === 'Blood Red Limited Edition') {
-          selectEdition(!isBlackSoldOut ? 'Void Black Limited Edition' : 'Standard Base Edition', !isBlackSoldOut ? 'void-black-cover.png' : 'blood-red-cover.png');
-        }
-
-      } catch (err) {
-        console.error('Inventory check error:', err);
-      }
-    }
-
-    function selectEdition(editionName, imageSrc) {
-      if (editionName === 'Blood Red Limited Edition' && isRedSoldOut) {
-        showError('Blood Red Edition is SOLD OUT (50/50 Claimed). Please choose Void Black or Base Edition.');
-        return;
-      }
-      if (editionName === 'Void Black Limited Edition' && isBlackSoldOut) {
-        showError('Void Black Edition is SOLD OUT (50/50 Claimed). Please choose Blood Red or Base Edition.');
-        return;
-      }
-
-      currentSelectedEdition = editionName;
-      document.getElementById('cardBloodRed').classList.remove('selected');
-      document.getElementById('cardVoidBlack').classList.remove('selected');
-      document.getElementById('cardBase').classList.remove('selected');
-
-      if (imageSrc && summaryThumb) {
-        summaryThumb.src = imageSrc;
-      }
-
-      if (editionName === 'Blood Red Limited Edition') {
-        document.getElementById('cardBloodRed').classList.add('selected');
-        summaryBookTitle.textContent = 'AURA: Power of Shadow (Blood Red)';
-      } else if (editionName === 'Void Black Limited Edition') {
-        document.getElementById('cardVoidBlack').classList.add('selected');
-        summaryBookTitle.textContent = 'AURA: Power of Shadow (Void Black)';
-      } else {
-        document.getElementById('cardBase').classList.add('selected');
-        summaryBookTitle.textContent = 'AURA: Power of Shadow (Base Edition)';
-      }
-    }
-
-    syncEditionInventory();
 
     [pincodeInput, mobileInput].forEach(input => {
       input.addEventListener('input', (e) => {
@@ -1081,10 +726,10 @@
         pincode: pin,
         city: city,
         state: state,
-        edition: currentSelectedEdition,
+        edition: 'Collector Print Edition (80 Pages)',
         ref_creator: activeCreatorRef,
         quantity: 1,
-        total_amount: 239,
+        total_amount: 299,
         order_status: 'Pending Payment',
         payment_status: 'Initiated'
       };
