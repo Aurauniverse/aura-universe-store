@@ -22,7 +22,7 @@
     --text-muted: #57534e;
     --dark-btn: #1f1f23;
     --dark-btn-hover: #2e2e34;
-    --white: #ffffff;
+    --crystal-white: #ffffff;
   }
 
   body {
@@ -33,7 +33,9 @@
     padding-bottom: 70px;
   }
 
-  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .pass-title, .pass-holder-name { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .pass-title, .pass-holder-name { 
+    font-family: 'Cinzel', serif; 
+  }
 
   .navbar {
     position: sticky;
@@ -49,7 +51,6 @@
   }
 
   .nav-brand {
-    font-family: 'Cinzel', serif;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
@@ -209,7 +210,15 @@
   }
 
   .field { margin-bottom: 18px; position: relative; }
-  label { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+  label { 
+    display: block; 
+    font-size: 11px; 
+    letter-spacing: 1.5px; 
+    text-transform: uppercase; 
+    color: var(--text-muted); 
+    margin-bottom: 8px; 
+    font-weight: 600; 
+  }
 
   input, textarea {
     width: 100%;
@@ -221,7 +230,7 @@
     font-family: 'Inter', sans-serif;
     border-radius: 3px;
     outline: none;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease;
   }
 
   input:focus, textarea:focus {
@@ -239,7 +248,7 @@
     width: 100%;
     padding: 18px;
     background: var(--dark-btn);
-    color: var(--white);
+    color: var(--crystal-white);
     border: 1.5px solid var(--dark-btn);
     font-size: 14px;
     font-weight: 900;
@@ -248,6 +257,7 @@
     cursor: pointer;
     margin-top: 14px;
     border-radius: 3px;
+    transition: background 0.2s ease;
   }
   .btn-submit:hover { background: var(--dark-btn-hover); }
 
