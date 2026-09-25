@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE FIRST 500 | Wall of Immortals — AURA UNIVERSE</title>
+<title>THE FIRST 100 | Wall of Immortals — AURA UNIVERSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -12,14 +12,9 @@
   :root {
     --bg: #0a0a0c;
     --line: rgba(255,255,255,0.12);
-    --line-red: rgba(239, 68, 68, 0.45);
-    --line-blue: rgba(56, 189, 248, 0.45);
-    --line-black: rgba(148, 163, 184, 0.4);
     --white: #fafafa;
     --dim: #a1a1aa;
-    --red: #ef4444;
-    --blue: #38bdf8;
-    --silver: #cbd5e1;
+    --dark-btn: #1f1f23;
   }
   body {
     background: var(--bg);
@@ -28,7 +23,7 @@
     min-height: 100vh;
     padding-bottom: 90px;
   }
-  h1, h2, h3, .brand, .rank-num, .edition-tab-btn, .modal-rank, .modal-title { font-family: 'Cinzel', serif; }
+  h1, h2, h3, .brand, .rank-num, .modal-rank, .modal-title { font-family: 'Cinzel', serif; }
 
   /* Navbar */
   .nav {
@@ -64,21 +59,14 @@
   .nav-locked-tag {
     font-size: 11px;
     letter-spacing: 1.5px;
-    color: #fca5a5;
+    color: #ffffff;
     font-family: 'Cinzel', serif;
     font-weight: 700;
-    border: 1px solid rgba(239, 68, 68, 0.5);
+    border: 1px solid var(--line);
     padding: 5px 12px;
     border-radius: 3px;
-    background: rgba(239, 68, 68, 0.12);
-    box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
-    animation: navLockedPulse 2.2s infinite alternate ease-in-out;
+    background: var(--dark-btn);
     user-select: none;
-  }
-
-  @keyframes navLockedPulse {
-    0% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 8px rgba(239, 68, 68, 0.2); }
-    100% { border-color: rgba(248, 113, 113, 0.9); box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); color: #fff; }
   }
 
   /* Header */
@@ -88,68 +76,24 @@
     max-width: 600px;
     margin: 0 auto;
   }
-  .tag { font-size: 11px; letter-spacing: 4px; color: var(--red); text-transform: uppercase; font-weight: 700; }
-  .header-box h1 { font-size: 30px; letter-spacing: 2px; margin: 8px 0 14px; text-shadow: 0 0 20px rgba(239,68,68,0.6); }
+  .tag { font-size: 11px; letter-spacing: 4px; color: var(--dim); text-transform: uppercase; font-weight: 700; }
+  .header-box h1 { font-size: 30px; letter-spacing: 2px; margin: 8px 0 14px; color: #fff; }
   .header-box p { font-size: 14px; color: var(--dim); line-height: 1.6; }
 
-  /* Edition Filter Tabs */
-  .edition-tabs-container {
-    max-width: 820px;
-    margin: 10px auto 20px;
-    padding: 0 20px;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
-  .edition-tab-btn {
-    background: #111116;
-    color: var(--dim);
-    border: 1px solid var(--line);
-    padding: 10px 18px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-
-  .edition-tab-btn:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
-  .edition-tab-btn.active {
-    background: rgba(239, 68, 68, 0.15);
-    border-color: var(--red);
-    color: #fff;
-    box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
-  }
-  .edition-tab-btn.tab-black.active {
-    background: rgba(148, 163, 184, 0.15);
-    border-color: #94a3b8;
-    box-shadow: 0 0 18px rgba(148, 163, 184, 0.35);
-  }
-  .edition-tab-btn.tab-base.active {
-    background: rgba(56, 189, 248, 0.15);
-    border-color: #38bdf8;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-  }
-
-  /* Progress Counter */
+  /* Progress Counter (100 Cap) */
   .meter-container {
     max-width: 440px;
-    margin: 0 auto 24px;
+    margin: 16px auto 24px;
     padding: 14px 20px;
     background: #111116;
-    border: 1px solid var(--line-red);
+    border: 1px solid var(--line);
     border-radius: 6px;
     text-align: center;
-    box-shadow: 0 0 25px rgba(239,68,68,0.15);
   }
   .meter-val { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 8px; }
-  .meter-val span { color: var(--red); }
+  .meter-val span { color: #ffffff; }
   .progress-bar { width: 100%; height: 6px; background: #222; border-radius: 3px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #ff6b6b); width: 0%; transition: width 0.8s ease; }
+  .progress-fill { height: 100%; background: #ffffff; width: 0%; transition: width 0.8s ease; }
 
   /* Controls Section */
   .controls-box {
@@ -174,7 +118,7 @@
     outline: none;
     transition: all 0.25s ease;
   }
-  .search-input:focus { border-color: var(--red); box-shadow: 0 0 16px rgba(239, 68, 68, 0.35); }
+  .search-input:focus { border-color: rgba(255,255,255,0.4); }
   .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--dim); font-size: 15px; pointer-events: none; }
 
   .state-filters-scroll {
@@ -197,13 +141,12 @@
     transition: all 0.2s ease;
     font-family: 'Inter', sans-serif;
   }
-  .state-pill:hover { border-color: rgba(239, 68, 68, 0.5); color: #fff; }
+  .state-pill:hover { border-color: rgba(255, 255, 255, 0.4); color: #fff; }
   .state-pill.active {
-    background: rgba(239, 68, 68, 0.15);
-    border-color: var(--red);
+    background: #27272a;
+    border-color: #fff;
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
   }
 
   /* Grid Wall */
@@ -216,10 +159,9 @@
     gap: 14px;
   }
 
-  /* ================= EDITION BASED THEME CARDS ================= */
   .immortal-card {
-    background: #0e0e13;
-    border: 1.5px solid var(--line);
+    background: #111116;
+    border: 1px solid var(--line);
     padding: 14px 16px;
     border-radius: 6px;
     display: flex;
@@ -227,62 +169,32 @@
     justify-content: space-between;
     gap: 10px;
     cursor: pointer;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease;
     user-select: none;
   }
-  .immortal-card:hover { transform: translateY(-3px); }
-
-  /* 1. Blood Red Primary Card */
-  .immortal-card.card-edition-red {
-    border-color: rgba(239, 68, 68, 0.4);
-    background: radial-gradient(circle at 10% 50%, rgba(239, 68, 68, 0.1) 0%, #0e0e13 85%);
+  .immortal-card:hover { 
+    transform: translateY(-2px); 
+    border-color: rgba(255,255,255,0.4);
   }
-  .immortal-card.card-edition-red:hover {
-    border-color: var(--red);
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
-  }
-  .immortal-card.card-edition-red .rank-num { color: var(--red); text-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
-
-  /* 2. Void Black Primary Card */
-  .immortal-card.card-edition-black {
-    border-color: rgba(148, 163, 184, 0.35);
-    background: radial-gradient(circle at 10% 50%, rgba(148, 163, 184, 0.08) 0%, #08080c 85%);
-  }
-  .immortal-card.card-edition-black:hover {
-    border-color: #cbd5e1;
-    box-shadow: 0 0 20px rgba(148, 163, 184, 0.3);
-  }
-  .immortal-card.card-edition-black .rank-num { color: #cbd5e1; text-shadow: 0 0 10px rgba(203, 213, 225, 0.4); }
-
-  /* 3. Base Edition Primary Card */
-  .immortal-card.card-edition-base {
-    border-color: rgba(56, 189, 248, 0.35);
-    background: radial-gradient(circle at 10% 50%, rgba(56, 189, 248, 0.08) 0%, #0e0e13 85%);
-  }
-  .immortal-card.card-edition-base:hover {
-    border-color: var(--blue);
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-  }
-  .immortal-card.card-edition-base .rank-num { color: var(--blue); text-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
 
   .card-left { display: flex; align-items: center; gap: 12px; overflow: hidden; }
-  .rank-num { font-size: 14px; font-weight: 900; flex-shrink: 0; letter-spacing: 0.5px; }
+  .rank-num { font-size: 14px; font-weight: 900; flex-shrink: 0; letter-spacing: 0.5px; color: #fff; }
   .name-box { overflow: hidden; }
   .name-box .name { font-size: 13.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
   .name-box .location { font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
 
-  .edition-tag {
+  .initiate-tag {
     font-size: 9px;
     letter-spacing: 1px;
     text-transform: uppercase;
     font-weight: 700;
-    padding: 3px 7px;
+    padding: 3px 8px;
     border-radius: 3px;
     flex-shrink: 0;
+    background: #1f1f23;
+    color: #e4e4e7;
+    border: 1px solid var(--line);
   }
-  .tag-red-edition { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
-  .tag-black-edition { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
-  .tag-base-edition { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
 
   .empty-box {
     grid-column: 1 / -1;
@@ -292,35 +204,35 @@
     font-size: 13px;
   }
 
-  /* ================= INITIATE FULL PASSPORT MODAL ================= */
+  /* Modal */
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.92);
+    background: rgba(0,0,0,0.85);
     z-index: 1000;
     display: none;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
   }
   .modal-overlay.active { display: flex; }
 
   .modal-card {
     background: #0d0d12;
-    border: 2px solid var(--modal-border, rgba(239, 68, 68, 0.6));
-    box-shadow: 0 0 45px var(--modal-glow, rgba(239, 68, 68, 0.4));
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     max-width: 380px;
     width: 100%;
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 28px 22px;
     text-align: center;
     position: relative;
-    animation: modalPop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: modalPop 0.2s ease-out;
   }
 
   @keyframes modalPop {
-    0% { transform: scale(0.92); opacity: 0; }
+    0% { transform: scale(0.95); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
   }
 
@@ -337,13 +249,13 @@
   }
   .modal-close-btn:hover { color: #fff; }
 
-  .modal-eyebrow { font-size: 10px; letter-spacing: 3px; color: var(--modal-accent, #f87171); text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
-  .modal-rank { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 14px; }
+  .modal-eyebrow { font-size: 10px; letter-spacing: 3px; color: var(--dim); text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .modal-rank { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 14px; }
 
   .modal-details-box {
-    background: #121218;
+    background: #141419;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 6px;
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -355,23 +267,22 @@
   .detail-row { display: flex; justify-content: space-between; align-items: center; }
   .detail-label { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
   .detail-val { font-size: 13px; font-weight: 600; color: #fff; }
-  .detail-val.accent-text { color: var(--modal-accent, #fca5a5); font-weight: 700; }
 
   .btn-modal-close {
     width: 100%;
     padding: 12px;
-    background: #181822;
+    background: var(--dark-btn);
     border: 1px solid var(--line);
     color: #fff;
     font-family: 'Cinzel', serif;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.2s ease;
   }
-  .btn-modal-close:hover { background: #222230; border-color: rgba(255,255,255,0.3); }
+  .btn-modal-close:hover { background: #2e2e34; }
 </style>
 </head>
 <body>
@@ -385,20 +296,12 @@
   </div>
 
   <div class="header-box">
-    <div class="tag">Exclusive Genesis Batch</div>
+    <div class="tag">Collector Edition Archive</div>
     <h1>The Wall of Immortals</h1>
-    <p>Permanent archive of the first 500 founding readers securing Chapter 1 physical print edition across India.</p>
+    <p>Permanent archive of the first 100 founding readers securing Chapter 1 physical print edition across India.</p>
   </div>
 
-  <!-- TOP EDITION TABS -->
-  <div class="edition-tabs-container">
-    <button class="edition-tab-btn active" onclick="switchEditionCategory('ALL', this)">All Initiates (500)</button>
-    <button class="edition-tab-btn" onclick="switchEditionCategory('Blood Red', this)">Blood Red Edition (50)</button>
-    <button class="edition-tab-btn tab-black" onclick="switchEditionCategory('Void Black', this)">Void Black Edition (50)</button>
-    <button class="edition-tab-btn tab-base" onclick="switchEditionCategory('Base', this)">Base Edition</button>
-  </div>
-
-  <!-- Live Counter Strip -->
+  <!-- Live Counter Strip (100 Cap) -->
   <div class="meter-container">
     <div class="meter-val" id="countText">Loading Genesis Initiates...</div>
     <div class="progress-bar">
@@ -422,11 +325,11 @@
     <div class="empty-box">Connecting to studio archives...</div>
   </div>
 
-  <!-- ================= INITIATE PASSPORT TAG CARD MODAL ================= -->
+  <!-- Initiate Tag Card Modal -->
   <div class="modal-overlay" id="initiateModal">
-    <div class="modal-card" id="modalCardBox">
+    <div class="modal-card">
       <button class="modal-close-btn" onclick="closeInitiateModal()">✕</button>
-      <div class="modal-eyebrow">FOUNDING 500 INITIATE</div>
+      <div class="modal-eyebrow">FOUNDING INITIATE</div>
       <div class="modal-rank" id="mRank">POSITION #001</div>
 
       <div class="modal-details-box">
@@ -436,11 +339,11 @@
         </div>
         <div class="detail-row">
           <span class="detail-label">Order Key</span>
-          <span class="detail-val accent-text" id="mOrderId">AU-2026-0000</span>
+          <span class="detail-val" id="mOrderId">AU-2026-0000</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">Reserved Edition</span>
-          <span class="detail-val" id="mEdition">Blood Red Limited Edition</span>
+          <span class="detail-label">Book Release</span>
+          <span class="detail-val">Physical Print Edition (A5)</span>
         </div>
         <div class="detail-row">
           <span class="detail-label">Location / Origin</span>
@@ -448,7 +351,7 @@
         </div>
         <div class="detail-row">
           <span class="detail-label">Initiated On</span>
-          <span class="detail-val" id="mDate">04 Sept 2026</span>
+          <span class="detail-val" id="mDate">30 Sept 2026</span>
         </div>
         <div class="detail-row">
           <span class="detail-label">Archive Status</span>
@@ -467,26 +370,25 @@
 
     let allInitiates = [];
     let selectedState = "ALL";
-    let selectedEditionCategory = "ALL";
+    const MAX_CAP = 100;
 
     const searchInput = document.getElementById('searchInput');
     const stateFiltersContainer = document.getElementById('stateFilters');
     const wall = document.getElementById('immortalsWall');
     const countText = document.getElementById('countText');
     const progressFill = document.getElementById('progressFill');
-
     const initiateModal = document.getElementById('initiateModal');
-    const modalCardBox = document.getElementById('modalCardBox');
 
     async function loadWall() {
       try {
         const { data, error } = await supabaseClient
           .from('founding_immortals')
           .select('*')
-          .order('initiate_rank', { ascending: true });
+          .order('initiate_rank', { ascending: true })
+          .limit(MAX_CAP);
 
         if (error || !data || data.length === 0) {
-          countText.innerHTML = `<span>0</span> / 500 Initiates Claimed`;
+          countText.innerHTML = `<span>0</span> / ${MAX_CAP} Initiates Claimed`;
           wall.innerHTML = '<div class="empty-box">Be the first founding initiate to claim your rank once orders open.</div>';
           return;
         }
@@ -498,13 +400,6 @@
       } catch (err) {
         console.error('Wall fetch error:', err);
       }
-    }
-
-    function switchEditionCategory(category, btnElement) {
-      selectedEditionCategory = category;
-      document.querySelectorAll('.edition-tab-btn').forEach(btn => btn.classList.remove('active'));
-      btnElement.classList.add('active');
-      updateCountersAndRender();
     }
 
     function buildStateFilters(data) {
@@ -535,31 +430,9 @@
     }
 
     function updateCountersAndRender() {
-      let maxCap = 500;
-      let matchingCount = 0;
-
-      if (selectedEditionCategory === 'ALL') {
-        maxCap = 500;
-        matchingCount = allInitiates.length;
-        countText.innerHTML = `<span>${matchingCount}</span> / ${maxCap} Initiates Claimed`;
-      } else if (selectedEditionCategory === 'Blood Red') {
-        maxCap = 50;
-        matchingCount = allInitiates.filter(item => (item.edition || '').toLowerCase().includes('red')).length;
-        countText.innerHTML = `<span>${matchingCount}</span> / ${maxCap} Blood Red Editions Claimed`;
-      } else if (selectedEditionCategory === 'Void Black') {
-        maxCap = 50;
-        matchingCount = allInitiates.filter(item => (item.edition || '').toLowerCase().includes('black')).length;
-        countText.innerHTML = `<span>${matchingCount}</span> / ${maxCap} Void Black Editions Claimed`;
-      } else if (selectedEditionCategory === 'Base') {
-        maxCap = 400;
-        matchingCount = allInitiates.filter(item => {
-          const ed = (item.edition || '').toLowerCase();
-          return !ed.includes('red') && !ed.includes('black');
-        }).length;
-        countText.innerHTML = `<span>${matchingCount}</span> Base Editions Claimed`;
-      }
-
-      progressFill.style.width = `${Math.min(100, (matchingCount / maxCap) * 100)}%`;
+      const matchingCount = Math.min(allInitiates.length, MAX_CAP);
+      countText.innerHTML = `<span>${matchingCount}</span> / ${MAX_CAP} Initiates Claimed`;
+      progressFill.style.width = `${Math.min(100, (matchingCount / MAX_CAP) * 100)}%`;
       renderWall();
     }
 
@@ -571,10 +444,8 @@
         const nameStr = (item.customer_name || '').toLowerCase();
         const cityStr = (item.city || '').toLowerCase();
         const stateStr = (item.state || '').toLowerCase();
-        const editionStr = (item.edition || '').toLowerCase();
         const orderIdStr = (item.order_id || '').toLowerCase();
 
-        // 1. Search Query Match (Name, Order ID, Position/Rank, City)
         const matchesQuery = !query || 
           nameStr.includes(query) || 
           cityStr.includes(query) || 
@@ -583,20 +454,9 @@
           rankStr.includes(query) ||
           String(item.initiate_rank) === query;
 
-        // 2. State Filter Match
         const matchesState = selectedState === 'ALL' || (item.state && item.state.trim() === selectedState);
 
-        // 3. Edition Category Match
-        let matchesEdition = true;
-        if (selectedEditionCategory === 'Blood Red') {
-          matchesEdition = editionStr.includes('red');
-        } else if (selectedEditionCategory === 'Void Black') {
-          matchesEdition = editionStr.includes('black');
-        } else if (selectedEditionCategory === 'Base') {
-          matchesEdition = !editionStr.includes('red') && !editionStr.includes('black');
-        }
-
-        return matchesQuery && matchesState && matchesEdition;
+        return matchesQuery && matchesState;
       });
 
       if (filtered.length === 0) {
@@ -611,20 +471,8 @@
         const safeName = nameParts.length > 1 ? `${nameParts[0]} ${nameParts[1].charAt(0)}.` : nameParts[0];
         const locationText = [item.city, item.state].filter(Boolean).join(', ') || 'India';
 
-        const edition = (item.edition || '').toLowerCase();
-        let cardThemeClass = 'card-edition-base';
-        let badgeHTML = '<span class="edition-tag tag-base-edition">Base</span>';
-
-        if (edition.includes('red')) {
-          cardThemeClass = 'card-edition-red';
-          badgeHTML = '<span class="edition-tag tag-red-edition">Blood Red</span>';
-        } else if (edition.includes('black')) {
-          cardThemeClass = 'card-edition-black';
-          badgeHTML = '<span class="edition-tag tag-black-edition">Void Black</span>';
-        }
-
         return `
-          <div class="immortal-card ${cardThemeClass}" onclick="openInitiateModal(${item.initiate_rank})">
+          <div class="immortal-card" onclick="openInitiateModal(${item.initiate_rank})">
             <div class="card-left">
               <div class="rank-num">#${rankFormatted}</div>
               <div class="name-box">
@@ -632,49 +480,28 @@
                 <div class="location">${locationText}</div>
               </div>
             </div>
-            ${badgeHTML}
+            <span class="initiate-tag">Initiate</span>
           </div>
         `;
       }).join('');
     }
 
-    // Modal Details Engine
     function openInitiateModal(rank) {
       const initiate = allInitiates.find(i => i.initiate_rank === rank);
       if (!initiate) return;
 
       const rankFormatted = String(initiate.initiate_rank).padStart(3, '0');
-      const edition = (initiate.edition || 'Standard Base Edition').toLowerCase();
       
       document.getElementById('mRank').textContent = `POSITION #${rankFormatted}`;
       document.getElementById('mName').textContent = initiate.customer_name || 'Initiate';
       document.getElementById('mOrderId').textContent = initiate.order_id || `AU-2026-${1000 + rank}`;
       document.getElementById('mLocation').textContent = [initiate.city, initiate.state].filter(Boolean).join(', ') || 'India';
 
-      // Date Formatter
       if (initiate.created_at) {
         const d = new Date(initiate.created_at);
         document.getElementById('mDate').textContent = d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
       } else {
-        document.getElementById('mDate').textContent = '04 Sept 2026';
-      }
-
-      // Theme styling on modal
-      if (edition.includes('red')) {
-        document.getElementById('mEdition').textContent = 'Blood Red Limited Edition';
-        modalCardBox.style.setProperty('--modal-border', 'rgba(239, 68, 68, 0.7)');
-        modalCardBox.style.setProperty('--modal-glow', 'rgba(239, 68, 68, 0.45)');
-        modalCardBox.style.setProperty('--modal-accent', '#fca5a5');
-      } else if (edition.includes('black')) {
-        document.getElementById('mEdition').textContent = 'Void Black Limited Edition';
-        modalCardBox.style.setProperty('--modal-border', 'rgba(203, 213, 225, 0.6)');
-        modalCardBox.style.setProperty('--modal-glow', 'rgba(148, 163, 184, 0.35)');
-        modalCardBox.style.setProperty('--modal-accent', '#cbd5e1');
-      } else {
-        document.getElementById('mEdition').textContent = 'Standard Base Edition';
-        modalCardBox.style.setProperty('--modal-border', 'rgba(56, 189, 248, 0.6)');
-        modalCardBox.style.setProperty('--modal-glow', 'rgba(56, 189, 248, 0.4)');
-        modalCardBox.style.setProperty('--modal-accent', '#38bdf8');
+        document.getElementById('mDate').textContent = '30 Sept 2026';
       }
 
       initiateModal.classList.add('active');
