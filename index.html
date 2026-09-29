@@ -8,7 +8,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AURA UNIVERSE | Enter the World of AURA</title>
-<meta name="description" content="Aura: Power of Shadow — Original Indian Dark Fantasy Manga. Explore dark fantasy lore, pre-order Chapter 1 physical collector print edition, and view the Founding 500.">
+<meta name="description" content="Aura: Power of Shadow — Original Indian Dark Fantasy Manga. Explore dark fantasy lore, pre-order Chapter 1 physical collector print edition, and view the Founding 100.">
 <meta name="keywords" content="Aura Universe, Power of Shadow, Indian Manga, Indian Anime, Dark Fantasy Manga, Chapter 1 Physical Edition, Buy Manga India">
 <meta name="author" content="Aura Universe Studio">
 <meta name="robots" content="index, follow">
@@ -212,7 +212,7 @@
     font-style: italic;
   }
 
-  /* Plain Timer */
+  /* Countdown & Status */
   .countdown-section {
     margin: 32px 0 16px;
     display: flex;
@@ -271,6 +271,16 @@
     font-weight: 700;
   }
 
+  .delivery-timeline-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+  }
+
   .hero-buttons {
     margin-top: 24px;
     display: flex;
@@ -297,14 +307,12 @@
 
   .btn:active { transform: scale(0.98); }
 
-  /* FLAT PRE-ORDER BUTTON (NO EFFECTS) */
   .btn-primary {
     background: var(--dark-grey-btn) !important;
     color: var(--crystal-white) !important;
     border: 1.5px solid var(--dark-grey-btn) !important;
     font-weight: 900 !important;
     box-shadow: none !important;
-    animation: none !important;
   }
   .btn-primary:hover {
     background: var(--dark-grey-hover) !important;
@@ -321,10 +329,8 @@
     user-select: none;
     font-weight: 900 !important;
     box-shadow: none !important;
-    animation: none !important;
   }
 
-  /* PAPER POSTER BUTTON STYLE */
   .btn-poster {
     background: var(--poster-bg);
     color: var(--poster-ink) !important;
@@ -780,10 +786,8 @@
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html" class="active-link">Home</a>
     <a href="characters.html">Characters</a>
-    <a href="immortals.html">The First 100 (Wall of Immortals)</a>
+    <a href="immortals.html">The First 100</a>
     <a href="unboxing.html">Manga Unboxings</a>
-    <a href="community.html">Fan Reviews</a>
-    <a href="submit.html">Submit Video / Review</a>
     <a href="catalogue.html">Shop</a>
     <a href="track.html">Track Order</a>
     <a href="contact.html">Contact</a>
@@ -798,10 +802,10 @@
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- Clean Plain Countdown (Subtitle Line Removed) -->
+      <!-- Countdown Section Scheduled for 30 Oct 7:00 PM IST -->
       <div class="countdown-section">
         <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
-        <div class="timer-units-row">
+        <div class="timer-units-row" id="timerRow">
           <div class="timer-unit-col">
             <div class="timer-num" id="tDays">00</div>
             <div class="timer-lbl">Days</div>
@@ -822,6 +826,7 @@
             <div class="timer-lbl">Secs</div>
           </div>
         </div>
+        <div class="delivery-timeline-note" id="deliveryNote">🔓 Unlocks on 30 October at 7:00 PM IST</div>
       </div>
 
       <div class="hero-buttons">
@@ -884,13 +889,13 @@
       <!-- Links to Hub Pages -->
       <div class="community-cta-box">
         <h4>Explore Reader Community &amp; Immortals</h4>
-        <p>Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
+        <p>Check out the Founding 100 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
         
         <div class="cta-buttons-row">
           <a href="immortals.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">The First 100</a>
           <a href="unboxing.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Watch Unboxings</a>
-          <a href="community.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Read Fan Reviews</a>
-          <a href="submit.html" class="btn btn-primary" style="padding:10px 16px; font-size:11px;">+ Submit Your Video</a>
+          <a href="catalogue.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Shop Collection</a>
+          <a href="contact.html" class="btn btn-primary" style="padding:10px 16px; font-size:11px;">Community / Contact</a>
         </div>
       </div>
     </section>
@@ -954,7 +959,7 @@
     <div class="sticky-container">
       <div class="sticky-details">
         <span class="sticky-title">AURA: Power of Shadow</span>
-        <span class="sticky-meta">Chapter 1 &nbsp;·&nbsp; Physical Edition</span>
+        <span class="sticky-meta">Chapter 1 &nbsp;·&nbsp; Physical Edition (80 Pages)</span>
       </div>
       <div class="sticky-action">
         <span class="sticky-price">₹299</span>
@@ -1010,12 +1015,12 @@
       }
     });
 
-    // Countdown Logic (30 September 2026 Release)
+    // Countdown Logic: Target set to 30 October 2026, 7:00 PM (19:00:00 IST)
     function initCountdown() {
-      const targetPhase1 = new Date('2026-09-30T00:00:00+05:30').getTime();
-      const targetPhase2 = new Date('2026-10-07T00:00:00+05:30').getTime();
+      const targetReleaseDate = new Date('2026-10-30T19:00:00+05:30').getTime();
 
       const phaseTitle = document.getElementById('phaseTitle');
+      const deliveryNote = document.getElementById('deliveryNote');
       const tDays = document.getElementById('tDays');
       const tHours = document.getElementById('tHours');
       const tMinutes = document.getElementById('tMinutes');
@@ -1040,29 +1045,17 @@
 
       function updateClock() {
         const now = new Date().getTime();
-        let diff = targetPhase1 - now;
-        let isPhase1 = true;
+        const diff = targetReleaseDate - now;
 
         if (diff <= 0) {
-          diff = targetPhase2 - now;
-          isPhase1 = false;
-          unlockOrders();
-        }
-
-        if (diff <= 0) {
-          if (phaseTitle) phaseTitle.textContent = "PHYSICAL EDITION OFFICIALLY LIVE";
+          if (phaseTitle) phaseTitle.textContent = "PHYSICAL COLLECTOR EDITION OFFICIALLY LIVE";
+          if (deliveryNote) deliveryNote.textContent = "🚚 PRE-ORDERS OPEN · CLAIM YOUR PHYSICAL COPY";
           if (tDays) tDays.textContent = "00";
           if (tHours) tHours.textContent = "00";
           if (tMinutes) tMinutes.textContent = "00";
           if (tSeconds) tSeconds.textContent = "00";
           unlockOrders();
           return;
-        }
-
-        if (isPhase1) {
-          if (phaseTitle) phaseTitle.textContent = "LIMITED EDITION RELEASE (100 COPIES)";
-        } else {
-          if (phaseTitle) phaseTitle.textContent = "FINAL GENERAL RELEASE RUN";
         }
 
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1203,4 +1196,3 @@
 
 </body>
 </html>
-
