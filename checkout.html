@@ -530,6 +530,7 @@
 
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
+    // Standard Hosted Gateway URL
     const RAZORPAY_CLEAN_URL = "https://rzp.io/l/lt1Jx56";
 
     function getCreatorRef() {
@@ -576,7 +577,7 @@
     const errorBanner = document.getElementById('errorBanner');
     const lockedNotice = document.getElementById('lockedNotice');
 
-    // Target set to 1 October 2026 IST
+    // Target Release: 1 October 2026 IST
     function checkReleaseSchedule() {
       const targetReleaseDate = new Date('2026-10-01T00:00:00+05:30').getTime();
       const now = new Date().getTime();
@@ -710,7 +711,8 @@
       }
     }
 
-    form.addEventListener('submit', async (e) => {
+    // Direct Synchronous Redirect (Avoids Chrome Deep-Link Search Error)
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validateInputs()) return;
 
@@ -748,22 +750,14 @@
       try {
         localStorage.setItem('aura_last_preorder', JSON.stringify(orderPayload));
 
-        let { error } = await supabaseClient
-          .from('orders')
-          .insert([orderPayload]);
-
-        if (error && (error.message.includes('ref_creator') || error.message.includes('edition') || error.message.includes('schema cache'))) {
-          delete orderPayload.ref_creator;
-          delete orderPayload.edition;
-          const retry = await supabaseClient.from('orders').insert([orderPayload]);
-          error = retry.error;
-        }
-
-        window.location.assign(RAZORPAY_CLEAN_URL);
-
+        // Non-blocking database dispatch
+        supabaseClient.from('orders').insert([orderPayload]).then(() => {});
       } catch (err) {
-        window.location.assign(RAZORPAY_CLEAN_URL);
+        console.warn('Storage warning:', err);
       }
+
+      // Safe clean redirection directly on user click
+      window.location.assign(RAZORPAY_CLEAN_URL);
     });
 
     function downloadCollectorPass() {
