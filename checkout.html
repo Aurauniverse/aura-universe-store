@@ -89,20 +89,6 @@
     letter-spacing: 1px;
   }
 
-  .referral-banner {
-    display: none;
-    background: var(--bg-alt);
-    border: 1px solid var(--line);
-    color: var(--text-main);
-    padding: 8px 12px;
-    border-radius: 4px;
-    font-size: 11px;
-    text-align: center;
-    margin-bottom: 16px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
   .locked-notice-box {
     background: var(--bg-alt);
     border: 1px solid var(--line);
@@ -233,10 +219,7 @@
     transition: border-color 0.2s ease;
   }
 
-  input:focus, textarea:focus {
-    border-color: var(--text-main);
-  }
-
+  input:focus, textarea:focus { border-color: var(--text-main); }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .pincode-status { font-size: 11px; margin-top: 6px; display: block; min-height: 16px; }
   .pincode-status.loading { color: #d97706; }
@@ -257,7 +240,6 @@
     cursor: pointer;
     margin-top: 14px;
     border-radius: 3px;
-    transition: background 0.2s ease;
   }
   .btn-submit:hover { background: var(--dark-btn-hover); }
 
@@ -301,11 +283,9 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    overflow-y: auto;
     backdrop-filter: blur(10px);
   }
   .success-modal.active { display: flex; }
-
   .success-card {
     background: #0d0d12;
     border: 1px solid rgba(255,255,255,0.2);
@@ -406,17 +386,15 @@
       <h1 class="page-title">Pre-Order Chapter 1</h1>
     </div>
 
-    <div class="referral-banner" id="refBanner"></div>
-
     <div class="locked-notice-box" id="lockedNotice">
       <div class="locked-notice-title">🔒 Pre-Orders Open Soon</div>
-      <p class="locked-notice-desc">Chapter 1 Collector Edition unlocks on 1 October 2026. Pre-orders are currently in preview mode.<br><strong>🚚 Dispatches across India from 10 October 2026.</strong></p>
+      <p class="locked-notice-desc">Chapter 1 Collector Edition unlocks on 1 October 2026.<br><strong>🚚 Dispatches across India from 10 October 2026.</strong></p>
     </div>
 
     <div class="order-summary-card">
       <img src="cover.jpg" id="summaryThumb" alt="Manga Cover" class="summary-thumb">
       <div class="summary-info">
-        <div class="summary-title" id="summaryBookTitle">AURA: Power of Shadow</div>
+        <div class="summary-title">AURA: Power of Shadow</div>
         <div class="summary-meta">Chapter 1 · 80 Pages Physical Book</div>
         <div class="summary-price-row">
           <span class="summary-price">₹299</span>
@@ -438,7 +416,6 @@
       </div>
 
       <div class="form-section-title">02. Customer Details</div>
-
       <div class="field">
         <label for="fullName">Full Name *</label>
         <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" required>
@@ -448,7 +425,6 @@
         <div class="field">
           <label for="mobileNumber">Mobile Number *</label>
           <input type="tel" id="mobileNumber" placeholder="10-digit number" maxlength="10" required>
-          <div class="helper-text">Starts with 6, 7, 8, or 9</div>
         </div>
         <div class="field">
           <label for="emailAddress">Email Address *</label>
@@ -457,7 +433,6 @@
       </div>
 
       <div class="form-section-title" style="margin-top: 24px;">03. Delivery Address</div>
-
       <div class="field">
         <label for="pincode">Pincode *</label>
         <input type="text" id="pincode" placeholder="6-digit Indian Pincode" maxlength="6" required>
@@ -467,25 +442,25 @@
       <div class="grid-2">
         <div class="field">
           <label for="city">City / District *</label>
-          <input type="text" id="city" placeholder="Auto-fills (Editable)" required>
+          <input type="text" id="city" placeholder="Auto-fills" required>
         </div>
         <div class="field">
           <label for="state">State *</label>
-          <input type="text" id="state" placeholder="Auto-fills (Editable)" required>
+          <input type="text" id="state" placeholder="Auto-fills" required>
         </div>
       </div>
 
       <div class="field">
         <label for="fullAddress">Street Address / House No / Landmark *</label>
-        <textarea id="fullAddress" rows="3" placeholder="House/Flat No., Building, Street Name, Nearby Landmark..." required></textarea>
+        <textarea id="fullAddress" rows="3" placeholder="Building, Street Name, Nearby Landmark..." required></textarea>
       </div>
 
       <button type="submit" class="btn-locked" id="submitBtn" disabled>
         🔒 PRE-ORDERS OPEN SOON
       </button>
-      
+
       <div class="helper-text" style="text-align: center; margin-top: 10px;">
-        🔒 Instant UPI, GPay, Paytm, Cards &amp; NetBanking via Razorpay.
+        🔒 Instant UPI (PhonePe, GPay, Paytm) &amp; Cards via Razorpay.
       </div>
     </form>
   </div>
@@ -530,54 +505,18 @@
 
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
-    // Standard Hosted Gateway URL
-    const RAZORPAY_CLEAN_URL = "https://rzp.io/l/lt1Jx56";
+    // Clean Hosted Gateway URL
+    const RAZORPAY_PAGE_URL = "https://rzp.io/l/lt1Jx56";
 
-    function getCreatorRef() {
-      const params = new URLSearchParams(window.location.search);
-      const ref = params.get('ref') || params.get('creator');
-      if (ref) {
-        localStorage.setItem('aura_creator_ref', ref.trim().toLowerCase());
-        return ref.trim().toLowerCase();
-      }
-      return localStorage.getItem('aura_creator_ref') || 'direct';
-    }
-
-    const activeCreatorRef = getCreatorRef();
-    const refBanner = document.getElementById('refBanner');
-    if (activeCreatorRef && activeCreatorRef !== 'direct' && refBanner) {
-      refBanner.textContent = `⚡ Creator Referral Code Applied: @${activeCreatorRef}`;
-      refBanner.style.display = 'block';
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('payment') === 'success' || urlParams.get('status') === 'paid') {
-        const lastOrder = JSON.parse(localStorage.getItem('aura_last_preorder') || '{}');
-        if (lastOrder.order_id) {
-          document.getElementById('passName').textContent = (lastOrder.full_name || 'INITIATE').toUpperCase();
-          document.getElementById('passOrderId').textContent = lastOrder.order_id;
-          document.getElementById('successModal').classList.add('active');
-
-          if (!localStorage.getItem(`emailed_${lastOrder.order_id}`)) {
-            await triggerOrderEmail(lastOrder.email, lastOrder.full_name, lastOrder.order_id, 'Payment Confirmed', 1, 299, 'Collector Print Edition (80 Pages)');
-            localStorage.setItem(`emailed_${lastOrder.order_id}`, 'true');
-          }
-        }
-      }
-    });
-
+    const submitBtn = document.getElementById('submitBtn');
+    const lockedNotice = document.getElementById('lockedNotice');
     const pincodeInput = document.getElementById('pincode');
-    const pincodeStatus = document.getElementById('pincodeStatus');
     const cityInput = document.getElementById('city');
     const stateInput = document.getElementById('state');
-    const mobileInput = document.getElementById('mobileNumber');
-    const form = document.getElementById('checkoutForm');
-    const submitBtn = document.getElementById('submitBtn');
+    const pincodeStatus = document.getElementById('pincodeStatus');
     const errorBanner = document.getElementById('errorBanner');
-    const lockedNotice = document.getElementById('lockedNotice');
 
-    // Target Release: 1 October 2026 IST
+    // Release Trigger: 1 October 2026 00:00:00 IST
     function checkReleaseSchedule() {
       const targetReleaseDate = new Date('2026-10-01T00:00:00+05:30').getTime();
       const now = new Date().getTime();
@@ -589,9 +528,7 @@
           submitBtn.disabled = false;
           submitBtn.textContent = 'Proceed to Pay ₹299 →';
         }
-        if (lockedNotice) {
-          lockedNotice.style.display = 'none';
-        }
+        if (lockedNotice) lockedNotice.style.display = 'none';
       } else {
         if (submitBtn) {
           submitBtn.classList.add('btn-locked');
@@ -601,134 +538,69 @@
         }
       }
     }
-
     checkReleaseSchedule();
     setInterval(checkReleaseSchedule, 1000);
 
-    [pincodeInput, mobileInput].forEach(input => {
-      input.addEventListener('input', (e) => {
-        e.target.value = e.target.value.replace(/\D/g, '');
-      });
-    });
-
-    let lastFetchedPin = "";
     pincodeInput.addEventListener('input', async () => {
-      const pin = pincodeInput.value.trim();
-
+      const pin = pincodeInput.value.replace(/\D/g, '');
+      pincodeInput.value = pin;
       if (pin.length === 6) {
-        if (pin === lastFetchedPin) return;
-        lastFetchedPin = pin;
-
         pincodeStatus.className = 'pincode-status loading';
-        pincodeStatus.textContent = 'Verifying pincode with India Post...';
-
+        pincodeStatus.textContent = 'Verifying pincode...';
         try {
           const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
           const data = await res.json();
-
           if (data && data[0] && data[0].Status === 'Success') {
-            const postOffice = data[0].PostOffice[0];
-            cityInput.value = postOffice.District || postOffice.Block || postOffice.Name;
-            stateInput.value = postOffice.State;
+            const po = data[0].PostOffice[0];
+            cityInput.value = po.District || po.Block || po.Name;
+            stateInput.value = po.State;
             pincodeStatus.className = 'pincode-status success';
             pincodeStatus.textContent = `✓ Auto-filled: ${cityInput.value}, ${stateInput.value}`;
           } else {
             pincodeStatus.className = 'pincode-status error';
-            pincodeStatus.textContent = '⚠️ Pincode not found. Enter City & State manually.';
+            pincodeStatus.textContent = 'Enter City/State manually.';
           }
-        } catch (err) {
+        } catch {
           pincodeStatus.className = 'pincode-status error';
-          pincodeStatus.textContent = 'Network error. Enter City & State manually.';
+          pincodeStatus.textContent = 'Network error.';
         }
-      } else {
-        lastFetchedPin = "";
-        pincodeStatus.textContent = pin.length > 0 ? `${6 - pin.length} digits remaining` : '';
-        pincodeStatus.className = 'pincode-status';
       }
     });
 
-    function validateInputs() {
+    // Native user gesture redirection (Zero search engine trap)
+    function launchPaymentGateway(targetUrl) {
+      const directAnchor = document.createElement('a');
+      directAnchor.href = targetUrl;
+      directAnchor.target = '_self';
+      directAnchor.rel = 'noreferrer noopener';
+      document.body.appendChild(directAnchor);
+      directAnchor.click();
+      setTimeout(() => directAnchor.remove(), 100);
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', function (e) {
+      e.preventDefault();
       errorBanner.style.display = 'none';
+
       const name = document.getElementById('fullName').value.trim();
-      const mobile = mobileInput.value.trim();
+      const mobile = document.getElementById('mobileNumber').value.trim();
       const email = document.getElementById('emailAddress').value.trim();
       const pin = pincodeInput.value.trim();
       const city = cityInput.value.trim();
       const state = stateInput.value.trim();
       const address = document.getElementById('fullAddress').value.trim();
 
-      if (name.length < 3) {
-        showError('Please enter a valid full name.');
-        return false;
+      if (name.length < 3 || mobile.length !== 10 || pin.length !== 6 || !city || !state || address.length < 8) {
+        errorBanner.textContent = 'Please fill all details correctly before proceeding.';
+        errorBanner.style.display = 'block';
+        return;
       }
-      const phoneRegex = /^(?!(\d)\1{9})[6-9]\d{9}$/;
-      if (!phoneRegex.test(mobile)) {
-        showError('Please enter a valid 10-digit Indian mobile number.');
-        return false;
-      }
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        showError('Please enter a valid email address.');
-        return false;
-      }
-      if (pin.length !== 6) {
-        showError('Pincode must be exactly 6 digits.');
-        return false;
-      }
-      if (!city || !state) {
-        showError('City and State are required.');
-        return false;
-      }
-      if (address.length < 10) {
-        showError('Please enter a complete delivery address.');
-        return false;
-      }
-      return true;
-    }
-
-    function showError(msg) {
-      errorBanner.textContent = msg;
-      errorBanner.style.display = 'block';
-      errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus, qty, totalAmt, edition) {
-      if (!toEmail) return;
-      try {
-        await emailjs.send('service_q7g4hrc', 'template_5252v5i', {
-          to_email: toEmail,
-          email: toEmail,
-          name: customerName,
-          customer_name: customerName,
-          order_id: orderId,
-          order_status: orderStatus,
-          quantity: qty,
-          total_amount: totalAmt,
-          edition: edition
-        });
-      } catch (err) {
-        console.error('EmailJS error:', err);
-      }
-    }
-
-    // Direct Synchronous Redirect (Avoids Chrome Deep-Link Search Error)
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!validateInputs()) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Redirecting to Razorpay...';
+      submitBtn.textContent = 'Opening Payment Gateway...';
 
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       const generatedId = `AU-2026-${randomDigits}`;
-
-      const name = document.getElementById('fullName').value.trim();
-      const mobile = mobileInput.value.trim();
-      const email = document.getElementById('emailAddress').value.trim();
-      const pin = pincodeInput.value.trim();
-      const city = cityInput.value.trim();
-      const state = stateInput.value.trim();
-      const address = document.getElementById('fullAddress').value.trim();
 
       const orderPayload = {
         order_id: generatedId,
@@ -740,7 +612,6 @@
         city: city,
         state: state,
         edition: 'Collector Print Edition (80 Pages)',
-        ref_creator: activeCreatorRef,
         quantity: 1,
         total_amount: 299,
         order_status: 'Pending Payment',
@@ -749,15 +620,11 @@
 
       try {
         localStorage.setItem('aura_last_preorder', JSON.stringify(orderPayload));
-
-        // Non-blocking database dispatch
         supabaseClient.from('orders').insert([orderPayload]).then(() => {});
-      } catch (err) {
-        console.warn('Storage warning:', err);
-      }
+      } catch (err) {}
 
-      // Safe clean redirection directly on user click
-      window.location.assign(RAZORPAY_CLEAN_URL);
+      // Clean dispatch directly on click
+      launchPaymentGateway(RAZORPAY_PAGE_URL);
     });
 
     function downloadCollectorPass() {
