@@ -340,6 +340,20 @@
   .btn-save-status:hover { background: #3f3f46; }
   .btn-save-status.saved-success { background: #15803d !important; border-color: #22c55e !important; }
 
+  .btn-single-delete {
+    background: transparent;
+    color: var(--red);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 7px 10px;
+    font-size: 11px;
+    font-family: var(--font-script);
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .btn-single-delete:hover {
+    background: rgba(239, 68, 68, 0.15);
+  }
+
   .creator-desk-container {
     max-width: 1200px;
     margin: 20px;
@@ -1088,6 +1102,7 @@ ${code}
           </select>
 
           <button class="btn-save-status" onclick="saveOrderStatus(${o.id}, this)">Save</button>
+          <button class="btn-single-delete" title="Delete single order" onclick="deleteSingleOrder(${o.id}, '${o.order_id || o.id}')">🗑</button>
         </div>
       </div>
     `;
@@ -1144,6 +1159,57 @@ ${code}
       }
     });
   }
+
+  // ================= DELETE ORDER FUNCTIONS ================= //
+  window.deleteSelectedOrders = async function() {
+    const idsToDelete = Array.from(selectedOrderIds);
+    if (idsToDelete.length === 0) return;
+
+    if (!confirm(`Are you sure you want to permanently delete ${idsToDelete.length} selected order(s)?`)) {
+      return;
+    }
+
+    try {
+      const { error } = await supabaseClient
+        .from('orders')
+        .delete()
+        .in('id', idsToDelete);
+
+      if (error) {
+        alert('Supabase Delete Error: ' + error.message);
+        return;
+      }
+
+      alert(`✓ ${idsToDelete.length} Order(s) successfully deleted.`);
+      selectedOrderIds.clear();
+      updateBatchUI();
+      loadOrders();
+    } catch (err) {
+      alert('Network error while deleting: ' + err.message);
+    }
+  };
+
+  window.deleteSingleOrder = async function(orderId, displayCode) {
+    if (!confirm(`Delete order [${displayCode}] permanently from database?`)) return;
+
+    try {
+      const { error } = await supabaseClient
+        .from('orders')
+        .delete()
+        .eq('id', orderId);
+
+      if (error) {
+        alert('Delete Error: ' + error.message);
+        return;
+      }
+
+      selectedOrderIds.delete(orderId);
+      updateBatchUI();
+      loadOrders();
+    } catch (err) {
+      alert('Delete Error: ' + err.message);
+    }
+  };
 
   window.saveOrderStatus = async function(orderRowId, btnElement) {
     const selectEl = document.getElementById(`select-${orderRowId}`);
