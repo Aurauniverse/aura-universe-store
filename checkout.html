@@ -33,7 +33,7 @@
     padding-bottom: 70px;
   }
 
-  h1, h2, h3, .brand-tag, .btn-submit, .btn-locked, .pass-title, .pass-holder-name { 
+  h1, h2, h3, .brand-tag, .btn-submit, .pass-title, .pass-holder-name { 
     font-family: 'Cinzel', serif; 
   }
 
@@ -87,29 +87,6 @@
     font-size: 26px;
     font-weight: 700;
     letter-spacing: 1px;
-  }
-
-  .locked-notice-box {
-    background: var(--bg-alt);
-    border: 1px solid var(--line);
-    padding: 14px 16px;
-    border-radius: 4px;
-    margin-bottom: 24px;
-    text-align: center;
-  }
-  .locked-notice-title {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 1.5px;
-    color: var(--text-main);
-    font-weight: 700;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-  }
-  .locked-notice-desc {
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.5;
   }
 
   .order-summary-card {
@@ -240,27 +217,9 @@
     cursor: pointer;
     margin-top: 14px;
     border-radius: 3px;
+    transition: background 0.2s ease;
   }
   .btn-submit:hover { background: var(--dark-btn-hover); }
-
-  .btn-locked {
-    width: 100%;
-    padding: 18px;
-    background: var(--bg-alt);
-    color: var(--text-muted) !important;
-    border: 1.5px solid var(--line);
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    cursor: not-allowed;
-    margin-top: 14px;
-    border-radius: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
 
   .error-banner {
     display: none;
@@ -386,11 +345,6 @@
       <h1 class="page-title">Pre-Order Chapter 1</h1>
     </div>
 
-    <div class="locked-notice-box" id="lockedNotice">
-      <div class="locked-notice-title">🔒 Pre-Orders Open Soon</div>
-      <p class="locked-notice-desc">Chapter 1 Collector Edition unlocks on 1 October 2026.<br><strong>🚚 Dispatches across India from 10 October 2026.</strong></p>
-    </div>
-
     <div class="order-summary-card">
       <img src="cover.jpg" id="summaryThumb" alt="Manga Cover" class="summary-thumb">
       <div class="summary-info">
@@ -410,7 +364,7 @@
       <div class="edition-card-single">
         <div>
           <div style="font-weight:700; font-family:'Cinzel', serif; font-size:14px;">Physical Collector Edition</div>
-          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">80 Pages Matte Art Print · Dispatches 10 Oct</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">80 Pages Matte Art Print · Dispatches from 10 Oct</div>
         </div>
         <div style="font-weight:700; font-size:14px;">₹299</div>
       </div>
@@ -455,8 +409,8 @@
         <textarea id="fullAddress" rows="3" placeholder="Building, Street Name, Nearby Landmark..." required></textarea>
       </div>
 
-      <button type="submit" class="btn-locked" id="submitBtn" disabled>
-        🔒 PRE-ORDERS OPEN SOON
+      <button type="submit" class="btn-submit" id="submitBtn">
+        Proceed to Pay ₹299 →
       </button>
 
       <div class="helper-text" style="text-align: center; margin-top: 10px;">
@@ -509,37 +463,28 @@
     const RAZORPAY_PAGE_URL = "https://rzp.io/l/lt1Jx56";
 
     const submitBtn = document.getElementById('submitBtn');
-    const lockedNotice = document.getElementById('lockedNotice');
     const pincodeInput = document.getElementById('pincode');
     const cityInput = document.getElementById('city');
     const stateInput = document.getElementById('state');
     const pincodeStatus = document.getElementById('pincodeStatus');
     const errorBanner = document.getElementById('errorBanner');
 
-    // Release Trigger: 1 October 2026 00:00:00 IST
-    function checkReleaseSchedule() {
-      const targetReleaseDate = new Date('2026-10-01T00:00:00+05:30').getTime();
-      const now = new Date().getTime();
+    window.addEventListener('DOMContentLoaded', async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('payment') === 'success' || urlParams.get('status') === 'paid') {
+        const lastOrder = JSON.parse(localStorage.getItem('aura_last_preorder') || '{}');
+        if (lastOrder.order_id) {
+          document.getElementById('passName').textContent = (lastOrder.full_name || 'INITIATE').toUpperCase();
+          document.getElementById('passOrderId').textContent = lastOrder.order_id;
+          document.getElementById('successModal').classList.add('active');
 
-      if (now >= targetReleaseDate) {
-        if (submitBtn) {
-          submitBtn.classList.remove('btn-locked');
-          submitBtn.classList.add('btn-submit');
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Proceed to Pay ₹299 →';
-        }
-        if (lockedNotice) lockedNotice.style.display = 'none';
-      } else {
-        if (submitBtn) {
-          submitBtn.classList.add('btn-locked');
-          submitBtn.classList.remove('btn-submit');
-          submitBtn.disabled = true;
-          submitBtn.textContent = '🔒 PRE-ORDERS OPEN SOON';
+          if (!localStorage.getItem(`emailed_${lastOrder.order_id}`)) {
+            await triggerOrderEmail(lastOrder.email, lastOrder.full_name, lastOrder.order_id, 'Payment Confirmed', 1, 299, 'Collector Print Edition (80 Pages)');
+            localStorage.setItem(`emailed_${lastOrder.order_id}`, 'true');
+          }
         }
       }
-    }
-    checkReleaseSchedule();
-    setInterval(checkReleaseSchedule, 1000);
+    });
 
     pincodeInput.addEventListener('input', async () => {
       const pin = pincodeInput.value.replace(/\D/g, '');
@@ -576,6 +521,25 @@
       document.body.appendChild(directAnchor);
       directAnchor.click();
       setTimeout(() => directAnchor.remove(), 100);
+    }
+
+    async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus, qty, totalAmt, edition) {
+      if (!toEmail) return;
+      try {
+        await emailjs.send('service_q7g4hrc', 'template_5252v5i', {
+          to_email: toEmail,
+          email: toEmail,
+          name: customerName,
+          customer_name: customerName,
+          order_id: orderId,
+          order_status: orderStatus,
+          quantity: qty,
+          total_amount: totalAmt,
+          edition: edition
+        });
+      } catch (err) {
+        console.error('EmailJS error:', err);
+      }
     }
 
     document.getElementById('checkoutForm').addEventListener('submit', function (e) {
