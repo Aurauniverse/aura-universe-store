@@ -233,10 +233,11 @@
     text-align: center;
   }
 
+  /* Verified Founding Pass Modal */
   .success-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
+    background: rgba(0,0,0,0.88);
     z-index: 1000;
     display: none;
     align-items: center;
@@ -262,7 +263,7 @@
     height: 520px;
     margin: 16px auto;
     background: #111116;
-    border: 1.5px solid rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.25);
     border-radius: 12px;
     padding: 24px 20px;
     display: flex;
@@ -270,11 +271,12 @@
     justify-content: space-between;
     position: relative;
     text-align: center;
+    box-shadow: 0 0 30px rgba(255,255,255,0.05);
   }
 
   .pass-top { position: relative; z-index: 2; }
   .pass-studio-tag { font-size: 9px; letter-spacing: 3.5px; color: #a1a1aa; text-transform: uppercase; font-weight: 700; }
-  .pass-title { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-top: 4px; }
+  .pass-title { font-size: 18px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-top: 6px; }
 
   .pass-center { position: relative; z-index: 2; margin: 10px 0; }
   .pass-holder-name {
@@ -286,16 +288,30 @@
     margin-bottom: 8px;
   }
 
+  .pass-serial-badge {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
   .pass-edition-badge {
     display: inline-block;
-    font-size: 10px;
+    font-size: 9.5px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: #ffffff;
     background: #1f1f23;
     border: 1px solid rgba(255,255,255,0.2);
-    padding: 4px 12px;
-    border-radius: 20px;
+    padding: 4px 10px;
+    border-radius: 4px;
     font-weight: 700;
   }
 
@@ -359,8 +375,7 @@
 
     <div class="error-banner" id="errorBanner"></div>
 
-    <!-- Opens in clean new tab to prevent Android Chrome from hijacking intent to Google Search -->
-    <form id="checkoutForm" action="https://rzp.io/l/lt1Jx56" method="GET" target="_blank">
+    <form id="checkoutForm">
       <div class="form-section-title">01. Edition Details</div>
       <div class="edition-card-single">
         <div>
@@ -420,10 +435,11 @@
     </form>
   </div>
 
+  <!-- Founding Story Pass Modal -->
   <div class="success-modal" id="successModal">
     <div class="success-card">
       <h2 class="page-title" style="font-size:20px; margin-bottom:4px; color:#fff;">Payment Confirmed!</h2>
-      <p style="font-size:12px; color:#a1a1aa;">Your Pre-Order &amp; Founding Story Pass is verified.</p>
+      <p style="font-size:12px; color:#a1a1aa;">Your Pre-Order is verified in the Wall of Immortals.</p>
 
       <div class="pass-canvas-wrap" id="holographicPass">
         <div class="pass-top">
@@ -433,6 +449,7 @@
 
         <div class="pass-center">
           <div class="pass-holder-name" id="passName">RAHUL SHARMA</div>
+          <div class="pass-serial-badge" id="passSerial">#1 OF 100</div><br>
           <div class="pass-edition-badge">COLLECTOR PRINT (80 PAGES)</div>
         </div>
 
@@ -460,6 +477,8 @@
 
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
+    const RAZORPAY_PAGE_URL = "https://rzp.io/l/lt1Jx56";
+
     const form = document.getElementById('checkoutForm');
     const submitBtn = document.getElementById('submitBtn');
     const pincodeInput = document.getElementById('pincode');
@@ -468,13 +487,29 @@
     const pincodeStatus = document.getElementById('pincodeStatus');
     const errorBanner = document.getElementById('errorBanner');
 
+    // Check if user has returned from successful payment
     window.addEventListener('DOMContentLoaded', async () => {
       const urlParams = new URLSearchParams(window.location.search);
       if (urlParams.get('payment') === 'success' || urlParams.get('status') === 'paid') {
         const lastOrder = JSON.parse(localStorage.getItem('aura_last_preorder') || '{}');
+        
         if (lastOrder.order_id) {
+          // Fetch exact position number (#1, #2, etc.) from Supabase
+          let orderNumber = 1;
+          try {
+            const { count, error } = await supabaseClient
+              .from('orders')
+              .select('*', { count: 'exact', head: true });
+            if (!error && count) {
+              orderNumber = count;
+            }
+          } catch(e) {
+            orderNumber = 1;
+          }
+
           document.getElementById('passName').textContent = (lastOrder.full_name || 'INITIATE').toUpperCase();
           document.getElementById('passOrderId').textContent = lastOrder.order_id;
+          document.getElementById('passSerial').textContent = `#${orderNumber} OF 100`;
           document.getElementById('successModal').classList.add('active');
 
           if (!localStorage.getItem(`emailed_${lastOrder.order_id}`)) {
@@ -530,7 +565,8 @@
       }
     }
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
       errorBanner.style.display = 'none';
 
       const name = document.getElementById('fullName').value.trim();
@@ -542,11 +578,13 @@
       const address = document.getElementById('fullAddress').value.trim();
 
       if (name.length < 3 || mobile.length !== 10 || pin.length !== 6 || !city || !state || address.length < 8) {
-        e.preventDefault();
         errorBanner.textContent = 'Please fill all details correctly before proceeding.';
         errorBanner.style.display = 'block';
         return;
       }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Connecting to Razorpay...';
 
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       const generatedId = `AU-2026-${randomDigits}`;
@@ -569,10 +607,13 @@
 
       try {
         localStorage.setItem('aura_last_preorder', JSON.stringify(orderPayload));
-        supabaseClient.from('orders').insert([orderPayload]).then(() => {});
-      } catch (err) {}
+        await supabaseClient.from('orders').insert([orderPayload]);
+      } catch (err) {
+        console.warn('Logging warning:', err);
+      }
 
-      // Form automatically opens https://rzp.io/l/lt1Jx56 in target="_blank"
+      // Universal browser redirect: works on Chrome, Instagram browser, Samsung Internet, and Safari
+      window.location.href = RAZORPAY_PAGE_URL;
     });
 
     function downloadCollectorPass() {
