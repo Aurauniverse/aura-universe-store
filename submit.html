@@ -251,6 +251,17 @@
   .progress-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #e11d48, #22c55e); transition: width 0.2s ease; }
   .progress-status-text { font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; margin-top: 4px; font-family: monospace; }
 
+  .tip-box {
+    background: #141419;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: #a1a1aa;
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+
   .btn-submit {
     width: 100%;
     padding: 16px;
@@ -302,7 +313,7 @@
   <div class="submit-header">
     <div class="submit-tag">Studio Desk</div>
     <h1>Submit Video / Review</h1>
-    <p>Creators with unique access keys can submit video reviews &amp; unboxings. Large HD videos are supported seamlessly.</p>
+    <p>Creators with unique access keys can submit video reviews &amp; unboxings. YouTube links support unlimited file size.</p>
   </div>
 
   <div class="submit-container">
@@ -357,23 +368,27 @@
 
         <div id="videoFieldsGroup">
           <div class="form-group">
-            <label>Video Link (YouTube / Shorts / Drive / Cloud Video)</label>
-            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... or video link">
+            <label>Video Link (YouTube / Shorts / Unlisted / Drive)</label>
+            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... (Recommended for 100MB+)">
           </div>
 
-          <div style="text-align: center; color: var(--dim); font-size: 11px; margin: -10px 0 14px 0; font-family:'Cinzel',serif;">— OR UPLOAD ANY SIZE VIDEO (.MP4) —</div>
+          <div class="tip-box">
+            💡 <strong>100MB se badi videos ke liye tip:</strong> Video ko YouTube par <em>Unlisted</em> karke upload karein aur upar link paste kar dein. Isse 10GB tak ki video bhi 1 second me bina kisi limit ke submit ho jayegi!
+          </div>
+
+          <div style="text-align: center; color: var(--dim); font-size: 11px; margin: 16px 0 14px 0; font-family:'Cinzel',serif;">— OR DIRECT FILE UPLOAD (UP TO 100 MB) —</div>
 
           <div class="form-group">
-            <label>Upload Directly From Device (No File Size Limit)</label>
-            <input type="file" id="subVideoFile" accept="video/*" style="display:none;" onchange="handleGalleryVideoSelect(this)">
+            <label>Upload Directly (Max 100 MB)</label>
+            <input type="file" id="subVideoFile" accept="video/mp4,video/webm,video/quicktime" style="display:none;" onchange="handleGalleryVideoSelect(this)">
             <div class="gallery-upload-trigger" onclick="document.getElementById('subVideoFile').click()">
-              📁 <span id="galleryFileLabel">Choose Video from Gallery (HD Chunk Stream)</span>
+              📁 <span id="galleryFileLabel">Choose Video from Device (Max 100 MB)</span>
             </div>
           </div>
 
           <div id="uploadProgressContainer">
             <div class="progress-status-text">
-              <span id="uploadStatusText">Streaming Video Chunks...</span>
+              <span id="uploadStatusText">Uploading to CDN Stream...</span>
               <span id="uploadPercentVal">0%</span>
             </div>
             <div class="progress-bar-bg">
@@ -411,7 +426,6 @@
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Cloudinary Setup
     const CLOUD_NAME = "kyone7yt";
     const UPLOAD_PRESET = "aura_videos";
 
@@ -464,79 +478,57 @@
 
     function handleGalleryVideoSelect(input) {
       if (input.files && input.files[0]) {
-        selectedGalleryFile = input.files[0];
-        const sizeMb = (selectedGalleryFile.size / (1024 * 1024)).toFixed(1);
-        document.getElementById('galleryFileLabel').textContent = `✓ Selected: ${selectedGalleryFile.name} (${sizeMb} MB)`;
+        const file = input.files[0];
+        const sizeMb = file.size / (1024 * 1024);
+
+        if (sizeMb > 100) {
+          alert(`⚠️ File Size ${sizeMb.toFixed(1)} MB hai!\n\nCloudinary Free tier 100 MB se badi file accept nahi karta.\n\nKripya is video ko YouTube (Unlisted / Shorts) par daal kar upar link paste karein.`);
+          input.value = '';
+          selectedGalleryFile = null;
+          document.getElementById('galleryFileLabel').textContent = 'Choose Video from Device (Max 100 MB)';
+          return;
+        }
+
+        selectedGalleryFile = file;
+        document.getElementById('galleryFileLabel').textContent = `✓ Selected: ${file.name} (${sizeMb.toFixed(1)} MB)`;
         document.getElementById('subUrl').value = '';
       }
     }
 
-    // ================= HIGH-CAPACITY CHUNKED UPLOADER (Supports 300MB - 10GB+) =================
-    async function uploadLargeVideoInChunks(file, onProgress) {
-      // 20MB Chunks to prevent mobile browser memory leaks and API timeouts
-      const CHUNK_SIZE = 20 * 1024 * 1024;
-      const totalSize = file.size;
-      const uniqueUploadId = 'aura_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
-      
-      let start = 0;
-      let finalSecureUrl = "";
+    async function uploadToCloudinary(file, onProgress) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", UPLOAD_PRESET);
+      formData.append("resource_type", "video");
 
-      while (start < totalSize) {
-        const end = Math.min(start + CHUNK_SIZE, totalSize);
-        const chunk = file.slice(start, end);
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
 
-        const formData = new FormData();
-        formData.append("file", chunk);
-        formData.append("upload_preset", UPLOAD_PRESET);
-        formData.append("resource_type", "video");
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable && onProgress) {
+            const percent = Math.round((e.loaded / e.total) * 100);
+            onProgress(percent);
+          }
+        };
 
-        const contentRange = `bytes ${start}-${end - 1}/${totalSize}`;
-
-        const response = await new Promise((resolve, reject) => {
-          const xhr = new XMLHttpRequest();
-          xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
-
-          xhr.setRequestHeader("X-Unique-Upload-Id", uniqueUploadId);
-          xhr.setRequestHeader("Content-Range", contentRange);
-
-          xhr.upload.onprogress = (e) => {
-            if (e.lengthComputable && onProgress) {
-              const currentTotalUploaded = start + e.loaded;
-              const percent = Math.min(99, Math.round((currentTotalUploaded / totalSize) * 100));
-              onProgress(percent, (currentTotalUploaded / (1024 * 1024)).toFixed(1), (totalSize / (1024 * 1024)).toFixed(1));
+        xhr.onload = () => {
+          if (xhr.status === 200) {
+            const res = JSON.parse(xhr.responseText);
+            resolve(res.secure_url);
+          } else {
+            try {
+              const errData = JSON.parse(xhr.responseText);
+              reject(new Error(errData.error?.message || "Upload rejected by CDN."));
+            } catch {
+              reject(new Error("Upload failed."));
             }
-          };
+          }
+        };
 
-          xhr.onload = () => {
-            if (xhr.status >= 200 && xhr.status < 300) {
-              try {
-                const res = JSON.parse(xhr.responseText);
-                resolve(res);
-              } catch (err) {
-                resolve({ partial: true });
-              }
-            } else {
-              reject(new Error(`Chunk upload failed with status ${xhr.status}: ${xhr.responseText}`));
-            }
-          };
-
-          xhr.onerror = () => reject(new Error("Network connection dropped during video chunk transmission."));
-          xhr.send(formData);
-        });
-
-        if (response && response.secure_url) {
-          finalSecureUrl = response.secure_url;
-        }
-
-        start = end;
-      }
-
-      if (!finalSecureUrl) {
-        throw new Error("Video uploaded but final stream URL was not returned.");
-      }
-
-      if (onProgress) onProgress(100, (totalSize / (1024 * 1024)).toFixed(1), (totalSize / (1024 * 1024)).toFixed(1));
-      return finalSecureUrl;
+        xhr.onerror = () => reject(new Error("Network connection dropped."));
+        xhr.send(formData);
+      });
     }
 
     async function handleSecureSubmit(e) {
@@ -580,20 +572,17 @@
       const progressContainer = document.getElementById('uploadProgressContainer');
       const barFill = document.getElementById('uploadBarFill');
       const percentVal = document.getElementById('uploadPercentVal');
-      const statusText = document.getElementById('uploadStatusText');
 
       if (cat !== 'written' && selectedGalleryFile) {
         progressContainer.style.display = 'block';
-        btn.textContent = 'Uploading Video Chunks...';
+        btn.textContent = 'Uploading to CDN...';
 
         try {
-          finalVideoUrl = await uploadLargeVideoInChunks(selectedGalleryFile, (percent, uploadedMb, totalMb) => {
+          finalVideoUrl = await uploadToCloudinary(selectedGalleryFile, (percent) => {
             barFill.style.width = `${percent}%`;
             percentVal.textContent = `${percent}%`;
-            statusText.textContent = `Streaming: ${uploadedMb}MB / ${totalMb}MB`;
           });
         } catch (upErr) {
-          console.error("Upload error details:", upErr);
           alert('Upload Failed: ' + upErr.message);
           progressContainer.style.display = 'none';
           btn.disabled = false;
@@ -603,7 +592,7 @@
       }
 
       if (cat !== 'written' && !finalVideoUrl) {
-        alert('Please either paste a video link or choose a video file to upload.');
+        alert('Please either paste a video link or choose a video file (under 100MB) to upload.');
         btn.disabled = false;
         btn.textContent = 'Transmit to Studio';
         return;
@@ -635,10 +624,10 @@
 
         if (error) throw error;
 
-        alert('✓ Video successfully processed and published live!');
+        alert('✓ Video successfully published live to Aura Universe!');
         document.getElementById('submissionForm').reset();
         selectedGalleryFile = null;
-        document.getElementById('galleryFileLabel').textContent = 'Choose Video from Gallery (HD Chunk Stream)';
+        document.getElementById('galleryFileLabel').textContent = 'Choose Video from Device (Max 100 MB)';
         progressContainer.style.display = 'none';
         selectCategory('creator_video');
       } catch (err) {
