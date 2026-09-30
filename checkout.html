@@ -359,7 +359,8 @@
 
     <div class="error-banner" id="errorBanner"></div>
 
-    <form id="checkoutForm" autocomplete="on">
+    <!-- Direct Gateway Submission (Prevents Chrome Search Trap) -->
+    <form id="checkoutForm" action="https://rzp.io/l/lt1Jx56" method="GET">
       <div class="form-section-title">01. Edition Details</div>
       <div class="edition-card-single">
         <div>
@@ -372,17 +373,17 @@
       <div class="form-section-title">02. Customer Details</div>
       <div class="field">
         <label for="fullName">Full Name *</label>
-        <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" required>
+        <input type="text" id="fullName" name="name" placeholder="e.g. Rahul Sharma" required>
       </div>
 
       <div class="grid-2">
         <div class="field">
           <label for="mobileNumber">Mobile Number *</label>
-          <input type="tel" id="mobileNumber" placeholder="10-digit number" maxlength="10" required>
+          <input type="tel" id="mobileNumber" name="phone" placeholder="10-digit number" maxlength="10" required>
         </div>
         <div class="field">
           <label for="emailAddress">Email Address *</label>
-          <input type="email" id="emailAddress" placeholder="you@email.com" required>
+          <input type="email" id="emailAddress" name="email" placeholder="you@email.com" required>
         </div>
       </div>
 
@@ -459,9 +460,7 @@
 
     emailjs.init('TGw12lqRT0rI-KQ5I');
 
-    // Clean Hosted Gateway URL
-    const RAZORPAY_PAGE_URL = "https://rzp.io/l/lt1Jx56";
-
+    const form = document.getElementById('checkoutForm');
     const submitBtn = document.getElementById('submitBtn');
     const pincodeInput = document.getElementById('pincode');
     const cityInput = document.getElementById('city');
@@ -512,17 +511,6 @@
       }
     });
 
-    // Native user gesture redirection (Zero search engine trap)
-    function launchPaymentGateway(targetUrl) {
-      const directAnchor = document.createElement('a');
-      directAnchor.href = targetUrl;
-      directAnchor.target = '_self';
-      directAnchor.rel = 'noreferrer noopener';
-      document.body.appendChild(directAnchor);
-      directAnchor.click();
-      setTimeout(() => directAnchor.remove(), 100);
-    }
-
     async function triggerOrderEmail(toEmail, customerName, orderId, orderStatus, qty, totalAmt, edition) {
       if (!toEmail) return;
       try {
@@ -542,8 +530,8 @@
       }
     }
 
-    document.getElementById('checkoutForm').addEventListener('submit', function (e) {
-      e.preventDefault();
+    // Capture payload for Supabase before allowing browser to navigate directly
+    form.addEventListener('submit', function (e) {
       errorBanner.style.display = 'none';
 
       const name = document.getElementById('fullName').value.trim();
@@ -555,6 +543,7 @@
       const address = document.getElementById('fullAddress').value.trim();
 
       if (name.length < 3 || mobile.length !== 10 || pin.length !== 6 || !city || !state || address.length < 8) {
+        e.preventDefault();
         errorBanner.textContent = 'Please fill all details correctly before proceeding.';
         errorBanner.style.display = 'block';
         return;
@@ -587,8 +576,7 @@
         supabaseClient.from('orders').insert([orderPayload]).then(() => {});
       } catch (err) {}
 
-      // Clean dispatch directly on click
-      launchPaymentGateway(RAZORPAY_PAGE_URL);
+      // Browser handles the navigation natively to https://rzp.io/l/lt1Jx56 without Chrome treating it as intent search
     });
 
     function downloadCollectorPass() {
