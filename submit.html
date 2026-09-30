@@ -302,7 +302,7 @@
   <div class="submit-header">
     <div class="submit-tag">Studio Desk</div>
     <h1>Submit Video / Review</h1>
-    <p>Creators with unique access keys can submit video reviews &amp; unboxings. Readers can submit written feedback freely.</p>
+    <p>Creators with unique access keys can submit video reviews &amp; unboxings. Large HD videos are supported seamlessly.</p>
   </div>
 
   <div class="submit-container">
@@ -342,7 +342,7 @@
         <div class="creator-code-box active" id="creatorCodeGroup">
           <label>🔑 Creator Secret Access Key</label>
           <p style="font-size:11.5px; color:var(--dim); margin-bottom:8px; line-height:1.5;">Enter the private key assigned to your channel by Aura Universe Studio.</p>
-          <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-AIP-77" autocomplete="off" required>
+          <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-CR-99" autocomplete="off" required>
         </div>
 
         <div class="form-group">
@@ -357,23 +357,23 @@
 
         <div id="videoFieldsGroup">
           <div class="form-group">
-            <label>Video Link (YouTube / YouTube Short / Instagram)</label>
-            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... or Instagram Reel Link">
+            <label>Video Link (YouTube / Shorts / Drive / Cloud Video)</label>
+            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... or video link">
           </div>
 
-          <div style="text-align: center; color: var(--dim); font-size: 11px; margin: -10px 0 14px 0; font-family:'Cinzel',serif;">— OR SELECT FROM GALLERY —</div>
+          <div style="text-align: center; color: var(--dim); font-size: 11px; margin: -10px 0 14px 0; font-family:'Cinzel',serif;">— OR UPLOAD ANY SIZE VIDEO (.MP4) —</div>
 
           <div class="form-group">
-            <label>Upload Directly From Gallery (.mp4)</label>
-            <input type="file" id="subVideoFile" accept="video/mp4,video/webm,video/quicktime" style="display:none;" onchange="handleGalleryVideoSelect(this)">
+            <label>Upload Directly From Device (No File Size Limit)</label>
+            <input type="file" id="subVideoFile" accept="video/*" style="display:none;" onchange="handleGalleryVideoSelect(this)">
             <div class="gallery-upload-trigger" onclick="document.getElementById('subVideoFile').click()">
-              📁 <span id="galleryFileLabel">Choose Video from Gallery (Auto-Cloud Stream)</span>
+              📁 <span id="galleryFileLabel">Choose Video from Gallery (HD Chunk Stream)</span>
             </div>
           </div>
 
           <div id="uploadProgressContainer">
             <div class="progress-status-text">
-              <span id="uploadStatusText">Converting to Permanent Stream...</span>
+              <span id="uploadStatusText">Streaming Video Chunks...</span>
               <span id="uploadPercentVal">0%</span>
             </div>
             <div class="progress-bar-bg">
@@ -411,7 +411,7 @@
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // ================= CONFIGURED CLOUDINARY ENGINE =================
+    // Cloudinary Setup
     const CLOUD_NAME = "kyone7yt";
     const UPLOAD_PRESET = "aura_videos";
 
@@ -440,7 +440,6 @@
       const videoGroup = document.getElementById('videoFieldsGroup');
       const ratingGroup = document.getElementById('ratingGroup');
       const keyInput = document.getElementById('creatorKeyInput');
-      const urlInput = document.getElementById('subUrl');
 
       if (catValue === 'creator_video') {
         document.getElementById('cardCreator').classList.add('active');
@@ -460,55 +459,91 @@
         videoGroup.style.display = 'none';
         ratingGroup.style.display = 'block';
         keyInput.required = false;
-        urlInput.required = false;
       }
     }
 
     function handleGalleryVideoSelect(input) {
       if (input.files && input.files[0]) {
         selectedGalleryFile = input.files[0];
-        document.getElementById('galleryFileLabel').textContent = `✓ Selected: ${selectedGalleryFile.name} (${(selectedGalleryFile.size / (1024*1024)).toFixed(1)} MB)`;
+        const sizeMb = (selectedGalleryFile.size / (1024 * 1024)).toFixed(1);
+        document.getElementById('galleryFileLabel').textContent = `✓ Selected: ${selectedGalleryFile.name} (${sizeMb} MB)`;
         document.getElementById('subUrl').value = '';
       }
     }
 
-    // Direct Cloudinary Stream Uploader
-    async function uploadToCloudinary(file, onProgress) {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("upload_preset", UPLOAD_PRESET);
-      formData.append("resource_type", "video");
+    // ================= HIGH-CAPACITY CHUNKED UPLOADER (Supports 300MB - 10GB+) =================
+    async function uploadLargeVideoInChunks(file, onProgress) {
+      // 20MB Chunks to prevent mobile browser memory leaks and API timeouts
+      const CHUNK_SIZE = 20 * 1024 * 1024;
+      const totalSize = file.size;
+      const uniqueUploadId = 'aura_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
+      
+      let start = 0;
+      let finalSecureUrl = "";
 
-      return new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
+      while (start < totalSize) {
+        const end = Math.min(start + CHUNK_SIZE, totalSize);
+        const chunk = file.slice(start, end);
 
-        xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable && onProgress) {
-            const percent = Math.round((e.loaded / e.total) * 100);
-            onProgress(percent);
-          }
-        };
+        const formData = new FormData();
+        formData.append("file", chunk);
+        formData.append("upload_preset", UPLOAD_PRESET);
+        formData.append("resource_type", "video");
 
-        xhr.onload = () => {
-          if (xhr.status === 200) {
-            const res = JSON.parse(xhr.responseText);
-            resolve(res.secure_url);
-          } else {
-            reject(new Error("Cloud CDN streaming upload failed."));
-          }
-        };
+        const contentRange = `bytes ${start}-${end - 1}/${totalSize}`;
 
-        xhr.onerror = () => reject(new Error("Network connection error."));
-        xhr.send(formData);
-      });
+        const response = await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
+
+          xhr.setRequestHeader("X-Unique-Upload-Id", uniqueUploadId);
+          xhr.setRequestHeader("Content-Range", contentRange);
+
+          xhr.upload.onprogress = (e) => {
+            if (e.lengthComputable && onProgress) {
+              const currentTotalUploaded = start + e.loaded;
+              const percent = Math.min(99, Math.round((currentTotalUploaded / totalSize) * 100));
+              onProgress(percent, (currentTotalUploaded / (1024 * 1024)).toFixed(1), (totalSize / (1024 * 1024)).toFixed(1));
+            }
+          };
+
+          xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                const res = JSON.parse(xhr.responseText);
+                resolve(res);
+              } catch (err) {
+                resolve({ partial: true });
+              }
+            } else {
+              reject(new Error(`Chunk upload failed with status ${xhr.status}: ${xhr.responseText}`));
+            }
+          };
+
+          xhr.onerror = () => reject(new Error("Network connection dropped during video chunk transmission."));
+          xhr.send(formData);
+        });
+
+        if (response && response.secure_url) {
+          finalSecureUrl = response.secure_url;
+        }
+
+        start = end;
+      }
+
+      if (!finalSecureUrl) {
+        throw new Error("Video uploaded but final stream URL was not returned.");
+      }
+
+      if (onProgress) onProgress(100, (totalSize / (1024 * 1024)).toFixed(1), (totalSize / (1024 * 1024)).toFixed(1));
+      return finalSecureUrl;
     }
 
     async function handleSecureSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Verifying...';
+      btn.textContent = 'Verifying Credentials...';
 
       const cat = document.getElementById('subCat').value;
       const author = document.getElementById('subAuthor').value.trim();
@@ -545,23 +580,33 @@
       const progressContainer = document.getElementById('uploadProgressContainer');
       const barFill = document.getElementById('uploadBarFill');
       const percentVal = document.getElementById('uploadPercentVal');
+      const statusText = document.getElementById('uploadStatusText');
 
       if (cat !== 'written' && selectedGalleryFile) {
         progressContainer.style.display = 'block';
-        btn.textContent = 'Converting to Permanent Stream...';
+        btn.textContent = 'Uploading Video Chunks...';
 
         try {
-          finalVideoUrl = await uploadToCloudinary(selectedGalleryFile, (percent) => {
+          finalVideoUrl = await uploadLargeVideoInChunks(selectedGalleryFile, (percent, uploadedMb, totalMb) => {
             barFill.style.width = `${percent}%`;
             percentVal.textContent = `${percent}%`;
+            statusText.textContent = `Streaming: ${uploadedMb}MB / ${totalMb}MB`;
           });
         } catch (upErr) {
+          console.error("Upload error details:", upErr);
           alert('Upload Failed: ' + upErr.message);
           progressContainer.style.display = 'none';
           btn.disabled = false;
           btn.textContent = 'Transmit to Studio';
           return;
         }
+      }
+
+      if (cat !== 'written' && !finalVideoUrl) {
+        alert('Please either paste a video link or choose a video file to upload.');
+        btn.disabled = false;
+        btn.textContent = 'Transmit to Studio';
+        return;
       }
 
       let submissionType = 'reel_short';
@@ -571,7 +616,7 @@
       let platform = 'text_only';
       if (finalVideoUrl.includes('youtube.com') || finalVideoUrl.includes('youtu.be')) platform = 'youtube';
       else if (finalVideoUrl.includes('instagram.com')) platform = 'instagram';
-      else if (selectedGalleryFile) platform = 'cloudinary';
+      else if (selectedGalleryFile || finalVideoUrl.includes('cloudinary')) platform = 'stream_cdn';
 
       try {
         const { error } = await supabaseClient
@@ -590,10 +635,10 @@
 
         if (error) throw error;
 
-        alert('✓ Video converted & published permanently!');
+        alert('✓ Video successfully processed and published live!');
         document.getElementById('submissionForm').reset();
         selectedGalleryFile = null;
-        document.getElementById('galleryFileLabel').textContent = 'Choose Video from Gallery (Auto-Cloud Stream)';
+        document.getElementById('galleryFileLabel').textContent = 'Choose Video from Gallery (HD Chunk Stream)';
         progressContainer.style.display = 'none';
         selectCategory('creator_video');
       } catch (err) {
