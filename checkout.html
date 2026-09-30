@@ -448,7 +448,7 @@
         </div>
 
         <div class="pass-center">
-          <div class="pass-holder-name" id="passName">RAHUL SHARMA</div>
+          <div class="pass-holder-name" id="passName">INITIATE</div>
           <div class="pass-serial-badge" id="passSerial">#1 OF 100</div><br>
           <div class="pass-edition-badge">COLLECTOR PRINT (80 PAGES)</div>
         </div>
@@ -487,7 +487,7 @@
     const pincodeStatus = document.getElementById('pincodeStatus');
     const errorBanner = document.getElementById('errorBanner');
 
-    // ONLY insert & confirm order AFTER successful payment
+    // ONLY SHOW SUCCESS PASS IF RETURNING FROM A SUCCESSFUL PAYMENT
     window.addEventListener('DOMContentLoaded', async () => {
       const urlParams = new URLSearchParams(window.location.search);
       const isPaid = urlParams.get('payment') === 'success' || 
@@ -498,23 +498,6 @@
         const lastOrder = JSON.parse(localStorage.getItem('aura_last_preorder') || '{}');
         
         if (lastOrder.order_id) {
-          const alreadySaved = localStorage.getItem(`saved_${lastOrder.order_id}`);
-
-          if (!alreadySaved) {
-            // Attach Razorpay payment ID or verified status
-            lastOrder.payment_status = 'Paid';
-            lastOrder.order_status = 'Confirmed';
-            lastOrder.transaction_id = urlParams.get('razorpay_payment_id') || 'RZP-VERIFIED';
-
-            try {
-              // 1. Insert genuine order into database
-              await supabaseClient.from('orders').insert([lastOrder]);
-              localStorage.setItem(`saved_${lastOrder.order_id}`, 'true');
-            } catch(e) {
-              console.error('Database write error:', e);
-            }
-          }
-
           // Fetch exact position number (#1, #2, etc.) from Supabase
           let orderNumber = 1;
           try {
@@ -607,32 +590,37 @@
       submitBtn.textContent = 'Connecting to Razorpay...';
 
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
-      const generatedId = `AU-2026-${randomDigits}`;
-      const creatorRef = localStorage.getItem('aura_referred_by') || null;
+      const generatedOrderId = `AU-2026-${randomDigits}`;
+      const creatorRef = localStorage.getItem('aura_referred_by') || 'direct';
 
-      const orderPayload = {
-        order_id: generatedId,
+      // Store in browser memory solely for displaying pass upon return
+      const pendingData = {
+        order_id: generatedOrderId,
         full_name: name,
         mobile_number: mobile,
         email: email,
         shipping_address: address,
         pincode: pin,
         city: city,
-        state: state,
-        edition: 'Collector Print Edition (80 Pages)',
-        quantity: 1,
-        total_amount: 299,
-        order_status: 'Confirmed',
-        payment_status: 'Paid',
-        ref_creator: creatorRef,
-        referral_code: creatorRef
+        state: state
       };
+      localStorage.setItem('aura_last_preorder', JSON.stringify(pendingData));
 
-      // Store in browser memory; DO NOT insert into Supabase yet
-      localStorage.setItem('aura_last_preorder', JSON.stringify(orderPayload));
+      // Pass all checkout metadata directly into Razorpay link notes
+      const notesParams = new URLSearchParams({
+        'notes[order_id]': generatedOrderId,
+        'notes[customer_name]': name,
+        'notes[phone]': mobile,
+        'notes[email]': email,
+        'notes[address]': address,
+        'notes[city]': city,
+        'notes[state]': state,
+        'notes[pincode]': pin,
+        'notes[ref_creator]': creatorRef
+      });
 
-      // Redirect to Razorpay
-      window.location.href = RAZORPAY_PAGE_URL;
+      // Redirect to Razorpay. Database entry is exclusively created by Webhook on payment.captured
+      window.location.href = `${RAZORPAY_PAGE_URL}?${notesParams.toString()}`;
     });
 
     function downloadCollectorPass() {
