@@ -212,7 +212,7 @@
     font-style: italic;
   }
 
-  /* Live Delivery Status Box (Replaces Timer) */
+  /* Live Delivery Status Box */
   .live-status-box {
     margin: 28px 0 12px;
     display: flex;
@@ -762,7 +762,7 @@
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- Delivery Line (Timer Removed) -->
+      <!-- Delivery Line -->
       <div class="live-status-box">
         <div class="release-badge-title">
           <span class="live-dot"></span> LIMITED EDITION · PRE-ORDERS LIVE (100 COPIES)
@@ -926,6 +926,15 @@
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // ================= TRACK UNIQUE CREATOR CLICKS =================
+    const urlParams = new URLSearchParams(window.location.search);
+    const refParam = urlParams.get('ref');
+    if (refParam) {
+      const cleanRef = refParam.trim().toUpperCase();
+      localStorage.setItem('aura_referred_by', cleanRef);
+      supabaseClient.from('creator_clicks').insert([{ creator_code: cleanRef }]).then(() => {});
+    }
 
     const navToggle = document.getElementById('navToggle');
     const navClose = document.getElementById('navClose');
