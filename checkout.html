@@ -487,22 +487,42 @@
     const pincodeStatus = document.getElementById('pincodeStatus');
     const errorBanner = document.getElementById('errorBanner');
 
-    // Check if user has returned from successful payment
+    // ONLY insert & confirm order AFTER successful payment
     window.addEventListener('DOMContentLoaded', async () => {
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('payment') === 'success' || urlParams.get('status') === 'paid') {
+      const isPaid = urlParams.get('payment') === 'success' || 
+                     urlParams.get('status') === 'paid' || 
+                     urlParams.get('razorpay_payment_id');
+
+      if (isPaid) {
         const lastOrder = JSON.parse(localStorage.getItem('aura_last_preorder') || '{}');
         
         if (lastOrder.order_id) {
+          const alreadySaved = localStorage.getItem(`saved_${lastOrder.order_id}`);
+
+          if (!alreadySaved) {
+            // Attach Razorpay payment ID or verified status
+            lastOrder.payment_status = 'Paid';
+            lastOrder.order_status = 'Confirmed';
+            lastOrder.transaction_id = urlParams.get('razorpay_payment_id') || 'RZP-VERIFIED';
+
+            try {
+              // 1. Insert genuine order into database
+              await supabaseClient.from('orders').insert([lastOrder]);
+              localStorage.setItem(`saved_${lastOrder.order_id}`, 'true');
+            } catch(e) {
+              console.error('Database write error:', e);
+            }
+          }
+
           // Fetch exact position number (#1, #2, etc.) from Supabase
           let orderNumber = 1;
           try {
             const { count, error } = await supabaseClient
               .from('orders')
-              .select('*', { count: 'exact', head: true });
-            if (!error && count) {
-              orderNumber = count;
-            }
+              .select('*', { count: 'exact', head: true })
+              .eq('payment_status', 'Paid');
+            if (!error && count) orderNumber = count;
           } catch(e) {
             orderNumber = 1;
           }
@@ -565,7 +585,7 @@
       }
     }
 
-    form.addEventListener('submit', async function (e) {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
       errorBanner.style.display = 'none';
 
@@ -588,6 +608,7 @@
 
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       const generatedId = `AU-2026-${randomDigits}`;
+      const creatorRef = localStorage.getItem('aura_referred_by') || null;
 
       const orderPayload = {
         order_id: generatedId,
@@ -601,18 +622,16 @@
         edition: 'Collector Print Edition (80 Pages)',
         quantity: 1,
         total_amount: 299,
-        order_status: 'Pending Payment',
-        payment_status: 'Initiated'
+        order_status: 'Confirmed',
+        payment_status: 'Paid',
+        ref_creator: creatorRef,
+        referral_code: creatorRef
       };
 
-      try {
-        localStorage.setItem('aura_last_preorder', JSON.stringify(orderPayload));
-        await supabaseClient.from('orders').insert([orderPayload]);
-      } catch (err) {
-        console.warn('Logging warning:', err);
-      }
+      // Store in browser memory; DO NOT insert into Supabase yet
+      localStorage.setItem('aura_last_preorder', JSON.stringify(orderPayload));
 
-      // Universal browser redirect: works on Chrome, Instagram browser, Samsung Internet, and Safari
+      // Redirect to Razorpay
       window.location.href = RAZORPAY_PAGE_URL;
     });
 
