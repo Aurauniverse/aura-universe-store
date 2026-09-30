@@ -23,8 +23,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <script type="module" src="https://unpkg.com/@model-viewer/public@v3.3.0/dist/model-viewer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- Official Instagram Embed Processing Script -->
-<script async src="//www.instagram.com/embed.js"></script>
 
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -556,29 +554,22 @@
 
   .creator-media-box {
     width: 100%;
-    min-height: 440px;
+    height: 440px;
     background: #000;
     position: relative;
     border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
   }
 
   .creator-media-box iframe, .creator-media-box video {
     width: 100%;
-    height: 440px;
+    height: 100%;
     border: none;
     display: block;
     background: #000;
     object-fit: contain;
-  }
-
-  .creator-media-box blockquote.instagram-media {
-    margin: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
   }
 
   .creator-info-box {
@@ -641,47 +632,23 @@
     font-family: 'Cormorant Garamond', serif;
   }
 
-  .card-action-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 4px;
-  }
-
   .btn-theater-trigger {
-    flex: 1;
     background: var(--poster-bg);
     color: var(--text-main);
     border: 1px solid var(--poster-border);
-    padding: 8px 10px;
+    padding: 8px 12px;
     border-radius: 2px;
     font-size: 10px;
     font-family: 'Cinzel', serif;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     font-weight: 700;
     cursor: pointer;
+    margin-top: 4px;
     text-transform: uppercase;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
-  }
-
-  .btn-external-link {
-    background: var(--card);
-    color: var(--text-main);
-    border: 1px solid var(--line);
-    padding: 8px 10px;
-    border-radius: 2px;
-    font-size: 10px;
-    font-family: 'Cinzel', serif;
-    letter-spacing: 1px;
-    font-weight: 700;
-    cursor: pointer;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
+    gap: 6px;
   }
 
   /* Cinema Modal */
@@ -741,9 +708,6 @@
     width: 100%;
     height: 100%;
     background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .cinema-player-frame iframe, .cinema-player-frame video {
@@ -756,7 +720,7 @@
   @media (max-width: 600px) {
     .hero h1 { font-size: 30px; }
     .sticky-meta { display: none; }
-    .creator-media-box { min-height: 400px; }
+    .creator-media-box { height: 400px; }
   }
 </style>
 </head>
@@ -845,7 +809,7 @@
       <p style="text-align:center; color:#57534e; max-width:440px; margin:0 auto 20px; font-size:15px;">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
-        <!-- Rendered Dynamically via loadVerifiedCreatorVideos() -->
+        <!-- Loaded dynamically via Supabase with exact original iframe logic -->
       </div>
 
       <!-- Links to Hub Pages -->
@@ -977,6 +941,7 @@
       }
     });
 
+    // Exact original media rendering logic preserved
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1014,15 +979,8 @@
 
             mediaHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&playsinline=1" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
           } else if (url.includes('instagram.com')) {
-            // Using standard Instagram embed markup processed by instgrm.Embeds.process()
-            let cleanInstaUrl = url.split('?')[0].replace(/\/$/, '') + '/';
-            mediaHTML = `
-              <blockquote class="instagram-media" data-instgrm-permalink="${cleanInstaUrl}" data-instgrm-version="14" style="background:#000; border:0; margin:0; width:100%;">
-                <div style="padding:16px; text-align:center;">
-                  <a href="${cleanInstaUrl}" target="_blank" rel="noopener noreferrer" style="color:#ffffff; font-family:'Cinzel', serif; font-size:11px; text-decoration:none;">Loading Official Reel...</a>
-                </div>
-              </blockquote>
-            `;
+            let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
+            mediaHTML = `<iframe src="${cleanInsta}" title="Instagram Reel" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
           } else {
             mediaHTML = `<video src="${url}" controls playsinline preload="metadata" style="width:100%; height:100%; object-fit:contain; background:#000;"></video>`;
           }
@@ -1037,24 +995,13 @@
                 </div>
                 <div class="creator-name">${item.author_name} <span class="creator-handle">${item.channel_handle ? '· ' + item.channel_handle : ''}</span></div>
                 <div class="creator-quote">"${item.review_text || 'Featured studio creator collaboration.'}"</div>
-                <div class="card-action-row">
-                  <button type="button" class="btn-theater-trigger" onclick="openCinemaTheater(${idx})">
-                    Expand Video
-                  </button>
-                  <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-external-link" title="Open source">
-                    ↗
-                  </a>
-                </div>
+                <button type="button" class="btn-theater-trigger" onclick="openCinemaTheater(${idx})">
+                  Expand Video
+                </button>
               </div>
             </div>
           `;
         }).join('');
-
-        // Trigger Instagram SDK parser to properly render the Instagram video embeds
-        if (window.instgrm && window.instgrm.Embeds) {
-          window.instgrm.Embeds.process();
-        }
-
       } catch (err) {
         console.log('Creator videos sync error:', err);
       }
@@ -1081,24 +1028,14 @@
 
         innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
       } else if (url.includes('instagram.com')) {
-        let cleanInstaUrl = url.split('?')[0].replace(/\/$/, '') + '/';
-        innerHTML = `
-          <blockquote class="instagram-media" data-instgrm-permalink="${cleanInstaUrl}" data-instgrm-version="14" style="background:#000; border:0; width:100%; margin:auto;">
-            <div style="padding:16px; text-align:center;">
-              <a href="${cleanInstaUrl}" target="_blank" rel="noopener noreferrer" style="color:#ffffff; font-family:'Cinzel', serif; font-size:12px; text-decoration:none;">Watch on Instagram ↗</a>
-            </div>
-          </blockquote>
-        `;
+        let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
+        innerHTML = `<iframe src="${cleanInsta}" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
       } else {
         innerHTML = `<video src="${url}" controls autoplay playsinline style="width:100%; height:100%; object-fit:contain; background:#000;"></video>`;
       }
 
       frame.innerHTML = innerHTML;
       modal.classList.add('active');
-
-      if (url.includes('instagram.com') && window.instgrm && window.instgrm.Embeds) {
-        window.instgrm.Embeds.process();
-      }
     };
 
     window.closeCinemaTheater = function(e) {
