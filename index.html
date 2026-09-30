@@ -8,7 +8,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AURA UNIVERSE | Enter the World of AURA</title>
-<meta name="description" content="Aura: Power of Shadow — Original Indian Dark Fantasy Manga. Explore dark fantasy lore, order Chapter 1 physical collector print edition, and view the Founding 100.">
+<meta name="description" content="Aura: Power of Shadow — Original Indian Dark Fantasy Manga. Explore dark fantasy lore, pre-order Chapter 1 physical collector print edition, and view the Founding 500.">
 <meta name="keywords" content="Aura Universe, Power of Shadow, Indian Manga, Indian Anime, Dark Fantasy Manga, Chapter 1 Physical Edition, Buy Manga India">
 <meta name="author" content="Aura Universe Studio">
 <meta name="robots" content="index, follow">
@@ -50,7 +50,7 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .brand-tag, .btn, .release-badge-title, .cinema-title {
+  h1, h2, h3, .brand-tag, .btn, .timer-num, .timer-phase-title, .cinema-title {
     font-family: 'Cinzel', serif;
   }
 
@@ -167,13 +167,13 @@
 
   /* Hero Section */
   .hero {
-    min-height: 80svh;
+    min-height: 85svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 60px 24px 44px;
+    padding: 60px 24px 40px;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
@@ -212,38 +212,69 @@
     font-style: italic;
   }
 
-  /* Live Release Status Box */
-  .live-status-box {
-    margin: 28px 0 12px;
+  /* Plain Timer */
+  .countdown-section {
+    margin: 32px 0 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 0;
   }
 
-  .release-badge-title {
-    font-size: 12px;
+  .timer-phase-title {
+    font-size: 11.5px;
     letter-spacing: 2.5px;
     text-transform: uppercase;
     color: var(--text-main);
-    font-weight: 900;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    margin-bottom: 14px;
+    font-weight: 700;
   }
 
-  .live-dot {
-    width: 8px;
-    height: 8px;
-    background: #16a34a;
-    border-radius: 50%;
-    display: inline-block;
+  .timer-units-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .timer-unit-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 48px;
+  }
+
+  .timer-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--text-main);
+    line-height: 1;
+  }
+
+  .timer-lbl {
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+
+  .timer-colon {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    color: var(--text-main);
+    margin-top: -8px;
+    font-weight: 700;
   }
 
   .delivery-timeline-note {
     font-size: 11px;
     color: var(--text-muted);
+    margin-top: 14px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     font-weight: 700;
@@ -276,18 +307,34 @@
 
   .btn:active { transform: scale(0.98); }
 
+  /* FLAT PRE-ORDER BUTTON (NO EFFECTS) */
   .btn-primary {
     background: var(--dark-grey-btn) !important;
     color: var(--crystal-white) !important;
     border: 1.5px solid var(--dark-grey-btn) !important;
     font-weight: 900 !important;
     box-shadow: none !important;
+    animation: none !important;
   }
   .btn-primary:hover {
     background: var(--dark-grey-hover) !important;
     color: var(--crystal-white) !important;
   }
 
+  .btn-locked {
+    background: var(--dark-grey-btn) !important;
+    color: var(--crystal-white) !important;
+    border: 1.5px solid var(--dark-grey-btn) !important;
+    cursor: not-allowed;
+    letter-spacing: 2px;
+    pointer-events: none;
+    user-select: none;
+    font-weight: 900 !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  /* PAPER POSTER BUTTON STYLE */
   .btn-poster {
     background: var(--poster-bg);
     color: var(--poster-ink) !important;
@@ -531,7 +578,7 @@
   .sticky-meta { font-size: 11px; color: var(--text-muted); }
   .sticky-action { display: flex; align-items: center; gap: 14px; }
   .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-main); }
-  .sticky-btn { padding: 10px 18px; font-size: 11px; }
+  .sticky-btn { padding: 8px 16px; font-size: 11px; }
 
   /* CREATOR SHOWCASE */
   .creators-grid {
@@ -743,8 +790,10 @@
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html" class="active-link">Home</a>
     <a href="characters.html">Characters</a>
-    <a href="immortals.html">The First 100</a>
+    <a href="immortals.html">The First 100 (Wall of Immortals)</a>
     <a href="unboxing.html">Manga Unboxings</a>
+    <a href="community.html">Fan Reviews</a>
+    <a href="submit.html">Submit Video / Review</a>
     <a href="catalogue.html">Shop</a>
     <a href="track.html">Track Order</a>
     <a href="contact.html">Contact</a>
@@ -759,16 +808,35 @@
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
       
-      <!-- Live Release Status -->
-      <div class="live-status-box">
-        <div class="release-badge-title">
-          <span class="live-dot"></span> LIMITED COLLECTOR EDITION · PRE-ORDERS LIVE (100 COPIES)
+      <!-- Clean Plain Countdown -->
+      <div class="countdown-section">
+        <div class="timer-phase-title" id="phaseTitle">LIMITED EDITION RELEASE (100 COPIES)</div>
+        <div class="timer-units-row">
+          <div class="timer-unit-col">
+            <div class="timer-num" id="tDays">00</div>
+            <div class="timer-lbl">Days</div>
+          </div>
+          <div class="timer-colon">:</div>
+          <div class="timer-unit-col">
+            <div class="timer-num" id="tHours">00</div>
+            <div class="timer-lbl">Hours</div>
+          </div>
+          <div class="timer-colon">:</div>
+          <div class="timer-unit-col">
+            <div class="timer-num" id="tMinutes">00</div>
+            <div class="timer-lbl">Mins</div>
+          </div>
+          <div class="timer-colon">:</div>
+          <div class="timer-unit-col">
+            <div class="timer-num" id="tSeconds">00</div>
+            <div class="timer-lbl">Secs</div>
+          </div>
         </div>
-        <div class="delivery-timeline-note">🚚 Dispatches Across India From 10 October 2026</div>
+        <div class="delivery-timeline-note" id="deliveryNote">🚚 Dispatches Across India From 10 October 2026</div>
       </div>
 
       <div class="hero-buttons">
-        <a href="checkout.html" class="btn btn-primary" id="heroOrderBtn">Pre-Order Now</a>
+        <a href="javascript:void(0)" class="btn btn-locked" id="heroOrderBtn">🔒 Pre-Order Soon</a>
         <a href="#story" class="btn btn-poster">Explore Universe</a>
       </div>
     </div>
@@ -797,7 +865,7 @@
           <h3>AURA: Power of Shadow — Chapter 1</h3>
           <div class="meta">80 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
           <div class="price">₹299</div>
-          <a href="checkout.html" class="btn btn-primary" id="cardOrderBtn">Pre-Order Now</a>
+          <a href="javascript:void(0)" class="btn btn-locked" id="cardOrderBtn">🔒 Pre-Order Soon</a>
         </div>
       </div>
     </section>
@@ -809,19 +877,31 @@
       <p style="text-align:center; color:#57534e; max-width:440px; margin:0 auto 20px; font-size:15px;">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
-        <!-- Loaded dynamically via Supabase with exact original iframe logic -->
+        <div class="creator-video-card">
+          <div class="creator-media-box">
+            <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="creator-info-box">
+            <div class="creator-badge-row">
+              <span class="verified-badge">✓ VERIFIED CREATOR</span>
+              <span class="platform-tag">YouTube Short</span>
+            </div>
+            <div class="creator-name">@AnimeIndiaPulse <span class="creator-handle">· Reviewer</span></div>
+            <div class="creator-quote">"The panel pacing and shadow choreography is something Indian manga hasn't seen before."</div>
+          </div>
+        </div>
       </div>
 
       <!-- Links to Hub Pages -->
       <div class="community-cta-box">
         <h4>Explore Reader Community &amp; Immortals</h4>
-        <p>Check out the Founding 100 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
+        <p>Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
         
         <div class="cta-buttons-row">
           <a href="immortals.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">The First 100</a>
           <a href="unboxing.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Watch Unboxings</a>
-          <a href="catalogue.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Shop Collection</a>
-          <a href="contact.html" class="btn btn-primary" style="padding:10px 16px; font-size:11px;">Community / Contact</a>
+          <a href="community.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Read Fan Reviews</a>
+          <a href="submit.html" class="btn btn-primary" style="padding:10px 16px; font-size:11px;">+ Submit Your Video</a>
         </div>
       </div>
     </section>
@@ -885,11 +965,11 @@
     <div class="sticky-container">
       <div class="sticky-details">
         <span class="sticky-title">AURA: Power of Shadow</span>
-        <span class="sticky-meta">Chapter 1 &nbsp;·&nbsp; Physical Edition (80 Pages)</span>
+        <span class="sticky-meta">Chapter 1 &nbsp;·&nbsp; Physical Edition</span>
       </div>
       <div class="sticky-action">
         <span class="sticky-price">₹299</span>
-        <a href="checkout.html" class="btn btn-primary sticky-btn" id="stickyOrderBtn">Pre-Order Now</a>
+        <a href="javascript:void(0)" class="btn btn-locked sticky-btn" id="stickyOrderBtn">🔒 Pre-Order Soon</a>
       </div>
     </div>
   </div>
@@ -941,7 +1021,80 @@
       }
     });
 
-    // Exact original media rendering logic preserved
+    // Countdown Logic (30 September 2026 Release)
+    function initCountdown() {
+      const targetPhase1 = new Date('2026-09-30T00:00:00+05:30').getTime();
+      const targetPhase2 = new Date('2026-10-07T00:00:00+05:30').getTime();
+
+      const phaseTitle = document.getElementById('phaseTitle');
+      const deliveryNote = document.getElementById('deliveryNote');
+      const tDays = document.getElementById('tDays');
+      const tHours = document.getElementById('tHours');
+      const tMinutes = document.getElementById('tMinutes');
+      const tSeconds = document.getElementById('tSeconds');
+
+      const buttons = [
+        document.getElementById('heroOrderBtn'),
+        document.getElementById('cardOrderBtn'),
+        document.getElementById('stickyOrderBtn')
+      ];
+
+      function unlockOrders() {
+        buttons.forEach(btn => {
+          if (btn) {
+            btn.classList.remove('btn-locked');
+            btn.classList.add('btn-primary');
+            btn.textContent = 'Pre-Order Now';
+            btn.href = 'checkout.html';
+          }
+        });
+      }
+
+      function updateClock() {
+        const now = new Date().getTime();
+        let diff = targetPhase1 - now;
+        let isPhase1 = true;
+
+        if (diff <= 0) {
+          diff = targetPhase2 - now;
+          isPhase1 = false;
+          unlockOrders();
+        }
+
+        if (diff <= 0) {
+          if (phaseTitle) phaseTitle.textContent = "PHYSICAL EDITION OFFICIALLY LIVE";
+          if (deliveryNote) deliveryNote.textContent = "🚚 DISPATCHES ACROSS INDIA FROM 10 OCTOBER 2026";
+          if (tDays) tDays.textContent = "00";
+          if (tHours) tHours.textContent = "00";
+          if (tMinutes) tMinutes.textContent = "00";
+          if (tSeconds) tSeconds.textContent = "00";
+          unlockOrders();
+          return;
+        }
+
+        if (isPhase1) {
+          if (phaseTitle) phaseTitle.textContent = "LIMITED EDITION RELEASE (100 COPIES)";
+        } else {
+          if (phaseTitle) phaseTitle.textContent = "FINAL GENERAL RELEASE RUN";
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        if (tDays) tDays.textContent = String(days).padStart(2, '0');
+        if (tHours) tHours.textContent = String(hours).padStart(2, '0');
+        if (tMinutes) tMinutes.textContent = String(minutes).padStart(2, '0');
+        if (tSeconds) tSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    initCountdown();
+
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -1056,6 +1209,7 @@
       closeMenu();
       window.scrollTo(0, 0);
       loadVerifiedCreatorVideos();
+      initCountdown();
     });
   </script>
   <script src="secrets.js"></script>
