@@ -359,8 +359,8 @@
 
     <div class="error-banner" id="errorBanner"></div>
 
-    <!-- Direct Gateway Submission (Prevents Chrome Search Trap) -->
-    <form id="checkoutForm" action="https://rzp.io/l/lt1Jx56" method="GET">
+    <!-- Opens in clean new tab to prevent Android Chrome from hijacking intent to Google Search -->
+    <form id="checkoutForm" action="https://rzp.io/l/lt1Jx56" method="GET" target="_blank">
       <div class="form-section-title">01. Edition Details</div>
       <div class="edition-card-single">
         <div>
@@ -373,17 +373,17 @@
       <div class="form-section-title">02. Customer Details</div>
       <div class="field">
         <label for="fullName">Full Name *</label>
-        <input type="text" id="fullName" name="name" placeholder="e.g. Rahul Sharma" required>
+        <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" required>
       </div>
 
       <div class="grid-2">
         <div class="field">
           <label for="mobileNumber">Mobile Number *</label>
-          <input type="tel" id="mobileNumber" name="phone" placeholder="10-digit number" maxlength="10" required>
+          <input type="tel" id="mobileNumber" placeholder="10-digit number" maxlength="10" required>
         </div>
         <div class="field">
           <label for="emailAddress">Email Address *</label>
-          <input type="email" id="emailAddress" name="email" placeholder="you@email.com" required>
+          <input type="email" id="emailAddress" placeholder="you@email.com" required>
         </div>
       </div>
 
@@ -530,7 +530,6 @@
       }
     }
 
-    // Capture payload for Supabase before allowing browser to navigate directly
     form.addEventListener('submit', function (e) {
       errorBanner.style.display = 'none';
 
@@ -548,9 +547,6 @@
         errorBanner.style.display = 'block';
         return;
       }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Opening Payment Gateway...';
 
       const randomDigits = Math.floor(1000 + Math.random() * 9000);
       const generatedId = `AU-2026-${randomDigits}`;
@@ -576,7 +572,7 @@
         supabaseClient.from('orders').insert([orderPayload]).then(() => {});
       } catch (err) {}
 
-      // Browser handles the navigation natively to https://rzp.io/l/lt1Jx56 without Chrome treating it as intent search
+      // Form automatically opens https://rzp.io/l/lt1Jx56 in target="_blank"
     });
 
     function downloadCollectorPass() {
