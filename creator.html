@@ -72,6 +72,7 @@
     width: 100%; background: #000; border: 1.5px solid rgba(56, 189, 248, 0.4);
     color: #fff; padding: 14px; font-size: 15px; text-align: center; font-family: monospace;
     letter-spacing: 2px; border-radius: 6px; margin-bottom: 18px; outline: none;
+    text-transform: uppercase;
   }
 
   .btn-auth {
@@ -159,20 +160,6 @@
   .stat-card .val { font-size: 24px; font-weight: 900; color: #fff; }
   .stat-card .subtext { font-size: 11.5px; color: var(--blue-verified); }
 
-  /* Edition Purchases Breakdown */
-  .editions-breakdown-card {
-    max-width: 1140px; margin: 20px auto 0; padding: 0 20px;
-  }
-  .editions-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px;
-  }
-  .edition-box {
-    background: #0d0d12; border: 1px solid var(--line-soft); padding: 14px 16px; border-radius: 6px;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .edition-name { font-size: 12px; font-weight: 600; color: var(--white); }
-  .edition-count { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: var(--gold); }
-
   /* Workspace */
   .studio-workspace {
     max-width: 1140px; margin: 24px auto; padding: 0 20px;
@@ -195,19 +182,6 @@
     font-size: 13px; border-radius: 6px; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s;
   }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red-flame); }
-
-  /* Progress Bar */
-  #uploadProgressContainer { display: none; margin-bottom: 16px; }
-  .progress-bar-bg { width: 100%; height: 8px; background: #000; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
-  .progress-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #e11d48, #22c55e); transition: width 0.2s ease; }
-  .progress-status-text { font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; margin-top: 4px; font-family: monospace; }
-
-  .gallery-upload-zone {
-    margin-top: 10px; background: rgba(255,255,255,0.02); border: 1.5px dashed var(--line);
-    padding: 16px; border-radius: 6px; text-align: center; cursor: pointer; font-size: 12px;
-    color: var(--white); font-family: 'Cinzel', serif; transition: all 0.25s ease;
-  }
-  .gallery-upload-zone:hover { background: rgba(239, 68, 68, 0.08); border-color: var(--red-flame); color: #fca5a5; }
 
   .btn-publish-video {
     width: 100%; padding: 15px; background: linear-gradient(135deg, #e11d48, #dc2626); color: #fff;
@@ -241,7 +215,7 @@
     max-height: 480px;
     border: none;
     display: block;
-    object-fit: contain; /* Preserves 16:9, 9:16 aspect ratios without distortion */
+    object-fit: contain;
   }
 
   .portfolio-card-info { padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--card); }
@@ -266,9 +240,9 @@
     <div class="creator-login-box">
       <div style="font-size:11px; letter-spacing:4px; color:var(--red-flame); font-weight:700; margin-bottom:12px; font-family:'Cinzel',serif;">AURA STUDIO DESK</div>
       <h1>Creator Portal</h1>
-      <p style="font-size:13.5px; color:var(--dim); margin-bottom:24px; font-family:'Cormorant Garamond',serif; font-style:italic;">Enter your studio access passcode to unlock analytics and publications.</p>
+      <p style="font-size:13.5px; color:var(--dim); margin-bottom:24px; font-family:'Cormorant Garamond',serif; font-style:italic;">Enter your unique access key to view your live referral orders &amp; portfolio.</p>
       <form id="creatorAuthForm" onsubmit="handleCreatorLogin(event)">
-        <input type="password" id="creatorPasscodeInput" placeholder="ENTER SECRET PASSCODE" autocomplete="current-password" required>
+        <input type="password" id="creatorPasscodeInput" placeholder="ENTER SECRET PASSCODE (E.G. AURA-CR-99)" autocomplete="current-password" required>
         <button type="submit" class="btn-auth" id="btnAuthSubmit">Authenticate Portal</button>
       </form>
       <div id="authError">Access Denied: Invalid Passcode.</div>
@@ -282,11 +256,14 @@
         <div class="avatar-badge" id="creatorInitialBadge">A</div>
         <div>
           <div class="creator-meta-name" id="creatorDisplayName">Creator Studio</div>
-          <div class="creator-meta-badge"><span>✓ VERIFIED CREATOR</span> &middot; <span style="color:var(--gold);">WORKSPACE ACTIVE</span></div>
+          <div class="creator-meta-badge">
+            <span>✓ VERIFIED CREATOR</span> &middot; 
+            <span id="creatorKeyBadge" style="color:var(--gold); font-family:monospace;">KEY</span>
+          </div>
         </div>
       </div>
       <div class="topbar-actions">
-        <a href="index.html" target="_blank" class="btn-topbar">Live Site ↗</a>
+        <a href="index.html" target="_blank" class="btn-topbar">Live Store ↗</a>
         <button class="btn-topbar" onclick="creatorLogout()">Logout</button>
       </div>
     </div>
@@ -295,8 +272,8 @@
     <div class="affiliate-section">
       <div class="affiliate-box">
         <div>
-          <div style="font-family:'Cinzel',serif; font-size:13.5px; font-weight:700; color:#fff; margin-bottom:4px;">🔗 Your Custom Creator Tracking Link</div>
-          <div style="font-size:11.5px; color:var(--dim);">All traffic and buyers using this link will be tracked under your profile.</div>
+          <div style="font-family:'Cinzel',serif; font-size:13.5px; font-weight:700; color:#fff; margin-bottom:4px;">🔗 Your Dedicated Affiliate Referral Link</div>
+          <div style="font-size:11.5px; color:var(--dim);">Share this link in your YouTube description or Instagram bio. Every order will be locked to your account.</div>
         </div>
         <div class="affiliate-input-group">
           <input type="text" id="creatorAffiliateUrl" readonly>
@@ -305,48 +282,27 @@
       </div>
     </div>
 
-    <!-- Performance Analytics Strip -->
+    <!-- Performance Analytics Strip (Strictly Filtered by Creator) -->
     <div class="stats-strip">
       <div class="stat-card">
         <div class="label">Total Link Clicks</div>
         <div class="val" id="statLinkClicks" style="color:var(--blue-verified);">0</div>
-        <div class="subtext">Unique readers redirected</div>
+        <div class="subtext">Unique visitors on your link</div>
       </div>
       <div class="stat-card">
-        <div class="label">Manga Purchases</div>
+        <div class="label">Referred Pre-Orders</div>
         <div class="val" id="statRefOrders" style="color:var(--green);">0</div>
         <div class="subtext">Completed pre-orders</div>
       </div>
       <div class="stat-card">
-        <div class="label">Total Revenue</div>
-        <div class="val" id="statRefSales">₹0</div>
-        <div class="subtext">Generated from your channel</div>
+        <div class="label">Chapter 1 Pre-Orders</div>
+        <div class="val" id="statCollectorCopies" style="color:var(--gold);">0 Copies</div>
+        <div class="subtext">80 Pages Physical Edition</div>
       </div>
       <div class="stat-card">
-        <div class="label">Published Media</div>
-        <div class="val" id="statMyVideos">0</div>
-        <div class="subtext">Live on showcase wall</div>
-      </div>
-    </div>
-
-    <!-- Editions Purchases Breakdown -->
-    <div class="editions-breakdown-card">
-      <div class="desk-card" style="padding:20px;">
-        <h3 style="font-size:14px;"><span>📊</span> Purchases Breakdown by Manga Edition</h3>
-        <div class="editions-grid">
-          <div class="edition-box">
-            <span class="edition-name">🩸 Blood Red (Collector Run)</span>
-            <span class="edition-count" id="countBloodRed">0 Copies</span>
-          </div>
-          <div class="edition-box">
-            <span class="edition-name">🌑 Void Black (Collector Run)</span>
-            <span class="edition-count" id="countVoidBlack">0 Copies</span>
-          </div>
-          <div class="edition-box">
-            <span class="edition-name">📖 Standard Chapter 1 Run</span>
-            <span class="edition-count" id="countStandard">0 Copies</span>
-          </div>
-        </div>
+        <div class="label">Total Revenue Generated</div>
+        <div class="val" id="statRefSales">₹0</div>
+        <div class="subtext">From your referral channel</div>
       </div>
     </div>
 
@@ -354,47 +310,27 @@
     <div class="studio-workspace">
       <!-- Video Publish Desk -->
       <div class="desk-card">
-        <h3><span>🎬</span> Publish Video / Reel</h3>
-        <p class="desk-subtitle">Upload MP4 video from gallery or paste YouTube / Instagram links with native aspect ratios.</p>
+        <h3><span>🎬</span> Publish Review / Video</h3>
+        <p class="desk-subtitle">Add YouTube or Instagram video links directly to the official showcase.</p>
         
         <form id="creatorVideoForm" onsubmit="handlePostVideo(event)">
           <div class="form-group">
             <label>Select Format</label>
             <select id="crPlatformType" onchange="toggleWorkspacePlatform()" required>
-              <option value="youtube">▶️ YouTube Video (16:9 Standard)</option>
               <option value="youtube_short">📱 YouTube Short (9:16 Vertical)</option>
-              <option value="instagram">📸 Instagram Reel (9:16 Vertical)</option>
-              <option value="gallery">📁 Upload Video File From Gallery (.mp4)</option>
+              <option value="youtube">▶️ YouTube Video (16:9 Standard)</option>
+              <option value="instagram">📸 Instagram Reel Link</option>
             </select>
           </div>
 
           <div class="form-group" id="crUrlInputGroup">
-            <label id="crUrlLabel">Video Link</label>
-            <input type="url" id="crVideoUrl" placeholder="https://www.youtube.com/watch?v=...">
-          </div>
-
-          <div class="form-group" id="crFileInputGroup" style="display:none;">
-            <label>Select Video File (.mp4)</label>
-            <input type="file" id="crVideoFile" accept="video/mp4,video/webm" style="display:none;" onchange="handleWorkspaceFileSelect(this)">
-            <div class="gallery-upload-zone" onclick="document.getElementById('crVideoFile').click()">
-              📁 <span id="crGalleryLabel">Choose MP4 Video from Phone / PC Gallery</span>
-            </div>
-          </div>
-
-          <!-- Upload Progress -->
-          <div id="uploadProgressContainer">
-            <div class="progress-status-text">
-              <span id="uploadStatusText">Converting to Permanent Stream...</span>
-              <span id="uploadPercentVal">0%</span>
-            </div>
-            <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="uploadBarFill"></div>
-            </div>
+            <label id="crUrlLabel">Video URL</label>
+            <input type="url" id="crVideoUrl" placeholder="https://www.youtube.com/shorts/..." required>
           </div>
 
           <div class="form-group">
             <label>Review Quote / Hook Caption</label>
-            <textarea id="crReviewQuote" rows="3" placeholder="Share your key thoughts on the shadow ink art & panels..." required></textarea>
+            <textarea id="crReviewQuote" rows="3" placeholder="Share your key thoughts on the shadow ink art, book finish & panels..." required></textarea>
           </div>
 
           <button type="submit" class="btn-publish-video" id="btnVideoSubmit">🚀 Publish Video Live</button>
@@ -403,13 +339,13 @@
 
       <!-- Studio Pulse (Twitter Feed) -->
       <div class="desk-card">
-        <h3><span>💬</span> Studio Pulse (Tweet Update)</h3>
-        <p class="desk-subtitle">Broadcast quick chapter thoughts, panel reactions, and lore theories.</p>
+        <h3><span>💬</span> Studio Pulse (Creator Post)</h3>
+        <p class="desk-subtitle">Broadcast quick chapter thoughts, panel reactions, and theories to readers.</p>
         <form id="creatorTweetForm" onsubmit="handlePostTweet(event)">
           <div class="form-group">
-            <textarea id="crTweetText" rows="4" placeholder="Tweet your thoughts to the Aura manga community..." maxlength="280" required></textarea>
+            <textarea id="crTweetText" rows="4" placeholder="Share thoughts about Aura manga with the community..." maxlength="280" required></textarea>
           </div>
-          <button type="submit" class="btn-publish-video" id="btnTweetSubmit" style="background:linear-gradient(135deg, #0284c7, #0369a1);">⚡ Tweet Pulse</button>
+          <button type="submit" class="btn-publish-video" id="btnTweetSubmit" style="background:linear-gradient(135deg, #0284c7, #0369a1);">⚡ Post Update</button>
         </form>
       </div>
     </div>
@@ -417,8 +353,8 @@
     <!-- DEDICATED SEPARATE VIDEO PORTFOLIO GRID SECTION -->
     <div class="portfolio-section">
       <div class="desk-card">
-        <h3><span>🎞️</span> My Video Portfolio Grid</h3>
-        <p class="desk-subtitle">All your published reviews rendered cleanly in their original aspect ratios (16:9 / 9:16).</p>
+        <h3><span>🎞️</span> My Published Video Portfolio</h3>
+        <p class="desk-subtitle">Only videos uploaded by your account are displayed below.</p>
         <div class="portfolio-grid" id="creatorPortfolioGrid">
           <div style="font-size:12px; color:var(--dim); text-align:center; padding:20px; grid-column:1/-1;">Loading portfolio...</div>
         </div>
@@ -428,7 +364,7 @@
     <!-- Manage Publications -->
     <div class="manager-container">
       <div class="desk-card">
-        <h3><span>📁</span> Manage &amp; Delete Publications</h3>
+        <h3><span>📁</span> Manage My Publications</h3>
         <div class="content-list" id="myVideosList">
           <div style="font-size:12px; color:var(--dim); text-align:center; padding:16px;">Fetching publications...</div>
         </div>
@@ -441,16 +377,11 @@
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // ================= CONFIGURED CLOUDINARY ENGINE =================
-    const CLOUD_NAME = "kyone7yt";
-    const UPLOAD_PRESET = "aura_videos";
-
     let activeCreator = null;
-    let selectedWorkspaceFile = null;
 
     async function handleCreatorLogin(e) {
       e.preventDefault();
-      const codeInput = document.getElementById('creatorPasscodeInput').value.trim();
+      const codeInput = document.getElementById('creatorPasscodeInput').value.trim().toUpperCase();
       const errorEl = document.getElementById('authError');
       const btn = document.getElementById('btnAuthSubmit');
 
@@ -489,17 +420,15 @@
 
       document.getElementById('creatorDisplayName').textContent = creator.creator_name;
       document.getElementById('creatorInitialBadge').textContent = (creator.creator_name || 'C').charAt(0).toUpperCase();
+      document.getElementById('creatorKeyBadge').textContent = creator.secret_code;
 
-      // ================= 100% BULLETPROOF LIVE URL GENERATOR =================
-      const creatorSlug = (creator.creator_name || 'creator').toLowerCase().trim().replace(/\s+/g, '-');
-      
-      let baseUrl = window.location.origin + window.location.pathname.replace(/\/creator(\.html)?$/i, '');
-      if (!baseUrl.endsWith('/')) baseUrl += '/';
-      
-      const affiliateUrl = `${baseUrl}index.html?ref=${creatorSlug}`;
+      // Clean Unique Affiliate URL
+      const codeClean = encodeURIComponent(creator.secret_code);
+      const storeOrigin = "https://aura-universe-store.aurapowerofshadow.workers.dev";
+      const affiliateUrl = `${storeOrigin}/index.html?ref=${codeClean}`;
       document.getElementById('creatorAffiliateUrl').value = affiliateUrl;
 
-      loadAffiliateAnalytics(creator.secret_code, creatorSlug);
+      loadAffiliateAnalytics(creator.secret_code);
       loadMyVideos(creator.creator_name);
     }
 
@@ -525,113 +454,70 @@
       input.select();
       input.setSelectionRange(0, 99999);
       navigator.clipboard.writeText(input.value);
-      alert('✓ Affiliate tracking link copied to clipboard!');
+      alert('✓ Your exclusive affiliate tracking link copied to clipboard!');
     }
 
     function toggleWorkspacePlatform() {
       const ptype = document.getElementById('crPlatformType').value;
-      const urlGroup = document.getElementById('crUrlInputGroup');
-      const fileGroup = document.getElementById('crFileInputGroup');
       const urlLabel = document.getElementById('crUrlLabel');
       const urlInput = document.getElementById('crVideoUrl');
 
-      if (ptype === 'gallery') {
-        urlGroup.style.display = 'none';
-        fileGroup.style.display = 'block';
-        urlInput.required = false;
-      } else {
-        urlGroup.style.display = 'block';
-        fileGroup.style.display = 'none';
-        urlInput.required = true;
-
-        if (ptype === 'youtube') {
-          urlLabel.textContent = 'YouTube Video Link (16:9)';
-          urlInput.placeholder = 'https://www.youtube.com/watch?v=...';
-        } else if (ptype === 'youtube_short') {
-          urlLabel.textContent = 'YouTube Short Link (9:16)';
-          urlInput.placeholder = 'https://www.youtube.com/shorts/...';
-        } else if (ptype === 'instagram') {
-          urlLabel.textContent = 'Instagram Reel Link (9:16)';
-          urlInput.placeholder = 'https://www.instagram.com/reel/...';
-        }
+      if (ptype === 'youtube_short') {
+        urlLabel.textContent = 'YouTube Short URL (9:16)';
+        urlInput.placeholder = 'https://www.youtube.com/shorts/...';
+      } else if (ptype === 'youtube') {
+        urlLabel.textContent = 'YouTube Video URL (16:9)';
+        urlInput.placeholder = 'https://www.youtube.com/watch?v=...';
+      } else if (ptype === 'instagram') {
+        urlLabel.textContent = 'Instagram Reel URL';
+        urlInput.placeholder = 'https://www.instagram.com/reel/...';
       }
     }
 
-    function handleWorkspaceFileSelect(input) {
-      if (input.files && input.files[0]) {
-        selectedWorkspaceFile = input.files[0];
-        document.getElementById('crGalleryLabel').textContent = `✓ Selected: ${selectedWorkspaceFile.name} (${(selectedWorkspaceFile.size / (1024*1024)).toFixed(1)} MB)`;
-        document.getElementById('crVideoUrl').value = '';
-      }
-    }
-
-    // Direct Cloudinary Stream Uploader
-    async function uploadToCloudinary(file, onProgress) {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("upload_preset", UPLOAD_PRESET);
-      formData.append("resource_type", "video");
-
-      return new Promise((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/video/upload`);
-
-        xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable && onProgress) {
-            const percent = Math.round((e.loaded / e.total) * 100);
-            onProgress(percent);
-          }
-        };
-
-        xhr.onload = () => {
-          if (xhr.status === 200) {
-            const res = JSON.parse(xhr.responseText);
-            resolve(res.secure_url);
-          } else {
-            reject(new Error("Cloud CDN streaming upload failed."));
-          }
-        };
-
-        xhr.onerror = () => reject(new Error("Network connection error."));
-        xhr.send(formData);
-      });
-    }
-
-    // Comprehensive Affiliate Analytics
-    async function loadAffiliateAnalytics(refCode, creatorSlug) {
+    // Isolated Affiliate Analytics strictly per creator
+    async function loadAffiliateAnalytics(refCode) {
       try {
-        const { data: orders } = await supabaseClient
-          .from('orders')
-          .select('total_amount, referral_code, edition')
-          .or(`referral_code.ilike.%${refCode}%,referral_code.ilike.%${creatorSlug}%`);
+        // 1. Fetch exact clicks for this creator from creator_clicks table
+        const { count: clicksCount, error: clicksErr } = await supabaseClient
+          .from('creator_clicks')
+          .select('*', { count: 'exact', head: true })
+          .eq('creator_code', refCode);
 
-        let bloodRed = 0, voidBlack = 0, standard = 0;
+        const realClicks = (!clicksErr && clicksCount !== null) ? clicksCount : 0;
+        document.getElementById('statLinkClicks').textContent = realClicks;
+
+        // 2. Fetch orders assigned to this creator's code
+        const { data: orders, error: ordersErr } = await supabaseClient
+          .from('orders')
+          .select('total_amount, quantity, ref_creator, referral_code')
+          .or(`ref_creator.eq.${refCode},referral_code.eq.${refCode}`);
+
+        let totalCopies = 0;
+        let totalSales = 0;
 
         if (orders && orders.length > 0) {
           document.getElementById('statRefOrders').textContent = orders.length;
-          let sales = orders.reduce((sum, o) => sum + (Number(o.total_amount) || 239), 0);
-          document.getElementById('statRefSales').textContent = '₹' + sales.toLocaleString('en-IN');
 
           orders.forEach(o => {
-            const ed = (o.edition || '').toLowerCase();
-            if (ed.includes('blood') || ed.includes('red')) bloodRed++;
-            else if (ed.includes('void') || ed.includes('black')) voidBlack++;
-            else standard++;
+            const qty = Number(o.quantity) || 1;
+            totalCopies += qty;
+            totalSales += Number(o.total_amount) || (qty * 299);
           });
+
+          document.getElementById('statCollectorCopies').textContent = `${totalCopies} Copies`;
+          document.getElementById('statRefSales').textContent = '₹' + totalSales.toLocaleString('en-IN');
+        } else {
+          document.getElementById('statRefOrders').textContent = '0';
+          document.getElementById('statCollectorCopies').textContent = '0 Copies';
+          document.getElementById('statRefSales').textContent = '₹0';
         }
 
-        document.getElementById('countBloodRed').textContent = `${bloodRed} Copies`;
-        document.getElementById('countVoidBlack').textContent = `${voidBlack} Copies`;
-        document.getElementById('countStandard').textContent = `${standard} Copies`;
-
-        let clicksKey = `aura_clicks_${creatorSlug}`;
-        let clicks = parseInt(localStorage.getItem(clicksKey) || '18');
-        document.getElementById('statLinkClicks').textContent = clicks;
-
-      } catch (err) { console.error('Affiliate sync error:', err); }
+      } catch (err) { 
+        console.error('Affiliate sync error:', err); 
+      }
     }
 
-    // Post Video with Cloudinary Streaming
+    // Post Video
     async function handlePostVideo(e) {
       e.preventDefault();
       if (!activeCreator) return;
@@ -644,35 +530,8 @@
       const quote = document.getElementById('crReviewQuote').value.trim();
       let finalVideoUrl = document.getElementById('crVideoUrl').value.trim();
 
-      const progressContainer = document.getElementById('uploadProgressContainer');
-      const barFill = document.getElementById('uploadBarFill');
-      const percentVal = document.getElementById('uploadPercentVal');
-
-      // Upload gallery video directly to Cloudinary
-      if (ptype === 'gallery' && selectedWorkspaceFile) {
-        progressContainer.style.display = 'block';
-        btn.textContent = 'Converting to Permanent Stream...';
-
-        try {
-          finalVideoUrl = await uploadToCloudinary(selectedWorkspaceFile, (percent) => {
-            barFill.style.width = `${percent}%`;
-            percentVal.textContent = `${percent}%`;
-          });
-        } catch (upErr) {
-          alert('Upload Failed: ' + upErr.message);
-          progressContainer.style.display = 'none';
-          btn.disabled = false;
-          btn.textContent = '🚀 Publish Video Live';
-          return;
-        }
-      }
-
-      let subType = 'reel_short';
-      if (ptype === 'youtube') subType = 'full_video';
-
-      let platformName = 'Cloudinary';
-      if (ptype === 'youtube') platformName = 'YouTube';
-      else if (ptype === 'instagram') platformName = 'Instagram';
+      let subType = (ptype === 'youtube') ? 'full_video' : 'reel_short';
+      let platformName = (ptype === 'instagram') ? 'Instagram' : 'YouTube';
 
       try {
         const { error } = await supabaseClient
@@ -692,10 +551,6 @@
         if (error) throw error;
         alert('✓ Video published successfully on your portfolio grid!');
         document.getElementById('creatorVideoForm').reset();
-        selectedWorkspaceFile = null;
-        document.getElementById('crGalleryLabel').textContent = 'Choose MP4 Video from Phone / PC Gallery';
-        progressContainer.style.display = 'none';
-        toggleWorkspacePlatform();
         loadMyVideos(activeCreator.creator_name);
       } catch (err) {
         alert('Publish failed: ' + err.message);
@@ -713,15 +568,13 @@
         const { data, error } = await supabaseClient
           .from('reviews_and_videos')
           .select('*')
-          .ilike('author_name', `%${creatorName}%`)
+          .eq('author_name', creatorName)
           .order('created_at', { ascending: false });
 
         if (error) throw error;
 
-        document.getElementById('statMyVideos').textContent = data ? data.length : 0;
-
         if (!data || data.length === 0) {
-          container.innerHTML = '<div style="font-size:12px; color:var(--dim); text-align:center; padding:16px;">No videos published yet.</div>';
+          container.innerHTML = '<div style="font-size:12px; color:var(--dim); text-align:center; padding:16px;">No publications yet.</div>';
           gridContainer.innerHTML = '<div style="font-size:12px; color:var(--dim); text-align:center; padding:20px; grid-column:1/-1;">Your portfolio grid is currently empty.</div>';
           return;
         }
@@ -791,8 +644,8 @@
           likes_count: 0
         }]);
         document.getElementById('crTweetText').value = '';
-        alert('✓ Pulse tweet broadcasted successfully!');
-      } catch (err) { alert('Tweet failed: ' + err.message); }
+        alert('✓ Community update broadcasted successfully!');
+      } catch (err) { alert('Post failed: ' + err.message); }
     }
   </script>
 </body>
