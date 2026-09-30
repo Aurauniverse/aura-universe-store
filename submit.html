@@ -21,6 +21,7 @@
     --red-flame: #ef4444;
     --gold: #f59e0b;
     --blue-verified: #38bdf8;
+    --green-audience: #22c55e;
   }
 
   body {
@@ -226,6 +227,18 @@
   .creator-code-box label { color: var(--blue-verified); font-weight: 700; }
   .creator-code-box input { border-color: rgba(56, 189, 248, 0.5); font-family: monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
 
+  .approval-notice-box {
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px dashed rgba(34, 197, 94, 0.4);
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-bottom: 22px;
+    display: none;
+    font-size: 12px;
+    color: #86efac;
+    line-height: 1.5;
+  }
+
   .gallery-upload-trigger {
     margin-top: 10px;
     background: rgba(255,255,255,0.03);
@@ -245,7 +258,6 @@
     color: #fca5a5;
   }
 
-  /* Progress Bar */
   #uploadProgressContainer { display: none; margin-bottom: 16px; }
   .progress-bar-bg { width: 100%; height: 8px; background: #000; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
   .progress-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #e11d48, #22c55e); transition: width 0.2s ease; }
@@ -313,7 +325,7 @@
   <div class="submit-header">
     <div class="submit-tag">Studio Desk</div>
     <h1>Submit Video / Review</h1>
-    <p>Creators with unique access keys can submit video reviews &amp; unboxings. YouTube links support unlimited file size.</p>
+    <p>Creators &amp; Audience Readers can submit reactions, unboxings, and feedback directly to the Studio.</p>
   </div>
 
   <div class="submit-container">
@@ -327,7 +339,7 @@
               <div class="cat-icon">🎬</div>
               <div>
                 <div class="cat-title">Verified Creator Review</div>
-                <div class="cat-desc">Requires Secret Access Key</div>
+                <div class="cat-desc">Requires Secret Access Key · Auto-Live</div>
               </div>
             </div>
 
@@ -335,7 +347,16 @@
               <div class="cat-icon">📦</div>
               <div>
                 <div class="cat-title">Manga Unboxing Video</div>
-                <div class="cat-desc">Requires Secret Access Key</div>
+                <div class="cat-desc">Requires Secret Access Key · Auto-Live</div>
+              </div>
+            </div>
+
+            <!-- AUDIENCE VIDEO OPTION -->
+            <div class="cat-card" id="cardAudienceVideo" onclick="selectCategory('audience_video')">
+              <div class="cat-icon">📱</div>
+              <div>
+                <div class="cat-title">Audience Video / Reaction</div>
+                <div class="cat-desc">No Key Needed · Goes Live After Admin Approval</div>
               </div>
             </div>
 
@@ -343,37 +364,43 @@
               <div class="cat-icon">⭐</div>
               <div>
                 <div class="cat-title">Reader Written Review</div>
-                <div class="cat-desc">Open to All Readers (No Key Needed)</div>
+                <div class="cat-desc">Open to All Readers · No Key Needed</div>
               </div>
             </div>
           </div>
           <input type="hidden" id="subCat" value="creator_video">
         </div>
 
+        <!-- Creator Secret Key Input -->
         <div class="creator-code-box active" id="creatorCodeGroup">
           <label>🔑 Creator Secret Access Key</label>
           <p style="font-size:11.5px; color:var(--dim); margin-bottom:8px; line-height:1.5;">Enter the private key assigned to your channel by Aura Universe Studio.</p>
           <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-CR-99" autocomplete="off" required>
         </div>
 
+        <!-- Audience Approval Notice -->
+        <div class="approval-notice-box" id="audienceNoticeGroup">
+          🛡️ <strong>Audience Submission:</strong> Aapko kisi access key ki zaroorat nahi hai. Aapki video submit hone ke baad Studio Admin se verify hogi aur approve hone par website par publish ho jayegi!
+        </div>
+
         <div class="form-group">
           <label>Your Name / Channel Title</label>
-          <input type="text" id="subAuthor" placeholder="e.g. Yash Sharma / @AnimeIndiaPulse" required>
+          <input type="text" id="subAuthor" placeholder="e.g. Rahul Sharma or @manga_fan" required>
         </div>
 
         <div class="form-group">
           <label>Social Handle / Location</label>
-          <input type="text" id="subHandle" placeholder="e.g. @yash_manga or New Delhi">
+          <input type="text" id="subHandle" placeholder="e.g. @rahul_anime or Mumbai, India">
         </div>
 
         <div id="videoFieldsGroup">
           <div class="form-group">
             <label>Video Link (YouTube / Shorts / Unlisted / Drive)</label>
-            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... (Recommended for 100MB+)">
+            <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... or video link">
           </div>
 
           <div class="tip-box">
-            💡 <strong>100MB se badi videos ke liye tip:</strong> Video ko YouTube par <em>Unlisted</em> karke upload karein aur upar link paste kar dein. Isse 10GB tak ki video bhi 1 second me bina kisi limit ke submit ho jayegi!
+            💡 <strong>100MB se badi videos ke liye:</strong> Video ko YouTube par <em>Unlisted</em> upload karein aur upar link paste kar dein. Isse 10GB tak ki video bina kisi wait ke upload ho jayegi!
           </div>
 
           <div style="text-align: center; color: var(--dim); font-size: 11px; margin: 16px 0 14px 0; font-family:'Cinzel',serif;">— OR DIRECT FILE UPLOAD (UP TO 100 MB) —</div>
@@ -408,7 +435,7 @@
 
         <div class="form-group">
           <label>Feedback / Transcript / Caption</label>
-          <textarea id="subCaption" rows="4" placeholder="Tell us about the paper quality, inkwork, or story pacing..." required></textarea>
+          <textarea id="subCaption" rows="4" placeholder="Tell us your review, unboxing thoughts, or reaction..." required></textarea>
         </div>
 
         <button type="submit" class="btn-submit" id="submitBtn">Transmit to Studio</button>
@@ -448,9 +475,11 @@
       
       document.getElementById('cardCreator').classList.remove('active');
       document.getElementById('cardUnboxing').classList.remove('active');
+      document.getElementById('cardAudienceVideo').classList.remove('active');
       document.getElementById('cardWritten').classList.remove('active');
 
       const codeGroup = document.getElementById('creatorCodeGroup');
+      const audienceNotice = document.getElementById('audienceNoticeGroup');
       const videoGroup = document.getElementById('videoFieldsGroup');
       const ratingGroup = document.getElementById('ratingGroup');
       const keyInput = document.getElementById('creatorKeyInput');
@@ -458,18 +487,28 @@
       if (catValue === 'creator_video') {
         document.getElementById('cardCreator').classList.add('active');
         codeGroup.classList.add('active');
+        audienceNotice.style.display = 'none';
         videoGroup.style.display = 'block';
         ratingGroup.style.display = 'none';
         keyInput.required = true;
       } else if (catValue === 'unboxing') {
         document.getElementById('cardUnboxing').classList.add('active');
         codeGroup.classList.add('active');
+        audienceNotice.style.display = 'none';
         videoGroup.style.display = 'block';
         ratingGroup.style.display = 'none';
         keyInput.required = true;
+      } else if (catValue === 'audience_video') {
+        document.getElementById('cardAudienceVideo').classList.add('active');
+        codeGroup.classList.remove('active');
+        audienceNotice.style.display = 'block';
+        videoGroup.style.display = 'block';
+        ratingGroup.style.display = 'block';
+        keyInput.required = false;
       } else if (catValue === 'written') {
         document.getElementById('cardWritten').classList.add('active');
         codeGroup.classList.remove('active');
+        audienceNotice.style.display = 'none';
         videoGroup.style.display = 'none';
         ratingGroup.style.display = 'block';
         keyInput.required = false;
@@ -482,7 +521,7 @@
         const sizeMb = file.size / (1024 * 1024);
 
         if (sizeMb > 100) {
-          alert(`⚠️ File Size ${sizeMb.toFixed(1)} MB hai!\n\nCloudinary Free tier 100 MB se badi file accept nahi karta.\n\nKripya is video ko YouTube (Unlisted / Shorts) par daal kar upar link paste karein.`);
+          alert(`⚠️ File Size ${sizeMb.toFixed(1)} MB hai!\n\nCloudinary 100 MB se badi file accept nahi karta.\n\nKripya is video ko YouTube (Unlisted / Shorts) par upload karke upar direct link paste karein.`);
           input.value = '';
           selectedGalleryFile = null;
           document.getElementById('galleryFileLabel').textContent = 'Choose Video from Device (Max 100 MB)';
@@ -519,7 +558,7 @@
           } else {
             try {
               const errData = JSON.parse(xhr.responseText);
-              reject(new Error(errData.error?.message || "Upload rejected by CDN."));
+              reject(new Error(errData.error?.message || "Upload rejected."));
             } catch {
               reject(new Error("Upload failed."));
             }
@@ -535,7 +574,7 @@
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Verifying Credentials...';
+      btn.textContent = 'Processing...';
 
       const cat = document.getElementById('subCat').value;
       const author = document.getElementById('subAuthor').value.trim();
@@ -544,7 +583,8 @@
       const caption = document.getElementById('subCaption').value.trim();
       const enteredCode = document.getElementById('creatorKeyInput').value.trim().toUpperCase();
 
-      if (cat !== 'written') {
+      // Only verified creator categories require access code
+      if (cat === 'creator_video' || cat === 'unboxing') {
         if (!enteredCode) {
           alert('Access Denied: Creator Key is required.');
           btn.disabled = false;
@@ -592,15 +632,29 @@
       }
 
       if (cat !== 'written' && !finalVideoUrl) {
-        alert('Please either paste a video link or choose a video file (under 100MB) to upload.');
+        alert('Please paste a video link or choose a video file (under 100MB).');
         btn.disabled = false;
         btn.textContent = 'Transmit to Studio';
         return;
       }
 
+      // Map Category and Initial Status
       let submissionType = 'reel_short';
-      if (cat === 'creator_video') submissionType = 'full_video';
-      else if (cat === 'written') submissionType = 'fan_review';
+      let initialStatus = 'Approved'; // Creators go live automatically
+
+      if (cat === 'creator_video') {
+        submissionType = 'full_video';
+        initialStatus = 'Approved';
+      } else if (cat === 'unboxing') {
+        submissionType = 'reel_short';
+        initialStatus = 'Approved';
+      } else if (cat === 'audience_video') {
+        submissionType = 'fan_video';
+        initialStatus = 'Pending'; // Needs Admin Approval
+      } else if (cat === 'written') {
+        submissionType = 'fan_review';
+        initialStatus = 'Pending';
+      }
 
       let platform = 'text_only';
       if (finalVideoUrl.includes('youtube.com') || finalVideoUrl.includes('youtu.be')) platform = 'youtube';
@@ -618,13 +672,20 @@
             video_url: finalVideoUrl || null,
             rating: rating,
             review_text: caption,
-            status: 'Approved',
+            status: initialStatus,
             comments: []
           }]);
 
         if (error) throw error;
 
-        alert('✓ Video successfully published live to Aura Universe!');
+        if (cat === 'audience_video') {
+          alert('✓ Video Received! Aapki video Studio Desk par submit ho gayi hai aur Admin review ke baad website par publish ho jayegi.');
+        } else if (cat === 'written') {
+          alert('✓ Review Received! Thank you for supporting Aura Universe.');
+        } else {
+          alert('✓ Creator Video Live! Published instantly to Aura Universe.');
+        }
+
         document.getElementById('submissionForm').reset();
         selectedGalleryFile = null;
         document.getElementById('galleryFileLabel').textContent = 'Choose Video from Device (Max 100 MB)';
