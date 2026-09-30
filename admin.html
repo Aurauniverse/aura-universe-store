@@ -511,6 +511,7 @@
   .type-reel { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
   .type-video { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
   .type-fan { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .type-audience { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
 
   .mod-status-tag { font-size: 11px; font-weight: 700; }
   .status-Pending { color: #f59e0b; }
@@ -568,11 +569,11 @@
     <div id="ordersTab" class="view-panel active">
       <div class="stats">
         <div class="stat-box">
-          <div class="label">Total Orders</div>
+          <div class="label">Verified Paid Orders</div>
           <div class="value" id="statTotal">0</div>
         </div>
         <div class="stat-box">
-          <div class="label">Total Revenue</div>
+          <div class="label">Total Paid Revenue</div>
           <div class="value" id="statSales">₹0</div>
         </div>
         <div class="stat-box">
@@ -948,9 +949,12 @@ ${code}
     const container = document.getElementById('stateSectionsContainer');
     container.innerHTML = '<div class="empty-msg">FETCHING STUDIO ARCHIVE LOGS...</div>';
 
+    // STRICT FILTER: Exclude cancelled / abandoned orders without verified payment
     const { data: orders, error } = await supabaseClient
       .from('orders')
       .select('*')
+      .or('payment_status.eq.Paid,order_status.eq.Confirmed,payment_status.eq.PAID')
+      .neq('payment_status', 'Initiated')
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -959,7 +963,7 @@ ${code}
     }
 
     if (!orders || orders.length === 0) {
-      container.innerHTML = '<div class="empty-msg">NO ORDERS RECORDED IN STUDIO ARCHIVES.</div>';
+      container.innerHTML = '<div class="empty-msg">NO VERIFIED PAID ORDERS RECORDED IN STUDIO ARCHIVES.</div>';
       renderDashboardStats([]);
       return;
     }
@@ -978,7 +982,7 @@ ${code}
 
     orders.forEach(o => {
       totalSales += Number(o.total_amount) || 299;
-      collectorCount++;
+      collectorCount += Number(o.quantity) || 1;
     });
 
     document.getElementById('statTotal').textContent = orders.length;
@@ -1033,7 +1037,7 @@ ${code}
     const statesToRender = Object.keys(grouped).sort();
 
     if (statesToRender.length === 0) {
-      container.innerHTML = '<div class="empty-msg">NO ORDERS MATCH THESE FILTERS.</div>';
+      container.innerHTML = '<div class="empty-msg">NO VERIFIED ORDERS MATCH THESE FILTERS.</div>';
       return;
     }
 
@@ -1068,8 +1072,9 @@ ${code}
     const city = o.city || '';
     const state = o.state || '';
     const pincode = o.pincode || '';
-    const currentStatus = o.order_status || 'Pending';
+    const currentStatus = o.order_status || 'Confirmed';
     const isChecked = selectedOrderIds.has(o.id);
+    const creatorRef = o.ref_creator || o.referral_code || 'Direct Store';
 
     return `
       <div class="order-card ${isChecked ? 'selected' : ''}" id="card-${o.id}">
@@ -1079,7 +1084,7 @@ ${code}
               <input type="checkbox" class="custom-checkbox" id="check-${o.id}" ${isChecked ? 'checked' : ''} onchange="toggleSelectOrder(${o.id}, this.checked)">
               <span class="order-id-tag">${o.order_id || 'AU-2026-XXXX'}</span>
             </div>
-            <span class="edition-tag">Collector Edition (80p)</span>
+            <span class="edition-tag">Chapter 1 (80p)</span>
           </div>
 
           <div class="order-detail-script">
@@ -1087,13 +1092,13 @@ ${code}
             PHONE: <span style="color:#38bdf8;">${mobile}</span><br>
             EMAIL: ${email}<br>
             LOC: ${address}, ${city}${city && state ? ', ' : ''}${state} - ${pincode}<br>
-            LOG: ₹${o.total_amount || 299} · [${o.payment_status || 'CONFIRMED'}] · ${date}
+            PAYMENT: <span style="color:#22c55e; font-weight:700;">PAID (₹${o.total_amount || 299})</span> &middot; REF: <span style="color:#38bdf8;">${creatorRef}</span><br>
+            TIME: ${date}
           </div>
         </div>
 
         <div class="status-control-box">
           <select class="status-select" id="select-${o.id}">
-            <option value="Pending" ${currentStatus.toLowerCase() === 'pending' ? 'selected' : ''}>Pending</option>
             <option value="Confirmed" ${currentStatus.toLowerCase() === 'confirmed' ? 'selected' : ''}>Confirmed</option>
             <option value="Packed" ${currentStatus.toLowerCase() === 'packed' ? 'selected' : ''}>Packed</option>
             <option value="Shipped" ${currentStatus.toLowerCase() === 'shipped' ? 'selected' : ''}>Shipped</option>
@@ -1269,13 +1274,13 @@ ${code}
     const ordersToExport = getFilteredOrders();
 
     if (!ordersToExport || ordersToExport.length === 0) {
-      alert('No orders available to export for this selection.');
+      alert('No verified orders available to export for this selection.');
       return;
     }
 
     const stateTag = currentActiveStateFilter === 'ALL' ? 'ALL_INDIA' : currentActiveStateFilter.replace(/[^a-zA-Z0-9]/g, '_');
     const dateStr = new Date().toISOString().slice(0, 10);
-    const fileName = `AURA_ORDERS_${stateTag}_${dateStr}.csv`;
+    const fileName = `AURA_VERIFIED_ORDERS_${stateTag}_${dateStr}.csv`;
 
     const headers = [
       "Order ID",
@@ -1311,9 +1316,9 @@ ${code}
         o.pincode || '',
         o.quantity || 1,
         o.total_amount || 299,
-        o.payment_status || 'PAID',
-        o.order_status || 'Pending',
-        o.ref_creator || 'direct',
+        o.payment_status || 'Paid',
+        o.order_status || 'Confirmed',
+        o.ref_creator || o.referral_code || 'direct',
         o.created_at ? new Date(o.created_at).toLocaleString('en-IN') : ''
       ];
       csvRows.push(row.map(cleanCSVField).join(','));
@@ -1382,8 +1387,9 @@ ${code}
     container.innerHTML = filtered.map(item => {
       let typeBadge = '';
       if (item.submission_type === 'reel_short') typeBadge = '<span class="mod-badge-type type-reel">📱 Reel / Short</span>';
-      else if (item.submission_type === 'full_video') typeBadge = '<span class="mod-badge-type type-video">🎬 Full Video</span>';
-      else typeBadge = '<span class="mod-badge-type type-fan">⭐ Fan Review</span>';
+      else if (item.submission_type === 'full_video') typeBadge = '<span class="mod-badge-type type-video">🎬 Creator Video</span>';
+      else if (item.submission_type === 'fan_video') typeBadge = '<span class="mod-badge-type type-audience">👥 Audience Video</span>';
+      else typeBadge = '<span class="mod-badge-type type-fan">⭐ Reader Written Review</span>';
 
       return `
         <div class="mod-card" id="mod-${item.id}">
@@ -1393,13 +1399,13 @@ ${code}
               <span class="mod-status-tag status-${item.status}">● ${item.status}</span>
             </div>
 
-            <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:4px;">
+            <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:4px; margin-top:6px;">
               ${item.author_name} <span style="font-size:11px; color:var(--dim); font-weight:400;">(${item.channel_handle || 'No Handle'})</span>
             </div>
 
             ${item.video_url ? `
               <div style="font-size:11px; margin-bottom:8px;">
-                <a href="${item.video_url}" target="_blank" style="color:#38bdf8; text-decoration:none;">🔗 Open Original Video ↗</a>
+                <a href="${item.video_url}" target="_blank" style="color:#38bdf8; text-decoration:none;">🔗 Open Submitted Video ↗</a>
               </div>
             ` : ''}
 
