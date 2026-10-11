@@ -569,11 +569,11 @@
     <div id="ordersTab" class="view-panel active">
       <div class="stats">
         <div class="stat-box">
-          <div class="label">Verified Paid Orders</div>
+          <div class="label">Total Orders Captured</div>
           <div class="value" id="statTotal">0</div>
         </div>
         <div class="stat-box">
-          <div class="label">Total Paid Revenue</div>
+          <div class="label">Total Revenue</div>
           <div class="value" id="statSales">₹0</div>
         </div>
         <div class="stat-box">
@@ -949,12 +949,10 @@ ${code}
     const container = document.getElementById('stateSectionsContainer');
     container.innerHTML = '<div class="empty-msg">FETCHING STUDIO ARCHIVE LOGS...</div>';
 
-    // STRICT FILTER: Exclude cancelled / abandoned orders without verified payment
+    // Direct clean query to fetch all valid orders without over-filtering
     const { data: orders, error } = await supabaseClient
       .from('orders')
       .select('*')
-      .or('payment_status.eq.Paid,order_status.eq.Confirmed,payment_status.eq.PAID')
-      .neq('payment_status', 'Initiated')
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -963,8 +961,9 @@ ${code}
     }
 
     if (!orders || orders.length === 0) {
-      container.innerHTML = '<div class="empty-msg">NO VERIFIED PAID ORDERS RECORDED IN STUDIO ARCHIVES.</div>';
+      container.innerHTML = '<div class="empty-msg">NO ORDERS RECORDED IN DATABASE.</div>';
       renderDashboardStats([]);
+      renderStatePills([]);
       return;
     }
 
@@ -993,7 +992,7 @@ ${code}
   function renderStatePills(orders) {
     const stateCounts = {};
     orders.forEach(o => {
-      const stateName = (o.state || 'Unassigned / Other').trim();
+      const stateName = (o.state || 'All India / Direct').trim() || 'All India / Direct';
       stateCounts[stateName] = (stateCounts[stateName] || 0) + 1;
     });
 
@@ -1015,7 +1014,7 @@ ${code}
 
   function getFilteredOrders() {
     return allLoadedOrders.filter(o => {
-      const stateName = (o.state || 'Unassigned / Other').trim();
+      const stateName = (o.state || 'All India / Direct').trim() || 'All India / Direct';
       return (currentActiveStateFilter === 'ALL' || stateName === currentActiveStateFilter);
     });
   }
@@ -1029,7 +1028,7 @@ ${code}
     const container = document.getElementById('stateSectionsContainer');
     const grouped = {};
     orders.forEach(o => {
-      const state = (o.state || 'Unassigned / Other').trim();
+      const state = (o.state || 'All India / Direct').trim() || 'All India / Direct';
       if (!grouped[state]) grouped[state] = [];
       grouped[state].push(o);
     });
@@ -1037,7 +1036,7 @@ ${code}
     const statesToRender = Object.keys(grouped).sort();
 
     if (statesToRender.length === 0) {
-      container.innerHTML = '<div class="empty-msg">NO VERIFIED ORDERS MATCH THESE FILTERS.</div>';
+      container.innerHTML = '<div class="empty-msg">NO ORDERS MATCH THESE FILTERS.</div>';
       return;
     }
 
@@ -1075,6 +1074,7 @@ ${code}
     const currentStatus = o.order_status || 'Confirmed';
     const isChecked = selectedOrderIds.has(o.id);
     const creatorRef = o.ref_creator || o.referral_code || 'Direct Store';
+    const payStatus = o.payment_status || 'PAID';
 
     return `
       <div class="order-card ${isChecked ? 'selected' : ''}" id="card-${o.id}">
@@ -1084,15 +1084,15 @@ ${code}
               <input type="checkbox" class="custom-checkbox" id="check-${o.id}" ${isChecked ? 'checked' : ''} onchange="toggleSelectOrder(${o.id}, this.checked)">
               <span class="order-id-tag">${o.order_id || 'AU-2026-XXXX'}</span>
             </div>
-            <span class="edition-tag">Chapter 1 (80p)</span>
+            <span class="edition-tag">${o.edition || 'Chapter 1 (80p)'}</span>
           </div>
 
           <div class="order-detail-script">
             <strong>${customer}</strong><br>
             PHONE: <span style="color:#38bdf8;">${mobile}</span><br>
             EMAIL: ${email}<br>
-            LOC: ${address}, ${city}${city && state ? ', ' : ''}${state} - ${pincode}<br>
-            PAYMENT: <span style="color:#22c55e; font-weight:700;">PAID (₹${o.total_amount || 299})</span> &middot; REF: <span style="color:#38bdf8;">${creatorRef}</span><br>
+            LOC: ${address}${city ? ', ' + city : ''}${state ? ', ' + state : ''} ${pincode ? '- ' + pincode : ''}<br>
+            PAYMENT: <span style="color:#22c55e; font-weight:700;">${payStatus.toUpperCase()} (₹${o.total_amount || 299})</span> &middot; REF: <span style="color:#38bdf8;">${creatorRef}</span><br>
             TIME: ${date}
           </div>
         </div>
@@ -1274,13 +1274,13 @@ ${code}
     const ordersToExport = getFilteredOrders();
 
     if (!ordersToExport || ordersToExport.length === 0) {
-      alert('No verified orders available to export for this selection.');
+      alert('No orders available to export for this selection.');
       return;
     }
 
     const stateTag = currentActiveStateFilter === 'ALL' ? 'ALL_INDIA' : currentActiveStateFilter.replace(/[^a-zA-Z0-9]/g, '_');
     const dateStr = new Date().toISOString().slice(0, 10);
-    const fileName = `AURA_VERIFIED_ORDERS_${stateTag}_${dateStr}.csv`;
+    const fileName = `AURA_ORDERS_${stateTag}_${dateStr}.csv`;
 
     const headers = [
       "Order ID",
