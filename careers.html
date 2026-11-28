@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join AURA Universe</title>
+<meta name="description" content="Join the AURA Universe creative team across animation, visual development, production, marketing and more.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--bg:#fcfbf7;
+--bg-alt:#f4f1ea;
+--card:#ffffff;
+--text-main:#1c1917;
+--text-muted:#57534e;
+--line:#e7e5e4;
+--line-soft:#f0eee6;
+--dark-grey-btn:#1f1f23;
+--dark-grey-hover:#2e2e34;
+--poster-bg:#f5f2eb;
+--poster-border:#d6d1c4;
+--poster-ink:#1c1917;
+}
+
+body{
+background:var(--bg);
+color:var(--text-main);
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+}
+
+h1,h2,h3,.brand-tag,.btn,.nav-brand,
+.nav-menu a,.nav-menu-close,
+.department h3,.form-title,
+footer .foot-brand{
+font-family:'Cinzel',serif;
+}
+
+.story-body{
+font-family:'Cormorant Garamond',serif;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(252,251,247,.96);
+backdrop-filter:blur(6px);
+border-bottom:1px solid var(--line);
+padding:16px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.navbar .nav-brand{
+font-size:14px;
+font-weight:700;
+letter-spacing:2.5px;
+color:var(--text-main);
+text-decoration:none;
+}
+
+.nav-toggle{
+background:none;
+border:1.5px solid var(--text-main);
+width:38px;
+height:38px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:4px;
+cursor:pointer;
+}
+
+.nav-toggle span{
+width:16px;
+height:2px;
+background:var(--text-main);
+display:block;
+}
+
+/* MENU */
+
+.nav-menu{
+position:fixed;
+top:0;
+right:-100%;
+width:80%;
+max-width:320px;
+height:100vh;
+background:#fff;
+border-left:1px solid var(--line);
+z-index:200;
+transition:right .3s ease;
+padding:28px 24px;
+display:flex;
+flex-direction:column;
+overflow-y:auto;
+}
+
+.nav-menu.open{
+right:0;
+}
+
+.nav-menu-close{
+align-self:flex-end;
+background:none;
+border:1px solid var(--line);
+width:34px;
+height:34px;
+color:var(--text-main);
+font-size:16px;
+cursor:pointer;
+margin-bottom:30px;
+}
+
+.nav-menu a{
+display:block;
+color:var(--text-main);
+text-decoration:none;
+font-size:13px;
+letter-spacing:1.5px;
+text-transform:uppercase;
+padding:16px 0;
+border-bottom:1px solid var(--line-soft);
+transition:color .2s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active-link{
+color:var(--dark-grey-btn);
+}
+
+.nav-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.3);
+z-index:150;
+display:none;
+}
+
+.nav-overlay.open{
+display:block;
+}
+
+/* HERO */
+
+.hero{
+min-height:62svh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:60px 24px 44px;
+background:var(--bg);
+border-bottom:1px solid var(--line);
+}
+
+.brand-tag{
+letter-spacing:6px;
+font-size:11px;
+font-weight:700;
+color:var(--text-muted);
+text-transform:uppercase;
+margin-bottom:16px;
+}
+
+.hero h1{
+font-size:38px;
+font-weight:900;
+line-height:1.25;
+letter-spacing:2px;
+max-width:92%;
+color:var(--text-main);
+}
+
+.hero-rule{
+width:50px;
+height:2px;
+background:var(--text-main);
+margin:20px 0;
+}
+
+.hero p{
+max-width:430px;
+color:var(--text-muted);
+font-size:16px;
+line-height:1.7;
+font-family:'Cormorant Garamond',serif;
+font-style:italic;
+}
+
+/* SECTIONS */
+
+section{
+padding:70px 24px;
+position:relative;
+}
+
+section+section{
+border-top:1px solid var(--line);
+}
+
+.section-eyebrow{
+font-size:11px;
+letter-spacing:4px;
+color:var(--text-muted);
+text-transform:uppercase;
+text-align:center;
+margin-bottom:12px;
+font-weight:700;
+}
+
+.section-title{
+font-family:'Cinzel',serif;
+font-size:24px;
+font-weight:700;
+text-align:center;
+margin-bottom:20px;
+letter-spacing:1px;
+color:var(--text-main);
+}
+
+.section-text{
+color:var(--text-muted);
+text-align:center;
+max-width:460px;
+margin:0 auto;
+font-size:17px;
+line-height:1.8;
+}
+
+.tone-a{
+background:var(--bg);
+}
+
+.tone-b{
+background:var(--bg-alt);
+}
+
+/* DEPARTMENTS */
+
+.departments{
+max-width:640px;
+margin:32px auto 0;
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.department{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:4px;
+padding:24px 22px;
+box-shadow:0 4px 18px rgba(0,0,0,.025);
+}
+
+.department h3{
+font-size:15px;
+font-weight:700;
+letter-spacing:.5px;
+margin-bottom:9px;
+color:var(--text-main);
+}
+
+.department p{
+font-family:'Inter',sans-serif;
+font-size:13px;
+line-height:1.75;
+color:var(--text-muted);
+}
+
+/* APPLICATION FORM */
+
+.form-wrap{
+max-width:640px;
+margin:32px auto 0;
+background:var(--card);
+border:1px solid var(--line);
+padding:28px 22px;
+border-radius:4px;
+}
+
+.field{
+margin-bottom:22px;
+}
+
+.field label{
+display:block;
+font-size:13px;
+font-weight:600;
+margin-bottom:9px;
+color:var(--text-main);
+}
+
+input,select,textarea{
+width:100%;
+padding:14px 15px;
+border:1px solid var(--line);
+border-radius:2px;
+background:var(--bg);
+color:var(--text-main);
+font-family:'Inter',sans-serif;
+font-size:14px;
+outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+border-color:var(--text-main);
+}
+
+textarea{
+min-height:130px;
+resize:vertical;
+}
+
+/* BUTTONS */
+
+.btn{
+padding:15px 22px;
+font-size:12.5px;
+font-weight:900;
+letter-spacing:2px;
+text-align:center;
+text-decoration:none;
+text-transform:uppercase;
+display:block;
+transition:all .2s;
+border-radius:2px;
+cursor:pointer;
+}
+
+.btn:active{
+transform:scale(.98);
+}
+
+.btn-primary{
+background:var(--dark-grey-btn);
+color:#fff;
+border:1.5px solid var(--dark-grey-btn);
+font-weight:900;
+box-shadow:none;
+}
+
+.btn-primary:hover{
+background:var(--dark-grey-hover);
+}
+
+/* NOTE */
+
+.note{
+color:var(--text-muted);
+font-size:12px;
+line-height:1.8;
+margin-top:16px;
+text-align:center;
+}
+
+/* FOOTER */
+
+footer{
+background:var(--bg-alt);
+padding:50px 24px;
+text-align:center;
+border-top:1px solid var(--line);
+}
+
+footer .foot-brand{
+font-weight:700;
+font-size:14px;
+letter-spacing:3px;
+margin-bottom:8px;
+color:var(--text-main);
+}
+
+footer p{
+color:var(--text-muted);
+font-size:12px;
+line-height:1.6;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+.hero h1{
+font-size:30px;
+}
+
+.form-wrap{
+padding:24px 18px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<a href="index.html" class="nav-brand">Aura Universe</a>
+
+<button class="nav-toggle" id="navToggle" aria-label="Open Menu">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- NAVIGATION MENU -->
+
+<div class="nav-menu" id="navMenu">
+
+<button class="nav-menu-close" id="navClose">✕</button>
+
+<a href="index.html">Home</a>
+<a href="characters.html">Characters</a>
+<a href="immortals.html">The First 100 (Wall of Immortals)</a>
+<a href="unboxing.html">Manga Unboxings</a>
+<a href="community.html">Fan Reviews</a>
+<a href="submit.html">Submit Video / Review</a>
+<a href="catalogue.html">Shop</a>
+<a href="track.html">Track Order</a>
+<a href="careers.html" class="active-link">Join AURA</a>
+<a href="contact.html">Contact</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="brand-tag">AURA UNIVERSE</div>
+
+<h1>BUILD THE NEXT<br>UNIVERSE.</h1>
+
+<div class="hero-rule"></div>
+
+<p>
+AURA Universe is exploring the formation of a creative team across animation, visual development, production, marketing and business. If you have skills, ideas and a portfolio to share, introduce yourself.
+</p>
+
+</div>
+
+<!-- DEPARTMENTS -->
+
+<section class="tone-b">
+
+<div class="section-eyebrow">Creative Collective</div>
+
+<div class="section-title">Departments</div>
+
+<p class="section-text story-body">
+We welcome artists, creators and collaborators interested in helping develop the AURA universe.
+</p>
+
+<div class="departments">
+
+<div class="department">
+<h3>Animation &amp; VFX</h3>
+<p>2D animators, key animation, compositing, effects and animation supervision.</p>
+</div>
+
+<div class="department">
+<h3>Visual Development</h3>
+<p>Storyboard artists, character designers, concept artists and background artists.</p>
+</div>
+
+<div class="department">
+<h3>Production &amp; Direction</h3>
+<p>Production coordination, project management, creative direction and filmmaking.</p>
+</div>
+
+<div class="department">
+<h3>Marketing &amp; Media</h3>
+<p>Social media, video editing, graphic design, PR, content strategy and digital marketing.</p>
+</div>
+
+<div class="department">
+<h3>Business &amp; Partnerships</h3>
+<p>Business development, partnership outreach, strategic collaboration and audience growth.</p>
+</div>
+
+<div class="department">
+<h3>Sound &amp; Music</h3>
+<p>Sound design, music composition, audio production and voice-related creative work.</p>
+</div>
+
+<div class="department">
+<h3>Web &amp; Technology</h3>
+<p>Website development, digital tools, community systems and technical support.</p>
+</div>
+
+</div>
+</section>
+
+<!-- APPLICATION -->
+
+<section class="tone-a">
+
+<div class="section-eyebrow">Work With AURA</div>
+
+<div class="section-title">Application</div>
+
+<p class="section-text">
+Share your details, area of interest and work samples. Our team can review your introduction.
+</p>
+
+<div class="form-wrap">
+
+<form id="applicationForm">
+
+<div class="field">
+<label for="name">Full Name</label>
+<input id="name" type="text" required>
+</div>
+
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" type="email" required>
+</div>
+
+<div class="field">
+<label for="country">Country</label>
+<input id="country" type="text" required>
+</div>
+
+<div class="field">
+<label for="department">Department</label>
+
+<select id="department" required>
+<option value="">Select Department</option>
+<option>Animation &amp; VFX</option>
+<option>Visual Development</option>
+<option>Production &amp; Direction</option>
+<option>Marketing &amp; Media</option>
+<option>Business &amp; Partnerships</option>
+<option>Sound &amp; Music</option>
+<option>Web &amp; Technology</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label for="position">Role / Position</label>
+<input id="position" type="text" required>
+</div>
+
+<div class="field">
+<label for="experience">Experience Level</label>
+
+<select id="experience" required>
+<option value="">Select experience</option>
+<option>Student / Beginner</option>
+<option>Entry Level</option>
+<option>1–2 Years</option>
+<option>3–5 Years</option>
+<option>5+ Years</option>
+</select>
+</div>
+
+<div class="field">
+<label for="portfolio">Portfolio / LinkedIn / Work Link</label>
+<input id="portfolio" type="url" placeholder="https://">
+</div>
+
+<div class="field">
+<label for="message">
+Introduce yourself and tell us why you want to join AURA.
+</label>
+
+<textarea id="message" required></textarea>
+</div>
+
+<button class="btn btn-primary" type="submit">
+SUBMIT APPLICATION
+</button>
+
+<p class="note">
+Submitting opens an email draft. Please review it and send it to AURA Universe to complete your application.
+</p>
+
+</form>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="foot-brand">AURA UNIVERSE</div>
+
+<p>
+An independent manga studio.<br>
+© 2026 Aura Universe. All rights reserved.
+</p>
+
+</footer>
+
+<!-- SCRIPT -->
+
+<script>
+
+const navToggle = document.getElementById('navToggle');
+const navClose = document.getElementById('navClose');
+const navMenu = document.getElementById('navMenu');
+const navOverlay = document.getElementById('navOverlay');
+
+function openMenu(){
+navMenu.classList.add('open');
+navOverlay.classList.add('open');
+}
+
+function closeMenu(){
+navMenu.classList.remove('open');
+navOverlay.classList.remove('open');
+}
+
+navToggle.addEventListener('click',openMenu);
+navClose.addEventListener('click',closeMenu);
+navOverlay.addEventListener('click',closeMenu);
+
+document.getElementById('applicationForm').addEventListener('submit',function(e){
+
+e.preventDefault();
+
+const name = document.getElementById('name').value;
+const email = document.getElementById('email').value;
+const country = document.getElementById('country').value;
+const department = document.getElementById('department').value;
+const position = document.getElementById('position').value;
+const experience = document.getElementById('experience').value;
+const portfolio = document.getElementById('portfolio').value;
+const message = document.getElementById('message').value;
+
+const subject = 'AURA Universe Team Application - ' + name;
+
+const body =
+`AURA UNIVERSE APPLICATION
+
+Name: ${name}
+Email: ${email}
+Country: ${country}
+Department: ${department}
+Role: ${position}
+Experience: ${experience}
+Portfolio: ${portfolio}
+
+Introduction:
+${message}`;
+
+window.location.href =
+'mailto:aurapowerofshadow@gmail.com?subject='
++ encodeURIComponent(subject)
++ '&body='
++ encodeURIComponent(body);
+
+});
+
+</script>
+
+</body>
+</html>
