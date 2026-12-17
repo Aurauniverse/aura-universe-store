@@ -18,12 +18,13 @@
     --text-muted: #57534e;
     --line: #e7e5e4;
     --line-soft: #f0eee6;
-    --dark-btn: #1f1f23;
-    --dark-btn-hover: #2e2e34;
+    --dark-grey-btn: #1f1f23;
+    --dark-grey-hover: #2e2e34;
     --crystal-white: #ffffff;
     --poster-bg: #f5f2eb;
     --poster-border: #d6d1c4;
-    --poster-ink: #1c1917;
+    --shadow-soft: 0 10px 30px rgba(28, 25, 23, 0.05);
+    --shadow-hover: 0 16px 38px rgba(28, 25, 23, 0.09);
   }
 
   body {
@@ -31,23 +32,22 @@
     color: var(--text-main);
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
-    padding-bottom: 90px;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, .nav-brand, .btn { font-family: 'Cinzel', serif; }
 
-  /* Navbar */
+  /* Navbar (Identical to index.html) */
   .navbar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(252, 251, 247, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(252, 251, 247, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
-    padding: 16px 20px;
+    padding: 15px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -56,71 +56,94 @@
   .nav-brand {
     font-size: 14px;
     font-weight: 700;
-    letter-spacing: 2.5px;
+    letter-spacing: 3.2px;
     color: var(--text-main);
     text-decoration: none;
     text-transform: uppercase;
   }
 
   .nav-toggle {
-    background: none;
-    border: 1.5px solid var(--text-main);
+    background: transparent;
+    border: 1px solid var(--poster-border);
+    border-radius: 2px;
     width: 38px;
     height: 38px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
     cursor: pointer;
+    transition: all 0.2s ease;
   }
-  .nav-toggle span { width: 16px; height: 2px; background: var(--text-main); display: block; }
+  .nav-toggle:hover {
+    border-color: var(--text-main);
+    background: var(--bg-alt);
+  }
+  .nav-toggle span { width: 16px; height: 1.5px; background: var(--text-main); display: block; }
 
+  /* Slide Drawer Menu */
   .nav-menu {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 80%;
+    width: 82%;
     max-width: 320px;
     height: 100vh;
-    background: #ffffff;
+    background: #fcfbf7;
     border-left: 1px solid var(--line);
     z-index: 200;
-    transition: right 0.3s ease;
-    padding: 28px 24px;
+    transition: right 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 28px 26px;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    box-shadow: -12px 0 40px rgba(0,0,0,0.08);
   }
   .nav-menu.open { right: 0; }
+
   .nav-menu-close {
     align-self: flex-end;
     background: none;
-    border: 1px solid var(--line);
+    border: 1px solid var(--poster-border);
     width: 34px;
     height: 34px;
     color: var(--text-main);
+    font-size: 15px;
     cursor: pointer;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
     font-family: 'Cinzel', serif;
+    transition: all 0.2s ease;
   }
+  .nav-menu-close:hover {
+    background: var(--text-main);
+    color: #fff;
+    border-color: var(--text-main);
+  }
+
   .nav-menu a {
     display: block;
     color: var(--text-main);
     text-decoration: none;
     font-family: 'Cinzel', serif;
-    font-size: 14px;
-    letter-spacing: 1.5px;
+    font-size: 12.5px;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
-    padding: 16px 0;
+    padding: 15px 0;
     border-bottom: 1px solid var(--line-soft);
+    transition: padding-left 0.2s ease, color 0.2s ease;
   }
-  .nav-menu a:hover { color: #000; }
+  .nav-menu a:hover, .nav-menu a.active-link {
+    color: var(--dark-grey-btn);
+    padding-left: 6px;
+    font-weight: 700;
+  }
 
   .nav-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.3);
+    background: rgba(28, 25, 23, 0.35);
+    backdrop-filter: blur(2px);
     z-index: 150;
     display: none;
   }
@@ -128,17 +151,17 @@
 
   /* Header */
   .page-header {
-    padding: 60px 24px 34px;
+    padding: 58px 24px 36px;
     text-align: center;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
   .page-tag {
-    font-size: 11px;
-    letter-spacing: 4px;
+    font-size: 10.5px;
+    letter-spacing: 4.5px;
     color: var(--text-muted);
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-weight: 700;
     font-family: 'Cinzel', serif;
   }
@@ -151,10 +174,10 @@
   }
   .page-header p {
     color: var(--text-muted);
-    font-size: 15px;
+    font-size: 16.5px;
     max-width: 520px;
     margin: 0 auto;
-    line-height: 1.7;
+    line-height: 1.75;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
   }
@@ -162,7 +185,7 @@
   .btn-submit-unboxing {
     display: inline-block;
     margin-top: 22px;
-    background: var(--dark-btn);
+    background: var(--dark-grey-btn);
     color: var(--crystal-white);
     padding: 14px 22px;
     font-size: 11.5px;
@@ -176,13 +199,13 @@
     box-shadow: 0 6px 16px rgba(28, 25, 23, 0.12);
   }
   .btn-submit-unboxing:hover {
-    background: var(--dark-btn-hover);
+    background: var(--dark-grey-hover);
     transform: translateY(-1px);
   }
 
   .unboxing-container {
-    max-width: 1050px;
-    margin: 40px auto 0;
+    max-width: 1060px;
+    margin: 42px auto 70px;
     padding: 0 20px;
   }
 
@@ -197,13 +220,13 @@
     border: 1px solid var(--line);
     border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+    box-shadow: var(--shadow-soft);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
 
   .video-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(28, 25, 23, 0.09);
+    box-shadow: var(--shadow-hover);
     border-color: var(--poster-border);
   }
 
@@ -230,7 +253,7 @@
   }
   .meta-author { font-size: 14px; font-weight: 700; color: var(--text-main); font-family: 'Cinzel', serif; }
   .meta-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
-  .meta-caption { font-size: 13.5px; color: var(--text-muted); font-style: italic; font-family: 'Cormorant Garamond', serif; margin-top: 8px; line-height: 1.5; }
+  .meta-caption { font-size: 14px; color: var(--text-muted); font-style: italic; font-family: 'Cormorant Garamond', serif; margin-top: 8px; line-height: 1.5; }
 
   .empty-note {
     text-align: center;
@@ -246,14 +269,21 @@
     padding: 50px 24px 80px;
     text-align: center;
     border-top: 1px solid var(--line);
-    margin-top: 60px;
+  }
+  footer .foot-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+    color: var(--text-main);
   }
   footer p { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 </style>
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Static Navbar -->
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
@@ -263,16 +293,18 @@
 
   <div class="nav-overlay" id="navOverlay"></div>
   
-  <!-- Drawer Menu -->
+  <!-- Slide Drawer Menu (Identical to index.html) -->
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html">Home</a>
-    <a href="immortals.html">The First 100</a>
-    <a href="unboxing.html" style="font-weight:700;">📦 Manga Unboxings</a>
-    <a href="community.html">⭐ Fan Reviews</a>
-    <a href="submit.html">📥 Submit Video / Review</a>
+    <a href="characters.html">Characters</a>
+    <a href="immortals.html">The First 100 (Wall of Immortals)</a>
+    <a href="unboxing.html" class="active-link">Manga Unboxings</a>
+    <a href="community.html">Fan Reviews</a>
+    <a href="submit.html">Submit Video / Review</a>
     <a href="catalogue.html">Shop</a>
     <a href="track.html">Track Order</a>
+    <a href="careers.html">Join AURA</a>
     <a href="contact.html">Contact</a>
   </div>
 
@@ -290,7 +322,7 @@
   </div>
 
   <footer>
-    <div style="font-family:'Cinzel', serif; font-size:15px; font-weight:700; margin-bottom:8px; color:var(--text-main);">AURA UNIVERSE</div>
+    <div class="foot-brand">AURA UNIVERSE</div>
     <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
   </footer>
 
@@ -298,6 +330,16 @@
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // XSS / HTML Sanitizer
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     const navToggle = document.getElementById('navToggle');
     const navClose = document.getElementById('navClose');
@@ -333,21 +375,20 @@
       if (cleanUrl.includes('youtube.com') || cleanUrl.includes('youtu.be')) {
         const vid = extractYouTubeId(cleanUrl);
         if (!vid) return '';
-        return `<div class="player-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=0&rel=0&modestbranding=1&playsinline=1" allowfullscreen></iframe></div>`;
+        return `<div class="player-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=0&rel=0&modestbranding=1&playsinline=1" allowfullscreen></iframe></div>`;
       }
 
       if (cleanUrl.includes('instagram.com')) {
         const clean = cleanUrl.split('?')[0].replace(/\/$/, '');
-        return `<div class="player-wrapper"><iframe src="${clean}/embed/captioned/" scrolling="no" frameborder="0" allowfullscreen></iframe></div>`;
+        return `<div class="player-wrapper"><iframe src="${escapeHTML(clean)}/embed/captioned/" scrolling="no" frameborder="0" allowfullscreen></iframe></div>`;
       }
 
-      return `<div class="player-wrapper"><video src="${cleanUrl}" controls playsinline preload="metadata" onerror="this.closest('.video-card').remove()"></video></div>`;
+      return `<div class="player-wrapper"><video src="${escapeHTML(cleanUrl)}" controls playsinline preload="metadata" onerror="this.closest('.video-card').remove()"></video></div>`;
     }
 
     async function loadUnboxingData() {
       const grid = document.getElementById('unboxingGrid');
       try {
-        // Fetch all submissions directly without waiting for admin approval
         const { data, error } = await supabaseClient
           .from('reviews_and_videos')
           .select('*')
@@ -364,9 +405,9 @@
               <div class="video-card">
                 ${embed}
                 <div class="meta-bar">
-                  <div class="meta-author">${v.author_name}</div>
-                  <div class="meta-sub">📍 ${v.channel_handle || 'Reader Submission'}</div>
-                  <div class="meta-caption">"${v.review_text || 'Physical edition unboxing'}"</div>
+                  <div class="meta-author">${escapeHTML(v.author_name)}</div>
+                  <div class="meta-sub">📍 ${escapeHTML(v.channel_handle || 'Reader Submission')}</div>
+                  <div class="meta-caption">"${escapeHTML(v.review_text || 'Physical edition unboxing')}"</div>
                 </div>
               </div>
             `;
