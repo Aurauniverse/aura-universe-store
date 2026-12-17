@@ -167,13 +167,13 @@
 
   /* Hero Section */
   .hero {
-    min-height: 80svh;
+    min-height: 70svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 60px 24px 44px;
+    padding: 50px 24px 40px;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
@@ -214,7 +214,7 @@
 
   /* Live Delivery Status Box */
   .live-status-box {
-    margin: 28px 0 12px;
+    margin: 24px 0 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -251,7 +251,7 @@
   }
 
   .hero-buttons {
-    margin-top: 24px;
+    margin-top: 22px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -756,58 +756,8 @@
 
   <!-- Dynamic Swup Container -->
   <main id="swup">
-    <!-- Hero Section -->
-    <div class="hero">
-      <div class="brand-tag">Aura Universe</div>
-      <h1>ENTER THE WORLD<br>OF AURA</h1>
-      <div class="hero-rule"></div>
-      <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
-      
-      <!-- Delivery Line -->
-      <div class="live-status-box">
-        <div class="release-badge-title">
-          <span class="live-dot"></span> LIMITED EDITION · PRE-ORDERS LIVE (100 COPIES)
-        </div>
-        <div class="delivery-timeline-note">🚚 10 October se All Over India Delivery Start Hogi</div>
-      </div>
-
-      <div class="hero-buttons">
-        <a href="checkout.html" class="btn btn-primary" id="heroOrderBtn">Pre-Order Now</a>
-        <a href="#story" class="btn btn-poster">Explore Universe</a>
-      </div>
-    </div>
-
-    <!-- Story Section -->
-    <section class="tone-b" id="story">
-      <div class="section-eyebrow">The Story</div>
-      <div class="section-title">Aura Power of Shadow</div>
-      <p class="section-text story-body">
-        In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
-        As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
-      </p>
-    </section>
-
-    <!-- Manga Release -->
-    <section class="tone-a" id="manga">
-      <div class="section-eyebrow">Featured Release</div>
-      <div class="section-title">Chapter One</div>
-      
-      <div class="manga-card">
-        <div class="manga-static-cover-wrapper">
-          <img src="cover.jpg" alt="Aura Manga Cover" class="manga-static-cover">
-        </div>
-
-        <div class="manga-card-body">
-          <h3>AURA: Power of Shadow — Chapter 1</h3>
-          <div class="meta">80 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
-          <div class="price">₹299</div>
-          <a href="checkout.html" class="btn btn-primary" id="cardOrderBtn">Pre-Order Now</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Creator Showcase Section -->
-    <section class="tone-b" id="creators">
+    <!-- 1. CREATOR REELS / VIDEOS (Moved to Top) -->
+    <section class="tone-b" id="creators" style="padding-top: 40px;">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
       <p style="text-align:center; color:#57534e; max-width:440px; margin:0 auto 20px; font-size:15px;">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
@@ -842,7 +792,58 @@
       </div>
     </section>
 
-    <section class="tone-a">
+    <!-- 2. Hero Section -->
+    <div class="hero">
+      <div class="brand-tag">Aura Universe</div>
+      <h1>ENTER THE WORLD<br>OF AURA</h1>
+      <div class="hero-rule"></div>
+      <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
+      
+      <!-- Delivery Line -->
+      <div class="live-status-box">
+        <div class="release-badge-title">
+          <span class="live-dot"></span> LIMITED EDITION · PRE-ORDERS LIVE (100 COPIES)
+        </div>
+        <div class="delivery-timeline-note">🚚 10 October se All Over India Delivery Start Hogi</div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="checkout.html" class="btn btn-primary" id="heroOrderBtn">Pre-Order Now</a>
+        <a href="#story" class="btn btn-poster">Explore Universe</a>
+      </div>
+    </div>
+
+    <!-- 3. Story Section -->
+    <section class="tone-b" id="story">
+      <div class="section-eyebrow">The Story</div>
+      <div class="section-title">Aura Power of Shadow</div>
+      <p class="section-text story-body">
+        In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
+        As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
+      </p>
+    </section>
+
+    <!-- 4. Manga Release -->
+    <section class="tone-a" id="manga">
+      <div class="section-eyebrow">Featured Release</div>
+      <div class="section-title">Chapter One</div>
+      
+      <div class="manga-card">
+        <div class="manga-static-cover-wrapper">
+          <img src="cover.jpg" alt="Aura Manga Cover" class="manga-static-cover">
+        </div>
+
+        <div class="manga-card-body">
+          <h3>AURA: Power of Shadow — Chapter 1</h3>
+          <div class="meta">80 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
+          <div class="price">₹299</div>
+          <a href="checkout.html" class="btn btn-primary" id="cardOrderBtn">Pre-Order Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Why Aura -->
+    <section class="tone-b">
       <div class="section-eyebrow">Why Aura</div>
       <div class="section-title">Built Different</div>
       
@@ -878,7 +879,8 @@
       </div>
     </section>
 
-    <section class="tone-b">
+    <!-- 6. Shipping -->
+    <section class="tone-a">
       <div class="section-eyebrow">Shipping</div>
       <div class="section-title">Order to Doorstep</div>
       
