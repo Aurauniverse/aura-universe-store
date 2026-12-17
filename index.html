@@ -8,7 +8,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AURA UNIVERSE | Enter the World of AURA</title>
-<meta name="description" content="Aura: Power of Shadow — Original Indian Dark Fantasy Manga. Explore dark fantasy lore, pre-order Chapter 1 physical collector print edition, and view the Founding 500.">
+<meta name="description" content="Aura: Power of Shadow — Original Indian Dark Fantasy Manga. Read the 4-page Chapter 1 preview, explore dark fantasy lore, pre-order the physical collector print edition, and view The First 100.">
 <meta name="keywords" content="Aura Universe, Power of Shadow, Indian Manga, Indian Anime, Dark Fantasy Manga, Chapter 1 Physical Edition, Buy Manga India">
 <meta name="author" content="Aura Universe Studio">
 <meta name="robots" content="index, follow">
@@ -185,13 +185,13 @@
 
   /* Hero Section */
   .hero {
-    min-height: 68svh;
+    min-height: 64svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 58px 24px 48px;
+    padding: 52px 24px 44px;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
@@ -233,7 +233,7 @@
 
   /* Live Delivery Status Box */
   .live-status-box {
-    margin: 26px 0 8px;
+    margin: 24px 0 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -275,7 +275,7 @@
   }
 
   .hero-buttons {
-    margin-top: 24px;
+    margin-top: 22px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -295,9 +295,7 @@
     gap: 8px;
     max-width: 420px;
   }
-  .trust-strip span {
-    white-space: nowrap;
-  }
+  .trust-strip span { white-space: nowrap; }
 
   /* BUTTON STYLES */
   .btn {
@@ -343,7 +341,7 @@
     box-shadow: 3px 4px 0px rgba(0,0,0,0.12);
   }
 
-  section { padding: 72px 24px; position: relative; }
+  section { padding: 68px 24px; position: relative; }
   section + section { border-top: 1px solid var(--line); }
 
   .section-eyebrow {
@@ -361,9 +359,18 @@
     font-size: 26px;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     letter-spacing: 1.5px;
     color: var(--text-main);
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 28px;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
   .section-text {
@@ -378,9 +385,107 @@
   section.tone-a { background: var(--bg); }
   section.tone-b { background: var(--bg-alt); }
 
+  /* 4-PAGE MANGA PREVIEW GRID (FRONT PAGE) */
+  .manga-preview-grid {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .preview-page-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .preview-page-card:hover,
+  .preview-page-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--text-main);
+    outline: none;
+  }
+
+  .preview-page-frame {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background: #f5f2eb;
+    padding: 8px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .preview-page-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .preview-missing-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 12px;
+    line-height: 1.5;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .preview-page-meta {
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--card);
+  }
+
+  .preview-page-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-main);
+  }
+
+  .preview-tap-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .preview-cta-row {
+    margin: 28px auto 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 520px;
+  }
+
+  .preview-cta-row .btn {
+    padding: 13px 22px;
+    font-size: 11.5px;
+  }
+
   /* Clean White Manga Card */
   .manga-card {
-    margin: 34px auto 0;
+    margin: 30px auto 0;
     max-width: 340px;
     background: var(--card);
     border: 1px solid var(--line);
@@ -451,7 +556,7 @@
   /* WHY AURA GRID */
   .why-grid {
     max-width: 460px;
-    margin: 30px auto 0;
+    margin: 28px auto 0;
     display: flex;
     flex-direction: column;
   }
@@ -508,7 +613,7 @@
     border-radius: 50%;
     background: var(--text-main);
     margin-bottom: 12px;
-    box-shadow: 0 0 0 4px var(--bg-alt);
+    box-shadow: 0 0 0 4px var(--bg);
   }
 
   /* COMMUNITY CTA BOX */
@@ -600,7 +705,7 @@
   /* CREATOR SHOWCASE & PREMIUM COMMENT CARDS */
   .creators-grid {
     max-width: 1060px;
-    margin: 34px auto 0;
+    margin: 28px auto 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
@@ -795,9 +900,9 @@
 
   .cinema-theater-box {
     width: 100%;
-    max-width: 460px;
-    height: 82vh;
-    max-height: 740px;
+    max-width: 520px;
+    height: 86vh;
+    max-height: 820px;
     background: #000000;
     border: 1px solid #2b2b2e;
     border-radius: 6px;
@@ -823,8 +928,8 @@
     background: none;
     border: 1px solid #444;
     color: #e7e5e4;
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     cursor: pointer;
     font-family: 'Cinzel', serif;
@@ -844,6 +949,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    padding: 6px;
   }
 
   .cinema-player-frame iframe, .cinema-player-frame video, .cinema-player-frame img {
@@ -851,6 +957,14 @@
     height: 100%;
     border: none;
     object-fit: contain;
+  }
+
+  .modal-missing-note {
+    color: #d6d3d1;
+    font-size: 13px;
+    text-align: center;
+    padding: 24px;
+    line-height: 1.6;
   }
 
   .preview-controls {
@@ -883,11 +997,25 @@
     letter-spacing: 1.5px;
   }
 
+  @media (max-width: 900px) {
+    .manga-preview-grid {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 560px;
+    }
+  }
+
   @media (max-width: 600px) {
     .hero h1 { font-size: 30px; }
     .sticky-meta { display: none; }
     .creator-media-box { height: 400px; }
-    section { padding: 56px 20px; }
+    section { padding: 54px 18px; }
+    .manga-preview-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .preview-page-meta { padding: 8px 10px; }
+    .preview-page-num { font-size: 10.5px; }
+    .preview-tap-hint { font-size: 9px; }
   }
 </style>
 </head>
@@ -904,11 +1032,12 @@
   </div>
 
   <div class="nav-overlay" id="navOverlay"></div>
-  
-  <!-- Slide Drawer Menu (Standardized Across All Pages) -->
+
+  <!-- Slide Drawer Menu -->
   <div class="nav-menu" id="navMenu">
     <button class="nav-menu-close" id="navClose">✕</button>
     <a href="index.html" class="active-link">Home</a>
+    <a href="live.html">YouTube Live &amp; Replays</a>
     <a href="characters.html">Characters</a>
     <a href="immortals.html">The First 100 (Wall of Immortals)</a>
     <a href="unboxing.html">Manga Unboxings</a>
@@ -927,8 +1056,8 @@
       <h1>ENTER THE WORLD<br>OF AURA</h1>
       <div class="hero-rule"></div>
       <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
-      
-      <!-- Updated Delivery Status -->
+
+      <!-- Delivery Status -->
       <div class="live-status-box">
         <div class="release-badge-title">
           <span class="live-dot"></span> LIMITED EDITION · ORDERS LIVE (100 COPIES)
@@ -938,7 +1067,7 @@
 
       <div class="hero-buttons">
         <a href="checkout.html" class="btn btn-primary" id="heroOrderBtn">Pre-Order Now</a>
-        <a href="#creators" class="btn btn-poster">Watch Creator Reels</a>
+        <a href="#preview" class="btn btn-poster">Read 4-Page Preview</a>
       </div>
 
       <!-- Trust Strip -->
@@ -951,11 +1080,25 @@
       </div>
     </div>
 
-    <!-- 2. Creator Videos First, Comments Below -->
-    <section class="tone-b" id="creators">
+    <!-- 2. 4-Page Manga Preview (Visible Directly on Front Page) -->
+    <section class="tone-b" id="preview">
+      <div class="section-eyebrow">Sample Pages · Chapter 1</div>
+      <div class="section-title">Read the First 4 Pages</div>
+      <p class="section-subtitle">Tap any page to open the full-screen reader and swipe through the artwork before you order.</p>
+
+      <div class="manga-preview-grid" id="mangaPreviewGrid"></div>
+
+      <div class="preview-cta-row">
+        <button type="button" class="btn btn-poster" onclick="openMangaPreview(0)">Open Full Reader</button>
+        <a href="checkout.html" class="btn btn-primary">Pre-Order Chapter 1 — ₹299</a>
+      </div>
+    </section>
+
+    <!-- 3. Creator Videos First, Comments Below -->
+    <section class="tone-a" id="creators">
       <div class="section-eyebrow">Studio &amp; Community</div>
       <div class="section-title">Creator Reels &amp; Reader Reviews</div>
-      <p style="text-align:center; color:#57534e; max-width:460px; margin:0 auto 20px; font-size:15px; line-height:1.6;">Authentic breakdowns, reaction reels, and reader impressions directly from our anime &amp; manga community.</p>
+      <p class="section-subtitle">Authentic breakdowns, reaction reels, and reader impressions directly from our anime &amp; manga community.</p>
 
       <!-- Videos Container (Renders First) -->
       <div class="creators-grid" id="verifiedVideosContainer"></div>
@@ -966,10 +1109,11 @@
       <!-- Links to Hub Pages -->
       <div class="community-cta-box">
         <h4>Explore Reader Community &amp; Immortals</h4>
-        <p>Check out the Founding 500 Hall of Fame, explore fan unboxings across India, or share your own review.</p>
-        
+        <p>Check out The First 100 Hall of Fame, watch live streams and unboxings across India, or share your own review.</p>
+
         <div class="cta-buttons-row">
           <a href="immortals.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">The First 100</a>
+          <a href="live.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Live &amp; Replays</a>
           <a href="unboxing.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Watch Unboxings</a>
           <a href="community.html" class="btn btn-poster" style="padding:10px 16px; font-size:11px;">Read Fan Reviews</a>
           <a href="submit.html" class="btn btn-primary" style="padding:10px 16px; font-size:11px;">+ Submit Your Video</a>
@@ -977,8 +1121,8 @@
       </div>
     </section>
 
-    <!-- 3. Story Section -->
-    <section class="tone-a" id="story">
+    <!-- 4. Story Section -->
+    <section class="tone-b" id="story">
       <div class="section-eyebrow">The Story</div>
       <div class="section-title">Aura Power of Shadow</div>
       <p class="section-text story-body">
@@ -987,11 +1131,11 @@
       </p>
     </section>
 
-    <!-- 4. Manga Release + 3-Page Preview Trigger -->
-    <section class="tone-b" id="manga">
+    <!-- 5. Manga Release -->
+    <section class="tone-a" id="manga">
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
-      
+
       <div class="manga-card">
         <div class="manga-static-cover-wrapper">
           <img src="cover.jpg" alt="Aura Manga Cover" class="manga-static-cover">
@@ -1003,17 +1147,17 @@
           <div class="price">₹299</div>
           <div class="card-btn-stack">
             <a href="checkout.html" class="btn btn-primary" id="cardOrderBtn">Pre-Order Now</a>
-            <button type="button" class="btn btn-poster" onclick="openMangaPreview()">Read 3-Page Preview</button>
+            <button type="button" class="btn btn-poster" onclick="openMangaPreview(0)">Read 4-Page Preview</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Why Aura -->
-    <section class="tone-a">
+    <!-- 6. Why Aura -->
+    <section class="tone-b">
       <div class="section-eyebrow">Why Aura</div>
       <div class="section-title">Built Different</div>
-      
+
       <div class="why-grid">
         <div class="why-item">
           <div class="why-index">01</div>
@@ -1046,11 +1190,11 @@
       </div>
     </section>
 
-    <!-- 6. Shipping -->
-    <section class="tone-b">
+    <!-- 7. Shipping -->
+    <section class="tone-a">
       <div class="section-eyebrow">Shipping</div>
       <div class="section-title">Order to Doorstep</div>
-      
+
       <div class="shipping-flow">
         <div class="shipping-step"><span class="step-dot"></span>Order</div>
         <div class="shipping-step"><span class="step-dot"></span>Packed</div>
@@ -1090,19 +1234,20 @@
     </div>
   </div>
 
-  <!-- 3-Page Manga Preview Modal -->
+  <!-- 4-Page Manga Preview Modal -->
   <div class="cinema-modal-backdrop" id="mangaPreviewBackdrop" onclick="closeMangaPreview(event)">
-    <div class="cinema-theater-box">
+    <div class="cinema-theater-box" id="mangaPreviewBox">
       <div class="cinema-modal-header">
-        <div class="cinema-title">CHAPTER 1 · ART PREVIEW</div>
+        <div class="cinema-title">CHAPTER 1 · 4-PAGE PREVIEW</div>
         <button class="cinema-close-btn" onclick="forceCloseMangaPreview()">✕</button>
       </div>
-      <div class="cinema-player-frame">
-        <img id="mangaPreviewImg" src="preview1.jpg" alt="Aura Manga Sample Page" onerror="this.src='cover.jpg'">
+      <div class="cinema-player-frame" id="mangaPreviewFrame">
+        <img id="mangaPreviewImg" src="preview1.jpg" alt="Aura Manga Sample Page">
+        <div id="mangaPreviewFallback" class="modal-missing-note" style="display:none;"></div>
       </div>
       <div class="preview-controls">
         <button type="button" class="preview-nav-btn" onclick="changePreviewPage(-1)">← Prev</button>
-        <span class="preview-counter" id="previewPageCounter">PAGE 1 / 3</span>
+        <span class="preview-counter" id="previewPageCounter">PAGE 1 / 4</span>
         <button type="button" class="preview-nav-btn" onclick="changePreviewPage(1)">Next →</button>
       </div>
     </div>
@@ -1112,6 +1257,16 @@
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // ================= 4 UPLOADED MANGA PAGES CONFIG =================
+    // Agar aapke GitHub repo me files ke naam alag hain (jaise page1.jpg ya .png),
+    // to bas yahan exact naam badal dein.
+    const MANGA_PREVIEW_PAGES = [
+      { src: 'preview1.jpg', label: 'Page 01' },
+      { src: 'preview2.jpg', label: 'Page 02' },
+      { src: 'preview3.jpg', label: 'Page 03' },
+      { src: 'preview4.jpg', label: 'Page 04' }
+    ];
 
     // ================= XSS / HTML SANITIZER =================
     function escapeHTML(str) {
@@ -1170,23 +1325,75 @@
       lastScrollY = currentScrollY;
     }, { passive: true });
 
-    // ================= 3-PAGE MANGA PREVIEW LOGIC =================
-    const previewPages = ['preview1.jpg', 'preview2.jpg', 'preview3.jpg'];
+    // ================= 4-PAGE MANGA PREVIEW GRID & MODAL =================
     let currentPreviewIdx = 0;
 
-    function updatePreviewImage() {
-      document.getElementById('mangaPreviewImg').src = previewPages[currentPreviewIdx];
-      document.getElementById('previewPageCounter').textContent = `PAGE ${currentPreviewIdx + 1} / ${previewPages.length}`;
+    window.handlePreviewImgError = function(imgEl, fileName) {
+      if (imgEl.dataset.failed) return;
+      imgEl.dataset.failed = 'true';
+      const frame = imgEl.parentElement;
+      if (!frame) return;
+      frame.innerHTML = `<div class="preview-missing-note">Image not found:<br><strong>${escapeHTML(fileName)}</strong></div>`;
+    };
+
+    function renderMangaPreviewGrid() {
+      const grid = document.getElementById('mangaPreviewGrid');
+      if (!grid) return;
+
+      grid.innerHTML = MANGA_PREVIEW_PAGES.map((page, idx) => `
+        <div
+          class="preview-page-card"
+          role="button"
+          tabindex="0"
+          aria-label="Open ${escapeHTML(page.label)} in full reader"
+          onclick="openMangaPreview(${idx})"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMangaPreview(${idx});}"
+        >
+          <div class="preview-page-frame">
+            <img
+              src="${escapeHTML(page.src)}"
+              alt="AURA: Power of Shadow — Chapter 1 ${escapeHTML(page.label)}"
+              loading="lazy"
+              onerror="handlePreviewImgError(this, '${escapeHTML(page.src)}')"
+            >
+          </div>
+          <div class="preview-page-meta">
+            <span class="preview-page-num">${escapeHTML(page.label)}</span>
+            <span class="preview-tap-hint">Tap to Read</span>
+          </div>
+        </div>
+      `).join('');
     }
 
-    window.openMangaPreview = function() {
-      currentPreviewIdx = 0;
+    function updatePreviewImage() {
+      const img = document.getElementById('mangaPreviewImg');
+      const fallback = document.getElementById('mangaPreviewFallback');
+      const counter = document.getElementById('previewPageCounter');
+      const page = MANGA_PREVIEW_PAGES[currentPreviewIdx];
+
+      img.style.display = 'block';
+      fallback.style.display = 'none';
+      img.onerror = function() {
+        img.style.display = 'none';
+        fallback.style.display = 'block';
+        fallback.innerHTML = `File not found: <strong>${escapeHTML(page.src)}</strong><br>Check filename in MANGA_PREVIEW_PAGES.`;
+      };
+
+      img.src = page.src;
+      img.alt = `AURA Chapter 1 — ${page.label}`;
+      counter.textContent = `PAGE ${currentPreviewIdx + 1} / ${MANGA_PREVIEW_PAGES.length}`;
+    }
+
+    window.openMangaPreview = function(startIndex) {
+      currentPreviewIdx = (typeof startIndex === 'number' && startIndex >= 0 && startIndex < MANGA_PREVIEW_PAGES.length)
+        ? startIndex
+        : 0;
       updatePreviewImage();
       document.getElementById('mangaPreviewBackdrop').classList.add('active');
     };
 
     window.changePreviewPage = function(step) {
-      currentPreviewIdx = (currentPreviewIdx + step + previewPages.length) % previewPages.length;
+      currentPreviewIdx = (currentPreviewIdx + step + MANGA_PREVIEW_PAGES.length) % MANGA_PREVIEW_PAGES.length;
       updatePreviewImage();
     };
 
@@ -1197,6 +1404,112 @@
     window.forceCloseMangaPreview = function() {
       document.getElementById('mangaPreviewBackdrop').classList.remove('active');
     };
+
+    // Touch swipe support inside 4-page reader modal
+    let touchStartX = 0;
+    const previewFrame = document.getElementById('mangaPreviewFrame');
+    previewFrame.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    previewFrame.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (diff > 50) window.changePreviewPage(-1);
+      else if (diff < -50) window.changePreviewPage(1);
+    }, { passive: true });
+
+    // Keyboard controls for modals
+    document.addEventListener('keydown', (e) => {
+      const previewOpen = document.getElementById('mangaPreviewBackdrop').classList.contains('active');
+      const cinemaOpen = document.getElementById('cinemaModalBackdrop').classList.contains('active');
+      if (previewOpen) {
+        if (e.key === 'ArrowLeft') window.changePreviewPage(-1);
+        else if (e.key === 'ArrowRight') window.changePreviewPage(1);
+        else if (e.key === 'Escape') window.forceCloseMangaPreview();
+      } else if (cinemaOpen && e.key === 'Escape') {
+        window.forceCloseCinema();
+      }
+    });
+
+    // ================= URL & YOUTUBE LIVE/REPLAY PARSER =================
+    function normalizeUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (!trimmed) return '';
+      const lower = trimmed.toLowerCase();
+      if (lower === 'none' || lower === 'null' || lower === 'n/a') return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (/^(?:www\.|m\.|music\.|studio\.|youtu\.be|youtube\.com|youtube-nocookie\.com|instagram\.com)/i.test(trimmed)) {
+        return 'https://' + trimmed;
+      }
+      return '';
+    }
+
+    function isYouTubeUrl(url) {
+      return /(?:youtube\.com|youtu\.be|youtube-nocookie\.com)/i.test(url || '');
+    }
+
+    function parseYouTubeTarget(rawUrl) {
+      const clean = normalizeUrl(rawUrl);
+      if (!clean) return null;
+
+      try {
+        const parsed = new URL(clean);
+        const host = parsed.hostname.replace(/^www\.|^m\.|^music\./i, '').toLowerCase();
+
+        if (host === 'youtu.be') {
+          const id = parsed.pathname.split('/').filter(Boolean)[0] || '';
+          if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
+            return { type: 'video', id, isLive: false, isShort: false };
+          }
+        }
+
+        if (host === 'studio.youtube.com') {
+          const m = parsed.pathname.match(/^\/video\/([A-Za-z0-9_-]{11})(?:\/|$)/i);
+          if (m) return { type: 'video', id: m[1], isLive: /livestreaming/i.test(parsed.pathname), isShort: false };
+        }
+
+        if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+          const vParam = parsed.searchParams.get('v');
+          if (vParam && /^[A-Za-z0-9_-]{11}$/.test(vParam)) {
+            return { type: 'video', id: vParam, isLive: false, isShort: false };
+          }
+
+          const pathMatch = parsed.pathname.match(/^\/(shorts|live|embed|v)\/([A-Za-z0-9_-]{11})(?:\/|$)/i);
+          if (pathMatch) {
+            const kind = pathMatch[1].toLowerCase();
+            return { type: 'video', id: pathMatch[2], isLive: kind === 'live', isShort: kind === 'shorts' };
+          }
+
+          const channelMatch = parsed.pathname.match(/^\/channel\/(UC[A-Za-z0-9_-]{20,26})(?:\/live)?(?:\/|$)/i);
+          if (channelMatch) {
+            return { type: 'channel_live', id: channelMatch[1], isLive: true, isShort: false };
+          }
+        }
+      } catch (e) {}
+
+      const fallback = clean.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/|v\/))([A-Za-z0-9_-]{11})/i);
+      if (fallback) {
+        return {
+          type: 'video',
+          id: fallback[1],
+          isLive: /\/live\//i.test(clean),
+          isShort: /\/shorts\//i.test(clean)
+        };
+      }
+      return null;
+    }
+
+    function buildYouTubeEmbedSrc(target, autoplay) {
+      const ap = autoplay ? 1 : 0;
+      const originParam = /^https?:$/i.test(window.location.protocol)
+        ? `&origin=${encodeURIComponent(window.location.origin)}`
+        : '';
+
+      if (target.type === 'channel_live') {
+        return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(target.id)}&autoplay=${ap}&rel=0&modestbranding=1&playsinline=1${originParam}`;
+      }
+      return `https://www.youtube.com/embed/${encodeURIComponent(target.id)}?autoplay=${ap}&rel=0&modestbranding=1&playsinline=1${originParam}`;
+    }
 
     // ================= CREATOR VIDEOS & COMMENTS =================
     window.fallbackToCommentCard = function(videoEl) {
@@ -1228,53 +1541,39 @@
       if (commentsContainer) commentsContainer.appendChild(commentCard);
     };
 
-    function isValidPlayableUrl(url) {
-      if (!url || typeof url !== 'string') return false;
-      const clean = url.trim().toLowerCase();
-      if (!clean || clean === 'none' || clean === 'null' || clean === 'n/a' || !clean.startsWith('http')) {
-        return false;
-      }
-      return true;
-    }
-
-    function extractYouTubeId(url) {
-      if (url.includes('/shorts/')) return url.split('/shorts/')[1]?.split('?')[0] || '';
-      if (url.includes('youtu.be/')) return url.split('youtu.be/')[1]?.split('?')[0] || '';
-      if (url.includes('watch?v=')) return url.split('watch?v=')[1]?.split('&')[0] || '';
-      return '';
-    }
-
     async function loadVerifiedCreatorVideos() {
       const videosContainer = document.getElementById('verifiedVideosContainer');
       const commentsContainer = document.getElementById('verifiedCommentsContainer');
       if (!videosContainer || !commentsContainer) return;
 
       try {
-        // Loads all submissions directly without waiting for admin approval
         const { data, error } = await supabaseClient
           .from('reviews_and_videos')
           .select('*')
           .order('created_at', { ascending: false });
 
-        if (error || !data || data.length === 0) return;
+        if (error || !data) return;
 
-        window.auraCreatorsData = data;
+        // Public uploads go live immediately; items marked 'Rejected' from Admin Panel stay hidden
+        const visibleData = data.filter(item => String(item.status || '').toLowerCase() !== 'rejected');
+        if (visibleData.length === 0) return;
+
+        window.auraCreatorsData = visibleData;
 
         const videoCards = [];
         const commentCards = [];
 
-        data.forEach((item, idx) => {
-          const url = (item.video_url || '').trim();
-          const hasValidVideo = isValidPlayableUrl(url);
+        visibleData.forEach((item, idx) => {
+          const url = normalizeUrl(item.video_url);
           const safeQuote = escapeHTML(item.review_text || 'Featured studio review.');
           const safeAuthor = escapeHTML(item.author_name || 'Reader');
           const safeHandle = escapeHTML(item.channel_handle || '');
 
-          const isYouTube = url.includes('youtube.com') || url.includes('youtu.be');
-          const isInstagram = url.includes('instagram.com');
-          const ytId = isYouTube ? extractYouTubeId(url) : '';
+          const isYT = isYouTubeUrl(url);
+          const isInstagram = /instagram\.com/i.test(url);
+          const ytTarget = isYT ? parseYouTubeTarget(url) : null;
 
-          const canPlay = hasValidVideo && (!isYouTube || Boolean(ytId));
+          const canPlay = Boolean(url) && (!isYT || Boolean(ytTarget));
 
           if (!canPlay) {
             commentCards.push(`
@@ -1298,9 +1597,14 @@
           let tagText = 'Studio Media';
           let mediaHTML = '';
 
-          if (isYouTube) {
-            tagText = url.includes('/shorts/') ? 'YouTube Short' : 'YouTube Video';
-            mediaHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=0&rel=0&modestbranding=1&playsinline=1" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          if (isYT && ytTarget) {
+            tagText = ytTarget.isLive
+              ? 'YouTube Live / Replay'
+              : ytTarget.isShort
+                ? 'YouTube Short'
+                : 'YouTube Video';
+
+            mediaHTML = `<iframe src="${escapeHTML(buildYouTubeEmbedSrc(ytTarget, false))}" title="Creator Video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
           } else if (isInstagram) {
             tagText = 'Instagram Reel';
             const cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
@@ -1337,7 +1641,8 @@
 
     window.openCinemaTheater = function(index) {
       const item = window.auraCreatorsData ? window.auraCreatorsData[index] : null;
-      if (!item || !isValidPlayableUrl(item.video_url)) return;
+      const url = item ? normalizeUrl(item.video_url) : '';
+      if (!item || !url) return;
 
       const modal = document.getElementById('cinemaModalBackdrop');
       const frame = document.getElementById('cinemaPlayerFrame');
@@ -1345,13 +1650,13 @@
 
       title.textContent = `${(item.author_name || 'PREVIEW').toUpperCase()} · PREVIEW`;
 
-      const url = (item.video_url || '').trim();
       let innerHTML = '';
 
-      if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        const videoId = extractYouTubeId(url);
-        innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
-      } else if (url.includes('instagram.com')) {
+      if (isYouTubeUrl(url)) {
+        const ytTarget = parseYouTubeTarget(url);
+        if (!ytTarget) return;
+        innerHTML = `<iframe src="${escapeHTML(buildYouTubeEmbedSrc(ytTarget, true))}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
+      } else if (/instagram\.com/i.test(url)) {
         const cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
         innerHTML = `<iframe src="${escapeHTML(cleanInsta)}" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
       } else {
@@ -1373,6 +1678,7 @@
       frame.innerHTML = '';
     };
 
+    renderMangaPreviewGrid();
     loadVerifiedCreatorVideos();
   </script>
   <script src="secrets.js"></script>
