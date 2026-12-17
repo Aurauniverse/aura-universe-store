@@ -197,7 +197,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 58px 24px 52px;
+    padding: 58px 24px 48px;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
@@ -239,7 +239,7 @@
 
   /* Live Delivery Status Box */
   .live-status-box {
-    margin: 28px 0 10px;
+    margin: 26px 0 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -274,14 +274,14 @@
   .delivery-timeline-note {
     font-size: 11px;
     color: var(--text-muted);
-    letter-spacing: 1.4px;
+    letter-spacing: 1.3px;
     text-transform: uppercase;
     font-weight: 700;
     font-family: 'Inter', sans-serif;
   }
 
   .hero-buttons {
-    margin-top: 26px;
+    margin-top: 24px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -547,10 +547,10 @@
 
   footer p { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 
-  /* STICKY BUY BAR */
+  /* STICKY BUY BAR (Scroll-Direction Aware) */
   .sticky-buy-bar {
     position: fixed;
-    bottom: -100px;
+    bottom: -110px;
     left: 0;
     width: 100%;
     background: rgba(252, 251, 247, 0.94);
@@ -559,8 +559,8 @@
     border-top: 1px solid var(--line);
     padding: 12px 20px;
     z-index: 99;
-    transition: bottom 0.3s ease-in-out;
-    box-shadow: 0 -6px 24px rgba(0,0,0,0.05);
+    transition: bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.06);
   }
 
   .sticky-buy-bar.visible { bottom: 0; }
@@ -637,7 +637,7 @@
     flex: 1;
   }
 
-  /* Editorial Comment-Only Card (No Video) */
+  /* Editorial Comment-Only Card (Shown Below Videos) */
   .creator-comment-card {
     background: #ffffff;
     border: 1px solid var(--poster-border);
@@ -872,27 +872,41 @@
 
   <!-- Dynamic Swup Container -->
   <main id="swup">
-    <!-- 1. CREATOR REELS & REVIEWS (Top of Page) -->
-    <section class="tone-b" id="creators" style="padding-top: 44px;">
+    <!-- 1. Hero Section (Intro + Pre-Order Button at Top) -->
+    <div class="hero" id="topHero">
+      <div class="brand-tag">Aura Universe</div>
+      <h1>ENTER THE WORLD<br>OF AURA</h1>
+      <div class="hero-rule"></div>
+      <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
+      
+      <!-- Delivery Line (Clean English) -->
+      <div class="live-status-box">
+        <div class="release-badge-title">
+          <span class="live-dot"></span> LIMITED EDITION · PRE-ORDERS LIVE (100 COPIES)
+        </div>
+        <div class="delivery-timeline-note">Nationwide Delivery Across India Starts October 10</div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="checkout.html" class="btn btn-primary" id="heroOrderBtn">Pre-Order Now</a>
+        <a href="#creators" class="btn btn-poster">Watch Creator Reels</a>
+      </div>
+    </div>
+
+    <!-- 2. Creator Videos First, Comments Below -->
+    <section class="tone-b" id="creators">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
       <p style="text-align:center; color:#57534e; max-width:460px; margin:0 auto 20px; font-size:15px; line-height:1.6;">Authentic breakdowns, reaction reels, and reader impressions directly from our anime &amp; manga community.</p>
 
-      <div class="creators-grid" id="verifiedCreatorsContainer">
-        <!-- Fallback placeholder while Supabase loads -->
-        <div class="creator-comment-card">
-          <div>
-            <div class="quote-mark">“</div>
-            <div class="creator-quote">The panel pacing and shadow choreography is something Indian manga hasn't seen before.</div>
-          </div>
-          <div class="comment-footer">
-            <div class="creator-badge-row">
-              <span class="verified-badge">✓ Verified Creator</span>
-              <span class="platform-tag">Reader Review</span>
-            </div>
-            <div class="creator-name">@AnimeIndiaPulse <span class="creator-handle">· Reviewer</span></div>
-          </div>
-        </div>
+      <!-- Videos Container (Renders First) -->
+      <div class="creators-grid" id="verifiedVideosContainer">
+        <!-- Populated automatically by JS -->
+      </div>
+
+      <!-- Comments-Only Container (Renders Below Videos) -->
+      <div class="creators-grid" id="verifiedCommentsContainer" style="margin-top: 24px;">
+        <!-- Populated automatically by JS -->
       </div>
 
       <!-- Links to Hub Pages -->
@@ -909,29 +923,8 @@
       </div>
     </section>
 
-    <!-- 2. Hero Section -->
-    <div class="hero">
-      <div class="brand-tag">Aura Universe</div>
-      <h1>ENTER THE WORLD<br>OF AURA</h1>
-      <div class="hero-rule"></div>
-      <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
-      
-      <!-- Delivery Line -->
-      <div class="live-status-box">
-        <div class="release-badge-title">
-          <span class="live-dot"></span> LIMITED EDITION · PRE-ORDERS LIVE (100 COPIES)
-        </div>
-        <div class="delivery-timeline-note">🚚 10 October se All Over India Delivery Start Hogi</div>
-      </div>
-
-      <div class="hero-buttons">
-        <a href="checkout.html" class="btn btn-primary" id="heroOrderBtn">Pre-Order Now</a>
-        <a href="#story" class="btn btn-poster">Explore Universe</a>
-      </div>
-    </div>
-
     <!-- 3. Story Section -->
-    <section class="tone-b" id="story">
+    <section class="tone-a" id="story">
       <div class="section-eyebrow">The Story</div>
       <div class="section-title">Aura Power of Shadow</div>
       <p class="section-text story-body">
@@ -941,7 +934,7 @@
     </section>
 
     <!-- 4. Manga Release -->
-    <section class="tone-a" id="manga">
+    <section class="tone-b" id="manga">
       <div class="section-eyebrow">Featured Release</div>
       <div class="section-title">Chapter One</div>
       
@@ -960,7 +953,7 @@
     </section>
 
     <!-- 5. Why Aura -->
-    <section class="tone-b">
+    <section class="tone-a">
       <div class="section-eyebrow">Why Aura</div>
       <div class="section-title">Built Different</div>
       
@@ -997,7 +990,7 @@
     </section>
 
     <!-- 6. Shipping -->
-    <section class="tone-a">
+    <section class="tone-b">
       <div class="section-eyebrow">Shipping</div>
       <div class="section-title">Order to Doorstep</div>
       
@@ -1074,28 +1067,44 @@
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
 
+    // ================= SCROLL-DIRECTION STICKY BUY BAR =================
+    // Shows at the bottom when scrolling DOWN past the hero.
+    // Hides smoothly when scrolling back UP toward the top hero button.
+    let lastScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
       const bar = document.getElementById('stickyBuyBar');
-      if (bar) {
-        if (window.scrollY > 280) {
-          bar.classList.add('visible');
-        } else {
+      if (!bar) return;
+
+      const currentScrollY = window.scrollY;
+      const heroThreshold = 340;
+
+      if (currentScrollY <= heroThreshold) {
+        bar.classList.remove('visible');
+      } else if (currentScrollY > lastScrollY) {
+        // Scrolling DOWN -> show floating bar at bottom
+        bar.classList.add('visible');
+      } else {
+        // Scrolling UP -> keep visible only if still deep down, or hide smoothly near top
+        if (currentScrollY < 500) {
           bar.classList.remove('visible');
         }
       }
-    });
+      lastScrollY = currentScrollY;
+    }, { passive: true });
 
-    // Helper: Convert a video card into a clean comment-only card if video fails to load
+    // Helper: Convert a broken video card into a clean comment card and move it to the comments section
     window.fallbackToCommentCard = function(videoEl) {
       const card = videoEl.closest('.creator-video-card');
       if (!card) return;
-      const author = card.dataset.author || 'Reader';
+      const commentsContainer = document.getElementById('verifiedCommentsContainer');
+
+      const author = card.dataset.author || 'Verified Reader';
       const handle = card.dataset.handle || '';
       const quote = card.dataset.quote || 'Featured studio review.';
-      const tag = 'Reader Review';
 
-      card.className = 'creator-comment-card';
-      card.innerHTML = `
+      const commentCard = document.createElement('div');
+      commentCard.className = 'creator-comment-card';
+      commentCard.innerHTML = `
         <div>
           <div class="quote-mark">“</div>
           <div class="creator-quote">${quote}</div>
@@ -1103,11 +1112,14 @@
         <div class="comment-footer">
           <div class="creator-badge-row">
             <span class="verified-badge">✓ VERIFIED REVIEW</span>
-            <span class="platform-tag">${tag}</span>
+            <span class="platform-tag">Reader Comment</span>
           </div>
           <div class="creator-name">${author} <span class="creator-handle">${handle ? '· ' + handle : ''}</span></div>
         </div>
       `;
+
+      card.remove();
+      if (commentsContainer) commentsContainer.appendChild(commentCard);
     };
 
     function isValidPlayableUrl(url) {
@@ -1119,9 +1131,17 @@
       return true;
     }
 
+    function extractYouTubeId(url) {
+      if (url.includes('/shorts/')) return url.split('/shorts/')[1]?.split('?')[0] || '';
+      if (url.includes('youtu.be/')) return url.split('youtu.be/')[1]?.split('?')[0] || '';
+      if (url.includes('watch?v=')) return url.split('watch?v=')[1]?.split('&')[0] || '';
+      return '';
+    }
+
     async function loadVerifiedCreatorVideos() {
-      const container = document.getElementById('verifiedCreatorsContainer');
-      if (!container) return;
+      const videosContainer = document.getElementById('verifiedVideosContainer');
+      const commentsContainer = document.getElementById('verifiedCommentsContainer');
+      if (!videosContainer || !commentsContainer) return;
 
       try {
         const { data, error } = await supabaseClient
@@ -1134,16 +1154,24 @@
 
         window.auraCreatorsData = data;
 
-        container.innerHTML = data.map((item, idx) => {
+        const videoCards = [];
+        const commentCards = [];
+
+        data.forEach((item, idx) => {
           const url = (item.video_url || '').trim();
           const hasValidVideo = isValidPlayableUrl(url);
           const safeQuote = (item.review_text || 'Featured studio creator collaboration.').replace(/"/g, '&quot;');
           const safeAuthor = (item.author_name || 'Verified Reader').replace(/"/g, '&quot;');
           const safeHandle = (item.channel_handle || '').replace(/"/g, '&quot;');
 
-          // If there is NO valid video URL (comment-only or empty link), render pure editorial Comment Card
-          if (!hasValidVideo) {
-            return `
+          const isYouTube = url.includes('youtube.com') || url.includes('youtu.be');
+          const isInstagram = url.includes('instagram.com');
+          const ytId = isYouTube ? extractYouTubeId(url) : '';
+
+          const canPlay = hasValidVideo && (!isYouTube || Boolean(ytId));
+
+          if (!canPlay) {
+            commentCards.push(`
               <div class="creator-comment-card">
                 <div>
                   <div class="quote-mark">“</div>
@@ -1157,49 +1185,26 @@
                   <div class="creator-name">${item.author_name} <span class="creator-handle">${item.channel_handle ? '· ' + item.channel_handle : ''}</span></div>
                 </div>
               </div>
-            `;
+            `);
+            return;
           }
 
           let tagText = 'Studio Media';
           let mediaHTML = '';
 
-          if (url.includes('youtube.com') || url.includes('youtu.be')) {
+          if (isYouTube) {
             tagText = url.includes('/shorts/') ? 'YouTube Short' : 'YouTube Video';
-            let videoId = '';
-            if (url.includes('/shorts/')) videoId = url.split('/shorts/')[1]?.split('?')[0];
-            else if (url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1]?.split('?')[0];
-            else if (url.includes('watch?v=')) videoId = url.split('watch?v=')[1]?.split('&')[0];
-
-            if (!videoId) {
-              // Invalid YouTube link -> render comment only
-              return `
-                <div class="creator-comment-card">
-                  <div>
-                    <div class="quote-mark">“</div>
-                    <div class="creator-quote">${item.review_text || 'Featured studio review.'}</div>
-                  </div>
-                  <div class="comment-footer">
-                    <div class="creator-badge-row">
-                      <span class="verified-badge">✓ VERIFIED REVIEW</span>
-                      <span class="platform-tag">Reader Comment</span>
-                    </div>
-                    <div class="creator-name">${item.author_name} <span class="creator-handle">${item.channel_handle ? '· ' + item.channel_handle : ''}</span></div>
-                  </div>
-                </div>
-              `;
-            }
-
-            mediaHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&playsinline=1" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-          } else if (url.includes('instagram.com')) {
+            mediaHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=0&rel=0&modestbranding=1&playsinline=1" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          } else if (isInstagram) {
             tagText = 'Instagram Reel';
-            let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
+            const cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
             mediaHTML = `<iframe src="${cleanInsta}" title="Instagram Reel" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
           } else {
             tagText = item.submission_type === 'full_video' ? 'Full Video' : 'Studio Media';
             mediaHTML = `<video src="${url}" controls playsinline preload="metadata" onerror="fallbackToCommentCard(this)" style="width:100%; height:100%; object-fit:contain; background:#0c0c0d;"></video>`;
           }
 
-          return `
+          videoCards.push(`
             <div class="creator-video-card" data-author="${safeAuthor}" data-handle="${safeHandle}" data-quote="${safeQuote}">
               <div class="creator-media-box">${mediaHTML}</div>
               <div class="creator-info-box">
@@ -1214,8 +1219,11 @@
                 </button>
               </div>
             </div>
-          `;
-        }).join('');
+          `);
+        });
+
+        videosContainer.innerHTML = videoCards.join('');
+        commentsContainer.innerHTML = commentCards.join('');
       } catch (err) {
         console.log('Creator videos sync error:', err);
       }
@@ -1235,14 +1243,10 @@
       let innerHTML = '';
 
       if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        let videoId = '';
-        if (url.includes('/shorts/')) videoId = url.split('/shorts/')[1]?.split('?')[0];
-        else if (url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1]?.split('?')[0];
-        else if (url.includes('watch?v=')) videoId = url.split('watch?v=')[1]?.split('&')[0];
-
+        const videoId = extractYouTubeId(url);
         innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
       } else if (url.includes('instagram.com')) {
-        let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
+        const cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
         innerHTML = `<iframe src="${cleanInsta}" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
       } else {
         innerHTML = `<video src="${url}" controls autoplay playsinline style="width:100%; height:100%; object-fit:contain; background:#000;"></video>`;
