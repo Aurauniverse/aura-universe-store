@@ -233,7 +233,7 @@
     padding: 14px 16px;
     border-radius: 6px;
     margin-bottom: 22px;
-    display: none;
+    display: block;
     font-size: 12px;
     color: #86efac;
     line-height: 1.5;
@@ -326,7 +326,7 @@
   <div class="submit-header">
     <div class="submit-tag">Studio Desk</div>
     <h1>Submit Video / Review</h1>
-    <p>Creators &amp; Audience Readers can submit reactions, unboxings, and feedback directly to the Studio.</p>
+    <p>Readers &amp; Creators can publish reactions, unboxings, and reviews directly to Aura Universe — live instantly.</p>
   </div>
 
   <div class="submit-container">
@@ -336,28 +336,12 @@
         <div class="form-group">
           <label>Select Submission Category</label>
           <div class="category-cards-grid">
-            <div class="cat-card active" id="cardCreator" onclick="selectCategory('creator_video')">
-              <div class="cat-icon">🎬</div>
-              <div>
-                <div class="cat-title">Verified Creator Review</div>
-                <div class="cat-desc">Requires Secret Access Key · Auto-Live</div>
-              </div>
-            </div>
-
-            <div class="cat-card" id="cardUnboxing" onclick="selectCategory('unboxing')">
-              <div class="cat-icon">📦</div>
-              <div>
-                <div class="cat-title">Manga Unboxing Video</div>
-                <div class="cat-desc">Requires Secret Access Key · Auto-Live</div>
-              </div>
-            </div>
-
-            <!-- AUDIENCE VIDEO OPTION -->
-            <div class="cat-card" id="cardAudienceVideo" onclick="selectCategory('audience_video')">
+            <!-- AUDIENCE VIDEO OPTION (Default Active) -->
+            <div class="cat-card active" id="cardAudienceVideo" onclick="selectCategory('audience_video')">
               <div class="cat-icon">📱</div>
               <div>
                 <div class="cat-title">Audience Video / Reaction</div>
-                <div class="cat-desc">No Key Needed · Goes Live After Admin Approval</div>
+                <div class="cat-desc">Open to Everyone · Goes Live Instantly</div>
               </div>
             </div>
 
@@ -365,23 +349,39 @@
               <div class="cat-icon">⭐</div>
               <div>
                 <div class="cat-title">Reader Written Review</div>
-                <div class="cat-desc">Open to All Readers · No Key Needed</div>
+                <div class="cat-desc">Open to Everyone · Goes Live Instantly</div>
+              </div>
+            </div>
+
+            <div class="cat-card" id="cardUnboxing" onclick="selectCategory('unboxing')">
+              <div class="cat-icon">📦</div>
+              <div>
+                <div class="cat-title">Manga Unboxing Video</div>
+                <div class="cat-desc">Open to Everyone · Goes Live Instantly</div>
+              </div>
+            </div>
+
+            <div class="cat-card" id="cardCreator" onclick="selectCategory('creator_video')">
+              <div class="cat-icon">🎬</div>
+              <div>
+                <div class="cat-title">Verified Creator Review</div>
+                <div class="cat-desc">Official Studio Creators · Secret Key Required</div>
               </div>
             </div>
           </div>
-          <input type="hidden" id="subCat" value="creator_video">
+          <input type="hidden" id="subCat" value="audience_video">
         </div>
 
-        <!-- Creator Secret Key Input -->
-        <div class="creator-code-box active" id="creatorCodeGroup">
+        <!-- Creator Secret Key Input (Only for Verified Creator) -->
+        <div class="creator-code-box" id="creatorCodeGroup">
           <label>🔑 Creator Secret Access Key</label>
           <p style="font-size:11.5px; color:var(--dim); margin-bottom:8px; line-height:1.5;">Enter the private key assigned to your channel by Aura Universe Studio.</p>
-          <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-CR-99" autocomplete="off" required>
+          <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-CR-99" autocomplete="off">
         </div>
 
-        <!-- Audience Approval Notice -->
+        <!-- Instant Publish Notice -->
         <div class="approval-notice-box" id="audienceNoticeGroup">
-          🛡️ <strong>Audience Submission:</strong> Aapko kisi access key ki zaroorat nahi hai. Aapki video submit hone ke baad Studio Admin se verify hogi aur approve hone par website par publish ho jayegi!
+          ⚡ <strong>Instant Publish:</strong> No access key or admin approval needed. Your video or review will go live on the website immediately after submission!
         </div>
 
         <div class="form-group">
@@ -396,12 +396,12 @@
 
         <div id="videoFieldsGroup">
           <div class="form-group">
-            <label>Video Link (YouTube / Shorts / Unlisted / Drive)</label>
+            <label>Video Link (YouTube / Shorts / Instagram / Drive)</label>
             <input type="url" id="subUrl" placeholder="https://www.youtube.com/shorts/... or video link">
           </div>
 
           <div class="tip-box">
-            💡 <strong>100MB se badi videos ke liye:</strong> Video ko YouTube par <em>Unlisted</em> upload karein aur upar link paste kar dein. Isse 10GB tak ki video bina kisi wait ke upload ho jayegi!
+            💡 <strong>For videos larger than 100MB:</strong> Upload your video to YouTube (Public or Unlisted) and paste the link above for instant publishing.
           </div>
 
           <div style="text-align: center; color: var(--dim); font-size: 11px; margin: 16px 0 14px 0; font-family:'Cinzel',serif;">— OR DIRECT FILE UPLOAD (UP TO 100 MB) —</div>
@@ -425,7 +425,7 @@
           </div>
         </div>
 
-        <div class="form-group" id="ratingGroup" style="display:none;">
+        <div class="form-group" id="ratingGroup">
           <label>Star Rating</label>
           <select id="subRating">
             <option value="5">★★★★★ - 5 / 5 (Masterpiece)</option>
@@ -439,7 +439,7 @@
           <textarea id="subCaption" rows="4" placeholder="Tell us your review, unboxing thoughts, or reaction..." required></textarea>
         </div>
 
-        <button type="submit" class="btn-submit" id="submitBtn">Transmit to Studio</button>
+        <button type="submit" class="btn-submit" id="submitBtn">Publish Now</button>
       </form>
     </div>
   </div>
@@ -494,11 +494,11 @@
         keyInput.required = true;
       } else if (catValue === 'unboxing') {
         document.getElementById('cardUnboxing').classList.add('active');
-        codeGroup.classList.add('active');
-        audienceNotice.style.display = 'none';
+        codeGroup.classList.remove('active');
+        audienceNotice.style.display = 'block';
         videoGroup.style.display = 'block';
-        ratingGroup.style.display = 'none';
-        keyInput.required = true;
+        ratingGroup.style.display = 'block';
+        keyInput.required = false;
       } else if (catValue === 'audience_video') {
         document.getElementById('cardAudienceVideo').classList.add('active');
         codeGroup.classList.remove('active');
@@ -509,7 +509,7 @@
       } else if (catValue === 'written') {
         document.getElementById('cardWritten').classList.add('active');
         codeGroup.classList.remove('active');
-        audienceNotice.style.display = 'none';
+        audienceNotice.style.display = 'block';
         videoGroup.style.display = 'none';
         ratingGroup.style.display = 'block';
         keyInput.required = false;
@@ -522,7 +522,7 @@
         const sizeMb = file.size / (1024 * 1024);
 
         if (sizeMb > 100) {
-          alert(`⚠️ File Size ${sizeMb.toFixed(1)} MB hai!\n\nCloudinary 100 MB se badi file accept nahi karta.\n\nKripya is video ko YouTube (Unlisted / Shorts) par upload karke upar direct link paste karein.`);
+          alert(`⚠️ File size is ${sizeMb.toFixed(1)} MB!\n\nDirect upload supports up to 100 MB.\n\nPlease upload this video to YouTube (Unlisted or Shorts) and paste the link above.`);
           input.value = '';
           selectedGalleryFile = null;
           document.getElementById('galleryFileLabel').textContent = 'Choose Video from Device (Max 100 MB)';
@@ -575,7 +575,7 @@
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Processing...';
+      btn.textContent = 'Publishing...';
 
       const cat = document.getElementById('subCat').value;
       const author = document.getElementById('subAuthor').value.trim();
@@ -584,12 +584,12 @@
       const caption = document.getElementById('subCaption').value.trim();
       const enteredCode = document.getElementById('creatorKeyInput').value.trim().toUpperCase();
 
-      // Only verified creator categories require access code
-      if (cat === 'creator_video' || cat === 'unboxing') {
+      // Only Official Verified Creator category requires access key
+      if (cat === 'creator_video') {
         if (!enteredCode) {
-          alert('Access Denied: Creator Key is required.');
+          alert('Access Denied: Creator Key is required for Verified Creator badge.');
           btn.disabled = false;
-          btn.textContent = 'Transmit to Studio';
+          btn.textContent = 'Publish Now';
           return;
         }
 
@@ -603,7 +603,7 @@
         if (codeErr || !creatorData) {
           alert('❌ Access Denied: Invalid Creator Secret Key.');
           btn.disabled = false;
-          btn.textContent = 'Transmit to Studio';
+          btn.textContent = 'Publish Now';
           return;
         }
       }
@@ -627,7 +627,7 @@
           alert('Upload Failed: ' + upErr.message);
           progressContainer.style.display = 'none';
           btn.disabled = false;
-          btn.textContent = 'Transmit to Studio';
+          btn.textContent = 'Publish Now';
           return;
         }
       }
@@ -635,26 +635,22 @@
       if (cat !== 'written' && !finalVideoUrl) {
         alert('Please paste a video link or choose a video file (under 100MB).');
         btn.disabled = false;
-        btn.textContent = 'Transmit to Studio';
+        btn.textContent = 'Publish Now';
         return;
       }
 
-      // Map Category and Initial Status
-      let submissionType = 'reel_short';
-      let initialStatus = 'Approved'; // Creators go live automatically
+      // Map Category — ALL go live immediately (status: 'Approved')
+      let submissionType = 'fan_video';
+      const initialStatus = 'Approved';
 
       if (cat === 'creator_video') {
         submissionType = 'full_video';
-        initialStatus = 'Approved';
       } else if (cat === 'unboxing') {
         submissionType = 'reel_short';
-        initialStatus = 'Approved';
       } else if (cat === 'audience_video') {
         submissionType = 'fan_video';
-        initialStatus = 'Pending'; // Needs Admin Approval
       } else if (cat === 'written') {
         submissionType = 'fan_review';
-        initialStatus = 'Pending';
       }
 
       let platform = 'text_only';
@@ -679,24 +675,22 @@
 
         if (error) throw error;
 
-        if (cat === 'audience_video') {
-          alert('✓ Video Received! Aapki video Studio Desk par submit ho gayi hai aur Admin review ke baad website par publish ho jayegi.');
-        } else if (cat === 'written') {
-          alert('✓ Review Received! Thank you for supporting Aura Universe.');
+        if (cat === 'written') {
+          alert('✓ Published! Your review is now live on Aura Universe.');
         } else {
-          alert('✓ Creator Video Live! Published instantly to Aura Universe.');
+          alert('✓ Published! Your video is now live on Aura Universe.');
         }
 
         document.getElementById('submissionForm').reset();
         selectedGalleryFile = null;
         document.getElementById('galleryFileLabel').textContent = 'Choose Video from Device (Max 100 MB)';
         progressContainer.style.display = 'none';
-        selectCategory('creator_video');
+        selectCategory('audience_video');
       } catch (err) {
         alert('Submission failed: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Transmit to Studio';
+        btn.textContent = 'Publish Now';
       }
     }
   </script>
