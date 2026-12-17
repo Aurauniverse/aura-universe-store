@@ -33,6 +33,7 @@
     min-height: 100vh;
     padding-bottom: 90px;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, .nav-brand, .btn { font-family: 'Cinzel', serif; }
@@ -42,8 +43,9 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(252, 251, 247, 0.96);
-    backdrop-filter: blur(6px);
+    background: rgba(252, 251, 247, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
     padding: 16px 20px;
     display: flex;
@@ -170,10 +172,12 @@
     border-radius: 2px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    transition: background 0.2s ease;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 16px rgba(28, 25, 23, 0.12);
   }
   .btn-submit-unboxing:hover {
     background: var(--dark-btn-hover);
+    transform: translateY(-1px);
   }
 
   .unboxing-container {
@@ -193,14 +197,21 @@
     border: 1px solid var(--line);
     border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(28, 25, 23, 0.09);
+    border-color: var(--poster-border);
   }
 
   .player-wrapper {
     position: relative;
     width: 100%;
     height: 440px;
-    background: #000;
+    background: #0c0c0d;
   }
 
   .player-wrapper iframe, .player-wrapper video {
@@ -209,6 +220,7 @@
     border: none;
     display: block;
     object-fit: contain;
+    background: #0c0c0d;
   }
 
   .meta-bar {
@@ -299,57 +311,77 @@
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
 
+    function isValidPlayableUrl(url) {
+      if (!url || typeof url !== 'string') return false;
+      const clean = url.trim().toLowerCase();
+      if (!clean || clean === 'none' || clean === 'null' || clean === 'n/a' || !clean.startsWith('http')) {
+        return false;
+      }
+      return true;
+    }
+
+    function extractYouTubeId(url) {
+      if (url.includes('/shorts/')) return url.split('/shorts/')[1]?.split('?')[0] || '';
+      if (url.includes('v=')) return url.split('v=')[1]?.split('&')[0] || '';
+      if (url.includes('youtu.be/')) return url.split('youtu.be/')[1]?.split('?')[0] || '';
+      return '';
+    }
+
     function getEmbedHTML(url) {
-      if (!url) return '';
       const cleanUrl = url.trim();
 
       if (cleanUrl.includes('youtube.com') || cleanUrl.includes('youtu.be')) {
-        let vid = '';
-        if (cleanUrl.includes('/shorts/')) vid = cleanUrl.split('/shorts/')[1]?.split('?')[0];
-        else if (cleanUrl.includes('v=')) vid = cleanUrl.split('v=')[1]?.split('&')[0];
-        else if (cleanUrl.includes('youtu.be/')) vid = cleanUrl.split('youtu.be/')[1]?.split('?')[0];
-
-        if (vid) {
-          return `<div class="player-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=0&rel=0" allowfullscreen></iframe></div>`;
-        }
+        const vid = extractYouTubeId(cleanUrl);
+        if (!vid) return '';
+        return `<div class="player-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=0&rel=0&modestbranding=1&playsinline=1" allowfullscreen></iframe></div>`;
       }
 
       if (cleanUrl.includes('instagram.com')) {
-        let clean = cleanUrl.split('?')[0].replace(/\/$/, '');
-        return `<div class="player-wrapper"><iframe src="${clean}/embed" scrolling="no" frameborder="0" allowfullscreen></iframe></div>`;
+        const clean = cleanUrl.split('?')[0].replace(/\/$/, '');
+        return `<div class="player-wrapper"><iframe src="${clean}/embed/captioned/" scrolling="no" frameborder="0" allowfullscreen></iframe></div>`;
       }
 
-      return `<div class="player-wrapper"><video src="${cleanUrl}" controls playsinline preload="metadata"></video></div>`;
+      return `<div class="player-wrapper"><video src="${cleanUrl}" controls playsinline preload="metadata" onerror="this.closest('.video-card').remove()"></video></div>`;
     }
 
     async function loadUnboxingData() {
       const grid = document.getElementById('unboxingGrid');
       try {
+        // Fetch all submissions directly without waiting for admin approval
         const { data, error } = await supabaseClient
           .from('reviews_and_videos')
           .select('*')
-          .eq('status', 'Approved')
           .order('created_at', { ascending: false });
 
-        const videos = (data || []).filter(d => d.video_url && d.video_url.length > 5);
+        if (error) throw error;
 
-        if (videos.length === 0) {
-          grid.innerHTML = '<div class="empty-note">No approved unboxings yet. Be the first to submit!</div>';
+        const validCards = (data || [])
+          .filter(d => isValidPlayableUrl(d.video_url))
+          .map(v => {
+            const embed = getEmbedHTML(v.video_url);
+            if (!embed) return '';
+            return `
+              <div class="video-card">
+                ${embed}
+                <div class="meta-bar">
+                  <div class="meta-author">${v.author_name}</div>
+                  <div class="meta-sub">📍 ${v.channel_handle || 'Reader Submission'}</div>
+                  <div class="meta-caption">"${v.review_text || 'Physical edition unboxing'}"</div>
+                </div>
+              </div>
+            `;
+          })
+          .filter(Boolean);
+
+        if (validCards.length === 0) {
+          grid.innerHTML = '<div class="empty-note">No unboxings yet. Be the first to submit!</div>';
           return;
         }
 
-        grid.innerHTML = videos.map(v => `
-          <div class="video-card">
-            ${getEmbedHTML(v.video_url)}
-            <div class="meta-bar">
-              <div class="meta-author">${v.author_name}</div>
-              <div class="meta-sub">📍 ${v.channel_handle || 'Verified Reader'}</div>
-              <div class="meta-caption">"${v.review_text || 'Physical edition unboxing'}"</div>
-            </div>
-          </div>
-        `).join('');
+        grid.innerHTML = validCards.join('');
       } catch (err) {
         console.error(err);
+        grid.innerHTML = '<div class="empty-note">Unable to load unboxings right now. Please refresh.</div>';
       }
     }
 
