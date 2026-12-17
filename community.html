@@ -271,12 +271,14 @@
     padding-top: 56.25%; /* 16:9 for Full Videos */
   }
 
-  .player-wrapper iframe {
+  .player-wrapper iframe,
+  .player-wrapper video {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
     border: none;
     background: #000000;
+    object-fit: contain;
   }
 
   .meta-bar {
@@ -471,7 +473,7 @@
     <div class="hub-section" id="reels">
       <div class="hub-section-title">Fan Instagram Reels <span>[SECTION 01]</span></div>
       <div class="video-grid" id="reelsContainer">
-        <div class="empty-note">Awaiting approved fan Instagram reels...</div>
+        <div class="empty-note">No Instagram reels yet. Be the first to share!</div>
       </div>
     </div>
 
@@ -479,15 +481,15 @@
     <div class="hub-section" id="shorts">
       <div class="hub-section-title">YouTube Shorts <span>[SECTION 02]</span></div>
       <div class="video-grid" id="shortsContainer">
-        <div class="empty-note">Awaiting approved YouTube shorts...</div>
+        <div class="empty-note">No YouTube shorts yet. Be the first to share!</div>
       </div>
     </div>
 
     <!-- SECTION 3: FULL VIDEO REVIEWS -->
     <div class="hub-section" id="fullVideos">
-      <div class="hub-section-title">Full Video Unboxings <span>[SECTION 03]</span></div>
+      <div class="hub-section-title">Full Video Unboxings &amp; Uploads <span>[SECTION 03]</span></div>
       <div class="video-grid" id="fullVideosContainer">
-        <div class="empty-note">Awaiting approved full video unboxings...</div>
+        <div class="empty-note">No video unboxings yet. Be the first to share!</div>
       </div>
     </div>
 
@@ -495,13 +497,13 @@
     <div class="hub-section" id="fanReviews">
       <div class="hub-section-title">Reader Reviews &amp; Ratings <span>[SECTION 04]</span></div>
       <div class="fan-grid" id="fanReviewsContainer">
-        <div class="empty-note">Awaiting verified reader reviews...</div>
+        <div class="empty-note">No reader reviews yet. Be the first to share!</div>
       </div>
     </div>
 
     <!-- SECTION 5: SUBMISSION DESK -->
     <div class="hub-section" id="submitReview">
-      <div class="hub-section-title">Submit Video / Review <span>[SECTION 05]</span></div>
+      <div class="hub-section-title">Submit Video / Review <span>[INSTANT PUBLISH]</span></div>
       <div class="form-box">
         <form id="submissionForm">
           <div class="form-group">
@@ -543,7 +545,7 @@
             <textarea id="subText" rows="3" placeholder="Write your thoughts on the story, ink art, or physical copy..." required></textarea>
           </div>
 
-          <button type="submit" class="btn-submit" id="submitBtn">Transmit to Studio</button>
+          <button type="submit" class="btn-submit" id="submitBtn">Publish Now</button>
         </form>
       </div>
     </div>
@@ -616,7 +618,7 @@
         if (vid) {
           const isVert = (type === 'youtube_short' || type === 'reel_short' || cleanUrl.includes('/shorts/'));
           const pClass = isVert ? 'player-wrapper vertical' : 'player-wrapper horizontal';
-          return `<div class="${pClass}"><iframe src="https://www.youtube.com/embed/${vid}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+          return `<div class="${pClass}"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
         }
       }
       
@@ -627,21 +629,46 @@
         return `<div class="player-wrapper vertical"><iframe src="${clean}embed/" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe></div>`;
       }
 
+      // Direct MP4 / Cloudinary Video Support (from submit.html uploads)
+      if (cleanUrl.startsWith('http')) {
+        const isVert = (type === 'reel_short' || type === 'fan_video');
+        const pClass = isVert ? 'player-wrapper vertical' : 'player-wrapper horizontal';
+        return `<div class="${pClass}"><video src="${cleanUrl}" controls playsinline preload="metadata"></video></div>`;
+      }
+
       return '';
     }
 
     async function loadCommunityContent() {
+      // Loads all submissions directly without waiting for approval
       const { data, error } = await supabaseClient
         .from('reviews_and_videos')
         .select('*')
-        .eq('status', 'Approved')
         .order('created_at', { ascending: false });
 
       if (error || !data) return;
 
-      const igReels = data.filter(d => d.submission_type === 'instagram_reel' || (d.submission_type === 'reel_short' && d.video_url?.includes('instagram.com')));
-      const ytShorts = data.filter(d => d.submission_type === 'youtube_short' || (d.submission_type === 'reel_short' && d.video_url?.includes('youtu')));
-      const fulls = data.filter(d => d.submission_type === 'full_video');
+      const igReels = data.filter(d =>
+        d.video_url && (
+          d.submission_type === 'instagram_reel' ||
+          d.video_url.includes('instagram.com')
+        )
+      );
+
+      const ytShorts = data.filter(d =>
+        d.video_url && (
+          d.submission_type === 'youtube_short' ||
+          d.video_url.includes('/shorts/') ||
+          (d.submission_type === 'reel_short' && (d.video_url.includes('youtube.com') || d.video_url.includes('youtu.be')))
+        )
+      );
+
+      const fulls = data.filter(d =>
+        d.video_url &&
+        !igReels.includes(d) &&
+        !ytShorts.includes(d)
+      );
+
       const fans = data.filter(d => d.submission_type === 'fan_review' || (!d.video_url && d.review_text));
 
       const reelsBox = document.getElementById('reelsContainer');
@@ -652,33 +679,33 @@
       if (igReels.length > 0) {
         reelsBox.innerHTML = igReels.map(r => createVideoCardHTML(r, 'instagram_reel')).join('');
       } else {
-        reelsBox.innerHTML = '<div class="empty-note">Awaiting approved fan Instagram reels...</div>';
+        reelsBox.innerHTML = '<div class="empty-note">No Instagram reels yet. Be the first to share!</div>';
       }
 
       if (ytShorts.length > 0) {
         shortsBox.innerHTML = ytShorts.map(s => createVideoCardHTML(s, 'youtube_short')).join('');
       } else {
-        shortsBox.innerHTML = '<div class="empty-note">Awaiting approved YouTube shorts...</div>';
+        shortsBox.innerHTML = '<div class="empty-note">No YouTube shorts yet. Be the first to share!</div>';
       }
 
       if (fulls.length > 0) {
-        fullsBox.innerHTML = fulls.map(f => createVideoCardHTML(f, 'full_video')).join('');
+        fullsBox.innerHTML = fulls.map(f => createVideoCardHTML(f, f.submission_type || 'full_video')).join('');
       } else {
-        fullsBox.innerHTML = '<div class="empty-note">Awaiting approved full video unboxings...</div>';
+        fullsBox.innerHTML = '<div class="empty-note">No video unboxings yet. Be the first to share!</div>';
       }
 
       if (fans.length > 0) {
         fansBox.innerHTML = fans.map(f => `
           <div class="fan-box">
             <div>
-              <div class="fan-score">${'★'.repeat(f.rating || 5)} [Verified Reader]</div>
+              <div class="fan-score">${'★'.repeat(f.rating || 5)} [Reader Review]</div>
               <div class="fan-quote">"${f.review_text}"</div>
             </div>
             <div class="fan-name">— ${f.author_name} <span style="font-size:11px; color:var(--dim); font-weight:400;">(${f.channel_handle || 'Reader'})</span></div>
           </div>
         `).join('');
       } else {
-        fansBox.innerHTML = '<div class="empty-note">Awaiting verified reader reviews...</div>';
+        fansBox.innerHTML = '<div class="empty-note">No reader reviews yet. Be the first to share!</div>';
       }
     }
 
@@ -753,7 +780,7 @@
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Transmitting...';
+      btn.textContent = 'Publishing...';
 
       const type = document.getElementById('subType').value;
       const author = document.getElementById('subAuthor').value.trim();
@@ -764,7 +791,8 @@
 
       let platform = 'text_only';
       if (url.includes('youtube.com') || url.includes('youtu.be')) platform = 'youtube';
-      if (url.includes('instagram.com')) platform = 'instagram';
+      else if (url.includes('instagram.com')) platform = 'instagram';
+      else if (url) platform = 'stream_cdn';
 
       const { error } = await supabaseClient
         .from('reviews_and_videos')
@@ -776,18 +804,20 @@
           video_url: url || null,
           rating: rating,
           review_text: text,
-          status: 'Pending',
+          status: 'Approved',
           comments: []
         }]);
 
       if (error) {
-        alert('Transmission Failed: ' + error.message);
+        alert('Publishing Failed: ' + error.message);
       } else {
-        alert('Submission Transmitted! It will appear live once approved by the Studio Admin.');
+        alert('✓ Published! Your submission is now live on Aura Universe.');
         document.getElementById('submissionForm').reset();
+        toggleFields();
+        loadCommunityContent();
       }
       btn.disabled = false;
-      btn.textContent = 'Transmit to Studio';
+      btn.textContent = 'Publish Now';
     });
 
     loadCommunityContent();
