@@ -532,6 +532,20 @@
   .btn-mod-reject {
     flex: 1; background: #b91c1c; color: #fff; border: none; padding: 8px; font-size: 11px; font-family: var(--font-script); font-weight: 700; cursor: pointer; border-radius: 3px;
   }
+  .btn-mod-delete {
+    background: transparent;
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    padding: 8px 12px;
+    font-size: 11px;
+    font-family: var(--font-script);
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .btn-mod-delete:hover {
+    background: rgba(239, 68, 68, 0.18);
+  }
 
   .empty-msg { text-align: center; color: var(--dim); padding: 40px 20px; font-size: 13px; }
 </style>
@@ -949,7 +963,6 @@ ${code}
     const container = document.getElementById('stateSectionsContainer');
     container.innerHTML = '<div class="empty-msg">FETCHING STUDIO ARCHIVE LOGS...</div>';
 
-    // Direct clean query to fetch all valid orders without over-filtering
     const { data: orders, error } = await supabaseClient
       .from('orders')
       .select('*')
@@ -1338,6 +1351,15 @@ ${code}
   };
 
   // ================= MODERATION LOGIC ================= //
+  function escapeModHTML(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   async function loadModerationData() {
     const container = document.getElementById('moderationContainer');
     container.innerHTML = '<div class="empty-msg">Fetching submissions from community hub...</div>';
@@ -1348,7 +1370,7 @@ ${code}
       .order('created_at', { ascending: false });
 
     if (error) {
-      container.innerHTML = `<div class="empty-msg" style="color: #ef4444;">Error: ${error.message}</div>`;
+      container.innerHTML = `<div class="empty-msg" style="color: #ef4444;">Error: ${escapeModHTML(error.message)}</div>`;
       return;
     }
 
@@ -1386,37 +1408,49 @@ ${code}
 
     container.innerHTML = filtered.map(item => {
       let typeBadge = '';
-      if (item.submission_type === 'reel_short') typeBadge = '<span class="mod-badge-type type-reel">📱 Reel / Short</span>';
-      else if (item.submission_type === 'full_video') typeBadge = '<span class="mod-badge-type type-video">🎬 Creator Video</span>';
-      else if (item.submission_type === 'fan_video') typeBadge = '<span class="mod-badge-type type-audience">👥 Audience Video</span>';
-      else typeBadge = '<span class="mod-badge-type type-fan">⭐ Reader Written Review</span>';
+      if (item.submission_type === 'reel_short' || item.submission_type === 'instagram_reel' || item.submission_type === 'youtube_short') {
+        typeBadge = '<span class="mod-badge-type type-reel">📱 Reel / Short</span>';
+      } else if (item.submission_type === 'full_video') {
+        typeBadge = '<span class="mod-badge-type type-video">🎬 Creator Video</span>';
+      } else if (item.submission_type === 'fan_video') {
+        typeBadge = '<span class="mod-badge-type type-audience">👥 Audience Video</span>';
+      } else {
+        typeBadge = '<span class="mod-badge-type type-fan">⭐ Reader Written Review</span>';
+      }
+
+      const safeAuthor = escapeModHTML(item.author_name || 'Anonymous');
+      const safeHandle = escapeModHTML(item.channel_handle || 'No Handle');
+      const safeText = escapeModHTML(item.review_text || 'No caption provided');
+      const safeUrl = escapeModHTML(item.video_url || '');
+      const safeId = escapeModHTML(item.id);
 
       return `
-        <div class="mod-card" id="mod-${item.id}">
+        <div class="mod-card" id="mod-${safeId}">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
               ${typeBadge}
-              <span class="mod-status-tag status-${item.status}">● ${item.status}</span>
+              <span class="mod-status-tag status-${escapeModHTML(item.status)}">● ${escapeModHTML(item.status)}</span>
             </div>
 
             <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:4px; margin-top:6px;">
-              ${item.author_name} <span style="font-size:11px; color:var(--dim); font-weight:400;">(${item.channel_handle || 'No Handle'})</span>
+              ${safeAuthor} <span style="font-size:11px; color:var(--dim); font-weight:400;">(${safeHandle})</span>
             </div>
 
             ${item.video_url ? `
               <div style="font-size:11px; margin-bottom:8px;">
-                <a href="${item.video_url}" target="_blank" style="color:#38bdf8; text-decoration:none;">🔗 Open Submitted Video ↗</a>
+                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:none;">🔗 Open Submitted Video ↗</a>
               </div>
             ` : ''}
 
-            ${item.rating ? `<div style="color:#f59e0b; font-size:12px; margin-bottom:6px;">${'★'.repeat(item.rating)}</div>` : ''}
+            ${item.rating ? `<div style="color:#f59e0b; font-size:12px; margin-bottom:6px;">${'★'.repeat(Math.min(5, Math.max(1, item.rating)))}</div>` : ''}
 
-            <p style="font-size:12px; color:#d4d4d8; line-height:1.5;">"${item.review_text || 'No caption provided'}"</p>
+            <p style="font-size:12px; color:#d4d4d8; line-height:1.5;">"${safeText}"</p>
           </div>
 
           <div class="mod-actions">
-            ${item.status !== 'Approved' ? `<button class="btn-mod-approve" onclick="updateSubStatus(${item.id}, 'Approved')">✓ Approve (Go Live)</button>` : ''}
-            ${item.status !== 'Rejected' ? `<button class="btn-mod-reject" onclick="updateSubStatus(${item.id}, 'Rejected')">✕ Reject</button>` : ''}
+            ${item.status !== 'Approved' ? `<button class="btn-mod-approve" onclick="updateSubStatus('${safeId}', 'Approved')">✓ Approve</button>` : ''}
+            ${item.status !== 'Rejected' ? `<button class="btn-mod-reject" onclick="updateSubStatus('${safeId}', 'Rejected')">✕ Hide</button>` : ''}
+            <button class="btn-mod-delete" title="Delete permanently" onclick="deleteSubmission('${safeId}', '${safeAuthor.replace(/'/g, "\\'")}')">🗑 Delete</button>
           </div>
         </div>
       `;
@@ -1432,12 +1466,32 @@ ${code}
 
       if (error) return alert('Update failed: ' + error.message);
 
-      const target = allLoadedSubmissions.find(s => s.id === id);
+      const target = allLoadedSubmissions.find(s => String(s.id) === String(id));
       if (target) target.status = newStatus;
 
       renderModStats(allLoadedSubmissions);
       renderModerationCards(allLoadedSubmissions, 'ALL');
     } catch (err) { alert('Network error updating submission.'); }
+  };
+
+  // 1-Click Permanent Delete for Spam / Unwanted Public Uploads
+  window.deleteSubmission = async function(id, authorName) {
+    if (!confirm(`Permanently delete submission by "${authorName}" from website & database?`)) return;
+
+    try {
+      const { error } = await supabaseClient
+        .from('reviews_and_videos')
+        .delete()
+        .eq('id', id);
+
+      if (error) return alert('Delete failed: ' + error.message);
+
+      allLoadedSubmissions = allLoadedSubmissions.filter(s => String(s.id) !== String(id));
+      renderModStats(allLoadedSubmissions);
+      renderModerationCards(allLoadedSubmissions, 'ALL');
+    } catch (err) {
+      alert('Network error deleting submission: ' + err.message);
+    }
   };
 </script>
 </body>
