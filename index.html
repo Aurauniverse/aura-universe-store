@@ -20,7 +20,7 @@
 <meta property="og:image" content="cover.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <script type="module" src="https://unpkg.com/@model-viewer/public@v3.3.0/dist/model-viewer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -41,13 +41,18 @@
     --poster-bg: #f5f2eb;
     --poster-border: #d6d1c4;
     --poster-ink: #1c1917;
+    --shadow-soft: 0 10px 30px rgba(28, 25, 23, 0.05);
+    --shadow-hover: 0 16px 38px rgba(28, 25, 23, 0.09);
   }
+
+  html { scroll-behavior: smooth; }
 
   body {
     background: var(--bg);
     color: var(--text-main);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, .brand-tag, .btn, .release-badge-title, .cinema-title {
@@ -70,10 +75,11 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(252, 251, 247, 0.96);
-    backdrop-filter: blur(6px);
+    background: rgba(252, 251, 247, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
-    padding: 16px 20px;
+    padding: 15px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -83,27 +89,34 @@
     font-family: 'Cinzel', serif;
     font-size: 14px;
     font-weight: 700;
-    letter-spacing: 2.5px;
+    letter-spacing: 3.2px;
     color: var(--text-main);
     text-decoration: none;
   }
 
   .nav-toggle {
-    background: none;
-    border: 1.5px solid var(--text-main);
+    background: transparent;
+    border: 1px solid var(--poster-border);
+    border-radius: 2px;
     width: 38px;
     height: 38px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
     cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-toggle:hover {
+    border-color: var(--text-main);
+    background: var(--bg-alt);
   }
 
   .nav-toggle span {
     width: 16px;
-    height: 2px;
+    height: 1.5px;
     background: var(--text-main);
     display: block;
   }
@@ -113,17 +126,18 @@
     position: fixed;
     top: 0;
     right: -100%;
-    width: 80%;
+    width: 82%;
     max-width: 320px;
     height: 100vh;
-    background: #ffffff;
+    background: #fcfbf7;
     border-left: 1px solid var(--line);
     z-index: 200;
-    transition: right 0.3s ease;
-    padding: 28px 24px;
+    transition: right 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 28px 26px;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    box-shadow: -12px 0 40px rgba(0,0,0,0.08);
   }
 
   .nav-menu.open { right: 0; }
@@ -131,14 +145,20 @@
   .nav-menu-close {
     align-self: flex-end;
     background: none;
-    border: 1px solid var(--line);
+    border: 1px solid var(--poster-border);
     width: 34px;
     height: 34px;
     color: var(--text-main);
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
     font-family: 'Cinzel', serif;
+    transition: all 0.2s ease;
+  }
+  .nav-menu-close:hover {
+    background: var(--text-main);
+    color: #fff;
+    border-color: var(--text-main);
   }
 
   .nav-menu a {
@@ -146,20 +166,24 @@
     color: var(--text-main);
     text-decoration: none;
     font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 1.5px;
+    font-size: 12.5px;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
-    padding: 16px 0;
+    padding: 15px 0;
     border-bottom: 1px solid var(--line-soft);
-    transition: color 0.2s ease;
+    transition: padding-left 0.2s ease, color 0.2s ease;
   }
 
-  .nav-menu a:hover, .nav-menu a.active-link { color: var(--dark-grey-btn); }
+  .nav-menu a:hover, .nav-menu a.active-link {
+    color: var(--dark-grey-btn);
+    padding-left: 6px;
+  }
 
   .nav-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.3);
+    background: rgba(28, 25, 23, 0.35);
+    backdrop-filter: blur(2px);
     z-index: 150;
     display: none;
   }
@@ -167,64 +191,69 @@
 
   /* Hero Section */
   .hero {
-    min-height: 70svh;
+    min-height: 68svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 50px 24px 40px;
+    padding: 58px 24px 52px;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
 
   .brand-tag {
-    letter-spacing: 6px;
-    font-size: 11px;
+    letter-spacing: 6.5px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--text-muted);
     text-transform: uppercase;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
   }
 
   .hero h1 {
     font-size: 38px;
     font-weight: 900;
-    line-height: 1.25;
-    letter-spacing: 2px;
+    line-height: 1.24;
+    letter-spacing: 2.5px;
     max-width: 92%;
     color: var(--text-main);
   }
 
   .hero-rule {
-    width: 50px;
-    height: 2px;
+    width: 56px;
+    height: 1.5px;
     background: var(--text-main);
-    margin: 20px 0;
+    margin: 22px 0;
+    opacity: 0.85;
   }
 
   .hero p {
-    max-width: 380px;
+    max-width: 400px;
     color: var(--text-muted);
-    font-size: 16px;
-    line-height: 1.7;
+    font-size: 17px;
+    line-height: 1.75;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
   }
 
   /* Live Delivery Status Box */
   .live-status-box {
-    margin: 24px 0 10px;
+    margin: 28px 0 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     gap: 8px;
+    padding: 12px 20px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 3px;
   }
 
   .release-badge-title {
-    font-size: 12px;
-    letter-spacing: 2px;
+    font-size: 11px;
+    letter-spacing: 2.2px;
     text-transform: uppercase;
     color: var(--text-main);
     font-weight: 900;
@@ -239,19 +268,20 @@
     background: #16a34a;
     border-radius: 50%;
     display: inline-block;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
   }
 
   .delivery-timeline-note {
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--text-muted);
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
     font-weight: 700;
     font-family: 'Inter', sans-serif;
   }
 
   .hero-buttons {
-    margin-top: 22px;
+    margin-top: 26px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -262,76 +292,77 @@
   /* BUTTON STYLES */
   .btn {
     padding: 15px 22px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: 2.2px;
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
     display: block;
-    transition: all 0.2s ease;
+    transition: all 0.22s ease;
     border-radius: 2px;
     cursor: pointer;
   }
 
-  .btn:active { transform: scale(0.98); }
+  .btn:active { transform: scale(0.985); }
 
   .btn-primary {
     background: var(--dark-grey-btn) !important;
     color: var(--crystal-white) !important;
     border: 1.5px solid var(--dark-grey-btn) !important;
     font-weight: 900 !important;
-    box-shadow: none !important;
-    animation: none !important;
+    box-shadow: 0 6px 16px rgba(28, 25, 23, 0.12) !important;
   }
   .btn-primary:hover {
     background: var(--dark-grey-hover) !important;
-    color: var(--crystal-white) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(28, 25, 23, 0.18) !important;
   }
 
   .btn-poster {
     background: var(--poster-bg);
     color: var(--poster-ink) !important;
-    border: 1.5px solid var(--poster-border);
-    box-shadow: 2px 3px 0px rgba(0,0,0,0.12);
+    border: 1px solid var(--poster-border);
+    box-shadow: 2px 3px 0px rgba(0,0,0,0.08);
     font-weight: 700;
   }
   .btn-poster:hover {
     background: #ebe7dc;
     border-color: #b8b19f;
-    box-shadow: 3px 4px 0px rgba(0,0,0,0.18);
+    transform: translateY(-1px);
+    box-shadow: 3px 4px 0px rgba(0,0,0,0.12);
   }
 
-  section { padding: 70px 24px; position: relative; }
+  section { padding: 72px 24px; position: relative; }
   section + section { border-top: 1px solid var(--line); }
 
   .section-eyebrow {
-    font-size: 11px;
-    letter-spacing: 4px;
+    font-size: 10.5px;
+    letter-spacing: 4.5px;
     color: var(--text-muted);
     text-transform: uppercase;
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-weight: 700;
   }
 
   .section-title {
     font-family: 'Cinzel', serif;
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 20px;
-    letter-spacing: 1px;
+    margin-bottom: 18px;
+    letter-spacing: 1.5px;
     color: var(--text-main);
   }
 
   .section-text {
     color: var(--text-muted);
     text-align: center;
-    max-width: 460px;
+    max-width: 480px;
     margin: 0 auto;
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 18px;
+    line-height: 1.85;
   }
 
   section.tone-a { background: var(--bg); }
@@ -339,20 +370,25 @@
 
   /* Clean White Manga Card */
   .manga-card {
-    margin: 32px auto 0;
-    max-width: 320px;
+    margin: 34px auto 0;
+    max-width: 330px;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 4px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-soft);
     overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .manga-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
   }
 
   .manga-static-cover-wrapper {
     position: relative;
     width: 100%;
     background: #f5f2eb;
-    padding: 16px;
+    padding: 18px;
     border-bottom: 1px solid var(--line);
   }
 
@@ -360,13 +396,14 @@
     width: 100%;
     height: auto;
     max-height: 400px;
-    object-fit: contain; 
+    object-fit: contain;
     display: block;
     margin: 0 auto;
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.12));
   }
 
   .manga-card-body {
-    padding: 22px 20px;
+    padding: 24px 22px;
     background: var(--card);
     text-align: center;
   }
@@ -376,18 +413,20 @@
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 6px;
+    letter-spacing: 0.8px;
     color: var(--text-main);
   }
 
   .manga-card-body .meta {
-    font-size: 12px;
+    font-size: 11.5px;
+    letter-spacing: 0.6px;
     color: var(--text-muted);
     margin-bottom: 14px;
   }
 
   .manga-card-body .price {
     font-family: 'Cinzel', serif;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
     color: var(--text-main);
     margin-bottom: 18px;
@@ -395,86 +434,91 @@
 
   /* WHY AURA GRID */
   .why-grid {
-    max-width: 440px;
-    margin: 28px auto 0;
+    max-width: 460px;
+    margin: 30px auto 0;
     display: flex;
     flex-direction: column;
   }
 
   .why-item {
-    padding: 18px 4px;
+    padding: 20px 6px;
     border-top: 1px solid var(--line);
     display: flex;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
   }
 
   .why-item:last-child { border-bottom: 1px solid var(--line); }
 
   .why-index {
     font-family: 'Cinzel', serif;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-muted);
     padding-top: 2px;
     flex-shrink: 0;
-    width: 24px;
+    width: 28px;
     font-weight: 700;
+    letter-spacing: 1px;
   }
 
-  .why-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; color: var(--text-main); }
-  .why-item p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .why-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; color: var(--text-main); letter-spacing: 0.3px; }
+  .why-item p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
 
   /* SHIPPING STEP */
   .shipping-flow {
-    max-width: 420px;
-    margin: 32px auto 0;
+    max-width: 440px;
+    margin: 34px auto 0;
     display: flex;
     justify-content: space-between;
     text-align: center;
+    position: relative;
   }
 
   .shipping-step {
     flex: 1;
     font-size: 10px;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--text-muted);
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .shipping-step .step-dot {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: var(--text-main);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 0 4px var(--bg-alt);
   }
 
   /* COMMUNITY CTA BOX */
   .community-cta-box {
-    margin: 40px auto 0;
-    max-width: 640px;
+    margin: 44px auto 0;
+    max-width: 680px;
     background: var(--card);
     border: 1px solid var(--line);
-    padding: 28px 20px;
+    padding: 32px 24px;
     border-radius: 4px;
     text-align: center;
+    box-shadow: var(--shadow-soft);
   }
 
   .community-cta-box h4 {
     font-family: 'Cinzel', serif;
-    font-size: 15px;
-    margin-bottom: 6px;
+    font-size: 15.5px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
     color: var(--text-main);
   }
 
   .community-cta-box p {
-    font-size: 13px;
+    font-size: 13.5px;
     color: var(--text-muted);
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   .cta-buttons-row {
@@ -482,12 +526,12 @@
     justify-content: center;
     gap: 10px;
     flex-wrap: wrap;
-    margin-top: 16px;
+    margin-top: 20px;
   }
 
   footer {
     background: var(--bg-alt);
-    padding: 50px 24px 100px 24px;
+    padding: 54px 24px 104px 24px;
     text-align: center;
     border-top: 1px solid var(--line);
   }
@@ -496,12 +540,12 @@
     font-family: 'Cinzel', serif;
     font-weight: 700;
     font-size: 14px;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
     margin-bottom: 8px;
     color: var(--text-main);
   }
 
-  footer p { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+  footer p { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 
   /* STICKY BUY BAR */
   .sticky-buy-bar {
@@ -509,11 +553,14 @@
     bottom: -100px;
     left: 0;
     width: 100%;
-    background: rgba(252, 251, 247, 0.98);
+    background: rgba(252, 251, 247, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-top: 1px solid var(--line);
     padding: 12px 20px;
     z-index: 99;
     transition: bottom 0.3s ease-in-out;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.05);
   }
 
   .sticky-buy-bar.visible { bottom: 0; }
@@ -528,19 +575,20 @@
   }
 
   .sticky-details { display: flex; flex-direction: column; }
-  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--text-main); }
+  .sticky-title { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--text-main); letter-spacing: 0.8px; }
   .sticky-meta { font-size: 11px; color: var(--text-muted); }
   .sticky-action { display: flex; align-items: center; gap: 14px; }
   .sticky-price { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: var(--text-main); }
   .sticky-btn { padding: 10px 18px; font-size: 11px; }
 
-  /* CREATOR SHOWCASE */
+  /* CREATOR SHOWCASE & PREMIUM COMMENT CARDS */
   .creators-grid {
-    max-width: 1000px;
-    margin: 36px auto 0;
+    max-width: 1060px;
+    margin: 34px auto 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
+    align-items: stretch;
   }
 
   .creator-video-card {
@@ -550,13 +598,20 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .creator-video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--poster-border);
   }
 
   .creator-media-box {
     width: 100%;
     height: 440px;
-    background: #000;
+    background: #0c0c0d;
     position: relative;
     border-bottom: 1px solid var(--line);
     display: flex;
@@ -569,16 +624,63 @@
     height: 100%;
     border: none;
     display: block;
-    background: #000;
+    background: #0c0c0d;
     object-fit: contain;
   }
 
   .creator-info-box {
-    padding: 16px 18px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #ffffff;
+    flex: 1;
+  }
+
+  /* Editorial Comment-Only Card (No Video) */
+  .creator-comment-card {
+    background: #ffffff;
+    border: 1px solid var(--poster-border);
+    border-top: 3px solid var(--text-main);
+    border-radius: 4px;
+    padding: 28px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .creator-comment-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    line-height: 0.7;
+    color: #d6d1c4;
+    user-select: none;
+    margin-bottom: 10px;
+  }
+
+  .creator-comment-card .creator-quote {
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--text-main);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 22px;
+  }
+
+  .comment-footer {
+    border-top: 1px solid var(--line-soft);
+    padding-top: 14px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: #ffffff;
   }
 
   .creator-badge-row {
@@ -591,21 +693,22 @@
 
   .verified-badge {
     color: var(--text-main);
+    background: var(--bg-alt);
     border: 1px solid var(--line);
-    padding: 2px 6px;
+    padding: 3px 8px;
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     border-radius: 2px;
   }
 
   .platform-tag {
     font-size: 9px;
-    padding: 2px 6px;
+    padding: 3px 8px;
     border-radius: 2px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     font-weight: 600;
     border: 1px solid var(--line);
     color: #78716c;
@@ -616,6 +719,7 @@
     font-size: 14px;
     font-weight: 700;
     color: var(--text-main);
+    letter-spacing: 0.5px;
   }
 
   .creator-handle {
@@ -626,9 +730,9 @@
   }
 
   .creator-quote {
-    font-size: 13px;
+    font-size: 14.5px;
     color: #57534e;
-    line-height: 1.5;
+    line-height: 1.55;
     font-style: italic;
     font-family: 'Cormorant Garamond', serif;
   }
@@ -637,26 +741,33 @@
     background: var(--poster-bg);
     color: var(--text-main);
     border: 1px solid var(--poster-border);
-    padding: 8px 12px;
+    padding: 9px 12px;
     border-radius: 2px;
     font-size: 10px;
     font-family: 'Cinzel', serif;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.6px;
     font-weight: 700;
     cursor: pointer;
-    margin-top: 4px;
+    margin-top: auto;
     text-transform: uppercase;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .btn-theater-trigger:hover {
+    background: #ebe7dc;
+    border-color: var(--text-main);
   }
 
   /* Cinema Modal */
   .cinema-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
+    background: rgba(12, 12, 13, 0.88);
+    backdrop-filter: blur(4px);
     z-index: 2000;
     display: none;
     align-items: center;
@@ -672,37 +783,41 @@
     height: 80vh;
     max-height: 700px;
     background: #000000;
+    border: 1px solid #2b2b2e;
     border-radius: 6px;
     overflow: hidden;
     position: relative;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
   }
 
   .cinema-modal-header {
-    padding: 12px 16px;
-    background: #111111;
-    border-bottom: 1px solid #222222;
+    padding: 13px 16px;
+    background: #141416;
+    border-bottom: 1px solid #262629;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
-  .cinema-title { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+  .cinema-title { font-size: 11.5px; font-weight: 700; color: #f5f2eb; letter-spacing: 1.4px; }
 
   .cinema-close-btn {
     background: none;
     border: 1px solid #444;
-    color: #ccc;
-    width: 24px;
-    height: 24px;
+    color: #e7e5e4;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     cursor: pointer;
     font-family: 'Cinzel', serif;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.2s ease;
   }
+  .cinema-close-btn:hover { background: #2e2e34; }
 
   .cinema-player-frame {
     flex: 1;
@@ -722,6 +837,7 @@
     .hero h1 { font-size: 30px; }
     .sticky-meta { display: none; }
     .creator-media-box { height: 400px; }
+    section { padding: 56px 20px; }
   }
 </style>
 </head>
@@ -756,24 +872,25 @@
 
   <!-- Dynamic Swup Container -->
   <main id="swup">
-    <!-- 1. CREATOR REELS / VIDEOS (Moved to Top) -->
-    <section class="tone-b" id="creators" style="padding-top: 40px;">
+    <!-- 1. CREATOR REELS & REVIEWS (Top of Page) -->
+    <section class="tone-b" id="creators" style="padding-top: 44px;">
       <div class="section-eyebrow">Studio Collaborations</div>
       <div class="section-title">Verified Creator Reviews</div>
-      <p style="text-align:center; color:#57534e; max-width:440px; margin:0 auto 20px; font-size:15px;">Authentic breakdowns and reaction shorts directly from our official anime & manga reviewers.</p>
+      <p style="text-align:center; color:#57534e; max-width:460px; margin:0 auto 20px; font-size:15px; line-height:1.6;">Authentic breakdowns, reaction reels, and reader impressions directly from our anime &amp; manga community.</p>
 
       <div class="creators-grid" id="verifiedCreatorsContainer">
-        <div class="creator-video-card">
-          <div class="creator-media-box">
-            <iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" title="Creator Review" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <!-- Fallback placeholder while Supabase loads -->
+        <div class="creator-comment-card">
+          <div>
+            <div class="quote-mark">“</div>
+            <div class="creator-quote">The panel pacing and shadow choreography is something Indian manga hasn't seen before.</div>
           </div>
-          <div class="creator-info-box">
+          <div class="comment-footer">
             <div class="creator-badge-row">
-              <span class="verified-badge">✓ VERIFIED CREATOR</span>
-              <span class="platform-tag">YouTube Short</span>
+              <span class="verified-badge">✓ Verified Creator</span>
+              <span class="platform-tag">Reader Review</span>
             </div>
             <div class="creator-name">@AnimeIndiaPulse <span class="creator-handle">· Reviewer</span></div>
-            <div class="creator-quote">"The panel pacing and shadow choreography is something Indian manga hasn't seen before."</div>
           </div>
         </div>
       </div>
@@ -968,6 +1085,40 @@
       }
     });
 
+    // Helper: Convert a video card into a clean comment-only card if video fails to load
+    window.fallbackToCommentCard = function(videoEl) {
+      const card = videoEl.closest('.creator-video-card');
+      if (!card) return;
+      const author = card.dataset.author || 'Reader';
+      const handle = card.dataset.handle || '';
+      const quote = card.dataset.quote || 'Featured studio review.';
+      const tag = 'Reader Review';
+
+      card.className = 'creator-comment-card';
+      card.innerHTML = `
+        <div>
+          <div class="quote-mark">“</div>
+          <div class="creator-quote">${quote}</div>
+        </div>
+        <div class="comment-footer">
+          <div class="creator-badge-row">
+            <span class="verified-badge">✓ VERIFIED REVIEW</span>
+            <span class="platform-tag">${tag}</span>
+          </div>
+          <div class="creator-name">${author} <span class="creator-handle">${handle ? '· ' + handle : ''}</span></div>
+        </div>
+      `;
+    };
+
+    function isValidPlayableUrl(url) {
+      if (!url || typeof url !== 'string') return false;
+      const clean = url.trim().toLowerCase();
+      if (!clean || clean === 'none' || clean === 'null' || clean === 'n/a' || !clean.startsWith('http')) {
+        return false;
+      }
+      return true;
+    }
+
     async function loadVerifiedCreatorVideos() {
       const container = document.getElementById('verifiedCreatorsContainer');
       if (!container) return;
@@ -984,35 +1135,72 @@
         window.auraCreatorsData = data;
 
         container.innerHTML = data.map((item, idx) => {
-          let tagText = 'YouTube Short';
           const url = (item.video_url || '').trim();
+          const hasValidVideo = isValidPlayableUrl(url);
+          const safeQuote = (item.review_text || 'Featured studio creator collaboration.').replace(/"/g, '&quot;');
+          const safeAuthor = (item.author_name || 'Verified Reader').replace(/"/g, '&quot;');
+          const safeHandle = (item.channel_handle || '').replace(/"/g, '&quot;');
 
-          if (item.submission_type === 'reel_short' || url.includes('instagram.com')) {
-            tagText = 'Instagram Reel';
-          } else if (item.submission_type === 'full_video') {
-            tagText = 'Full Video';
-          } else {
-            tagText = 'Studio Media';
+          // If there is NO valid video URL (comment-only or empty link), render pure editorial Comment Card
+          if (!hasValidVideo) {
+            return `
+              <div class="creator-comment-card">
+                <div>
+                  <div class="quote-mark">“</div>
+                  <div class="creator-quote">${item.review_text || 'Featured studio review.'}</div>
+                </div>
+                <div class="comment-footer">
+                  <div class="creator-badge-row">
+                    <span class="verified-badge">✓ VERIFIED REVIEW</span>
+                    <span class="platform-tag">Reader Comment</span>
+                  </div>
+                  <div class="creator-name">${item.author_name} <span class="creator-handle">${item.channel_handle ? '· ' + item.channel_handle : ''}</span></div>
+                </div>
+              </div>
+            `;
           }
 
+          let tagText = 'Studio Media';
           let mediaHTML = '';
 
           if (url.includes('youtube.com') || url.includes('youtu.be')) {
+            tagText = url.includes('/shorts/') ? 'YouTube Short' : 'YouTube Video';
             let videoId = '';
             if (url.includes('/shorts/')) videoId = url.split('/shorts/')[1]?.split('?')[0];
             else if (url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1]?.split('?')[0];
             else if (url.includes('watch?v=')) videoId = url.split('watch?v=')[1]?.split('&')[0];
 
+            if (!videoId) {
+              // Invalid YouTube link -> render comment only
+              return `
+                <div class="creator-comment-card">
+                  <div>
+                    <div class="quote-mark">“</div>
+                    <div class="creator-quote">${item.review_text || 'Featured studio review.'}</div>
+                  </div>
+                  <div class="comment-footer">
+                    <div class="creator-badge-row">
+                      <span class="verified-badge">✓ VERIFIED REVIEW</span>
+                      <span class="platform-tag">Reader Comment</span>
+                    </div>
+                    <div class="creator-name">${item.author_name} <span class="creator-handle">${item.channel_handle ? '· ' + item.channel_handle : ''}</span></div>
+                  </div>
+                </div>
+              `;
+            }
+
             mediaHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&rel=0&modestbranding=1&playsinline=1" title="Creator Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
           } else if (url.includes('instagram.com')) {
+            tagText = 'Instagram Reel';
             let cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
             mediaHTML = `<iframe src="${cleanInsta}" title="Instagram Reel" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
           } else {
-            mediaHTML = `<video src="${url}" controls playsinline preload="metadata" style="width:100%; height:100%; object-fit:contain; background:#000;"></video>`;
+            tagText = item.submission_type === 'full_video' ? 'Full Video' : 'Studio Media';
+            mediaHTML = `<video src="${url}" controls playsinline preload="metadata" onerror="fallbackToCommentCard(this)" style="width:100%; height:100%; object-fit:contain; background:#0c0c0d;"></video>`;
           }
 
           return `
-            <div class="creator-video-card">
+            <div class="creator-video-card" data-author="${safeAuthor}" data-handle="${safeHandle}" data-quote="${safeQuote}">
               <div class="creator-media-box">${mediaHTML}</div>
               <div class="creator-info-box">
                 <div class="creator-badge-row">
@@ -1035,7 +1223,7 @@
 
     window.openCinemaTheater = function(index) {
       const item = window.auraCreatorsData ? window.auraCreatorsData[index] : null;
-      if (!item) return;
+      if (!item || !isValidPlayableUrl(item.video_url)) return;
 
       const modal = document.getElementById('cinemaModalBackdrop');
       const frame = document.getElementById('cinemaPlayerFrame');
