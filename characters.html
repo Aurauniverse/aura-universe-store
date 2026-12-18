@@ -66,24 +66,35 @@
   }
   .nav a.brand { color: #fff; text-decoration: none; font-size: 14px; font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 2px; }
 
-  .nav-locked-tag {
+  .nav-preorder-btn {
     font-size: 11px;
     letter-spacing: 1.5px;
-    color: #fca5a5;
+    color: #ffffff;
     font-family: 'Cinzel', serif;
     font-weight: 700;
-    border: 1px solid rgba(239, 68, 68, 0.5);
-    padding: 5px 12px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 1px solid rgba(34, 197, 94, 0.7);
+    padding: 6px 14px;
     border-radius: 3px;
-    background: rgba(239, 68, 68, 0.12);
-    box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
-    animation: navLockedPulse 2.2s infinite alternate ease-in-out;
-    user-select: none;
+    background: rgba(34, 197, 94, 0.18);
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.3);
+    animation: navLivePulse 2.2s infinite alternate ease-in-out;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 
-  @keyframes navLockedPulse {
-    0% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 8px rgba(239, 68, 68, 0.2); }
-    100% { border-color: rgba(248, 113, 113, 0.9); box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); color: #fff; }
+  .nav-preorder-btn:hover {
+    background: rgba(34, 197, 94, 0.32);
+    transform: translateY(-1px);
+  }
+
+  @keyframes navLivePulse {
+    0% { border-color: rgba(34, 197, 94, 0.5); box-shadow: 0 0 8px rgba(34, 197, 94, 0.22); }
+    100% { border-color: rgba(74, 222, 128, 0.95); box-shadow: 0 0 20px rgba(34, 197, 94, 0.55); color: #fff; }
   }
 
   /* Header */
@@ -421,7 +432,7 @@
       <a href="index.html" class="nav-back-btn">← Home</a>
       <a href="index.html" class="brand">Aura Universe</a>
     </div>
-    <span class="nav-locked-tag">🔒 Pre-Order Soon</span>
+    <a href="checkout.html" class="nav-preorder-btn">Pre-Order Now</a>
   </div>
 
   <div class="header-box">
