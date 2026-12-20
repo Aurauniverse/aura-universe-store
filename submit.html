@@ -425,7 +425,7 @@
   <div class="submit-header">
     <div class="submit-tag">Studio Desk</div>
     <h1>Submit Video / Review</h1>
-    <p>Readers &amp; Creators can publish reactions, unboxings, and reviews directly to Aura Universe — live instantly.</p>
+    <p>Readers &amp; Creators can publish reactions, unboxings, and reviews on Aura Universe. Reader submissions are reviewed before publication.</p>
   </div>
 
   <div class="submit-container">
@@ -440,7 +440,7 @@
               <div class="cat-icon">📱</div>
               <div>
                 <div class="cat-title">Audience Video / Reaction</div>
-                <div class="cat-desc">Open to Everyone · Goes Live Instantly</div>
+                <div class="cat-desc">Open to Everyone · Reviewed before publication</div>
               </div>
             </div>
 
@@ -448,7 +448,7 @@
               <div class="cat-icon">⭐</div>
               <div>
                 <div class="cat-title">Reader Written Review</div>
-                <div class="cat-desc">Open to Everyone · Goes Live Instantly</div>
+                <div class="cat-desc">Open to Everyone · Reviewed before publication</div>
               </div>
             </div>
 
@@ -456,7 +456,7 @@
               <div class="cat-icon">📦</div>
               <div>
                 <div class="cat-title">Manga Unboxing Video</div>
-                <div class="cat-desc">Open to Everyone · Goes Live Instantly</div>
+                <div class="cat-desc">Open to Everyone · Reviewed before publication</div>
               </div>
             </div>
 
@@ -480,7 +480,7 @@
 
         <!-- Instant Publish Notice -->
         <div class="approval-notice-box" id="audienceNoticeGroup">
-          ⚡ <strong>Instant Publish:</strong> No access key or admin approval needed. Your video or review will go live on the website immediately after submission!
+          <strong>Before publication</strong> · A moderator will review your submission. No creator key is needed.
         </div>
 
         <div class="form-group">
@@ -538,7 +538,7 @@
           <textarea id="subCaption" rows="4" placeholder="Tell us your review, unboxing thoughts, or reaction..." required></textarea>
         </div>
 
-        <button type="submit" class="btn-submit" id="submitBtn">Publish Now</button>
+        <button type="submit" class="btn-submit" id="submitBtn">Submit</button>
       </form>
     </div>
   </div>
@@ -674,7 +674,7 @@
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
       btn.disabled = true;
-      btn.textContent = 'Publishing...';
+      btn.textContent = 'Submitting…';
 
       const cat = document.getElementById('subCat').value;
       const author = document.getElementById('subAuthor').value.trim();
@@ -688,21 +688,16 @@
         if (!enteredCode) {
           alert('Access Denied: Creator Key is required for Verified Creator badge.');
           btn.disabled = false;
-          btn.textContent = 'Publish Now';
+          btn.textContent = 'Submit';
           return;
         }
 
-        const { data: creatorData, error: codeErr } = await supabaseClient
-          .from('verified_creators')
-          .select('*')
-          .eq('secret_code', enteredCode)
-          .eq('is_active', true)
-          .single();
+        const {data:creatorData,error:codeErr}=await supabaseClient.rpc('store_creator',{p_key:enteredCode,p_action:'profile'});
 
         if (codeErr || !creatorData) {
           alert('❌ Access Denied: Invalid Creator Secret Key.');
           btn.disabled = false;
-          btn.textContent = 'Publish Now';
+          btn.textContent = 'Submit';
           return;
         }
       }
@@ -726,7 +721,7 @@
           alert('Upload Failed: ' + upErr.message);
           progressContainer.style.display = 'none';
           btn.disabled = false;
-          btn.textContent = 'Publish Now';
+          btn.textContent = 'Submit';
           return;
         }
       }
@@ -734,13 +729,11 @@
       if (cat !== 'written' && !finalVideoUrl) {
         alert('Please paste a video link or choose a video file (under 100MB).');
         btn.disabled = false;
-        btn.textContent = 'Publish Now';
+        btn.textContent = 'Submit';
         return;
       }
 
-      // ALL submissions go live immediately (status: 'Approved')
-      let submissionType = 'fan_video';
-      const initialStatus = 'Approved';
+      let submissionType;
 
       if (cat === 'creator_video') {
         submissionType = 'full_video';
@@ -758,27 +751,13 @@
       else if (selectedGalleryFile || finalVideoUrl.includes('cloudinary')) platform = 'stream_cdn';
 
       try {
-        const { error } = await supabaseClient
-          .from('reviews_and_videos')
-          .insert([{
-            submission_type: submissionType,
-            author_name: author,
-            channel_handle: handle,
-            platform: platform,
-            video_url: finalVideoUrl || null,
-            rating: rating,
-            review_text: caption,
-            status: initialStatus,
-            comments: []
-          }]);
-
-        if (error) throw error;
-
-        if (cat === 'written') {
-          alert('✓ Published! Your review is now live on Aura Universe.');
-        } else {
-          alert('✓ Published! Your video is now live on Aura Universe.');
-        }
+        const submission={type:submissionType,url:finalVideoUrl,text:caption,author,handle,rating};
+        const verified=cat==='creator_video';
+        const {error}=verified
+          ? await supabaseClient.rpc('store_creator',{p_key:enteredCode,p_action:'publish',p_data:submission})
+          : await supabaseClient.rpc('store_submit',{p_data:submission});
+        if(error) throw error;
+        alert(verified?'Your creator video is live.':'Thanks! Your submission is waiting for review.');
 
         document.getElementById('submissionForm').reset();
         selectedGalleryFile = null;
@@ -789,7 +768,7 @@
         alert('Submission failed: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Publish Now';
+        btn.textContent = 'Submit';
       }
     }
   </script>
