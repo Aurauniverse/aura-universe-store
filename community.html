@@ -439,16 +439,16 @@
   footer .foot-brand { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; letter-spacing: 4px; margin-bottom: 8px; color: var(--text-main); }
   footer p { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 </style>
-<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=2"><script src="return.js" defer></script></head>
+<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=4"><script src="return.js?v=4" defer></script></head>
 <body class="legacy"><div class="au-bar" role="navigation" aria-label="Main">
-<a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html">Aura Universe</a>
+<a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura<small>Universe</small></span></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
 <a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
 <a class="au-wide" href="explore.html">Explore</a><a class="au-play" href="hope.html">Play</a><a class="au-track" href="track.html">Track order</a>
 <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
 </div>
 <dialog id="auMenu" class="au-drawer" aria-label="Site menu">
-<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="hope.html">The Only Hope</a><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="hope.html">Void Run</a><a href="catalogue.html#hoodies">Official merchandise</a><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
 <script>
 document.getElementById('auMenu').addEventListener('click',function(e){
   if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
@@ -547,7 +547,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
         if (vid) {
           const isVert = (type === 'youtube_short' || type === 'reel_short' || cleanUrl.includes('/shorts/'));
           const pClass = isVert ? 'player-wrapper vertical' : 'player-wrapper horizontal';
-          return `<div class="${pClass}"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+          return `<div class="${pClass}"><button type="button" class="au-watch" data-player="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1"><img loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(vid)}/hqdefault.jpg"><span>▶　Watch on YouTube</span></button></div>`;
         }
       }
       
@@ -555,7 +555,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       if (/^https:\/\/([a-z0-9-]+\.)*instagram\.com\//i.test(cleanUrl)) {
         let clean = cleanUrl.split('?')[0];
         if (!clean.endsWith('/')) clean += '/';
-        return `<div class="player-wrapper vertical"><iframe loading="lazy" src="${escapeHTML(clean)}embed/" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe></div>`;
+        return `<div class="player-wrapper vertical"><button type="button" class="au-watch" data-player="${escapeHTML(clean)}embed/"><span>▶　View Instagram reel</span></button></div>`;
       }
 
       // Direct MP4 / Cloudinary Video Support

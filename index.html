@@ -1103,18 +1103,18 @@ body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden
 .void-text a{display:inline-flex;gap:20px;align-items:center;min-height:44px;margin-top:14px;text-decoration:none;border-bottom:1px solid;font:650 15px system-ui;color:white}
 @media(max-width:740px){.void-spread{grid-template-columns:1fr}.void-art{min-height:0;aspect-ratio:1.7;background-position:right 9%;mask-image:linear-gradient(black 75%,transparent)}
 .void-text{padding:14px 6% 36px}.void-text p{font-size:16px}.edition-note{column-gap:6px}}
-</style><link rel="stylesheet" href="story.css?v=2"><script src="return.js" defer></script></head>
+</style><link rel="stylesheet" href="story.css?v=4"><script src="return.js?v=4" defer></script></head>
 <body>
 
 <div class="au-bar" role="navigation" aria-label="Main">
-<a class="au-mark" aria-current="page" href="index.html">Aura Universe</a>
+<a class="au-mark" aria-current="page" href="index.html" aria-label="Aura Universe"><span>Aura<small>Universe</small></span></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
 <a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
 <a class="au-wide" href="explore.html">Explore</a><a class="au-play" href="hope.html">Play</a><a class="au-track" href="track.html">Track order</a>
 <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
 </div>
 <dialog id="auMenu" class="au-drawer" aria-label="Site menu">
-<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="hope.html">The Only Hope</a><a aria-current="page" href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="hope.html">Void Run</a><a href="catalogue.html#hoodies">Official merchandise</a><a aria-current="page" href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
 <script>
 document.getElementById('auMenu').addEventListener('click',function(e){
   if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
@@ -1129,10 +1129,11 @@ document.getElementById('auMenu').addEventListener('click',function(e){
         <div class="ink-actions"><button type="button" onclick="openMangaPreview(0)">Read preview <span aria-hidden="true">↗</span></button><a href="product.html">Shop the book</a></div>
         <div class="edition-note"><strong>₹299</strong> delivered · 80 pages · English <a href="checkout.html">Pre-orders paused</a></div>
       </div>
-      <a class="jacket" href="product.html" aria-label="View Chapter 1 cover and details"><img src="cover.jpg" alt="Aura — Power of Shadow, Chapter 1 cover" width="3070" height="4015" fetchpriority="high"></a>
+      <a class="jacket" href="product.html" aria-label="View Chapter 1 cover and details"><img decoding="async" src="cover.jpg" alt="Aura — Power of Shadow, Chapter 1 cover" width="3070" height="4015" fetchpriority="high"></a>
     </div>
     <!-- 2. 4-Page Manga Preview (Visible Directly on Front Page) -->
-    <a href="hope.html" class="au-feature"><img src="sky.webp" loading="lazy" alt=""><span><small>Aura Universe &nbsp; / &nbsp; Game 01</small><strong>The Only Hope</strong><em>Glide through the valley. Face the Keeper.</em></span><b>Play now ↗</b></a><section class="tone-b" id="preview">
+    <a class="drop-link" href="catalogue.html#hoodies"><img src="drop7.webp" width="126" height="84" alt="" decoding="async" loading="lazy"><span><small>Official merchandise　 /　 Drop 01</small><strong>One hoodie. One free manga.</strong></span><b>₹999　→</b></a>
+    <a href="hope.html" class="au-feature"><img src="roofs.webp" loading="lazy" alt=""><span><small>Aura Universe &nbsp; / &nbsp; The Only Hope</small><strong>Void Run</strong><em>Race across the rooftops. Outrun the dark.</em></span><b>Play now ↗</b></a><section class="tone-b" id="preview">
       <div class="section-eyebrow">Chapter 01 &nbsp; / &nbsp; Free preview</div>
       <div class="section-title">Read the first four pages</div>
       <p class="section-subtitle">Open a page, then swipe or use the arrow keys to read.</p>
@@ -1259,9 +1260,9 @@ document.getElementById('auMenu').addEventListener('click',function(e){
         >
           <div class="preview-page-frame">
             <img
-              src="${escapeHTML(page.src)}"
+              data-thumb="${escapeHTML(page.src)}"
               alt="AURA: Power of Shadow — Chapter 1 ${escapeHTML(page.label)}"
-              loading="lazy"
+              decoding="async" loading="lazy" fetchpriority="low"
               onerror="handlePreviewImgError(this, '${escapeHTML(page.src)}')"
             >
           </div>
@@ -1520,16 +1521,9 @@ document.getElementById('auMenu').addEventListener('click',function(e){
                 ? 'YouTube Short'
                 : 'YouTube Video';
 
-            mediaHTML = `<iframe loading="lazy" src="${escapeHTML(buildYouTubeEmbedSrc(ytTarget, false))}" title="Creator Video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-          } else if (isInstagram) {
-            tagText = 'Instagram Reel';
-            const cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
-            mediaHTML = `<iframe loading="lazy" src="${escapeHTML(cleanInsta)}" title="Instagram Reel" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
-          } else {
-            tagText = item.submission_type === 'full_video' ? 'Full Video' : 'Studio Media';
-            mediaHTML = `<video src="${escapeHTML(url)}" controls playsinline preload="none" onerror="fallbackToCommentCard(this)" style="width:100%; height:100%; object-fit:contain; background:#0c0c0d;"></video>`;
-          }
-
+          } else tagText = isInstagram ? 'Instagram Reel' : 'Studio Media';
+          const poster = isYT && ytTarget && ytTarget.type==='video' ? `<img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${encodeURIComponent(ytTarget.id)}/hqdefault.jpg" alt="">` : '';
+          mediaHTML = `<button type="button" class="au-watch" onclick="openCinemaTheater(${idx})">${poster}<span>▶　Watch ${tagText}</span></button>`;
           videoCards.push(`
             <div class="creator-video-card" data-author="${safeAuthor}" data-handle="${safeHandle}" data-quote="${safeQuote}">
               <div class="creator-media-box">${mediaHTML}</div>
@@ -1595,6 +1589,11 @@ document.getElementById('auMenu').addEventListener('click',function(e){
     };
 
     renderMangaPreviewGrid();
+    const thumbs=document.querySelectorAll('[data-thumb]');
+    if('IntersectionObserver' in window){
+      const images=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const img=entry.target;images.unobserve(img);img.src=img.dataset.thumb}},{rootMargin:'230px'});
+      thumbs.forEach(img=>images.observe(img))
+    }else thumbs.forEach(img=>img.src=img.dataset.thumb);
     try{
       const page=Number(localStorage.getItem("aura.page"));
       if(Number.isInteger(page)&&page>0&&page<4){
@@ -1619,7 +1618,11 @@ document.getElementById('auMenu').addEventListener('click',function(e){
 
       loadVerifiedCreatorVideos();
     };
-    document.head.append(api);
+    if(new URLSearchParams(location.search).has('ref')||!('IntersectionObserver' in window))document.head.append(api);
+    else{
+     const near=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){near.disconnect();document.head.append(api)}},{rootMargin:'500px'});
+     near.observe(document.getElementById('creators'));
+    }
   </script>
 
 

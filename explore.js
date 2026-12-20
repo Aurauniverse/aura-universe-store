@@ -78,7 +78,7 @@ async function rpc(name,body){
  if(!r.ok)throw Error('Request failed');return r.json()
 }
 const best=load('record',0);
-el('record').textContent=best?'Your best · '+best+'s':'Finish The Only Hope, then play Survival from the title screen.';
+el('record').textContent=best?'Your best · '+best+'s':'Finish the valley adventure, then play Survival from the title screen.';
 let waiting=false;
 async function board(kind='read',value){
  if(waiting)return;

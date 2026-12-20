@@ -81,3 +81,49 @@ body.night{background:#111017;color:#f8f6ef}
  @keyframes bookIn{from{opacity:0;transform:translateY(18px) rotate(8deg)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:after,*:before{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+/* Compact wordmark and low-cost navigation */
+.au-bar{background:#faf9f4;backdrop-filter:none;box-shadow:none}
+.au-bar a.au-mark{color:#18181c;gap:8px}
+.au-bar .au-mark span{display:block;font:900 26px/.85 Georgia,serif;letter-spacing:-.055em}
+.au-bar .au-mark small{display:block;font:800 8px/1.15 system-ui;letter-spacing:.31em;margin-top:4px;padding-left:2px}
+.au-bar .au-mark:before{width:26px;height:30px}
+@media(max-width:740px){.au-bar:has(#return-link) .au-mark span{display:none}}
+@media(max-width:370px){.au-bar .au-mark:before{display:none}.au-bar:has(#return-link) .au-mark:before{display:block}}
+.au-watch{width:100%;height:100%;position:absolute;inset:0;border:none;display:grid;place-items:center;cursor:pointer;background:radial-gradient(circle at 70% 20%,#542330,#10101a);color:white}
+.au-watch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+.au-watch span{position:relative;background:#110e18eb;padding:15px;border-radius:30px;font-weight:700}
+#creators .creator-media-box{height:auto;aspect-ratio:16/10}
+.creator-video-card,.video-card,.looks button{content-visibility:auto;contain-intrinsic-size:auto 360px}
+.card-scene .cover-smoke-layer,.card-scene .card-front-title,.card-scene [class*="vfx-"]{animation:none!important;filter:none!important}
+@media(pointer:coarse){::view-transition-old(root),::view-transition-new(root){animation:none}#issue .jacket img{animation:none}.au-feature:hover img{transform:none}}
+.drop-link,.jump-drop{background:#f4ede0;color:#201a1a;display:flex;text-decoration:none;align-items:center;gap:20px;justify-content:center;text-align:left}
+.jump-drop{font:700 14px system-ui;padding:14px 9px;text-align:center;margin-bottom:20px;background:#211e24;color:#fff6dd}
+.drop-link small,.offers small,.looks small{display:block;color:#92222d;font:800 11px/1.4 system-ui;text-transform:uppercase;letter-spacing:.1em}
+.drop-link strong{font:700 clamp(21px,2.3vw,33px)/1.2 Georgia,serif;letter-spacing:-.04em}
+.drop-link b{font:750 16px system-ui;white-space:nowrap}
+#hoodies{border-top:1px solid #ccc2b1;margin:56px auto;padding-top:42px;scroll-margin-top:6px}
+#hoodies h2{font-size:clamp(40px,6vw,78px);margin:10px 0}
+.offers,.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0 12px}
+.offers button,.looks button{border:0;background:none;text-align:left;color:#211d1a;padding:0;cursor:pointer;font-size:15px}
+.offers button{border:1px solid #c5bdb2;padding:21px;border-radius:8px}
+.offers strong{display:block;font:800 32px/1.5 system-ui;letter-spacing:-.055em}
+.offers [aria-pressed=true]{background:#211d24;color:white;border-color:#211d24}
+.offers [aria-pressed=true] small{color:#ffbdac}
+.drop-note,#look p{font-size:14px;color:#635d5c}
+.looks img{border-radius:6px;display:block;width:100%;height:auto;margin-bottom:10px}
+.looks strong{display:block;font:700 24px/1.6 Georgia,serif;letter-spacing:-.04em}
+.looks span{float:right;font:20px system-ui}
+.looks button:hover strong{color:#a72120}
+#look{border:0;border-radius:10px;width:min(96vw,1000px);background:#fcf8ee;padding:16px}
+#look::backdrop{background:#070711d9}
+#look img{width:100%;max-height:65svh;object-fit:contain;display:block;margin:8px auto}
+#look div{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:center}
+#look button{border:1px solid #bbb;color:#171218;font-size:24px;width:44px;height:44px;background:none;cursor:pointer;border-radius:50%;flex:none}
+#look h3,#look p{margin:0;text-align:center}
+#closeLook{order:1}
+@media(max-width:760px){
+ .drop-link{gap:10px;padding-right:10px}.drop-link img{width:23%;height:92px;object-fit:cover;object-position:96% center}
+ .drop-link small{font-size:9px;letter-spacing:0}.drop-link strong{font-size:17px;display:block}.drop-link b{font-size:12px;white-space:normal}
+ .looks,.offers{grid-template-columns:1fr;gap:12px}.offers button{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:14px;padding:14px}.offers strong{grid-area:1/2/3/3;font-size:25px}
+ #look b{font-size:13px}
+}
