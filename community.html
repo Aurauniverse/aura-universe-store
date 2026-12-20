@@ -586,7 +586,7 @@
       }
       
       // Instagram Reels & Post Embed Mode
-      if (cleanUrl.includes('instagram.com')) {
+      if (/^https:\/\/([a-z0-9-]+\.)*instagram\.com\//i.test(cleanUrl)) {
         let clean = cleanUrl.split('?')[0];
         if (!clean.endsWith('/')) clean += '/';
         return `<div class="player-wrapper vertical"><iframe src="${escapeHTML(clean)}embed/" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe></div>`;
@@ -683,7 +683,7 @@
               ${commentsHTML || '<div style="font-size:11px; color:var(--text-muted);">No comments yet. Be the first.</div>'}
             </div>
             <form class="comment-form" onsubmit="postComment(event, '${escapeHTML(item.id)}')">
-              <input type="text" class="comment-input" id="commInput-${escapeHTML(item.id)}" placeholder="Write a comment..." required>
+              <input type="text" class="comment-input" maxlength="500" id="commInput-${escapeHTML(item.id)}" placeholder="Write a comment..." required>
               <button type="submit" class="comment-btn">Post</button>
             </form>
           </div>
@@ -697,28 +697,7 @@
       const text = input.value.trim();
       if (!text) return;
 
-      const { data: currentItem, error: fetchErr } = await supabaseClient
-        .from('reviews_and_videos')
-        .select('comments')
-        .eq('id', id)
-        .single();
-
-      if (fetchErr) {
-        alert('Could not sync comments: ' + fetchErr.message);
-        return;
-      }
-
-      let existing = [];
-      try {
-        existing = typeof currentItem.comments === 'string' ? JSON.parse(currentItem.comments) : (currentItem.comments || []);
-      } catch(err) { existing = []; }
-
-      existing.push(text);
-
-      const { error } = await supabaseClient
-        .from('reviews_and_videos')
-        .update({ comments: existing })
-        .eq('id', id);
+      const {error}=await supabaseClient.rpc('store_comment',{p_id:id,p_text:text});
 
       if (error) {
         alert('Failed to post comment: ' + error.message);
