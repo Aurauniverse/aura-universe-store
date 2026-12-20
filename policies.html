@@ -10,8 +10,21 @@ header a:first-child{font-size:16px;text-decoration:none;text-transform:uppercas
 main{padding:48px 0 24px}small{font-weight:800;color:#982220;letter-spacing:.17em;text-transform:uppercase}
 h1,h2{font-family:Georgia,serif;line-height:1.04;margin:16px 0}h1{font-size:clamp(42px,8vw,72px);letter-spacing:-.04em}h2{font-size:clamp(28px,4vw,36px)}
 section,footer{border-top:1px solid #c9c4b8;padding:24px 0}nav{margin:18px 0 30px}p{max-width:71ch}footer{padding-bottom:48px}strong{font-weight:700}
-</style></head><body>
-<header><a href="index.html">Aura Universe</a><a href="track.html">Track your order ↗</a></header>
+</style><link rel="stylesheet" href="edition.css?v=1"></head><body>
+<div class="au-bar" role="navigation" aria-label="Main">
+<a class="au-mark" href="index.html">Aura Universe</a>
+<a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
+<a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
+<a class="au-track" href="track.html">Track order</a>
+<button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
+</div>
+<dialog id="auMenu" class="au-drawer" aria-label="Site menu">
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a aria-current="page" href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
+<script>
+document.getElementById('auMenu').addEventListener('click',function(e){
+  if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
+});
+</script>
 <main><small>Reader support</small><h1>Orders &amp; privacy</h1>
 <p>Pre-orders are paused. If you’ve already paid, keep your payment receipt and avoid paying again.</p>
 <nav aria-label="On this page"><a href="#shipping">Shipping</a><a href="#refunds">Cancellations &amp; refunds</a><a href="#privacy">Privacy</a><a href="#contact">Get help</a></nav>
@@ -29,4 +42,4 @@ section,footer{border-top:1px solid #c9c4b8;padding:24px 0}nav{margin:18px 0 30p
 <p>When you follow a creator referral link, the store may record the click and save the referral code in this browser to credit the creator. You can clear site data in your browser settings.</p>
 <p>For questions about your information or to request access, correction or deletion, email us with enough detail to identify the relevant order or post.</p></section>
 <section id="contact"><h2>Get help</h2><p><a href="mailto:aurapowerofshadow@gmail.com">aurapowerofshadow@gmail.com</a></p></section>
-</main><footer><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="contact.html">Contact</a></footer></body></html>
+</main><div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div></body></html>

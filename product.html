@@ -1,718 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA: Power of Shadow — Chapter 1 | AURA UNIVERSE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --bg: #0a0a0a;
-    --bg-alt: rgba(17, 17, 21, 0.75);
-    --line: rgba(255,255,255,0.14);
-    --line-soft: rgba(255,255,255,0.07);
-    --white: #f4f4f2;
-    --dim: #9a9a94;
-    --silver: #c9c9c2;
-    --accent: #ff3e3e;
-    --purple: #a855f7;
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura · Power of Shadow — Chapter 1 | Aura Universe</title>
+<meta name="description" content="Explore the first print edition of Aura, an original Indian dark fantasy manga by Yuvraj Singh. Chapter 1, 80 pages, in English.">
+<meta property="og:image" content="https://aura-universe-store.aurapowerofshadow.workers.dev/cover.jpg">
+<link rel="stylesheet" href="edition.css?v=1"></head><body><div class="au-bar" role="navigation" aria-label="Main">
+<a class="au-mark" href="index.html">Aura Universe</a>
+<a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
+<a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
+<a class="au-track" href="track.html">Track order</a>
+<button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
+</div>
+<dialog id="auMenu" class="au-drawer" aria-label="Site menu">
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
+<script>
+document.getElementById('auMenu').addEventListener('click',function(e){
+  if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
+});
+</script>
+<main class="au-shop">
+<nav class="au-path" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="catalogue.html">Shop</a> / Chapter 01</nav>
+<div class="au-spread"><div>
+<div class="au-panel"><span class="au-side">AURA UNIVERSE · 01</span>
+<button type="button" class="au-gallery" aria-label="Enlarge selected cover" aria-haspopup="dialog"><img src="cover.jpg" alt="Aura — Power of Shadow, Chapter 1 front cover" width="3070" height="4015" fetchpriority="high"><span class="au-zoom">Zoom ＋</span></button></div>
+<div class="au-options" role="group" aria-label="Cover views">
+<button type="button" aria-pressed="true">Front cover</button><button type="button" aria-pressed="false">Back cover</button>
+</div></div><div class="au-info">
+<div class="au-label">Chapter 01 &nbsp; / &nbsp; First print</div>
+<h1>AURA<span>Power of Shadow</span></h1>
+<p>Story &amp; art by <strong>Yuvraj Singh</strong></p>
+<p>Every living thing draws power from nature. Aura’s power comes from the Void. When a dying enemy reveals a secret about his parents, Aura must find out why he was spared.</p><dl class="au-spec"><div><dt>Volume 01</dt><dd>Chapter 01</dd></div><div><dt>Language</dt><dd>English</dd></div>
+<div><dt>Length</dt><dd>80 pages</dd></div><div><dt>Binding</dt><dd>Saddle stitch</dd></div></dl><div class="au-price">₹299 <small>including delivery</small></div>
+<p class="au-status">Book MRP ₹250 &nbsp; · &nbsp; Pre-orders paused</p><a class="au-cta" href="checkout.html">View order update <span aria-hidden="true">→</span></a>
+<p><a href="track.html">Track an order</a> &nbsp; · &nbsp; <a href="policies.html#shipping">Shipping &amp; returns</a></p></div></div></main><div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div><dialog id="bookView" aria-label="Book cover">
+<div><button type="button" id="flip">Back cover</button><button type="button" id="zoom">Zoom in</button><button type="button" id="done" autofocus>Close ×</button></div>
+<section><img alt="Selected cover"></section></dialog>
+<script>
+const gallery=document.querySelector('.au-gallery'), view=document.querySelector('#bookView');
+const mainImg=gallery.querySelector('img'), large=view.querySelector('img'), pane=view.querySelector('section');
+const sides=document.querySelectorAll('.au-options button'), flip=document.querySelector('#flip'), zoom=document.querySelector('#zoom');
+const files=['cover.jpg','aura-back.webp'];
+let side=0;
+function scale(on){
+  pane.classList.toggle('zoomed',on);
+  zoom.textContent=on?'Zoom out':'Zoom in';
+  pane.scrollTop=pane.scrollLeft=0;
+}
+function choose(i){
+  side=i;
+  sides.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  flip.textContent=sides[1-i].textContent;
+  mainImg.alt='Aura — Power of Shadow, Chapter 1 '+sides[i].textContent.toLowerCase();
+  mainImg.src=files[i];
+  if(view.open){
+    scale(false);
+    large.src=files[i];
+    large.alt=mainImg.alt;
   }
-
-  body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-    padding-bottom: 90px;
-    position: relative;
-  }
-
-  body.modal-open {
-    overflow: hidden;
-  }
-
-  /* ================= BACKGROUND LOOP VIDEO ================= */
-  .bg-video-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -2;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .bg-video-stream {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    opacity: 0.42;
-    transform: translateZ(0);
-  }
-
-  /* Dark Overlay for Ultra Readability */
-  .bg-dark-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: radial-gradient(circle at center, rgba(10,10,12,0.65) 0%, rgba(10,10,10,0.92) 85%);
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  h1, h2, h3, .brand-tag, .btn { font-family: 'Cinzel', serif; }
-  .story-body { font-family: 'Cormorant Garamond', serif; }
-
-  /* Navbar */
-  .nav {
-    padding: 18px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line-soft);
-    background: rgba(10,10,12,0.85);
-    backdrop-filter: blur(10px);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
-  .nav a {
-    color: var(--dim);
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    transition: color 0.2s ease;
-  }
-  .nav a:hover { color: var(--white); }
-
-  .nav .brand {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--white);
-  }
-
-  /* ================= HORIZONTAL COVER SWIPER ================= */
-  .cover-carousel-wrap {
-    max-width: 360px;
-    margin: 20px auto 0;
-    padding: 0 16px;
-    position: relative;
-  }
-
-  .cover-track {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    gap: 20px;
-    padding: 10px 4px 12px;
-  }
-  .cover-track::-webkit-scrollbar { display: none; }
-
-  .cover-slide {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .aura-glow-layer {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 86%;
-    height: 90%;
-    background: radial-gradient(circle, rgba(220, 38, 38, 0.65) 0%, rgba(147, 51, 234, 0.55) 45%, rgba(0, 0, 0, 0) 75%);
-    filter: blur(24px);
-    z-index: 1;
-    pointer-events: none;
-    animation: auraRadiate 3s ease-in-out infinite alternate;
-  }
-
-  .manga-cover-img {
-    width: 100%;
-    height: auto;
-    max-height: 70vh;
-    object-fit: contain;
-    display: block;
-    position: relative;
-    z-index: 2;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    animation: auraBreathe 3.5s ease-in-out infinite alternate;
-  }
-
-  @keyframes auraBreathe {
-    0% {
-      box-shadow: 0 0 15px rgba(168, 85, 247, 0.35), 0 0 35px rgba(220, 38, 38, 0.25);
-      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.4));
-    }
-    50% {
-      box-shadow: 0 0 30px rgba(220, 38, 38, 0.7), 0 0 60px rgba(147, 51, 234, 0.6), 0 0 90px rgba(239, 68, 68, 0.3);
-      filter: drop-shadow(0 0 12px rgba(220, 38, 38, 0.8));
-    }
-    100% {
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.45), 0 0 45px rgba(220, 38, 38, 0.4);
-      filter: drop-shadow(0 0 8px rgba(147, 51, 234, 0.5));
-    }
-  }
-
-  @keyframes auraRadiate {
-    0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.55; }
-    100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.95; filter: blur(32px); }
-  }
-
-  .slider-indicator {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 4px;
-  }
-
-  .slide-badge {
-    background: rgba(15, 15, 20, 0.7);
-    border: 1px solid var(--line-soft);
-    color: var(--dim);
-    font-family: 'Cinzel', serif;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    padding: 5px 12px;
-    border-radius: 20px;
-    text-transform: uppercase;
-    cursor: pointer;
-    backdrop-filter: blur(4px);
-    transition: all 0.2s ease;
-  }
-
-  .slide-badge.active {
-    background: var(--white);
-    color: #0a0a0a;
-    border-color: var(--white);
-    font-weight: 700;
-  }
-
-  /* ================= BURNING FIRE AURA PREVIEW BUTTON ================= */
-  .flame-preview-wrap {
-    max-width: 340px;
-    margin: 20px auto 0;
-    padding: 0 16px;
-    position: relative;
-    z-index: 10;
-  }
-
-  .btn-flame-preview {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    width: 100%;
-    padding: 16px 20px;
-    background: linear-gradient(135deg, #1c080c 0%, #100618 50%, #1f070e 100%);
-    border: 1.5px solid rgba(239, 68, 68, 0.7);
-    border-radius: 4px;
-    color: #fff;
-    cursor: pointer;
-    overflow: visible;
-    animation: fireBreathingPulse 2.2s ease-in-out infinite alternate;
-    transition: transform 0.2s ease;
-  }
-
-  .btn-flame-preview:active {
-    transform: scale(0.97);
-  }
-
-  .btn-flame-preview::before {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 6px;
-    background: linear-gradient(90deg, #ff1a1a, #a855f7, #ff3b30, #9333ea);
-    background-size: 300% 300%;
-    z-index: -1;
-    filter: blur(12px);
-    opacity: 0.85;
-    animation: fireFlicker 3s linear infinite;
-  }
-
-  .btn-flame-preview .main-txt {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #fff;
-    text-shadow: 0 0 10px rgba(239, 68, 68, 0.9), 0 0 22px rgba(168, 85, 247, 0.8);
-  }
-
-  .btn-flame-preview .sub-txt {
-    font-size: 10px;
-    letter-spacing: 1.2px;
-    color: #fca5a5;
-    text-transform: uppercase;
-    opacity: 0.9;
-    font-family: 'Inter', sans-serif;
-  }
-
-  @keyframes fireBreathingPulse {
-    0% {
-      box-shadow: 
-        0 0 16px rgba(220, 38, 38, 0.6), 
-        0 0 32px rgba(147, 51, 234, 0.4), 
-        inset 0 0 12px rgba(239, 68, 68, 0.35);
-      border-color: rgba(239, 68, 68, 0.7);
-    }
-    50% {
-      box-shadow: 
-        0 0 32px rgba(239, 68, 68, 0.95), 
-        0 0 65px rgba(168, 85, 247, 0.75), 
-        inset 0 0 18px rgba(239, 68, 68, 0.6);
-      border-color: rgba(255, 120, 120, 1);
-    }
-    100% {
-      box-shadow: 
-        0 0 20px rgba(220, 38, 38, 0.7), 
-        0 0 42px rgba(147, 51, 234, 0.5), 
-        inset 0 0 14px rgba(239, 68, 68, 0.45);
-      border-color: rgba(239, 68, 68, 0.8);
-    }
-  }
-
-  @keyframes fireFlicker {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  /* ================= PRODUCT DETAILS ================= */
-  .title-block {
-    text-align: center;
-    padding: 24px 24px 0;
-  }
-
-  .eyebrow {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: var(--dim);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    font-weight: 600;
-  }
-
-  .product-title {
-    font-family: 'Cinzel', serif;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    line-height: 1.4;
-    max-width: 320px;
-    margin: 0 auto;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-  }
-
-  .price-row {
-    font-family: 'Cinzel', serif;
-    font-size: 30px;
-    font-weight: 700;
-    margin-top: 16px;
-    text-shadow: 0 0 15px rgba(255,255,255,0.2);
-  }
-
-  .stock-tag {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--dim);
-    text-transform: uppercase;
-    border: 1px solid var(--line);
-    padding: 5px 14px;
-    background: rgba(0,0,0,0.4);
-    backdrop-filter: blur(4px);
-  }
-
-  .cta-wrap {
-    padding: 24px 24px 0;
-    max-width: 420px;
-    margin: 0 auto;
-  }
-
-  .btn-buy {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    background: var(--white);
-    color: #0a0a0a;
-    text-align: center;
-    text-decoration: none;
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 20px rgba(255,255,255,0.15);
-  }
-  .btn-buy:active { transform: scale(0.98); }
-
-  .specs {
-    max-width: 420px;
-    margin: 36px auto 0;
-    padding: 20px 24px;
-    background: rgba(14, 14, 18, 0.6);
-    border: 1px solid var(--line-soft);
-    border-radius: 6px;
-    backdrop-filter: blur(8px);
-  }
-
-  .specs-title {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--dim);
-    margin-bottom: 16px;
-    text-align: center;
-  }
-
-  .spec-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 14px 0;
-    border-top: 1px solid var(--line-soft);
-    font-size: 14px;
-  }
-  .spec-row:last-child { border-bottom: 1px solid var(--line-soft); }
-  .spec-label { color: var(--dim); }
-  .spec-value { font-weight: 500; }
-
-  .description {
-    max-width: 440px;
-    margin: 30px auto 0;
-    padding: 20px 24px;
-    background: rgba(14, 14, 18, 0.5);
-    border: 1px solid var(--line-soft);
-    border-radius: 6px;
-    backdrop-filter: blur(6px);
-    text-align: center;
-  }
-  .description .specs-title { margin-bottom: 16px; }
-  .description p {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 17px;
-    line-height: 1.8;
-    color: #d4d4d8;
-  }
-
-  .sticky-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(10, 10, 12, 0.95);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid var(--line);
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    z-index: 99;
-  }
-  .sticky-bar .price { font-family: 'Cinzel', serif; font-size: 17px; font-weight: 700; }
-  .sticky-bar a {
-    background: var(--white);
-    color: #0a0a0a;
-    text-decoration: none;
-    padding: 12px 26px;
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-
-  /* ================= FULLSCREEN MANGA PREVIEW MODAL ================= */
-  .preview-modal {
-    position: fixed;
-    inset: 0;
-    background: #000;
-    z-index: 999999;
-    display: none;
-    flex-direction: column;
-  }
-  .preview-modal.active { display: flex; }
-
-  .modal-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 20px;
-    background: rgba(10, 10, 10, 0.95);
-    border-bottom: 1px solid var(--line);
-    z-index: 10;
-  }
-  .modal-title {
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    color: var(--white);
-    text-transform: uppercase;
-  }
-  .modal-close-btn {
-    background: none;
-    border: 1px solid var(--line);
-    color: var(--white);
-    font-size: 16px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-
-  .modal-scroll-body {
-    flex: 1;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: #050505;
-    padding: 0 0 40px 0;
-  }
-
-  .manga-page-panel {
-    width: 100%;
-    max-width: 600px;
-    display: block;
-    height: auto;
-    margin: 0 auto;
-    border-bottom: 1px solid #111;
-  }
-
-  .preview-end-card {
-    max-width: 500px;
-    margin: 40px 20px 20px;
-    padding: 30px 20px;
-    background: #0d0d12;
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    box-shadow: 0 0 35px rgba(168, 85, 247, 0.2);
-    text-align: center;
-    border-radius: 4px;
-  }
-  .preview-end-card h3 {
-    font-size: 18px;
-    color: var(--white);
-    margin-bottom: 10px;
-    letter-spacing: 1px;
-  }
-  .preview-end-card p {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 16px;
-    color: var(--dim);
-    line-height: 1.6;
-    margin-bottom: 24px;
-  }
-</style>
-<style>.folio-links{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:center;max-width:900px;margin:22px auto 12px;padding:0 14px}.folio-links a{color:inherit;display:inline-flex;align-items:center;min-height:44px;font:600 13px system-ui;text-underline-offset:4px}.nav-menu{overflow-y:auto;max-height:100dvh}button:focus-visible,a:focus-visible{outline:3px solid #be4940;outline-offset:3px}@media(max-width:600px){input,textarea,select{font-size:16px!important}.nav-toggle{min-height:44px;min-width:44px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style><style>
-body{padding-bottom:24px;background:#151515}.aura-glow-layer,.btn-flame-preview:before,.btn-flame-preview:after{display:none!important}
-.release{width:min(1050px,92%);margin:40px auto;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:5%}
-.cover-carousel-wrap{max-width:480px;width:100%;min-width:0;position:sticky;top:80px}.cover-slide{min-width:0}.slide-badge{min-height:44px}
-.info{min-width:0;display:flex;flex-direction:column;align-items:center}.info>*{width:100%;max-width:450px;margin:12px auto;padding:0}
-.info .title-block{order:-1}.product-title{line-height:1.15;font-size:clamp(26px,4vw,42px)}
-.info .btn-flame-preview,.info .btn-buy{border-radius:2px;font:700 15px system-ui;animation:none;letter-spacing:0;text-transform:none;box-shadow:none;background:#f7f4eb;color:#191919;border:0}
-.info .btn-flame-preview .main-txt,.info .btn-flame-preview .sub-txt{font:700 16px system-ui;color:#181717;letter-spacing:.01em;text-shadow:none}.info .btn-flame-preview .sub-txt{font:400 13px system-ui}.info .btn-buy{border:1px solid #777;background:none;color:#faf9f5}
-.info .specs,.info .description{padding:18px;background:none;border:0;border-top:1px solid #464646;border-radius:0}
-.info .stock-tag{color:#ffb6aa;border:0;background:none}.price-row{color:#eee}.modal-close-btn{min-height:44px;min-width:44px}footer{border-top:1px solid #393939}
-@media(max-width:750px){.release{display:block;margin:18px auto}.cover-carousel-wrap{position:static;width:min(90%,330px);margin:0 auto}.manga-cover-img{max-height:45svh}.info .title-block{margin-top:18px}.info>*{margin:7px auto}.nav{padding:15px}.brand{font-size:14px}.cover-track{gap:0}}
-</style></head>
-<body>
-
-  <div class="nav">
-    <div class="brand">Aura Universe</div>
-    <a href="index.html">← Home</a>
-  </div>
-
-  <main class="release">
-  <div class="cover-carousel-wrap">
-    <div class="cover-track" id="coverTrack">
-      
-      <!-- Front Cover -->
-      <div class="cover-slide" id="slideFront">
-        <div class="aura-glow-layer"></div>
-        <img src="cover.jpg" alt="AURA Front Cover" class="manga-cover-img">
-      </div>
-
-      <!-- Back Cover -->
-      <div class="cover-slide" id="slideBack">
-        <div class="aura-glow-layer"></div>
-        <img loading="lazy" src="back-cover.jpg" alt="AURA Back Cover" class="manga-cover-img">
-      </div>
-
-    </div>
-
-    <!-- Cover Swipe Indicators -->
-    <div class="slider-indicator">
-      <button class="slide-badge active" id="badgeFront">Front Cover</button>
-      <button class="slide-badge" id="badgeBack">Back Cover</button>
-    </div>
-  </div>
-
-  <div class="info">
-  <div class="flame-preview-wrap">
-    <button type="button" class="btn-flame-preview" id="openPreviewBtn">
-      <span class="main-txt">Read 5 pages free</span>
-      <span class="sub-txt">Chapter 1 · Sample reader</span>
-    </button>
-  </div>
-
-  <!-- Product Title & Pricing -->
-  <div class="title-block">
-    <div class="eyebrow">Chapter One · Physical Edition</div>
-    <h1 class="product-title">AURA: Power of Shadow</h1>
-    <div class="price-row">₹299 <small style="font:400 14px system-ui">including delivery</small></div>
-    <div class="stock-tag">Pre-orders paused</div>
-  </div>
-
-  <!-- Pre-Order Button -->
-  <div class="cta-wrap">
-    <a href="checkout.html" class="btn-buy">View order update</a>
-  </div>
-
-  <div class="specs">
-    <div class="specs-title">Product Details</div>
-    <div class="spec-row">
-      <span class="spec-label">Chapter</span>
-      <span class="spec-value">Volume 1, Chapter 1</span>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Pages</span>
-      <span class="spec-value">80 Pages</span>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Language</span>
-      <span class="spec-value">English</span>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Format</span>
-      <span class="spec-value">Saddle-Stitch Print</span>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Edition</span>
-      <span class="spec-value">First Print Run</span>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Availability</span>
-      <span class="spec-value">Pre-orders paused</span>
-    </div>
-  </div>
-
-  <div class="description">
-    <div class="specs-title">The Story</div>
-    <p>
-      In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
-      As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
-      A dark fantasy manga forged in shadow — an original story, an original world, made in India.
-    </p>
-  </div>
-
-  </div></main><footer><nav class="folio-links" aria-label="Reader support"><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds &amp; cancellations</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></nav></footer><!-- ================= MANGA PREVIEW VIEWER (MODAL) ================= -->
-  <div class="preview-modal" role="dialog" aria-modal="true" aria-label="Chapter 1 sample" id="mangaPreviewModal">
-    <div class="modal-topbar">
-      <div class="modal-title">AURA Ch. 1 — Free Preview</div>
-      <button class="modal-close-btn" id="closePreviewBtn">✕</button>
-    </div>
-
-    <div class="modal-scroll-body" id="modalScrollBody">
-      <!-- 5 Sample Preview Pages -->
-      <img loading="lazy" src="page_01.png" alt="AURA Chapter 1 - Page 1" class="manga-page-panel">
-      <img loading="lazy" src="page_02.png" alt="AURA Chapter 1 - Page 2" class="manga-page-panel">
-      <img loading="lazy" src="page_03.png" alt="AURA Chapter 1 - Page 3" class="manga-page-panel">
-      <img loading="lazy" src="page_04.png" alt="AURA Chapter 1 - Page 4" class="manga-page-panel">
-      <img loading="lazy" src="page_05.png" alt="AURA Chapter 1 - Page 5" class="manga-page-panel">
-
-      <!-- Call-To-Action Card at End of Preview -->
-      <div class="preview-end-card">
-        <h3>End of Free Preview</h3>
-        <p>The dark awakening has just begun. Get the complete 80-page print edition for ₹299 including delivery.</p>
-        <a href="checkout.html" class="btn-buy" style="margin-bottom: 10px;">Order update · ₹299</a>
-        <button type="button" id="closePreviewBtn2" style="background: transparent; border: 1px solid var(--line); color: var(--dim); padding: 12px 20px; width: 100%; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1.5px; cursor: pointer; text-transform: uppercase;">Back to Store</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // 1. Cover Swipe Track Logic
-    const track = document.getElementById('coverTrack');
-    const badgeFront = document.getElementById('badgeFront');
-    const badgeBack = document.getElementById('badgeBack');
-    const slideFront = document.getElementById('slideFront');
-    const slideBack = document.getElementById('slideBack');
-
-    badgeFront.addEventListener('click', () => {
-      slideFront.scrollIntoView({ behavior: 'smooth', inline: 'center' });
-    });
-
-    badgeBack.addEventListener('click', () => {
-      slideBack.scrollIntoView({ behavior: 'smooth', inline: 'center' });
-    });
-
-    track.addEventListener('scroll', () => {
-      const scrollPos = track.scrollLeft;
-      const slideWidth = track.clientWidth;
-      if (scrollPos > slideWidth / 2) {
-        badgeBack.classList.add('active');
-        badgeFront.classList.remove('active');
-      } else {
-        badgeFront.classList.add('active');
-        badgeBack.classList.remove('active');
-      }
-    });
-
-    // 2. Fullscreen Preview Modal Logic
-    const previewModal = document.getElementById('mangaPreviewModal');
-    const openBtn = document.getElementById('openPreviewBtn');
-    const closeBtn = document.getElementById('closePreviewBtn');
-    const closeBtn2 = document.getElementById('closePreviewBtn2');
-    const scrollBody = document.getElementById('modalScrollBody');
-
-    function openPreview() {
-      previewModal.classList.add('active');
-      document.body.classList.add('modal-open');
-      scrollBody.scrollTop = 0;closeBtn.focus();
-    }
-
-    function closePreview() {
-      previewModal.classList.remove('active');
-      document.body.classList.remove('modal-open');openBtn.focus();
-    }
-
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&previewModal.classList.contains('active'))closePreview()});openBtn.addEventListener('click', openPreview);
-    closeBtn.addEventListener('click', closePreview);
-    closeBtn2.addEventListener('click', closePreview);
-  </script>
-  
-</body>
-</html>
+}
+sides.forEach((b,i)=>b.onclick=()=>choose(i));
+gallery.onclick=()=>{view.showModal();choose(side)};
+flip.onclick=()=>choose(1-side);
+document.querySelector('#done').onclick=()=>view.close();
+zoom.onclick=large.onclick=()=>scale(!pane.classList.contains('zoomed'));
+document.addEventListener('keydown',e=>{
+  if((view.open&&pane.classList.contains('zoomed'))||document.querySelector('#auMenu').open)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(1-side)}
+});
+for(const target of [gallery,pane]){
+  let start;
+  target.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  target.addEventListener('touchend',e=>{
+    if(!start||(view.open&&pane.classList.contains('zoomed')))return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)choose(1-side);
+    start=null;
+  },{passive:true});
+}
+</script></body></html>
