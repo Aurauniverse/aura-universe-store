@@ -313,7 +313,7 @@
   <div class="controls-box">
     <div class="search-wrapper">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="Search by Name, Order ID (AU-2026-...), Position (#001), or City...">
+        <input type="text" id="searchInput" class="search-input" placeholder="Find a rank (#001) or state">
     </div>
     <div class="state-filters-scroll" id="stateFilters">
       <button class="state-pill active" data-state="ALL">All Regions (All India)</button>
@@ -337,22 +337,16 @@
           <span class="detail-label">Initiate Name</span>
           <span class="detail-val" id="mName">Yuvraj Singh</span>
         </div>
-        <div class="detail-row">
-          <span class="detail-label">Order Key</span>
-          <span class="detail-val" id="mOrderId">AU-2026-0000</span>
-        </div>
+
         <div class="detail-row">
           <span class="detail-label">Book Release</span>
-          <span class="detail-val">Physical Print Edition (A5)</span>
+          <span class="detail-val">Physical Print Edition</span>
         </div>
         <div class="detail-row">
           <span class="detail-label">Location / Origin</span>
           <span class="detail-val" id="mLocation">Delhi, India</span>
         </div>
-        <div class="detail-row">
-          <span class="detail-label">Initiated On</span>
-          <span class="detail-val" id="mDate">30 Sept 2026</span>
-        </div>
+
         <div class="detail-row">
           <span class="detail-label">Archive Status</span>
           <span class="detail-val" style="color:#4ade80;">✓ Pre-Order Confirmed</span>
@@ -379,13 +373,10 @@
     const progressFill = document.getElementById('progressFill');
     const initiateModal = document.getElementById('initiateModal');
 
+    function escapeWall(value){const el=document.createElement('span');el.textContent=value;return el.innerHTML}
     async function loadWall() {
       try {
-        const { data, error } = await supabaseClient
-          .from('founding_immortals')
-          .select('*')
-          .order('initiate_rank', { ascending: true })
-          .limit(MAX_CAP);
+        const {data,error}=await supabaseClient.rpc('store_hall');
 
         if (error || !data || data.length === 0) {
           countText.innerHTML = `<span>0</span> / ${MAX_CAP} Initiates Claimed`;
@@ -476,8 +467,8 @@
             <div class="card-left">
               <div class="rank-num">#${rankFormatted}</div>
               <div class="name-box">
-                <div class="name" title="${fullName}">${safeName}</div>
-                <div class="location">${locationText}</div>
+                <div class="name" >${escapeWall(safeName)}</div>
+                <div class="location">${escapeWall(locationText)}</div>
               </div>
             </div>
             <span class="initiate-tag">Initiate</span>
@@ -494,15 +485,10 @@
       
       document.getElementById('mRank').textContent = `POSITION #${rankFormatted}`;
       document.getElementById('mName').textContent = initiate.customer_name || 'Initiate';
-      document.getElementById('mOrderId').textContent = initiate.order_id || `AU-2026-${1000 + rank}`;
+
       document.getElementById('mLocation').textContent = [initiate.city, initiate.state].filter(Boolean).join(', ') || 'India';
 
-      if (initiate.created_at) {
-        const d = new Date(initiate.created_at);
-        document.getElementById('mDate').textContent = d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
-      } else {
-        document.getElementById('mDate').textContent = '30 Sept 2026';
-      }
+
 
       initiateModal.classList.add('active');
     }
