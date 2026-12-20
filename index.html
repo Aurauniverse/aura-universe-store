@@ -1104,7 +1104,7 @@ body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden
 .void-text a{display:inline-flex;gap:20px;align-items:center;min-height:44px;margin-top:14px;text-decoration:none;border-bottom:1px solid;font:650 15px system-ui;color:white}
 @media(max-width:740px){.void-spread{grid-template-columns:1fr}.void-art{min-height:0;aspect-ratio:1.7;background-position:right 9%;mask-image:linear-gradient(black 75%,transparent)}
 .void-text{padding:14px 6% 36px}.void-text p{font-size:16px}.edition-note{column-gap:6px}}
-</style><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script></head>
+</style><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script><link rel="stylesheet" href="posters.css"><script defer src="posters.js"></script></head>
 <body>
 
 <div class="au-bar" role="navigation" aria-label="Main">
@@ -1527,8 +1527,8 @@ document.getElementById('auMenu').addEventListener('click',function(e){
                 : 'YouTube Video';
 
           } else tagText = isInstagram ? 'Instagram Reel' : 'Studio Media';
-          const poster = isYT && ytTarget && ytTarget.type==='video' ? `<img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${encodeURIComponent(ytTarget.id)}/hqdefault.jpg" alt="">` : '';
-          mediaHTML = `<button type="button" class="au-watch" onclick="openCinemaTheater(${idx})">${poster}<span>▶　Watch ${tagText}</span></button>`;
+          const poster = ytTarget?.type==='video' ? 'https://i.ytimg.com/vi/'+ytTarget.id+'/hqdefault.jpg' : url;
+          mediaHTML = `<button type="button" class="au-watch" data-source="${escapeHTML(poster)}" onclick="openCinemaTheater(${idx})"><span>▶　Watch ${tagText}</span></button>`;
           videoCards.push(`
             <div class="creator-video-card" data-author="${safeAuthor}" data-handle="${safeHandle}" data-quote="${safeQuote}">
               <div class="creator-media-box">${mediaHTML}</div>

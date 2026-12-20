@@ -1,0 +1,13 @@
+button.au-watch{padding:0;overflow:hidden;background:#1c1419 center 33%/cover no-repeat;isolation:isolate}
+button.au-watch:before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#130e17a6,#641323ce 90%)}
+button.au-watch .creator-cover{position:relative;max-width:90%;color:#fff9f2;font-size:clamp(20px,4vw,29px);line-height:1.06;letter-spacing:-.035em;overflow-wrap:anywhere;text-shadow:0 2px 8px #0006}
+button.au-watch.has-cover .creator-cover,button.au-watch.has-cover:before{display:none}
+button.au-watch img{opacity:1;object-fit:contain;background:#100f14}
+button.au-watch.has-cover{background-image:none!important}
+button.au-watch span{position:absolute;inset:auto auto 10px 10px;background:#0d0b11e8;color:white;padding:9px 13px;font-size:12px;line-height:1.25;letter-spacing:0}
+button.au-watch:hover span,button.au-watch:focus-visible span{background:#971927}
+button.au-watch:focus-visible{outline:3px solid #ffcc82;outline-offset:-4px}
+#creators .creator-media-box,.video-grid .player-wrapper:not(.vertical):not(.horizontal){height:auto;aspect-ratio:16/9}
+.video-grid .player-wrapper:not(.vertical):not(.horizontal):has([data-player*="instagram"]){aspect-ratio:4/5}
+button.au-watch[data-player*="youtube"] img,button.au-watch[data-source*="ytimg"] img{object-fit:cover}
+.vertical button.au-watch[data-player*="youtube"] img{object-fit:contain}

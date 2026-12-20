@@ -440,7 +440,7 @@
   footer .foot-brand { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; letter-spacing: 4px; margin-bottom: 8px; color: var(--text-main); }
   footer p { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 </style>
-<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script></head>
+<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script><link rel="stylesheet" href="posters.css"><script defer src="posters.js"></script></head>
 <body class="legacy"><div class="au-bar" role="navigation" aria-label="Main">
 <a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura</span> <small>Universe</small></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
@@ -548,8 +548,8 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       const cleanUrl = url.trim();
       
       // YouTube Shorts & Regular Video Parser
-      if (cleanUrl.includes('youtube.com') || cleanUrl.includes('youtu.be')) {
-        let vid = '';
+      if (cleanUrl.includes('youtube.com') || cleanUrl.includes('youtu.be') || cleanUrl.includes('youtube-nocookie.com')) {
+        let vid = cleanUrl.match(/\/(?:live|embed|v)\/([A-Za-z0-9_-]{11})(?:[/?#]|$)/)?.[1] || '';
         if (cleanUrl.includes('/shorts/')) vid = cleanUrl.split('/shorts/')[1]?.split('?')[0];
         else if (cleanUrl.includes('v=')) vid = cleanUrl.split('v=')[1]?.split('&')[0];
         else if (cleanUrl.includes('youtu.be/')) vid = cleanUrl.split('youtu.be/')[1]?.split('?')[0];
@@ -557,7 +557,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
         if (vid) {
           const isVert = (type === 'youtube_short' || type === 'reel_short' || cleanUrl.includes('/shorts/'));
           const pClass = isVert ? 'player-wrapper vertical' : 'player-wrapper horizontal';
-          return `<div class="${pClass}"><button type="button" class="au-watch" data-player="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1"><img loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(vid)}/hqdefault.jpg"><span>▶　Watch on YouTube</span></button></div>`;
+          return `<div class="${pClass}"><button type="button" class="au-watch" data-player="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1"><span>▶　Watch on YouTube</span></button></div>`;
         }
       }
       
