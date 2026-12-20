@@ -486,32 +486,11 @@
         const realClicks = (!clicksErr && clicksCount !== null) ? clicksCount : 0;
         document.getElementById('statLinkClicks').textContent = realClicks;
 
-        // 2. Fetch orders assigned to this creator's code
-        const { data: orders, error: ordersErr } = await supabaseClient
-          .from('orders')
-          .select('total_amount, quantity, ref_creator, referral_code')
-          .or(`ref_creator.eq.${refCode},referral_code.eq.${refCode}`);
-
-        let totalCopies = 0;
-        let totalSales = 0;
-
-        if (orders && orders.length > 0) {
-          document.getElementById('statRefOrders').textContent = orders.length;
-
-          orders.forEach(o => {
-            const qty = Number(o.quantity) || 1;
-            totalCopies += qty;
-            totalSales += Number(o.total_amount) || (qty * 299);
-          });
-
-          document.getElementById('statCollectorCopies').textContent = `${totalCopies} Copies`;
-          document.getElementById('statRefSales').textContent = '₹' + totalSales.toLocaleString('en-IN');
-        } else {
-          document.getElementById('statRefOrders').textContent = '0';
-          document.getElementById('statCollectorCopies').textContent = '0 Copies';
-          document.getElementById('statRefSales').textContent = '₹0';
-        }
-
+        const {data, error} = await supabaseClient.rpc('store_affiliate_totals',{p_code:refCode});
+        if (error || !data) throw error;
+        document.getElementById('statRefOrders').textContent = data.orders;
+        document.getElementById('statCollectorCopies').textContent = data.copies + ' Copies';
+        document.getElementById('statRefSales').textContent = '₹' + Number(data.sales).toLocaleString('en-IN');
       } catch (err) { 
         console.error('Affiliate sync error:', err); 
       }
