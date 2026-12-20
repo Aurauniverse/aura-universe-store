@@ -16,8 +16,8 @@
 <!-- Open Graph / Social Media Sharing -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="AURA UNIVERSE | Enter the World of AURA">
-<meta property="og:description" content="A dark fantasy manga forged in shadow. An original story, an original world, made in India.">
-<meta property="og:image" content="cover.jpg">
+<meta property="og:description" content="Read the first four pages of Aura, an Indian dark fantasy manga by Yuvraj Singh.">
+<meta property="og:image" content="https://aura-universe-store.aurapowerofshadow.workers.dev/cover.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -1018,13 +1018,81 @@
     .preview-tap-hint { font-size: 9px; }
   }
 </style>
-</head>
+<style>
+:root{--ink:#19191a;--blood:#a62625;--paper:#f8f6ef;--bg:var(--paper);--bg-alt:#eeeae1;--line:#dcd8ce}
+body{padding-bottom:0!important}
+html{scroll-padding-top:80px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #b83e37;outline-offset:4px}
+.navbar{padding:12px max(5vw,calc((100% - 1150px)/2));gap:24px;background:#faf9f4;backdrop-filter:none;border-bottom:1px solid #262322}
+.navbar .nav-brand{display:flex;align-items:center;gap:11px;letter-spacing:.1em;font:900 16px Inter,Arial,sans-serif}
+.nav-brand:before{content:'';width:26px;height:26px;transform:skew(-12deg);background:linear-gradient(105deg,var(--blood) 0 36%,transparent 36% 45%,var(--blood) 45% 71%,transparent 71% 80%,var(--blood) 80%)}
+.toplinks{margin-left:auto;display:flex;align-items:center;gap:32px}
+.toplinks a,.folio-links a{color:inherit;font:600 13px Inter,Arial,sans-serif;text-decoration:none}
+.toplinks a:hover,.folio-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.toplinks .tracklink{border:1px solid;padding:11px 18px}
+.nav-toggle{border:0;width:44px;height:44px}
+.nav-menu{overflow-y:auto;max-width:95vw}
+.nav-menu:not(.open){visibility:hidden}
+#issue{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:5%;max-width:1150px;margin:auto;padding:clamp(36px,5vw,76px) 0;width:90%}
+.issue-copy{min-width:0}.issue-kicker,.section-eyebrow{font:700 12px Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--blood)}
+.issue-kicker{display:flex;align-items:center;gap:14px}.issue-kicker:before{content:'';background:var(--blood);height:2px;width:38px}
+#issue h1{font:900 clamp(88px,11.3vw,150px)/.93 'Cinzel',Georgia,serif;letter-spacing:-.073em;margin:28px 0 24px -0.04em;color:var(--ink)}
+#issue h1 span{display:block;margin:12px 0 0 .24em;font:900 clamp(16px,2.05vw,27px)/1.15 Inter,Arial,sans-serif;letter-spacing:.205em;text-transform:uppercase}
+.byline{font:italic 21px Georgia,serif;color:#57514a}
+.hook{margin:24px 0;max-width:42ch;font:400 clamp(16px,1.25vw,18px)/1.63 Inter,Arial,sans-serif;color:#413e39}
+.ink-actions{display:flex;gap:12px;flex-wrap:wrap}
+.ink-actions>*{min-height:50px;padding:15px 22px;font:700 14px Inter,Arial,sans-serif;text-decoration:none;display:inline-flex;gap:18px;justify-content:center;align-items:center;cursor:pointer;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:2px}
+.ink-actions button{background:var(--ink);color:white}.ink-actions>*:hover{color:white;background:var(--blood);border-color:var(--blood)}
+.edition-note{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#5b524b}
+.edition-note strong{color:var(--ink);font-size:18px}.edition-note a{color:var(--blood);font-weight:600;text-underline-offset:4px}
+.jacket{isolation:isolate;position:relative;display:grid;place-items:center;min-width:0;padding:6% 0 8%;text-decoration:none}
+.jacket:before,.jacket:after{position:absolute;content:'';z-index:-1}
+.jacket:before{width:95%;aspect-ratio:1;max-height:100%;border-radius:50%;background:radial-gradient(#721819 0.8px,transparent 1px) 0 0/5px 5px,#b42b28}
+.jacket:after{width:100%;height:32%;bottom:0;background:repeating-linear-gradient(-30deg,#322722 0 1px,transparent 1px 5px);clip-path:polygon(0 70%,100% 0,90% 40%,10% 100%)}
+.jacket img{width:70%;height:auto;display:block;transform:rotate(5deg);border:1px solid #242021;box-shadow:-4px 3px #ece7de,-6px 5px #918b84,-8px 7px #eeeae4,-10px 9px #252222,-20px 20px 27px #23191644;transition:transform .25s}
+.jacket:hover img{transform:rotate(2deg)}
+#preview,#creators{padding:58px max(5vw,calc((100% - 1150px)/2));border-top:1px solid var(--line);text-align:left}
+#preview .section-title,#creators .section-title{font:900 clamp(28px,3.7vw,47px)/1.13 Cinzel,Georgia,serif;letter-spacing:-.03em;margin:12px 0}
+#preview .section-subtitle,#creators .section-subtitle,.section-eyebrow{text-align:left;margin-left:0;margin-right:0}
+.manga-preview-grid{max-width:none;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.preview-page-card{border-radius:0;border:1px solid #242424;box-shadow:0 4px 0 #241d1a}
+.preview-page-frame{aspect-ratio:3024/4302;height:auto}.preview-page-frame img{object-fit:contain}
+.preview-tap-hint{color:#932821}.preview-cta-row{justify-content:flex-start}
+.btn,.community-cta-box .btn{font:700 13px Inter,Arial,sans-serif!important;min-height:44px;border-radius:2px;text-transform:none;letter-spacing:.01em}
+.community-cta-box{text-align:center}.community-cta-box p{line-height:1.6}
+footer.storefoot{background:#1a1919;color:#f8f6ef;text-align:center;padding:40px 5% max(40px,env(safe-area-inset-bottom))}
+.storefoot .foot-brand,.storefoot p{color:inherit}.storefoot p{opacity:.8}
+.folio-links{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin:20px 0}.folio-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+#stickyBuyBar{display:none}
+#mangaPreviewBox{max-height:97dvh;display:flex;flex-direction:column}
+#mangaPreviewFrame{min-height:0;flex:1 1 auto;height:calc(95dvh - 135px)}
+#mangaPreviewImg{width:100%;height:100%;object-fit:contain}
+.preview-controls,.cinema-modal-header{flex-shrink:0}.preview-nav-btn,.cinema-close-btn{min-height:44px;min-width:44px}
+body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden}
+@media(max-width:900px){.toplinks a:not(.tracklink){display:none}.navbar{gap:10px}.ink-actions>*{padding:14px 15px}.hook{margin:18px 0}.edition-note{gap:9px}}
+@media(max-width:740px){
+.navbar{padding:7px 4%;gap:6px}.navbar .nav-brand{font-size:13px;gap:8px;letter-spacing:.04em}.nav-brand:before{width:20px;height:20px}
+.toplinks .tracklink{font-size:12px;padding:12px 9px;border:none}.nav-toggle{width:40px}
+#issue{grid-template-columns:1fr;gap:0;padding:24px 0 32px;text-align:center}
+.issue-copy{display:contents}.issue-kicker{justify-content:center;font-size:10px}.issue-kicker:before{display:none}
+#issue h1{font-size:clamp(66px,18vw,91px);margin:14px 0 10px}#issue h1 span{font-size:clamp(13px,3.4vw,17px);margin-top:6px}
+.byline{font-size:16px}.jacket{grid-row:4;width:min(76vw,300px,36svh);margin:14px auto 0}
+.hook{line-height:1.48;font-size:15px;margin:18px auto}
+.ink-actions{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}.ink-actions>*{padding:12px 5px;gap:6px;font-size:13px}
+.edition-note{justify-content:center;font-size:12px;margin-top:14px}.edition-note strong{font-size:15px}
+#preview,#creators{padding:36px 5%}.manga-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.preview-tap-hint{display:none}.preview-cta-row{flex-direction:column}
+#mangaPreviewBox{width:100%;max-height:100dvh;border-radius:0}.preview-controls{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style><style>#preview .section-title,#creators .section-title{text-align:left}#mangaPreviewBox{height:96dvh;max-width:min(96vw,730px)}.preview-page-frame{padding:0}.preview-page-frame img{display:block}.cinema-modal-backdrop{padding:0}.nav-menu{max-height:100dvh}.section-eyebrow{line-height:1.55}</style></head>
 <body>
 
   <!-- Static Navbar -->
   <div class="navbar">
     <a href="index.html" class="nav-brand">Aura Universe</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Open Menu">
+    <nav class="toplinks" aria-label="Main"><a href="#preview">Read</a><a href="characters.html">Characters</a><a href="catalogue.html">Shop</a><a href="community.html">Community</a><a class="tracklink" href="track.html">Track order</a></nav>
+    <button aria-controls="navMenu" aria-expanded="false" class="nav-toggle" id="navToggle" aria-label="Open Menu">
       <span></span>
       <span></span>
       <span></span>
@@ -1045,51 +1113,32 @@
     <a href="catalogue.html">Shop</a>
     <a href="track.html">Track Order</a>
     <a href="careers.html">Join AURA</a>
-    <a href="contact.html">Contact</a>
+    <a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a>
   </div>
 
   <main>
-    <!-- 1. Hero Section (Intro + Pre-Order Button at Top) -->
-    <div class="hero" id="topHero">
-      <div class="brand-tag">Aura Universe</div>
-      <h1>ENTER THE WORLD<br>OF AURA</h1>
-      <div class="hero-rule"></div>
-      <p>A dark fantasy manga forged in shadow. An original story, an original world, made in India.</p>
-
-      <!-- Delivery Status -->
-      <div class="live-status-box">
-        <div class="release-badge-title">
-          <span class="live-dot"></span> LIMITED EDITION · PRE-ORDERS PAUSED (100 COPIES)
-        </div>
-        <div class="delivery-timeline-note">Already ordered? Track your delivery below.</div>
+    <div id="issue">
+      <div class="issue-copy">
+        <div class="issue-kicker">Chapter 01 &nbsp; / &nbsp; Indian manga</div>
+        <h1>AURA<span>Power of Shadow</span></h1>
+        <div class="byline">Story &amp; art by Yuvraj Singh</div>
+        <p class="hook">A dying enemy knows who killed Aura’s parents. His last words leave Aura with one question. Why was he spared?</p>
+        <div class="ink-actions"><button type="button" onclick="openMangaPreview(0)">Read preview <span aria-hidden="true">↗</span></button><a href="product.html">Book details</a></div>
+        <div class="edition-note"><strong>₹299</strong> 80 pages · English · Print <a href="checkout.html">Pre-orders paused</a></div>
       </div>
-
-      <div class="hero-buttons">
-        <a href="checkout.html" class="btn btn-primary" id="heroOrderBtn">Order Update</a>
-        <a href="#preview" class="btn btn-poster">Read 4-Page Preview</a>
-      </div>
-
-      <!-- Trust Strip -->
-      <div class="trust-strip">
-        <span>✓ UPI &amp; Cards Accepted</span>
-        <span>·</span>
-        <span>✓ Tracked India Shipping</span>
-        <span>·</span>
-        <span>✓ 80-Page Physical Print</span>
-      </div>
+      <a class="jacket" href="product.html" aria-label="View Chapter 1 cover and details"><img src="cover.jpg" alt="Aura — Power of Shadow, Chapter 1 cover" width="3070" height="4015" fetchpriority="high"></a>
     </div>
-
     <!-- 2. 4-Page Manga Preview (Visible Directly on Front Page) -->
     <section class="tone-b" id="preview">
       <div class="section-eyebrow">Sample Pages · Chapter 1</div>
       <div class="section-title">Read the First 4 Pages</div>
-      <p class="section-subtitle">Tap any page to open the full-screen reader and swipe through the artwork before you order.</p>
+      <p class="section-subtitle">Open a page, then swipe or use the arrow keys to read.</p>
 
       <div class="manga-preview-grid" id="mangaPreviewGrid"></div>
 
       <div class="preview-cta-row">
-        <button type="button" class="btn btn-poster" onclick="openMangaPreview(0)">Open Full Reader</button>
-        <a href="checkout.html" class="btn btn-primary">Chapter 1 · ₹299 · Pre-orders paused</a>
+        <button type="button" class="btn btn-poster" onclick="openMangaPreview(0)">Read from page 1</button>
+        <a href="product.html" class="btn btn-primary">Explore the print edition</a>
       </div>
     </section>
 
@@ -1097,7 +1146,7 @@
     <section class="tone-a" id="creators">
       <div class="section-eyebrow">Studio &amp; Community</div>
       <div class="section-title">Creator Reels &amp; Reader Reviews</div>
-      <p class="section-subtitle">Authentic breakdowns, reaction reels, and reader impressions directly from our anime &amp; manga community.</p>
+      <p class="section-subtitle">See what readers found in the first chapter.</p>
 
       <!-- Videos Container (Renders First) -->
       <div class="creators-grid" id="verifiedVideosContainer"></div>
@@ -1119,109 +1168,7 @@
       </div>
     </section>
 
-    <!-- 4. Story Section -->
-    <section class="tone-b" id="story">
-      <div class="section-eyebrow">The Story</div>
-      <div class="section-title">Aura Power of Shadow</div>
-      <p class="section-text story-body">
-        In a world governed by an ancient force, one soul awakens to a power that was never meant to be his.
-        As shadows stir and old orders rise against him, Aura must decide what kind of power he is willing to become.
-      </p>
-    </section>
-
-    <!-- 5. Manga Release -->
-    <section class="tone-a" id="manga">
-      <div class="section-eyebrow">Featured Release</div>
-      <div class="section-title">Chapter One</div>
-
-      <div class="manga-card">
-        <div class="manga-static-cover-wrapper">
-          <img src="cover.jpg" alt="Aura Manga Cover" class="manga-static-cover">
-        </div>
-
-        <div class="manga-card-body">
-          <h3>AURA: Power of Shadow — Chapter 1</h3>
-          <div class="meta">80 Pages &nbsp;·&nbsp; Physical Edition &nbsp;·&nbsp; English</div>
-          <div class="price">₹299</div>
-          <div class="card-btn-stack">
-            <a href="checkout.html" class="btn btn-primary" id="cardOrderBtn">Order Update</a>
-            <button type="button" class="btn btn-poster" onclick="openMangaPreview(0)">Read 4-Page Preview</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Why Aura -->
-    <section class="tone-b">
-      <div class="section-eyebrow">Why Aura</div>
-      <div class="section-title">Built Different</div>
-
-      <div class="why-grid">
-        <div class="why-item">
-          <div class="why-index">01</div>
-          <div>
-            <h4>Original Indian Manga</h4>
-            <p>Written, illustrated, and directed entirely from scratch.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-index">02</div>
-          <div>
-            <h4>Original Artwork</h4>
-            <p>Every panel hand-crafted for this universe alone.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-index">03</div>
-          <div>
-            <h4>Physical Printed Edition</h4>
-            <p>A real, tangible book — made to be collected.</p>
-          </div>
-        </div>
-        <div class="why-item">
-          <div class="why-index">04</div>
-          <div>
-            <h4>Collector-Style Experience</h4>
-            <p>Premium presentation, crafted for dedicated fans.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Shipping -->
-    <section class="tone-a">
-      <div class="section-eyebrow">Shipping</div>
-      <div class="section-title">Order to Doorstep</div>
-
-      <div class="shipping-flow">
-        <div class="shipping-step"><span class="step-dot"></span>Order</div>
-        <div class="shipping-step"><span class="step-dot"></span>Packed</div>
-        <div class="shipping-step"><span class="step-dot"></span>Shipped</div>
-        <div class="shipping-step"><span class="step-dot"></span>Delivered</div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="foot-brand">AURA UNIVERSE</div>
-      <p>An independent manga studio.<br>© 2026 Aura Universe. All rights reserved.</p>
-    </footer>
-  </main>
-
-  <!-- Sticky Buy Bar -->
-  <div id="stickyBuyBar" class="sticky-buy-bar">
-    <div class="sticky-container">
-      <div class="sticky-details">
-        <span class="sticky-title">AURA: Power of Shadow</span>
-        <span class="sticky-meta">Chapter 1 &nbsp;·&nbsp; Physical Edition (80 Pages)</span>
-      </div>
-      <div class="sticky-action">
-        <span class="sticky-price">₹299</span>
-        <a href="checkout.html" class="btn btn-primary sticky-btn" id="stickyOrderBtn">Order Update</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Studio Theater Modal (For Videos) -->
+    <footer class="storefoot"><div class="foot-brand">AURA UNIVERSE</div><nav class="folio-links" aria-label="Reader support"><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds &amp; cancellations</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></nav><p>© 2026 Aura Universe · Independent manga from India</p></footer></main>
   <div class="cinema-modal-backdrop" id="cinemaModalBackdrop" onclick="closeCinemaTheater(event)">
     <div class="cinema-theater-box" id="cinemaTheaterBox">
       <div class="cinema-modal-header">
@@ -1233,19 +1180,19 @@
   </div>
 
   <!-- 4-Page Manga Preview Modal -->
-  <div class="cinema-modal-backdrop" id="mangaPreviewBackdrop" onclick="closeMangaPreview(event)">
+  <div class="cinema-modal-backdrop" id="mangaPreviewBackdrop" role="dialog" aria-modal="true" aria-label="Chapter 1 preview" onclick="closeMangaPreview(event)">
     <div class="cinema-theater-box" id="mangaPreviewBox">
       <div class="cinema-modal-header">
         <div class="cinema-title">CHAPTER 1 · 4-PAGE PREVIEW</div>
         <button class="cinema-close-btn" onclick="forceCloseMangaPreview()">✕</button>
       </div>
       <div class="cinema-player-frame" id="mangaPreviewFrame">
-        <img id="mangaPreviewImg" src="preview1.jpg" alt="Aura Manga Sample Page">
+        <img id="mangaPreviewImg" alt="Aura Manga Sample Page">
         <div id="mangaPreviewFallback" class="modal-missing-note" style="display:none;"></div>
       </div>
       <div class="preview-controls">
         <button type="button" class="preview-nav-btn" onclick="changePreviewPage(-1)">← Prev</button>
-        <span class="preview-counter" id="previewPageCounter">PAGE 1 / 4</span>
+        <span class="preview-counter" id="previewPageCounter" aria-live="polite">PAGE 1 / 4</span>
         <button type="button" class="preview-nav-btn" onclick="changePreviewPage(1)">Next →</button>
       </div>
     </div>
@@ -1254,7 +1201,7 @@
   <script>
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     // ================= 4 UPLOADED MANGA PAGES CONFIG =================
     // Agar aapke GitHub repo me files ke naam alag hain (jaise page1.jpg ya .png),
@@ -1279,7 +1226,7 @@
     // ================= TRACK UNIQUE CREATOR CLICKS =================
     const urlParams = new URLSearchParams(window.location.search);
     const refParam = urlParams.get('ref');
-    if (refParam) {
+    if (refParam && supabaseClient) {
       const cleanRef = refParam.trim().toUpperCase();
       if(cleanRef && !cleanRef.startsWith('KEY-') && cleanRef.length<=120) {
         supabaseClient.rpc('store_click',{p_ref:cleanRef}).then(({data})=>{
@@ -1295,10 +1242,11 @@
     const navOverlay = document.getElementById('navOverlay');
 
     function openMenu() {
+      navToggle.setAttribute('aria-expanded','true');
       navMenu.classList.add('open');
-      navOverlay.classList.add('open');
+      navOverlay.classList.add('open');navClose.focus();
     }
-    function closeMenu() {
+    function closeMenu() {navToggle.setAttribute('aria-expanded','false');navToggle.focus();
       navMenu.classList.remove('open');
       navOverlay.classList.remove('open');
     }
@@ -1306,25 +1254,6 @@
     navToggle.addEventListener('click', openMenu);
     navClose.addEventListener('click', closeMenu);
     navOverlay.addEventListener('click', closeMenu);
-
-    // ================= SCROLL-DIRECTION STICKY BUY BAR =================
-    let lastScrollY = window.scrollY;
-    window.addEventListener('scroll', () => {
-      const bar = document.getElementById('stickyBuyBar');
-      if (!bar) return;
-
-      const currentScrollY = window.scrollY;
-      const heroThreshold = 340;
-
-      if (currentScrollY <= heroThreshold) {
-        bar.classList.remove('visible');
-      } else if (currentScrollY > lastScrollY) {
-        bar.classList.add('visible');
-      } else if (currentScrollY < 500) {
-        bar.classList.remove('visible');
-      }
-      lastScrollY = currentScrollY;
-    }, { passive: true });
 
     // ================= 4-PAGE MANGA PREVIEW GRID & MODAL =================
     let currentPreviewIdx = 0;
@@ -1377,7 +1306,7 @@
       img.onerror = function() {
         img.style.display = 'none';
         fallback.style.display = 'block';
-        fallback.innerHTML = `File not found: <strong>${escapeHTML(page.src)}</strong><br>Check filename in MANGA_PREVIEW_PAGES.`;
+        fallback.innerHTML = `This page couldn’t load. Try the next page or reopen the reader.`;
       };
 
       img.src = page.src;
@@ -1385,12 +1314,16 @@
       counter.textContent = `PAGE ${currentPreviewIdx + 1} / ${MANGA_PREVIEW_PAGES.length}`;
     }
 
+    let previousFocus;
     window.openMangaPreview = function(startIndex) {
+      previousFocus=document.activeElement;
       currentPreviewIdx = (typeof startIndex === 'number' && startIndex >= 0 && startIndex < MANGA_PREVIEW_PAGES.length)
         ? startIndex
         : 0;
       updatePreviewImage();
       document.getElementById('mangaPreviewBackdrop').classList.add('active');
+      document.querySelector('#mangaPreviewBox .cinema-close-btn').focus();
+      document.querySelectorAll('main,.navbar').forEach(el=>el.inert=true);
     };
 
     window.changePreviewPage = function(step) {
@@ -1404,6 +1337,8 @@
 
     window.forceCloseMangaPreview = function() {
       document.getElementById('mangaPreviewBackdrop').classList.remove('active');
+      document.querySelectorAll('main,.navbar').forEach(el=>el.inert=false);
+      previousFocus?.focus({preventScroll:true});
     };
 
     // Touch swipe support inside 4-page reader modal
@@ -1422,6 +1357,7 @@
     document.addEventListener('keydown', (e) => {
       const previewOpen = document.getElementById('mangaPreviewBackdrop').classList.contains('active');
       const cinemaOpen = document.getElementById('cinemaModalBackdrop').classList.contains('active');
+      if(navMenu.classList.contains('open') && e.key==='Escape')closeMenu();
       if (previewOpen) {
         if (e.key === 'ArrowLeft') window.changePreviewPage(-1);
         else if (e.key === 'ArrowRight') window.changePreviewPage(1);
@@ -1680,9 +1616,9 @@
     };
 
     renderMangaPreviewGrid();
-    loadVerifiedCreatorVideos();
+    if(supabaseClient) loadVerifiedCreatorVideos();
   </script>
-  <script src="secrets.js"></script>
+
 
 </body>
 </html>
