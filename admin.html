@@ -1163,6 +1163,7 @@
         <!-- ================= 5. PRODUCT INVENTORY ================= -->
         <section class="view-panel" id="inventoryTab">
           <div id="inventoryBannerSlot"></div>
+          <p id="inventorySync" role="status" style="color:var(--muted);margin-bottom:16px;font-size:13px"></p>
           <div class="kpi-grid" id="inventoryKpis"></div>
 
           <div class="grid-split-form">
@@ -1802,7 +1803,7 @@ async function applyLiveCmsContent() {
     monthlyTab: { title: 'Monthly Revenue', sub: 'Month-over-month sales ledger, growth %, and AOV' },
     ordersTab: { title: 'Orders & Status Dashboard', sub: 'Fulfillment pipeline, search, batch updates, and EmailJS notifications' },
     customersTab: { title: 'Customer Search & Directory', sub: 'Unified buyer profiles, repeat spend, and order history' },
-    inventoryTab: { title: 'Product Inventory', sub: 'Print-run stock tracking synced with live orders' },
+    inventoryTab: { title: 'Product Inventory', sub: 'Stock based on paid and confirmed orders' },
     creatorsTab: { title: 'Creator Keys & Directory', sub: 'Access keys, private invites and referral revenue' },
     reviewsTab: { title: 'Review & Submission Manager', sub: 'Moderate videos, live replays, comments, and written reviews' },
     cmsTab: { title: 'Website Content Management', sub: 'Edit storefront copy, pricing, delivery info & preview files' },
@@ -1883,8 +1884,8 @@ async function applyLiveCmsContent() {
   }
 
   function isPaidOrder(o) {
-    const p = String(o.payment_status || 'PAID').trim().toUpperCase();
-    return p === 'PAID' || p === 'SUCCESS' || p === 'COMPLETED' || p === 'CAPTURED';
+    const p = String(o.payment_status || 'PENDING').trim().toUpperCase();
+    return p === 'PRE-ORDER CONFIRMED' || p === 'PAID' || p === 'SUCCESS' || p === 'COMPLETED' || p === 'CAPTURED';
   }
 
   function safeDate(ts) {
@@ -2022,6 +2023,7 @@ async function applyLiveCmsContent() {
     document.getElementById('topbarTitle').textContent = meta.title;
     document.getElementById('topbarSub').textContent = meta.sub;
     closeSidebar();
+    if(tabId==='inventoryTab') syncInventory();
   };
 
   document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
@@ -2640,7 +2642,7 @@ async function applyLiveCmsContent() {
                 <td class="mono" style="color:var(--sky);">${esc(getOrderPhone(o) || '—')}</td>
                 <td>${esc(o.city ? o.city + ', ' : '')}${esc(getOrderState(o))}</td>
                 <td class="mono">${getOrderQty(o)}x · ${formatINR(getOrderAmount(o))}</td>
-                <td><span class="badge ${isPaidOrder(o) ? 'badge-Approved' : 'badge-Pending'}">${esc((o.payment_status || 'PAID').toUpperCase())}</span></td>
+                <td><span class="badge ${isPaidOrder(o) ? 'badge-Approved' : 'badge-Pending'}">${esc((o.payment_status || 'PENDING').toUpperCase())}</span></td>
                 <td class="mono" style="font-size:11px;">${esc(getOrderRef(o))}</td>
                 <td>
                   <div style="display:flex; gap:5px; align-items:center;">
@@ -2724,7 +2726,7 @@ async function applyLiveCmsContent() {
           </div>
           <div>Email: ${esc(o.email || '—')}</div>
           <div>Addr: ${esc(o.shipping_address || o.address || '—')}${o.city ? ', ' + esc(o.city) : ''}${o.pincode ? ' - ' + esc(o.pincode) : ''}</div>
-          <div>Pay: <strong style="color:${isPaidOrder(o) ? 'var(--green)' : 'var(--amber)'};">${esc((o.payment_status || 'PAID').toUpperCase())}</strong> · ${getOrderQty(o)}x = <strong class="mono">${formatINR(getOrderAmount(o))}</strong> · Ref: <span class="mono" style="color:var(--sky);">${esc(getOrderRef(o))}</span></div>
+          <div>Pay: <strong style="color:${isPaidOrder(o) ? 'var(--green)' : 'var(--amber)'};">${esc((o.payment_status || 'PENDING').toUpperCase())}</strong> · ${getOrderQty(o)}x = <strong class="mono">${formatINR(getOrderAmount(o))}</strong> · Ref: <span class="mono" style="color:var(--sky);">${esc(getOrderRef(o))}</span></div>
           <div style="color:var(--dim); font-size:11px;">${dt ? dt.toLocaleString('en-IN', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : 'Recent'}</div>
         </div>
       </div>
@@ -2983,26 +2985,43 @@ async function applyLiveCmsContent() {
   document.getElementById('customerSegmentFilter').addEventListener('change', renderCustomersView);
 
   // ================= 5. PRODUCT INVENTORY =================
-  function getProductSoldCount(prod) {
-    const valid = allOrders.filter(o => normalizeStatus(o.order_status) !== 'Cancelled');
-    if (allProducts.length === 1) return valid.reduce((s, o) => s + getOrderQty(o), 0);
-    const skuKey = String(prod.sku || '').toLowerCase();
-    const nameKey = String(prod.name || '').toLowerCase().split('—')[0].trim();
-    const edKey = String(prod.edition_label || '').toLowerCase().split('(')[0].trim();
-    return valid.reduce((s, o) => {
-      const oEd = String(o.edition || '').toLowerCase();
-      if ((skuKey && oEd.includes(skuKey)) || (edKey && oEd.includes(edKey)) || (nameKey && oEd.includes(nameKey))) {
-        return s + getOrderQty(o);
-      }
-      return s;
-    }, 0);
+  function countsAgainstStock(order) {
+    return isPaidOrder(order) && !/^(cancelled|canceled|refunded|returned|failed)$/i.test(String(order.order_status||'').trim());
   }
+  function matchesEdition(order,prod){
+    if(allProducts.length===1) return true;
+    const edition=String(order.edition||'').trim().toLowerCase();
+    const specific=allProducts.find(p=>String(p.sku||'').toLowerCase()===edition ||
+      (edition && String(p.edition_label||'').trim().toLowerCase()===edition));
+    if(specific)return specific.id===prod.id;
+    return prod.sku==='AURA-CH1-COL' && (!edition || /chapter 1\b|collector|blood red/.test(edition));
+  }
+  function getProductSoldCount(prod) {
+    return allOrders.reduce((s,o)=>s+(countsAgainstStock(o)&&matchesEdition(o,prod)?getOrderQty(o):0),0);
+  }
+  let syncingInventory=false;
+  async function syncInventory(){
+    if(syncingInventory || document.hidden || !document.querySelector('#inventoryTab.active') || dashboardView.style.display!=='block')return;
+    syncingInventory=true;
+    try{
+      await Promise.all([loadOrders(),loadProducts()]);
+      renderInventoryView();
+      updateSidebarBadges();
+    }catch{
+      document.getElementById('inventorySync').textContent='Sync unavailable. Check your connection and refresh.';
+    }finally{syncingInventory=false}
+  }
+  setInterval(syncInventory,60000);
+  document.addEventListener('visibilitychange',syncInventory);
 
   function getProductRemaining(prod) {
     return Math.max(0, (Number(prod.stock_total) || 0) - getProductSoldCount(prod));
   }
 
   function renderInventoryView() {
+    const sync=document.getElementById('inventorySync');
+    const mode=tableHealth.products==='live'?'Shared print totals':'Print totals saved on this device';
+    sync.textContent=tableHealth.orders==='live' ? mode+' · Paid and confirmed orders only · Checked '+new Date().toLocaleTimeString()+' · Refreshes every minute while open' : 'Orders unavailable. Stock figures may be out of date.';
     const totalStock = allProducts.reduce((s, p) => s + (Number(p.stock_total) || 0), 0);
     const totalSold = allProducts.reduce((s, p) => s + getProductSoldCount(p), 0);
     const totalRem = allProducts.reduce((s, p) => s + getProductRemaining(p), 0);
@@ -3065,11 +3084,12 @@ async function applyLiveCmsContent() {
     const p = allProducts.find(x => String(x.id) === String(idStr));
     if (!p) return;
     const newTotal = Math.max(0, (Number(p.stock_total) || 0) + delta);
-    p.stock_total = newTotal;
     if (tableHealth.products === 'live' && typeof p.id === 'number') {
       const { error } = await supabaseClient.from('products').update({ stock_total: newTotal, updated_at: new Date().toISOString() }).eq('id', p.id);
       if (error) return toast('Stock update failed: ' + error.message, 'error');
+      p.stock_total=newTotal;
     } else {
+      p.stock_total=newTotal;
       await persistProductsLocal();
     }
     renderInventoryView();
