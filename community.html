@@ -439,7 +439,7 @@
   footer .foot-brand { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; letter-spacing: 4px; margin-bottom: 8px; color: var(--text-main); }
   footer p { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 </style>
-<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css"><script src="return.js" defer></script></head>
+<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=2"><script src="return.js" defer></script></head>
 <body class="legacy"><div class="au-bar" role="navigation" aria-label="Main">
 <a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html">Aura Universe</a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
@@ -547,7 +547,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
         if (vid) {
           const isVert = (type === 'youtube_short' || type === 'reel_short' || cleanUrl.includes('/shorts/'));
           const pClass = isVert ? 'player-wrapper vertical' : 'player-wrapper horizontal';
-          return `<div class="${pClass}"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+          return `<div class="${pClass}"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
         }
       }
       
@@ -555,14 +555,14 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       if (/^https:\/\/([a-z0-9-]+\.)*instagram\.com\//i.test(cleanUrl)) {
         let clean = cleanUrl.split('?')[0];
         if (!clean.endsWith('/')) clean += '/';
-        return `<div class="player-wrapper vertical"><iframe src="${escapeHTML(clean)}embed/" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe></div>`;
+        return `<div class="player-wrapper vertical"><iframe loading="lazy" src="${escapeHTML(clean)}embed/" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe></div>`;
       }
 
       // Direct MP4 / Cloudinary Video Support
       if (cleanUrl.startsWith('http')) {
         const isVert = (type === 'reel_short' || type === 'fan_video');
         const pClass = isVert ? 'player-wrapper vertical' : 'player-wrapper horizontal';
-        return `<div class="${pClass}"><video src="${escapeHTML(cleanUrl)}" controls playsinline preload="metadata"></video></div>`;
+        return `<div class="${pClass}"><video src="${escapeHTML(cleanUrl)}" controls playsinline preload="none"></video></div>`;
       }
 
       return '';

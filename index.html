@@ -1103,7 +1103,7 @@ body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden
 .void-text a{display:inline-flex;gap:20px;align-items:center;min-height:44px;margin-top:14px;text-decoration:none;border-bottom:1px solid;font:650 15px system-ui;color:white}
 @media(max-width:740px){.void-spread{grid-template-columns:1fr}.void-art{min-height:0;aspect-ratio:1.7;background-position:right 9%;mask-image:linear-gradient(black 75%,transparent)}
 .void-text{padding:14px 6% 36px}.void-text p{font-size:16px}.edition-note{column-gap:6px}}
-</style><link rel="stylesheet" href="story.css"><script src="return.js" defer></script></head>
+</style><link rel="stylesheet" href="story.css?v=2"><script src="return.js" defer></script></head>
 <body>
 
 <div class="au-bar" role="navigation" aria-label="Main">
@@ -1132,7 +1132,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       <a class="jacket" href="product.html" aria-label="View Chapter 1 cover and details"><img src="cover.jpg" alt="Aura — Power of Shadow, Chapter 1 cover" width="3070" height="4015" fetchpriority="high"></a>
     </div>
     <!-- 2. 4-Page Manga Preview (Visible Directly on Front Page) -->
-    <a href="hope.html" class="au-feature"><img src="hope-valley.webp" loading="lazy" alt=""><span><small>Aura Universe &nbsp; / &nbsp; Game 01</small><strong>The Only Hope</strong></span><b>Play now ↗</b></a><section class="tone-b" id="preview">
+    <a href="hope.html" class="au-feature"><img src="sky.webp" loading="lazy" alt=""><span><small>Aura Universe &nbsp; / &nbsp; Game 01</small><strong>The Only Hope</strong><em>Glide through the valley. Face the Keeper.</em></span><b>Play now ↗</b></a><section class="tone-b" id="preview">
       <div class="section-eyebrow">Chapter 01 &nbsp; / &nbsp; Free preview</div>
       <div class="section-title">Read the first four pages</div>
       <p class="section-subtitle">Open a page, then swipe or use the arrow keys to read.</p>
@@ -1520,14 +1520,14 @@ document.getElementById('auMenu').addEventListener('click',function(e){
                 ? 'YouTube Short'
                 : 'YouTube Video';
 
-            mediaHTML = `<iframe src="${escapeHTML(buildYouTubeEmbedSrc(ytTarget, false))}" title="Creator Video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+            mediaHTML = `<iframe loading="lazy" src="${escapeHTML(buildYouTubeEmbedSrc(ytTarget, false))}" title="Creator Video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
           } else if (isInstagram) {
             tagText = 'Instagram Reel';
             const cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
-            mediaHTML = `<iframe src="${escapeHTML(cleanInsta)}" title="Instagram Reel" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
+            mediaHTML = `<iframe loading="lazy" src="${escapeHTML(cleanInsta)}" title="Instagram Reel" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
           } else {
             tagText = item.submission_type === 'full_video' ? 'Full Video' : 'Studio Media';
-            mediaHTML = `<video src="${escapeHTML(url)}" controls playsinline preload="metadata" onerror="fallbackToCommentCard(this)" style="width:100%; height:100%; object-fit:contain; background:#0c0c0d;"></video>`;
+            mediaHTML = `<video src="${escapeHTML(url)}" controls playsinline preload="none" onerror="fallbackToCommentCard(this)" style="width:100%; height:100%; object-fit:contain; background:#0c0c0d;"></video>`;
           }
 
           videoCards.push(`
@@ -1571,10 +1571,10 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       if (isYouTubeUrl(url)) {
         const ytTarget = parseYouTubeTarget(url);
         if (!ytTarget) return;
-        innerHTML = `<iframe src="${escapeHTML(buildYouTubeEmbedSrc(ytTarget, true))}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
+        innerHTML = `<iframe loading="lazy" src="${escapeHTML(buildYouTubeEmbedSrc(ytTarget, true))}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
       } else if (/^https:\/\/([a-z0-9-]+\.)*instagram\.com\//i.test(url)) {
         const cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
-        innerHTML = `<iframe src="${escapeHTML(cleanInsta)}" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
+        innerHTML = `<iframe loading="lazy" src="${escapeHTML(cleanInsta)}" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
       } else {
         innerHTML = `<video src="${escapeHTML(url)}" controls autoplay playsinline style="width:100%; height:100%; object-fit:contain; background:#000;"></video>`;
       }

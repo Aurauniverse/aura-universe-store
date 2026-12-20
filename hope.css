@@ -52,3 +52,13 @@ progress::-webkit-progress-value{background:#ff776a}
  #meter{font-size:12px;padding:9px}#mapbtn{width:26vw}
 }
 @media(max-height:520px){nav{top:5px}nav a,nav button{min-height:34px;font-size:12px}#meter,#mapbtn{top:44px;padding:6px;font-size:11px;width:170px}#mapbtn{width:76px}#screen{padding-top:48px}.start #panel{width:51%}.start p{display:none}h1{font-size:64px;margin:14px 0}#moves,#stick{bottom:10px}#notice{bottom:5%;max-width:42vw}}
+
+#arts{position:absolute;display:flex;gap:4px;left:4%;top:174px}
+#arts button{padding:7px 10px;font-size:13px;background:#14152bd9;border-radius:24px;touch-action:none}
+#arts button[aria-pressed=true],#arts #cast.ready{background:#ffdf99;color:#131525;border-color:white}
+#arts #cast{min-width:56px}
+#panel{border-radius:4px 4px 17px 17px}
+#audio[aria-pressed=true]::before{content:"♫";color:#ffe49c;margin-right:5px}
+@media(max-height:520px){#arts{top:6px;left:23%}#arts button{min-height:32px;font-size:11px;padding:6px 8px}}
+@media(max-height:520px) and (max-width:670px){#arts{top:130px;left:3%}#arts button{padding:5px}}
+@media(prefers-reduced-motion:no-preference){#panel{animation:enter .32s ease-out}@keyframes enter{from{opacity:0;transform:translateY(8px)}}}

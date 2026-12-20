@@ -38,3 +38,46 @@ body.night{background:#111017;color:#f8f6ef}
  .au-feature b{padding:13px 11px;font-size:13px}.au-feature small{font-size:9px}.au-feature strong{font-size:clamp(26px,8vw,38px)}
 }
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}}
+
+/* Shadow edition */
+.au-bar{background:rgba(252,250,244,.96);border-bottom:1px solid #2412191f;box-shadow:0 2px 18px #24121908;backdrop-filter:blur(14px)}
+.au-bar .au-play,.au-bar .au-track,.au-feature b,#issue .ink-actions>*{border-radius:6px}
+.au-bar .au-play{box-shadow:inset 0 1px #fff4,0 3px 9px #62122119}
+#issue{
+ width:100%;max-width:none;isolation:isolate;position:relative;overflow:hidden;
+ padding-inline:max(5vw,calc((100% - 1150px)/2));
+ background:radial-gradient(ellipse at 82% 42%,#661c27,transparent 57%),linear-gradient(105deg,#101016,#24151e);
+ color:#fff9ee
+}
+#issue:before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:72%;background:url("aura-back.webp") right 18% / 176% auto no-repeat;mix-blend-mode:screen;opacity:.16;mask-image:linear-gradient(95deg,transparent 12%,black 68%)}
+#issue .issue-kicker,#issue .edition-note a{color:#ffb4a7}
+#issue .issue-kicker:before{background:#ef665f}
+#issue h1,#issue .edition-note strong,#issue .ink-actions a{color:#fff9eb}
+#issue h1 span{color:#ffb5a7}
+#issue .hook{color:#f4ece6;text-wrap:pretty}
+#issue .byline,#issue .edition-note{color:#d6c9c7}
+#issue .ink-actions a{border-color:#fff7}
+#issue .ink-actions button{color:#22161d;background:#fff6e6;border-color:#fff6e6}
+#issue .ink-actions>*:hover{color:#fff;background:#ae2927;border-color:#ef8776}
+#issue .jacket:before,.au-panel:before{background:radial-gradient(#74131c 1px,transparent 1px) 0 0/5px 5px,linear-gradient(160deg,#f35240,#991d25);box-shadow:0 0 0 10px #ffffff0a,0 0 0 11px #ffccae45}
+#issue .jacket:after{background:repeating-linear-gradient(-30deg,#f2cbb940 0 1px,transparent 1px 6px)}
+.au-panel{border-radius:8px;background:radial-gradient(ellipse at 65% 30%,#681f2e,#19131b 80%);box-shadow:0 14px 30px #2814201a}
+.au-feature{min-height:clamp(220px,25vw,395px);border-block:1px solid #fff2}
+.au-feature img{width:100%;object-position:63% 62%}
+.au-feature:before{background:linear-gradient(90deg,#11121deb 12%,#121526ad 32%,transparent 72%,#1214223d)}
+.au-feature b{box-shadow:0 6px 26px #0b153a40}
+.au-feature em{display:block;font:500 15px/1.5 var(--body-font);margin-top:16px;color:#fff7e7}
+@media(max-width:740px){
+ .au-feature:before{background:linear-gradient(0deg,#101325f5 4%,#10132599 30%,transparent 72%)}
+ .au-feature em{display:none}.au-feature img{object-position:66% 59%}
+ #issue:before{width:100%;background-size:auto 100%;opacity:.1}
+}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .au-bar a,.au-cta,.au-feature img,#issue .jacket img,.au-drawer a{transition:color .2s,background-color .2s,transform .45s cubic-bezier(.2,.7,.3,1)}
+ .au-feature:hover img{transform:scale(1.035)}
+ .au-drawer a:hover{transform:translateX(4px)}
+ #issue .jacket img{animation:bookIn .68s ease-out}
+ @keyframes bookIn{from{opacity:0;transform:translateY(18px) rotate(8deg)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:after,*:before{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
