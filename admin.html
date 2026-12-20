@@ -962,6 +962,7 @@
           <span class="nav-badge" id="navBadgeLowStock" style="display:none;">!</span>
         </button>
 
+        <button class="nav-item" data-tab="paymentsTab"><span class="nav-item-left">₹ <span>Payment tests</span></span></button>
         <div class="nav-group-label">Community &amp; Growth</div>
         <button class="nav-item" data-tab="creatorsTab">
           <span class="nav-item-left">🔑 <span>Creator Keys</span></span>
@@ -1161,6 +1162,27 @@
         </section>
 
         <!-- ================= 5. PRODUCT INVENTORY ================= -->
+        <section class="view-panel" id="paymentsTab">
+          <div class="card" style="max-width:810px;padding:clamp(16px,3vw,28px);line-height:1.65;overflow-wrap:anywhere">
+            <h2>Razorpay · Test mode</h2>
+            <p style="margin:10px 0 20px">Customer checkout stays paused. Test payments do not change orders, inventory or collector numbers.</p>
+            <h3>1. Configure test credentials</h3>
+            <p>Use the Test Mode keys in your <a style="color:var(--sky)" href="https://dashboard.razorpay.com/" target="_blank" rel="noopener noreferrer">Razorpay dashboard</a>. Save the following names in <a style="color:var(--sky)" href="https://supabase.com/dashboard/project/umchemjalhahrmwvtdob/functions/secrets" target="_blank" rel="noopener noreferrer">Supabase Secrets</a>.</p>
+            <div id="testKeys" style="margin:14px 0;font:13px/2 monospace;white-space:pre-wrap"></div>
+            <p>Use a separate random webhook secret. In Razorpay Test Mode, subscribe to <code>payment.captured</code> using that same webhook secret and this URL.</p>
+            <p style="padding:12px 0;color:var(--sky);font-size:13px;user-select:all">https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-payment-test</p>
+            <button class="btn btn-sm" id="testConfig">Check configuration</button>
+            <hr style="margin:22px 0;opacity:.2">
+            <h3>2. Verify a ₹299 test payment</h3>
+            <p>Keep this tab open. Use only test payment details in the new tab.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
+              <button class="btn btn-primary" id="testStart" disabled>Create test order</button>
+              <a class="btn" id="testLaunch" target="_blank" rel="noopener noreferrer" style="display:none">Open test tab ↗</a>
+              <button class="btn" id="testRefresh" disabled>Refresh verification</button>
+            </div>
+            <p id="testNotice" role="status"></p><p id="testResult" style="margin-top:10px;font-weight:600" aria-live="polite"></p>
+          </div>
+        </section>
         <section class="view-panel" id="inventoryTab">
           <div id="inventoryBannerSlot"></div>
           <p id="inventorySync" role="status" style="color:var(--muted);margin-bottom:16px;font-size:13px"></p>
@@ -1803,6 +1825,7 @@ async function applyLiveCmsContent() {
     monthlyTab: { title: 'Monthly Revenue', sub: 'Month-over-month sales ledger, growth %, and AOV' },
     ordersTab: { title: 'Orders & Status Dashboard', sub: 'Fulfillment pipeline, search, batch updates, and EmailJS notifications' },
     customersTab: { title: 'Customer Search & Directory', sub: 'Unified buyer profiles, repeat spend, and order history' },
+    paymentsTab: {title:'Payment tests',sub:'Razorpay sandbox · No live charges'},
     inventoryTab: { title: 'Product Inventory', sub: 'Stock based on paid and confirmed orders' },
     creatorsTab: { title: 'Creator Keys & Directory', sub: 'Access keys, private invites and referral revenue' },
     reviewsTab: { title: 'Review & Submission Manager', sub: 'Moderate videos, live replays, comments, and written reviews' },
@@ -2004,7 +2027,7 @@ async function applyLiveCmsContent() {
   document.getElementById('logoutBtn').addEventListener('click', async () => {
     dashboardView.style.display='none';
     try { await supabaseClient.auth.signOut({scope:'local'}); }
-    finally { sessionStorage.removeItem('aura-studio'); location.reload(); }
+    finally { sessionStorage.removeItem('aura_test_order');sessionStorage.removeItem('aura-studio'); location.reload(); }
   });
 
   const sidebar = document.getElementById('sidebar');
@@ -2016,7 +2039,73 @@ async function applyLiveCmsContent() {
   document.getElementById('closeSidebarBtn').addEventListener('click', closeSidebar);
   sidebarOverlay.addEventListener('click', closeSidebar);
 
+  const testEl=id=>document.getElementById('test'+id);
+  const testStart=testEl('Start'),testCheck=testEl('Config'),testLink=testEl('Launch'),testRefresh=testEl('Refresh');
+  const notice=txt=>{testEl('Notice').textContent=txt};
+  let testOrder=sessionStorage.getItem('aura_test_order')||'',testBus;
+  async function paymentRequest(body){
+    const {data,error}=await supabaseClient.functions.invoke('aura-payment-test',{body});
+    if(error||!data)throw new Error('Test service unavailable. Check the test configuration and your admin session.');
+    return data;
+  }
+  function renderTestResult(data){
+    testEl('Result').textContent='Payment verification · '+(data.callback_verified?'Verified':'Pending')+'   /   Webhook · '+(data.webhook_verified?'Verified':'Pending');
+    if(data.callback_verified&&data.webhook_verified)notice('Both checks passed for '+testOrder+'. Public checkout is still paused.');
+  }
+  async function refreshTest(){
+    if(!testOrder)return;
+    const current=testOrder;
+    testRefresh.disabled=true;
+    try{
+      const data=await paymentRequest({action:'status',order:current});
+      if(current===testOrder)renderTestResult(data);
+    }catch{notice('Unable to read this test. Check the connection and try again.')}
+    finally{testRefresh.disabled=false}
+  }
+  async function paymentConfig(){
+    testStart.disabled=true;testCheck.disabled=true;
+    notice('Checking test setup…');
+    try{
+      const data=await paymentRequest({action:'config'});
+      testEl('Keys').textContent=['KEY_ID','KEY_SECRET','WEBHOOK_SECRET'].map((k,i)=>'RAZORPAY_TEST_'+k+'   '+([data.key,data.secret,data.webhook][i]?'✓ Set':'· Missing or invalid')).join('\n');
+      testStart.disabled=!data.ready||!('BroadcastChannel' in window);
+      notice(!data.ready?'Finish setup and check again.':testStart.disabled?'Use a current browser with tab messaging.':'Keys configured. A successful test is still required.');
+      if(testOrder&&data.ready)await refreshTest();
+    }catch(err){notice(err.message)}
+    finally{testCheck.disabled=false}
+  }
+  testCheck.onclick=paymentConfig;
+  testRefresh.onclick=refreshTest;
+  testStart.onclick=async()=>{
+    testStart.disabled=true;testLink.style.display='none';testEl('Result').textContent='';
+    testBus?.close();
+    notice('Creating test order…');
+    try{
+      const data=await paymentRequest({action:'create'});
+      if(!/^rzp_test_[A-Za-z0-9]+$/.test(data.key)||!/^order_[A-Za-z0-9]+$/.test(data.order))throw Error('Only Razorpay Test Mode is supported.');
+      testOrder=data.order;sessionStorage.setItem('aura_test_order',testOrder);
+      const id=crypto.randomUUID(),bus=new BroadcastChannel('aura-test-'+id);
+      testBus=bus;
+      bus.onmessage=async e=>{
+        if(e.data?.type==='ready'){bus.postMessage({key:data.key,order:data.order});return}
+        if(e.data?.type!=='callback'||e.data.razorpay_order_id!==data.order)return;
+        try{
+          const {razorpay_payment_id,razorpay_order_id,razorpay_signature}=e.data;
+          const result=await paymentRequest({action:'verify',order:data.order,razorpay_payment_id,razorpay_order_id,razorpay_signature});
+          if(testOrder!==data.order)return;
+          bus.postMessage({type:'result',verified:result.callback_verified});
+          notice('Test response received. Refresh verification to check webhook delivery.');
+          renderTestResult(result);
+        }catch{if(testOrder===data.order){bus.postMessage({type:'result',verified:false});notice('Payment was not verified. Check test capture status in Razorpay.')}} 
+      };
+      testLink.href='payment-test.html#'+id;testLink.style.display='inline-flex';
+      testRefresh.disabled=false;notice('Test order '+data.order+' is ready. Open the test tab.');
+    }catch(err){notice(err.message)}
+    finally{testStart.disabled=false}
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&testOrder&&document.querySelector('#paymentsTab.active'))refreshTest()});
   window.switchTab = function(tabId) {
+    if(tabId==='paymentsTab')paymentConfig();
     document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
     document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
     const meta = TAB_META[tabId] || { title: 'Dashboard', sub: '' };
