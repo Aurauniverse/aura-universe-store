@@ -475,7 +475,7 @@
         <div class="creator-code-box" id="creatorCodeGroup">
           <label>🔑 Creator Secret Access Key</label>
           <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px; line-height:1.5;">Enter the private key assigned to your channel by Aura Universe Studio.</p>
-          <input type="text" id="creatorKeyInput" placeholder="e.g. AURA-CR-99" autocomplete="off">
+          <input type="password" id="creatorKeyInput" placeholder="Private creator key" autocomplete="off">
         </div>
 
         <!-- Instant Publish Notice -->
@@ -500,7 +500,7 @@
           </div>
 
           <div class="tip-box">
-            💡 <strong>For videos larger than 100MB:</strong> Upload your video to YouTube (Public or Unlisted) and paste the link above for instant publishing.
+            💡 <strong>For videos larger than 100MB:</strong> Upload your video to YouTube (Public or Unlisted) and paste the link above.
           </div>
 
           <div class="divider-label">— OR DIRECT FILE UPLOAD (UP TO 100 MB) —</div>
@@ -597,21 +597,21 @@
         audienceNotice.style.display = 'block';
         videoGroup.style.display = 'block';
         ratingGroup.style.display = 'block';
-        keyInput.required = false;
+        keyInput.value = ''; keyInput.required = false;
       } else if (catValue === 'audience_video') {
         document.getElementById('cardAudienceVideo').classList.add('active');
         codeGroup.classList.remove('active');
         audienceNotice.style.display = 'block';
         videoGroup.style.display = 'block';
         ratingGroup.style.display = 'block';
-        keyInput.required = false;
+        keyInput.value = ''; keyInput.required = false;
       } else if (catValue === 'written') {
         document.getElementById('cardWritten').classList.add('active');
         codeGroup.classList.remove('active');
         audienceNotice.style.display = 'block';
         videoGroup.style.display = 'none';
         ratingGroup.style.display = 'block';
-        keyInput.required = false;
+        keyInput.value = ''; keyInput.required = false;
       }
     }
 
