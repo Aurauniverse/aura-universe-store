@@ -919,9 +919,10 @@
       <div class="login-eyebrow">AURA UNIVERSE STUDIO</div>
       <h1>Admin Command</h1>
       <p class="login-sub">Sales analytics, orders, inventory, reviews, CMS &amp; backups.</p>
-      <input type="password" id="adminPassword" placeholder="Enter Access Code" autocomplete="current-password">
+      <input type="email" id="adminEmail" placeholder="Admin email" autocomplete="username" aria-label="Admin email">
+      <input type="password" id="adminPassword" placeholder="Supabase password" autocomplete="current-password">
       <button class="btn btn-primary btn-full" id="loginBtn" style="padding:12px;">Authenticate Access</button>
-      <div id="loginError">Access Denied: Invalid Security Code.</div>
+      <div id="loginError">Access Denied: Check your admin account and password.</div>
     </div>
   </div>
 
@@ -1687,13 +1688,13 @@
   // ================= CONFIG =================
   const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
   const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage: sessionStorage, storageKey: "aura-studio", detectSessionInUrl: false } });
 
   if (window.emailjs && typeof window.emailjs.init === "function") {
     window.emailjs.init('TGw12lqRT0rI-KQ5I');
   }
 
-  const ADMIN_PASSWORD = "aura2026admin";
+
   const ORDER_STATUSES = ['Confirmed', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
   const STATUS_COLORS = {
     Confirmed: '#38bdf8',
@@ -1960,19 +1961,33 @@ async function applyLiveCmsContent() {
     bootDashboard();
   }
 
-  document.getElementById('loginBtn').addEventListener('click', () => {
-    if (document.getElementById('adminPassword').value === ADMIN_PASSWORD) {
-      sessionStorage.setItem('aura_admin_auth', 'true');
-      enterDashboard();
-    } else {
+  async function checkAdmin() {
+    const { data, error } = await supabaseClient.rpc('store_admin');
+    if (error || data !== true) throw new Error('Admin access required');
+    enterDashboard();
+  }
+  const login = document.getElementById('loginBtn');
+  login.addEventListener('click', async () => {
+    login.disabled = true;
+    const password = document.getElementById('adminPassword');
+    document.getElementById('loginError').style.display = 'none';
+    try {
+      const {error} = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById('adminEmail').value.trim(), password: password.value
+      });
+      if (error) throw error;
+      await checkAdmin();
+    } catch {
       document.getElementById('loginError').style.display = 'block';
-    }
+      await supabaseClient.auth.signOut({scope:'local'});
+    } finally { password.value = ''; login.disabled = false; }
   });
-  document.getElementById('adminPassword').addEventListener('keypress', e => {
-    if (e.key === 'Enter') document.getElementById('loginBtn').click();
+  document.getElementById('adminPassword').addEventListener('keydown', e => {
+    if (e.key === 'Enter') login.click();
   });
-  document.getElementById('logoutBtn').addEventListener('click', () => {
-    sessionStorage.removeItem('aura_admin_auth');
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await supabaseClient.auth.signOut({scope:'local'});
+    sessionStorage.removeItem('aura-studio');
     location.reload();
   });
 
@@ -3748,10 +3763,9 @@ async function applyLiveCmsContent() {
     navigator.clipboard.writeText(SETUP_SQL).then(() => toast('Setup SQL copied! Paste in Supabase SQL Editor.'));
   });
 
-  // Auto-enter if authenticated
-  if (sessionStorage.getItem('aura_admin_auth') === 'true') {
-    enterDashboard();
-  }
+  supabaseClient.auth.getSession().then(({data}) => {
+    if(data.session) checkAdmin().catch(() => supabaseClient.auth.signOut({scope:'local'}));
+  });
 })();
 </script>
 </body>
