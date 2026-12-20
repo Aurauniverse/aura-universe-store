@@ -1252,7 +1252,7 @@
                 </div>
                 <div class="form-group">
                   <label>Unique Secret Access Code</label>
-                  <input type="text" class="field-input mono" id="newCreatorCode" placeholder="AURA-CR-9999" required style="color:var(--sky); font-weight:700; text-transform:uppercase;">
+                  <input type="password" class="field-input mono" id="newCreatorCode" aria-label="Private login key" readonly required autocomplete="off" style="color:var(--sky); font-weight:700; text-transform:uppercase;">
                   <button type="button" class="btn btn-sm btn-sky" id="genRandomCodeBtn" style="margin-top:8px;">⚡ Generate Random Code</button>
                 </div>
                 <button type="submit" class="btn btn-primary btn-full" id="btnIssueKey">✓ Issue &amp; Save Secret Key</button>
@@ -1261,9 +1261,9 @@
 
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Verified Creator Roster &amp; Referral Stats</div>
+                <div class="card-title">Creator access &amp; referrals</div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <input type="text" class="field-input" id="creatorSearchInput" placeholder="Search Creator or Key..." style="width:200px; padding:7px 10px;">
+                  <input type="text" class="field-input" id="creatorSearchInput" placeholder="Creator or referral…" style="width:200px; padding:7px 10px;">
                   <button class="btn btn-sm btn-sky" id="exportCreatorsCsvBtn">📥 CSV</button>
                 </div>
               </div>
@@ -1273,7 +1273,7 @@
                     <tr>
                       <th>Creator</th>
                       <th>Handle</th>
-                      <th>Key</th>
+                      <th>Public referral</th>
                       <th>Clicks / Orders / Sales</th>
                       <th>Actions</th>
                     </tr>
@@ -1801,7 +1801,7 @@ async function applyLiveCmsContent() {
     ordersTab: { title: 'Orders & Status Dashboard', sub: 'Fulfillment pipeline, search, batch updates, and EmailJS notifications' },
     customersTab: { title: 'Customer Search & Directory', sub: 'Unified buyer profiles, repeat spend, and order history' },
     inventoryTab: { title: 'Product Inventory', sub: 'Print-run stock tracking synced with live orders' },
-    creatorsTab: { title: 'Creator Keys & Directory', sub: 'Access keys, WhatsApp invites, ghost login, and referral revenue' },
+    creatorsTab: { title: 'Creator Keys & Directory', sub: 'Access keys, private invites and referral revenue' },
     reviewsTab: { title: 'Review & Submission Manager', sub: 'Moderate videos, live replays, comments, and written reviews' },
     cmsTab: { title: 'Website Content Management', sub: 'Edit storefront copy, pricing, delivery info & preview files' },
     announcementsTab: { title: 'Announcement Publishing', sub: 'Publish, schedule, and pause top bars, notices & promos' },
@@ -1911,7 +1911,8 @@ async function applyLiveCmsContent() {
 
   function cleanCSVField(val) {
     if (val === null || val === undefined) return '""';
-    return `"${String(val).replace(/[\r\n]+/g, ' ').replace(/"/g, '""').trim()}"`;
+    const text = String(val).replace(/[\r\n]+/g,' ').trim().replace(/"/g,'""');
+    return '"' + (/^[=+@-]/.test(text) ? "'" : '') + text + '"';
   }
 
   function downloadCSV(filename, headers, rows) {
@@ -1966,6 +1967,7 @@ async function applyLiveCmsContent() {
     if (error || data !== true) throw new Error('Admin access required');
     enterDashboard();
   }
+  window.addEventListener("pageshow", e => { if(e.persisted) location.reload(); });
   const login = document.getElementById('loginBtn');
   login.addEventListener('click', async () => {
     login.disabled = true;
@@ -3168,7 +3170,7 @@ async function applyLiveCmsContent() {
     const term = document.getElementById('creatorSearchInput').value.trim().toLowerCase();
     const list = allCreators.filter(c => {
       if (!term) return true;
-      return [c.creator_name, c.creator_handle, c.secret_code].join(' ').toLowerCase().includes(term);
+      return [c.creator_name, c.creator_handle, c.referral_code].join(' ').toLowerCase().includes(term);
     });
 
     const tbody = document.getElementById('creatorKeysTableBody');
@@ -3178,19 +3180,19 @@ async function applyLiveCmsContent() {
     }
 
     tbody.innerHTML = list.map(c => {
-      const st = getCreatorStats(c.secret_code);
+      const st = getCreatorStats(c.referral_code);
       const cid = esc(String(c.id));
       return `<tr>
         <td><strong>${esc(c.creator_name)}</strong><div style="font-size:10.5px; color:var(--dim);">${c.created_at ? new Date(c.created_at).toLocaleDateString('en-IN') : 'Recent'}</div></td>
         <td style="color:var(--sky);">${esc(c.creator_handle || '—')}</td>
-        <td><span class="badge badge-code">${esc(c.secret_code)}</span></td>
+        <td><span class="badge badge-code">${esc(c.referral_code)}</span></td>
         <td class="mono" style="font-size:11.5px;">${st.clicks} clk · ${st.orders} ord · <span style="color:var(--green);">${formatINR(st.sales)}</span></td>
         <td>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <button class="btn btn-sm" data-cr-invite="${cid}" title="Copy Full Invite">📋 Invite</button>
-            <button class="btn btn-sm btn-success" data-cr-wa="${cid}" title="Share WhatsApp">WA</button>
-            <button class="btn btn-sm btn-sky" data-cr-copy="${cid}" title="Copy Key">🔑</button>
-            <button class="btn btn-sm btn-violet" data-cr-ghost="${cid}" title="Ghost Portal Login">Ghost ↗</button>
+            <button class="btn btn-sm" data-cr-invite="${cid}" title="Copy invite including private key">📋 Invite</button>
+
+            <button class="btn btn-sm btn-sky" data-cr-copy="${cid}" title="Copy private login key">Copy key</button>
+
             <button class="btn btn-sm btn-danger" data-cr-del="${cid}" title="Revoke">🗑</button>
           </div>
         </td>
@@ -3204,26 +3206,15 @@ async function applyLiveCmsContent() {
       const msg = `🔥 *AURA UNIVERSE CREATOR STUDIO ACCESS* 🔥\n\nHello ${c.creator_name},\nYou are verified as an official creator!\n\n🔗 *Portal:* ${portalUrl}\n🔑 *Secret Key:* ${c.secret_code}\n\nOpen the portal, enter your key, and embed reels/shorts & track referral orders live.`;
       navigator.clipboard ? navigator.clipboard.writeText(msg).then(() => toast(`Invite copied for ${c.creator_name}`)).catch(() => prompt('Copy invite:', msg)) : prompt('Copy invite:', msg);
     }));
-    tbody.querySelectorAll('[data-cr-wa]').forEach(b => b.addEventListener('click', () => {
-      const c = byId(b.dataset.crWa); if (!c) return;
-      const portalUrl = `${window.location.origin}/creator.html`;
-      const msg = `🔥 *AURA UNIVERSE CREATOR STUDIO ACCESS* 🔥\n\nHello ${c.creator_name},\nPortal: ${portalUrl}\nSecret Key: ${c.secret_code}`;
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
-    }));
+
     tbody.querySelectorAll('[data-cr-copy]').forEach(b => b.addEventListener('click', () => {
       const c = byId(b.dataset.crCopy); if (!c) return;
-      navigator.clipboard.writeText(c.secret_code).then(() => toast(`Copied ${c.secret_code}`));
+      navigator.clipboard.writeText(c.secret_code).then(() => toast('Private key copied.')).catch(() => prompt('Copy private key', c.secret_code));
     }));
-    tbody.querySelectorAll('[data-cr-ghost]').forEach(b => b.addEventListener('click', () => {
-      const c = byId(b.dataset.crGhost); if (!c) return;
-      sessionStorage.setItem('aura_creator_session', JSON.stringify({
-        secret_code: c.secret_code, creator_name: c.creator_name, creator_handle: c.creator_handle, is_active: true
-      }));
-      window.open('creator.html', '_blank');
-    }));
+
     tbody.querySelectorAll('[data-cr-del]').forEach(b => b.addEventListener('click', async () => {
       const c = byId(b.dataset.crDel); if (!c) return;
-      if (!confirm(`Revoke key "${c.secret_code}" for ${c.creator_name}?`)) return;
+      if (!confirm('Remove creator access for ' + c.creator_name + '?')) return;
       const { error } = await supabaseClient.from('verified_creators').delete().eq('id', c.id);
       if (error) return toast('Delete error: ' + error.message, 'error');
       allCreators = allCreators.filter(x => String(x.id) !== String(c.id));
@@ -3233,9 +3224,11 @@ async function applyLiveCmsContent() {
   }
 
   document.getElementById('creatorSearchInput').addEventListener('input', renderCreatorsView);
-  document.getElementById('genRandomCodeBtn').addEventListener('click', () => {
-    document.getElementById('newCreatorCode').value = `AURA-CR-${Math.floor(1000 + Math.random() * 9000)}`;
-  });
+  function nextCreatorKey() {
+    document.getElementById('newCreatorCode').value = 'KEY-'+crypto.randomUUID().replaceAll('-','').toUpperCase();
+  }
+  document.getElementById('genRandomCodeBtn').addEventListener('click',nextCreatorKey);
+  nextCreatorKey();
   document.getElementById('creatorKeyForm').addEventListener('submit', async e => {
     e.preventDefault();
     const btn = document.getElementById('btnIssueKey');
@@ -3252,7 +3245,8 @@ async function applyLiveCmsContent() {
     if (data && data[0]) allCreators.unshift(data[0]); else await loadCreators();
     document.getElementById('creatorKeyForm').reset();
     renderCreatorsView(); updateSidebarBadges();
-    toast(`Key ${payload.secret_code} created!`);
+    nextCreatorKey();
+    toast('Creator added. Use Copy key to share access privately.');
   });
 
   // ================= 7. REVIEW & SUBMISSIONS MANAGEMENT =================
@@ -3643,10 +3637,10 @@ async function applyLiveCmsContent() {
   window.exportCreatorsCSV = function() {
     if (!allCreators.length) return toast('No creators to export.', 'warn');
     downloadCSV(`AURA_CREATORS_${dateTag()}.csv`,
-      ['Name','Handle','Secret Code','Clicks','Orders','Revenue INR','Created'],
+      ['Name','Handle','Public referral','Clicks','Orders','Revenue INR','Created'],
       allCreators.map(c => {
-        const s = getCreatorStats(c.secret_code);
-        return [c.creator_name, c.creator_handle, c.secret_code, s.clicks, s.orders, s.sales, c.created_at || ''];
+        const s = getCreatorStats(c.referral_code);
+        return [c.creator_name, c.creator_handle, c.referral_code, s.clicks, s.orders, s.sales, c.created_at || ''];
       })
     );
   };
@@ -3692,7 +3686,7 @@ async function applyLiveCmsContent() {
       app: 'AURA UNIVERSE ADMIN',
       exported_at: nowIso,
       orders: allOrders,
-      verified_creators: allCreators,
+      verified_creators: allCreators.map(({secret_code,...profile}) => profile),
       creator_clicks: allClicks,
       reviews_and_videos: allReviews,
       products: allProducts,
