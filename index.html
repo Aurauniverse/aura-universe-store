@@ -19,8 +19,8 @@
 <meta property="og:description" content="Read the first four pages of Aura, an Indian dark fantasy manga by Yuvraj Singh.">
 <meta property="og:image" content="https://aura-universe-store.aurapowerofshadow.workers.dev/cover.jpg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+
 
 
 <style>
@@ -1103,18 +1103,18 @@ body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden
 .void-text a{display:inline-flex;gap:20px;align-items:center;min-height:44px;margin-top:14px;text-decoration:none;border-bottom:1px solid;font:650 15px system-ui;color:white}
 @media(max-width:740px){.void-spread{grid-template-columns:1fr}.void-art{min-height:0;aspect-ratio:1.7;background-position:right 9%;mask-image:linear-gradient(black 75%,transparent)}
 .void-text{padding:14px 6% 36px}.void-text p{font-size:16px}.edition-note{column-gap:6px}}
-</style></head>
+</style><link rel="stylesheet" href="story.css"><script src="return.js" defer></script></head>
 <body>
 
 <div class="au-bar" role="navigation" aria-label="Main">
 <a class="au-mark" aria-current="page" href="index.html">Aura Universe</a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
 <a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
-<a class="au-track" href="track.html">Track order</a>
+<a class="au-wide" href="explore.html">Explore</a><a class="au-play" href="hope.html">Play</a><a class="au-track" href="track.html">Track order</a>
 <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
 </div>
 <dialog id="auMenu" class="au-drawer" aria-label="Site menu">
-<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a aria-current="page" href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="hope.html">The Only Hope</a><a aria-current="page" href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
 <script>
 document.getElementById('auMenu').addEventListener('click',function(e){
   if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
@@ -1126,13 +1126,13 @@ document.getElementById('auMenu').addEventListener('click',function(e){
         <h1>AURA<span>Power of Shadow</span></h1>
         <div class="byline">Story &amp; art by Yuvraj Singh</div>
         <p class="hook">A dying enemy knows the man who killed Aura’s parents. But why did that same man spare Aura?</p>
-        <div class="ink-actions"><button type="button" onclick="openMangaPreview(0)">Read preview <span aria-hidden="true">↗</span></button><a href="product.html">Shop print</a></div>
+        <div class="ink-actions"><button type="button" onclick="openMangaPreview(0)">Read preview <span aria-hidden="true">↗</span></button><a href="product.html">Shop the book</a></div>
         <div class="edition-note"><strong>₹299</strong> delivered · 80 pages · English <a href="checkout.html">Pre-orders paused</a></div>
       </div>
       <a class="jacket" href="product.html" aria-label="View Chapter 1 cover and details"><img src="cover.jpg" alt="Aura — Power of Shadow, Chapter 1 cover" width="3070" height="4015" fetchpriority="high"></a>
     </div>
     <!-- 2. 4-Page Manga Preview (Visible Directly on Front Page) -->
-    <section class="tone-b" id="preview">
+    <a href="hope.html" class="au-feature"><img src="hope-valley.webp" loading="lazy" alt=""><span><small>Aura Universe &nbsp; / &nbsp; Game 01</small><strong>The Only Hope</strong></span><b>Play now ↗</b></a><section class="tone-b" id="preview">
       <div class="section-eyebrow">Chapter 01 &nbsp; / &nbsp; Free preview</div>
       <div class="section-title">Read the first four pages</div>
       <p class="section-subtitle">Open a page, then swipe or use the arrow keys to read.</p>
@@ -1177,7 +1177,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       </div>
     </section>
 
-    </main><div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div>
+    </main><div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="explore.html">Explore</a><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div>
   <div class="cinema-modal-backdrop" id="cinemaModalBackdrop" onclick="closeCinemaTheater(event)">
     <div class="cinema-theater-box" id="cinemaTheaterBox">
       <div class="cinema-modal-header">
@@ -1274,6 +1274,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
     }
 
     function updatePreviewImage() {
+      try{localStorage.setItem("aura.page",String(currentPreviewIdx))}catch{}
       const img = document.getElementById('mangaPreviewImg');
       const fallback = document.getElementById('mangaPreviewFallback');
       const counter = document.getElementById('previewPageCounter');
@@ -1470,7 +1471,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
         if (error || !data) return;
 
         // Public uploads go live immediately; items marked 'Rejected' from Admin Panel stay hidden
-        const visibleData = data.filter(item => String(item.status || '').toLowerCase() !== 'rejected');
+        const visibleData = data.filter(item => !String(item.review_text || "").startsWith("[Theory] ") && String(item.status || '').toLowerCase() !== 'rejected');
         if (visibleData.length === 0) return;
 
         window.auraCreatorsData = visibleData;
@@ -1594,6 +1595,13 @@ document.getElementById('auMenu').addEventListener('click',function(e){
     };
 
     renderMangaPreviewGrid();
+    try{
+      const page=Number(localStorage.getItem("aura.page"));
+      if(Number.isInteger(page)&&page>0&&page<4){
+        const resume=document.querySelector('.ink-actions button');
+        resume.textContent='Resume · Page '+(page+1);resume.onclick=()=>openMangaPreview(page);
+      }
+    }catch{}
     const api=document.createElement('script');
     api.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
     api.onload=()=>{

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Only Hope • Aura Universe</title><meta name="theme-color" content="#191529">
+<meta name="description" content="Play The Only Hope, a free browser adventure in the world of Aura. Explore the valley, recover three lights and face the Keeper.">
+<link rel="stylesheet" href="hope.css"><script src="return.js" defer></script><script src="hope-art.js" defer></script><script src="hope.js" defer></script></head>
+<body>
+<canvas id="world" aria-label="The Only Hope game world"></canvas>
+<nav><a href="explore.html" id="return-link">← Explore</a><button id="audio" aria-pressed="false">Sound off</button><button id="pause" hidden>Pause</button></nav>
+<div id="hud" hidden>
+<div id="meter"><strong id="name"></strong><progress max="100" value="100" id="hp" aria-label="Health"></progress><progress max="100" value="30" id="charge" aria-label="Aura energy"></progress><div id="goal"></div></div>
+<button id="mapbtn" aria-label="Open valley map"><canvas width="204" height="178" id="mini"></canvas></button>
+<output id="notice" role="status"></output>
+<div id="keys">WASD / arrows · Move &nbsp; J · Slash &nbsp; K · Dash &nbsp; Space · Jump &nbsp; L · Aura &nbsp; M · Map</div>
+<div id="touch"><div id="stick" aria-label="Drag to move"><i></i></div>
+<div id="moves"><button data-action="k">Dash</button><button data-action="l">Aura</button><button data-action=" ">Jump</button><button data-action="j">Slash</button></div></div>
+</div>
+<main id="screen"><section id="panel"></section></main>
+<noscript>Turn on JavaScript to play The Only Hope.</noscript>
+</body></html>

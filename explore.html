@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Explore | Aura Universe</title><link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="explore.css"><link rel="stylesheet" href="story.css"><script src="return.js" defer></script></head><body><div class="au-bar" role="navigation" aria-label="Main">
+<a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html">Aura Universe</a>
+<a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
+<a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
+<a class="au-wide" href="explore.html">Explore</a><a class="au-play" href="hope.html">Play</a><a class="au-track" href="track.html">Track order</a>
+<button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
+</div>
+<dialog id="auMenu" class="au-drawer" aria-label="Site menu">
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="hope.html">The Only Hope</a><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
+<script>
+document.getElementById('auMenu').addEventListener('click',function(e){
+  if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
+});
+</script>
+<main class="explore"><div class="au-label">Aura Universe • Play &amp; discover</div>
+<h1>Explore the valley</h1>
+<a href="hope.html" class="au-feature"><img src="hope-valley.webp" loading="lazy" alt=""><span><small>Aura Universe &nbsp; / &nbsp; Game 01</small><strong>The Only Hope</strong></span><b>Play now ↗</b></a>
+<div class="tabs"><a href="#awakening">Quiz</a><a href="#cards">Cards</a><a href="#training">Training</a><a href="#league">Leaderboard</a><a href="#theories">Theories</a><a href="#votes">Vote</a><a href="#lore">Lore</a></div>
+<div class="pair">
+<section id="awakening"><div class="au-label">Aura awakening</div><h2>Find your element</h2><div id="test"></div><small>Changes your ability the next time you enter The Only Hope.</small></section>
+<section><div class="au-label">Reader profile</div><h2>Your Aura ID</h2>
+<label>Nickname · saved on this browser only<input id="nick" maxlength="20" autocomplete="off" placeholder="Wanderer"></label>
+<canvas id="idcard" width="760" height="380"></canvas><button id="download">Download ID card</button>
+<small>Progress, cards and quiz results stay on this browser. Clearing site data resets them.</small>
+</section></div>
+<section id="cards"><div class="au-label">Field archive</div><h2>Collector cards</h2><p id="trophy"></p><div id="collection"></div>
+<p>Restore the village, grove and steps to find Eira, Shoho and Uno. Finish the story for Aura. Look for three cyan sparks to unlock Shadow.</p><a href="characters.html">Explore the character archive →</a></section>
+<div class="pair">
+<section id="training"><div class="au-label">Reflex training</div><h2>Beat the bell</h2>
+<p>Tap once to begin. Wait for the signal, then strike as fast as you can.</p><button id="reflex">Begin training</button><p id="timing" aria-live="polite"></p>
+<h3>Weekly mission</h3><p id="mission"></p></section>
+<section id="league"><div class="au-label">Survival • Top 10</div><h2>Last light</h2><p id="record"></p><ol id="tally"></ol><small>Scores are self-reported. Posting shares your best time under a generated player number. Votes and scores use a random browser ID.</small><button id="shareScore" hidden>Publish my best time</button><p id="identity"></p></section>
+<section id="votes"><div class="au-label">Community polls</div><h2>Choose a side</h2><p>One choice per browser per poll. Vote again to change it. New matchups every Thursday.</p><div id="ballot"></div></section>
+<section id="path"><div class="au-label">What if • Side story</div><h2>A bell at midnight</h2><div id="choice"></div></section>
+<section id="theories"><div class="au-label">Chapter discussion</div><h2>Fan theories</h2><p>Why did Aura survive? Open a theory to reveal spoilers.</p><div id="posts"></div>
+<form id="theory"><label>Public pen name<input maxlength="28" name="pen" required></label><label>Your theory<textarea rows="4" name="idea" required minlength="10" maxlength="800"></textarea></label><small>No personal details. A moderator reviews theories before publication.</small><button>Send for review</button></form></section>
+<section id="lore"><div class="au-label">From the valley</div><h2>Letters &amp; lore</h2>
+<details><summary>Uno’s letter • Training day</summary><p>“Kid, I saw the marks your shoes left in the dirt. You came back after I went home. I’ll leave a lamp burning next time.”</p></details>
+<details><summary>Aura’s diary • The red thread</summary><p>“Two knots in the thread around my wrist. I only tied one. I wonder if he remembers.”</p></details>
+<details><summary>The three disciplines</summary><p>In The Only Hope, Wind shortens dash recovery. Fire strengthens sword strikes. Stone softens incoming hits. You can change disciplines with the quiz.</p></details>
+<details><summary>Hidden memory hint</summary><p>From the first gate, follow the southern path west. Two more memories lie at opposite ends of the northern road.</p></details>
+<p>These game stories are separate from the manga storyline.</p><a href="submit.html">Share a fan art video or review →</a></section>
+</div><output id="message" role="status"></output></main>
+<script src="explore.js" defer></script>
+<div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="explore.html">Explore</a><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div></body></html>
