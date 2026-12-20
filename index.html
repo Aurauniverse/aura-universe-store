@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preload" as="font" href="dm-700.woff" type="font/woff" crossorigin>
 <!-- Google Search Console Verification -->
 <meta name="google-site-verification" content="ghQMeQBb0eorPsCXw3H4SyZ7bNAY40ZFQOC7ILzXoZg" />
 
@@ -1058,7 +1059,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .preview-page-card{border-radius:0;border:1px solid #242424;box-shadow:0 4px 0 #241d1a}
 .preview-page-frame{aspect-ratio:3024/4302;height:auto}.preview-page-frame img{object-fit:contain}
 .preview-tap-hint{color:#932821}.preview-cta-row{justify-content:flex-start}
-.btn,.community-cta-box .btn{font:700 13px Inter,Arial,sans-serif!important;min-height:44px;border-radius:2px;text-transform:none;letter-spacing:.01em}
+.btn,.community-cta-box .btn{font:700 13px var(--body-font)!important;min-height:44px;border-radius:2px;text-transform:none;letter-spacing:.01em}
 .community-cta-box{text-align:center}.community-cta-box p{line-height:1.6}
 footer.storefoot{background:#1a1919;color:#f8f6ef;text-align:center;padding:40px 5% max(40px,env(safe-area-inset-bottom))}
 .storefoot .foot-brand,.storefoot p{color:inherit}.storefoot p{opacity:.8}
@@ -1103,11 +1104,11 @@ body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden
 .void-text a{display:inline-flex;gap:20px;align-items:center;min-height:44px;margin-top:14px;text-decoration:none;border-bottom:1px solid;font:650 15px system-ui;color:white}
 @media(max-width:740px){.void-spread{grid-template-columns:1fr}.void-art{min-height:0;aspect-ratio:1.7;background-position:right 9%;mask-image:linear-gradient(black 75%,transparent)}
 .void-text{padding:14px 6% 36px}.void-text p{font-size:16px}.edition-note{column-gap:6px}}
-</style><link rel="stylesheet" href="story.css?v=6"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script></head>
+</style><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script></head>
 <body>
 
 <div class="au-bar" role="navigation" aria-label="Main">
-<a class="au-mark" aria-current="page" href="index.html" aria-label="Aura Universe"><span>Aura<small>Universe</small></span></a>
+<a class="au-mark" aria-current="page" href="index.html" aria-label="Aura Universe"><span>Aura</span> <small>Universe</small></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
 <a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
 <a class="au-wide" href="explore.html">Explore</a><button class="bag-open" type="button" data-bag aria-haspopup="dialog">Cart <span>0</span></button><a class="au-track" href="track.html">Track order</a>
@@ -1120,6 +1121,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
   if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
 });
 </script>  <main>
+    <a class="drop-alert" href="catalogue.html#hoodies">₹999 hoodie + free Chapter 01 manga <span aria-hidden="true">→</span></a>
     <div id="issue">
       <div class="issue-copy">
         <div class="issue-kicker">Chapter 01 &nbsp; / &nbsp; Indian manga</div>
@@ -1132,7 +1134,10 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       <a class="jacket" href="product.html" aria-label="View Chapter 1 cover and details"><img decoding="async" src="jacket.webp" srcset="jacket-s.webp 480w, jacket.webp 840w" sizes="(max-width:740px) 65vw, 365px" alt="Aura — Power of Shadow, Chapter 1 cover" width="3070" height="4015" fetchpriority="high"></a>
     </div>
     <!-- 2. 4-Page Manga Preview (Visible Directly on Front Page) -->
-    <a class="drop-link" href="catalogue.html#hoodies"><img src="look7.webp" data-original="drop7.webp" width="126" height="84" alt="" decoding="async" loading="lazy"><span><small>Official merchandise　 /　 Drop 01</small><strong>One hoodie. One free manga.</strong></span><b>₹999　→</b></a>
+    <a class="drop-link" href="catalogue.html#hoodies">
+      <img src="look7.webp" data-original="drop7.webp" width="660" height="440" alt="Broken Mask hoodie in crimson, front and back" decoding="async" loading="lazy">
+      <span><small>Official merchandise</small><strong>One hoodie.<br>Free manga.</strong><b>Shop ₹999 <span aria-hidden="true">→</span></b></span>
+    </a>
     <section class="tone-b" id="preview">
       <div class="section-eyebrow">Chapter 01 &nbsp; / &nbsp; Free preview</div>
       <div class="section-title">Read the first four pages</div>
