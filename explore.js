@@ -21,7 +21,7 @@ function quiz(step){
  }
  if(step>=3){
   add(root,'h3',elements[element]+'  /  '+friends[element]);
-  add(root,'p',['You see the path others miss.','You move first when someone needs help.','You hold the line for the people behind you.'][element]+' '+buff[element]);
+  add(root,'p',['You see the path others miss.','You move first when someone needs help.','You hold the line for the people behind you.'][element]);
   option(root,'Retake quiz',()=>{scores=[0,0,0];quiz(0)});return
  }
  const [q,...answers]=questions[step];add(root,'p',(step+1)+' / 3  ·  '+q);
@@ -42,22 +42,12 @@ function card(){
 nickname.oninput=()=>{put('nickname',nickname.value);card()};
 el('download').onclick=()=>{let a=document.createElement('a');a.download='Aura-ID.png';a.href=el('idcard').toDataURL();a.click()};
 card();quiz(element>-1?4:0);
-el('trophy').textContent=owned.length+' / 5 collected  ·  '+save.secrets.length+' / 3 lost memories';
-for(let n of ['Eira','Shoho','Uno','Aura','Shadow']){
+el('cards').hidden=!owned.length;document.querySelector('a[href="#cards"]').hidden=!owned.length;el('trophy').textContent=owned.length+' collected';
+for(let n of ['Eira','Shoho','Uno','Aura','Shadow'].filter(n=>owned.includes(n))){
  let fig=add(el('collection'),'figure','');
  if(owned.includes(n)){let img=add(fig,'img','');img.alt=n;img.loading='lazy';img.src=n==='Shadow'?'aura-back.webp':'char-'+n.toLowerCase()+'.jpg';img.onerror=()=>img.remove()}
  add(fig,'figcaption',owned.includes(n)?n:'Locked')
 }
-let armed=false,go=0,signal,attempt=load('reflex',null),limit=[450,400,350][week%3];
-function record(){el('timing').textContent=attempt?'Best time · '+attempt+' ms':'No time recorded yet.';
- el('mission').textContent=load('mission',0)===week?'Completed · Lightning reflexes':'React in '+limit+' ms or less this week.'}
-record();el('reflex').onclick=()=>{
- let b=el('reflex');
- if(!armed){armed=true;go=0;b.textContent='Wait…';signal=setTimeout(()=>{go=performance.now();b.className='now';b.textContent='Strike!'},1200+Math.random()*2700);return}
- clearTimeout(signal);armed=false;b.className='';b.textContent='Try again';
- if(!go){el('timing').textContent='Too soon! Wait for Strike.';return}
- let ms=Math.round(performance.now()-go);attempt=Math.min(ms,attempt||Infinity);put('reflex',attempt);if(ms<=limit)put('mission',week);record();el('timing').prepend(ms+' ms  ·  ')
-};
 function story(i=0){
  const dest=el('choice');dest.replaceChildren();
  const [text,...opts]=[
@@ -77,8 +67,6 @@ async function rpc(name,body){
  const r=await fetch(api+'rpc/'+name,{headers,method:'POST',body:JSON.stringify(body)});
  if(!r.ok)throw Error('Request failed');return r.json()
 }
-const best=load('record',0);
-el('record').textContent=best?'Your best · '+best+'s':'Finish the valley adventure, then play Survival from the title screen.';
 let waiting=false;
 async function board(kind='read',value){
  if(waiting)return;
@@ -91,17 +79,13 @@ async function board(kind='read',value){
   }
   const data=await rpc('hope_standings',args);
   if(data.mine){put('alias',data.mine);if(kind!=='best')put(kind+data.week,value);toast(kind==='best'?'Time published':'Vote saved')}
-  el('identity').textContent=load('alias',0)?'You are Player '+load('alias',0):'';
-  el('tally').replaceChildren();el('ballot').replaceChildren();
-  if(!data.top.length)add(el('tally'),'li','No times posted yet.');
-  for(let [n,v] of data.top)add(el('tally'),'li','Player '+n+' · '+v+'s');
+  el('ballot').replaceChildren();
   for(let k of ['duel','merch']){
    const votes=data[k],idx=data.week%3;
    const options=k==='duel'?[['Aura','Shoho'],['Uno','Eira'],['Eira','Aura']][idx]:[['Posters','Art cards'],['Bookmarks','Pins'],['Stickers','Art prints']][idx];
    add(el('ballot'),'h3',k==='duel'?'Who would win?':'What should we print?');
    options.forEach((n,i)=>option(el('ballot'),n+' · '+votes[i],()=>board(k,i+1)).setAttribute('aria-pressed',load(k+data.week,0)===i+1))
   }
-  el('shareScore').hidden=!best;el('shareScore').onclick=()=>board('best',best);
  }catch{toast('Could not reach the board. Please retry.');if(!el('ballot').children.length)option(el('ballot'),'Reload polls',()=>{el('ballot').replaceChildren();board()})}
  finally{waiting=false}
 }

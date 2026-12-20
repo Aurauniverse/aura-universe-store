@@ -6,7 +6,7 @@
 <title>Track Order | AURA UNIVERSE</title>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -388,17 +388,17 @@ main{flex:1;padding-bottom:48px}
 .result-card #resStatusText,.result-card .status-badge{color:#9c201e!important}
 .contact-label{font:700 16px system-ui}.contact-card{border-radius:5px;box-shadow:none}
 .contact-left,.contact-details{min-width:0}.contact-value{overflow-wrap:anywhere;white-space:normal}
-</style><link rel="stylesheet" href="story.css?v=4"><script src="return.js?v=4" defer></script></head><body>
+</style><link rel="stylesheet" href="story.css?v=4"><link rel="stylesheet" href="bag.css"><script src="return.js?v=4" defer></script><script src="bag.js" defer></script></head><body>
 
   <div class="au-bar" role="navigation" aria-label="Main">
 <a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura<small>Universe</small></span></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
 <a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
-<a class="au-wide" href="explore.html">Explore</a><a class="au-play" href="hope.html">Play</a><a class="au-track" aria-current="page" href="track.html">Track order</a>
+<a class="au-wide" href="explore.html">Explore</a><button class="bag-open" type="button" data-bag aria-haspopup="dialog">Cart <span>0</span></button><a class="au-track" aria-current="page" href="track.html">Track order</a>
 <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
 </div>
 <dialog id="auMenu" class="au-drawer" aria-label="Site menu">
-<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="hope.html">Void Run</a><a href="catalogue.html#hoodies">Official merchandise</a><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a aria-current="page" href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="catalogue.html#hoodies">Official merchandise</a><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a aria-current="page" href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
 <script>
 document.getElementById('auMenu').addEventListener('click',function(e){
   if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
@@ -455,7 +455,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
 
   </main><div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="explore.html">Explore</a><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div>
 
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
   const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
   const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
   const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);

@@ -37,7 +37,7 @@ body.night{background:#111017;color:#f8f6ef}
  .au-feature:before{background:linear-gradient(0deg,#140d22ee,transparent 90%)}
  .au-feature b{padding:13px 11px;font-size:13px}.au-feature small{font-size:9px}.au-feature strong{font-size:clamp(26px,8vw,38px)}
 }
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}}
+@media(prefers-reduced-motion:no-preference){}
 
 /* Shadow edition */
 .au-bar{background:rgba(252,250,244,.96);border-bottom:1px solid #2412191f;box-shadow:0 2px 18px #24121908;backdrop-filter:blur(14px)}
