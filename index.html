@@ -1281,8 +1281,11 @@
     const refParam = urlParams.get('ref');
     if (refParam) {
       const cleanRef = refParam.trim().toUpperCase();
-      localStorage.setItem('aura_referred_by', cleanRef);
-      supabaseClient.from('creator_clicks').insert([{ creator_code: cleanRef }]).then(() => {});
+      if(cleanRef && !cleanRef.startsWith('KEY-') && cleanRef.length<=120) {
+        supabaseClient.rpc('store_click',{p_ref:cleanRef}).then(({data})=>{
+          if(data===true) localStorage.setItem('aura_referred_by',cleanRef);
+        });
+      }
     }
 
     // ================= NAVBAR DRAWER =================
@@ -1568,7 +1571,7 @@
           const safeHandle = escapeHTML(item.channel_handle || '');
 
           const isYT = isYouTubeUrl(url);
-          const isInstagram = /instagram\.com/i.test(url);
+          const isInstagram = /^https:\/\/([a-z0-9-]+\.)*instagram\.com\//i.test(url);
           const ytTarget = isYT ? parseYouTubeTarget(url) : null;
 
           const canPlay = Boolean(url) && (!isYT || Boolean(ytTarget));
@@ -1654,7 +1657,7 @@
         const ytTarget = parseYouTubeTarget(url);
         if (!ytTarget) return;
         innerHTML = `<iframe src="${escapeHTML(buildYouTubeEmbedSrc(ytTarget, true))}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>`;
-      } else if (/instagram\.com/i.test(url)) {
+      } else if (/^https:\/\/([a-z0-9-]+\.)*instagram\.com\//i.test(url)) {
         const cleanInsta = url.split('?')[0].replace(/\/$/, '') + '/embed/captioned/';
         innerHTML = `<iframe src="${escapeHTML(cleanInsta)}" scrolling="no" frameborder="0" style="width:100%; height:100%; border:none;"></iframe>`;
       } else {
