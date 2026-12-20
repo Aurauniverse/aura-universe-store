@@ -441,7 +441,7 @@
         <strong>Recipient:</strong> <span id="resCustomer">-</span><br>
         <strong>Destination:</strong> <span id="resLocation">-</span><br>
         <strong>Current Status:</strong> <span id="resStatusText" style="color: #fca5a5; font-weight:600;">-</span><br>
-        <strong>Total Amount:</strong> ₹<span id="resTotal">239</span> (<span id="resPayment">Pre-Order</span>)
+        <strong>Total Amount:</strong> ₹<span id="resTotal">—</span> (<span id="resPayment">Pre-Order</span>)
       </div>
     </div>
   </div>
@@ -493,7 +493,7 @@
     errorMsg.style.display = 'none';
     resultBox.style.display = 'none';
 
-    if (!orderIdInput || !userPhoneClean) {
+    if (!orderIdInput || userPhoneClean.length !== 10) {
       errorMsg.textContent = 'Please enter both Order ID and a valid 10-digit Mobile Number.';
       errorMsg.style.display = 'block';
       return;
@@ -503,33 +503,14 @@
     trackBtn.textContent = 'Searching...';
 
     try {
-      // Direct Fresh Query
-      const { data, error } = await supabaseClient
-        .from('orders')
-        .select('*')
-        .ilike('order_id', orderIdInput)
-        .maybeSingle();
-
-      if (error) {
-        console.error('Supabase Error:', error);
-        errorMsg.textContent = 'Database error: ' + error.message;
+      const {data,error} = await supabaseClient.rpc('track_store_order', {
+        p_order: orderIdInput, p_mobile: userPhoneClean
+      });
+      if (error || !data) {
+        errorMsg.textContent = error ? 'Tracking is temporarily unavailable. Please try again.' : 'Check your order ID and mobile number.';
         errorMsg.style.display = 'block';
         return;
       }
-
-      if (!data) {
-        errorMsg.textContent = 'No order found with this Order ID.';
-        errorMsg.style.display = 'block';
-        return;
-      }
-
-      const dbPhone = data.mobile_number || data.phone || data.customer_phone || data.mobile || '';
-      if (cleanPhone(dbPhone) !== userPhoneClean) {
-        errorMsg.textContent = 'Mobile number does not match this Order ID.';
-        errorMsg.style.display = 'block';
-        return;
-      }
-
       // Populate Basic Info
       document.getElementById('resOrderId').textContent = data.order_id || orderIdInput;
       document.getElementById('resDate').textContent = data.created_at ? new Date(data.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Recent';
@@ -539,7 +520,7 @@
       const state = data.state || '';
       document.getElementById('resLocation').textContent = (city && state) ? `${city}, ${state}` : (city || state || 'India');
       
-      document.getElementById('resTotal').textContent = data.total_amount || '239';
+      document.getElementById('resTotal').textContent = data.total_amount ?? '—';
       document.getElementById('resPayment').textContent = data.payment_status || 'Pre-Order';
 
       // Status Processing (Case-Insensitive & Formatted)
