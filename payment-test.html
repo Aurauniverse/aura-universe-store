@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Test payment · Aura Studio</title>
+<style>*{box-sizing:border-box}body{background:#131314;color:#f8f6ef;font:16px/1.6 system-ui,sans-serif;display:grid;min-height:95vh;place-items:center;margin:0}main{width:min(90%,450px);padding:24px 8px}small{font-weight:bold;color:#ffc488;letter-spacing:2px}h1{font:700 42px Georgia,serif;line-height:1.1;margin:20px 0}p{color:#ceced3}button{padding:15px 22px;border:0;border-radius:6px;font:700 16px system-ui;background:#faf7f0;color:#151515;cursor:pointer}button:disabled{opacity:.6}</style>
+</head><body><main><small>AURA STUDIO · TEST ONLY</small><h1>₹299 test checkout</h1>
+<p>Use Razorpay test details only. This simulation does not purchase a book or reserve a copy.</p>
+<p id="info" role="status">Start a new test from the admin panel.</p><button id="pay" hidden>Open test checkout</button></main>
+<script>
+const id=location.hash.slice(1)
+history.replaceState(null,'',location.pathname)
+const info=document.getElementById('info'),button=document.getElementById('pay')
+if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
+ const bus=new BroadcastChannel('aura-test-'+id)
+ let launched=false
+ info.textContent='Connecting to the admin panel…'
+ const timeout=setTimeout(()=>{info.textContent='Connection expired. Return to the admin panel and start again.';bus.close()},30000)
+ bus.onmessage=e=>{
+   const data=e.data
+   if(data?.type==='result'){
+     info.textContent=data.verified?'Payment verified. Return to the admin panel to check the webhook.':'Verification pending. Return to the admin panel for details.'
+     return
+   }
+   if(launched||!/^rzp_test_[A-Za-z0-9]+$/.test(data?.key)||!/^order_[A-Za-z0-9]+$/.test(data?.order))return
+   launched=true;clearTimeout(timeout)
+   const script=document.createElement('script')
+   script.src='https://checkout.razorpay.com/v1/checkout.js'
+   script.onerror=()=>info.textContent='Razorpay could not load. Check connectivity and start again.'
+   script.onload=()=>{
+     button.hidden=false;info.textContent='Test order ready. Keep the admin tab open.'
+     button.onclick=()=>{
+       button.disabled=true
+       new window.Razorpay({key:data.key,order_id:data.order,amount:29900,currency:'INR',name:'Aura Universe · TEST',
+         description:'Chapter 1 · Test only',timeout:600,modal:{ondismiss(){button.disabled=false}},
+         handler(r){
+           button.hidden=true;info.textContent='Verifying with the server…'
+           bus.postMessage({type:'callback',razorpay_payment_id:r.razorpay_payment_id,razorpay_order_id:r.razorpay_order_id,razorpay_signature:r.razorpay_signature})
+         }
+       }).open()
+     }
+   }
+   document.head.append(script)
+ }
+ bus.postMessage({type:'ready'})
+}
+</script></body></html>
