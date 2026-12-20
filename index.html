@@ -1103,7 +1103,7 @@ body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden
 .void-text a{display:inline-flex;gap:20px;align-items:center;min-height:44px;margin-top:14px;text-decoration:none;border-bottom:1px solid;font:650 15px system-ui;color:white}
 @media(max-width:740px){.void-spread{grid-template-columns:1fr}.void-art{min-height:0;aspect-ratio:1.7;background-position:right 9%;mask-image:linear-gradient(black 75%,transparent)}
 .void-text{padding:14px 6% 36px}.void-text p{font-size:16px}.edition-note{column-gap:6px}}
-</style><link rel="stylesheet" href="story.css?v=4"><link rel="stylesheet" href="bag.css"><script src="return.js?v=4" defer></script><script src="bag.js" defer></script></head>
+</style><link rel="stylesheet" href="story.css?v=6"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script></head>
 <body>
 
 <div class="au-bar" role="navigation" aria-label="Main">
@@ -1193,7 +1193,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
   <div class="cinema-modal-backdrop" id="mangaPreviewBackdrop" role="dialog" aria-modal="true" aria-label="Chapter 1 preview" onclick="closeMangaPreview(event)">
     <div class="cinema-theater-box" id="mangaPreviewBox">
       <div class="cinema-modal-header">
-        <div class="cinema-title">CHAPTER 1 · 4-PAGE PREVIEW</div>
+        <div class="cinema-title">CHAPTER 01</div><a id="originalPage" href="preview1.jpg" target="_blank" rel="noopener">Full size ↗</a>
         <button class="cinema-close-btn" onclick="forceCloseMangaPreview()">✕</button>
       </div>
       <div class="cinema-player-frame" id="mangaPreviewFrame">
@@ -1285,12 +1285,15 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       img.style.display = 'block';
       fallback.style.display = 'none';
       img.onerror = function() {
+        if(img.getAttribute('src')!==page.src){img.src=page.src;return}
         img.style.display = 'none';
         fallback.style.display = 'block';
         fallback.innerHTML = `This page couldn’t load. Try the next page or reopen the reader.`;
       };
 
-      img.src = page.src;
+      const light='read'+(currentPreviewIdx+1)+'.webp';
+      document.getElementById('originalPage').href=page.src;
+      img.decoding='async';img.src=light;
       img.alt = `AURA Chapter 1 — ${page.label}`;
       counter.textContent = `PAGE ${currentPreviewIdx + 1} / ${MANGA_PREVIEW_PAGES.length}`;
     }

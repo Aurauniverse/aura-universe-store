@@ -3,7 +3,7 @@
 <title>Shop | Aura Universe</title>
 <meta name="description" content="Explore the first print edition of Aura, an original Indian dark fantasy manga by Yuvraj Singh. Chapter 1, 80 pages, in English.">
 <meta property="og:image" content="https://aura-universe-store.aurapowerofshadow.workers.dev/cover.jpg">
-<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=4"><link rel="stylesheet" href="bag.css"><script src="return.js?v=4" defer></script><script src="bag.js" defer></script></head><body><div class="au-bar" role="navigation" aria-label="Main">
+<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=6"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script><link rel="stylesheet" href="drop.css"></head><body><div class="au-bar" role="navigation" aria-label="Main">
 <a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura<small>Universe</small></span></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
 <a class="au-wide" aria-current="page" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
@@ -25,20 +25,58 @@ document.getElementById('auMenu').addEventListener('click',function(e){
 <p>Story &amp; art by <strong>Yuvraj Singh</strong></p>
 <p>Every living thing draws power from nature. One element, the Void, is bound to darkness. When a dying enemy reveals a secret about his parents, Aura must find out why he was spared.</p><p><strong>Print &nbsp; · &nbsp; 80 pages &nbsp; · &nbsp; English</strong></p><div class="au-price">₹299 <small>including delivery</small></div>
 <p class="au-status">Book MRP ₹250 &nbsp; · &nbsp; Pre-orders paused</p><button class="add-book" type="button" data-book>Add to cart · ₹299</button><a class="au-cta" href="product.html">View book details <span aria-hidden="true">→</span></a></div></div><section id="hoodies" aria-label="Official merchandise">
-<div class="au-label">Official merchandise　/　Winter drop 01</div>
-<h2>Wear the shadow.</h2>
-<p>Six designs from <i>Power of Shadow</i>. Pick an offer, then tap a design to choose your size.</p>
+<div class="drop-intro"><div><div class="au-label">Official merchandise　/　Drop 01</div><h2>Wear the shadow.</h2></div><p>Six hoodie designs inspired by <em>Power of Shadow</em>. Pick an offer, then choose your print and size.</p></div>
 <div class="offers" role="group" aria-label="Hoodie offers">
-<button aria-pressed="true"><small>Free manga</small><strong>₹999</strong>1 hoodie + Chapter 01</button>
-<button aria-pressed="false"><small>Buy 1 get 1 free</small><strong>₹1,499</strong>2 hoodies · No manga</button>
-<button aria-pressed="false"><small>Chapter combo</small><strong>₹1,799</strong>2 hoodies + 1 manga</button>
-</div><p class="drop-note">You can save a selection to your cart. Checkout is paused.</p>
-<div class="looks"><button data-look="0"><img width="1536" height="1024" src="look7.webp" data-original="drop7.webp" loading="lazy" decoding="async" alt="Crimson hoodie, Broken Mask front and back"><small>01　/　Crimson</small><strong>Broken Mask <span>↗</span></strong></button><button data-look="1"><img width="1536" height="1024" src="look6.webp" data-original="drop6.webp" loading="lazy" decoding="async" alt="Ivory hoodie, Blue Moon front and back"><small>02　/　Ivory</small><strong>Blue Moon <span>↗</span></strong></button><button data-look="2"><img width="1536" height="1024" src="look3.webp" data-original="drop3.webp" loading="lazy" decoding="async" alt="Black hoodie, Dungeon Gate front and back"><small>03　/　Black</small><strong>Dungeon Gate <span>↗</span></strong></button><button data-look="3"><img width="1536" height="1024" src="look5.webp" data-original="drop5.webp" loading="lazy" decoding="async" alt="Ivory hoodie, Awakening front and back"><small>04　/　Ivory</small><strong>Awakening <span>↗</span></strong></button><button data-look="4"><img width="1536" height="1024" src="look8.webp" data-original="drop8.webp" loading="lazy" decoding="async" alt="Crimson hoodie, Storm Chaser front and back"><small>05　/　Crimson</small><strong>Storm Chaser <span>↗</span></strong></button><button data-look="5"><img width="1536" height="1024" src="look2.webp" data-original="drop2.webp" loading="lazy" decoding="async" alt="Ivory hoodie, Second Shadow front and back"><small>06　/　Ivory</small><strong>Second Shadow <span>↗</span></strong></button></div>
-<dialog id="look" aria-labelledby="model"><div><button id="closeLook" aria-label="Close design">×</button><h3 id="model"></h3></div>
-<img alt=""><div><button id="prevLook" aria-label="Previous design">←</button><b id="deal"></b><button id="nextLook" aria-label="Next design">→</button></div>
-<form id="outfit">
+<button aria-pressed="true"><span>Free manga</span><strong>₹999</strong><small>1 hoodie + Chapter 01</small></button>
+<button aria-pressed="false"><span>Buy 1 Get 1 Free</span><strong>₹1,499</strong><small>2 hoodies, no manga</small></button>
+<button aria-pressed="false"><span>Chapter combo</span><strong>₹1,799</strong><small>2 hoodies + 1 manga</small></button></div>
+<div class="filters" role="group" aria-label="Filter hoodies by colour"><button aria-pressed="true">All</button><button aria-pressed="false">Crimson</button><button aria-pressed="false">Ivory</button><button aria-pressed="false">Black</button></div>
+<p class="drop-note" aria-live="polite">6 designs · Checkout paused. You can still save your picks.</p>
+<div class="looks"><article class="piece" data-color="Crimson" aria-label="Broken Mask">
+<button class="photo" data-look="0" aria-label="View Broken Mask hoodie" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="660" height="440" src="look7.webp" data-original="drop7.webp" alt="Crimson hoodie, Broken Mask front and back"><span>↗</span></button>
+<div class="piece-copy"><div class="color"><i></i>Crimson　/　01</div>
+<div class="piece-name"><h3>Broken Mask</h3><strong data-price>₹999</strong></div>
+<p data-description>1 hoodie + free Chapter 01</p>
+<div class="purchase"><button data-choose="0" aria-haspopup="dialog">Add to Cart</button><button data-instant="0" aria-haspopup="dialog">Buy Now</button></div></div></article><article class="piece" data-color="Ivory" aria-label="Blue Moon">
+<button class="photo" data-look="1" aria-label="View Blue Moon hoodie" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="660" height="440" src="look6.webp" data-original="drop6.webp" alt="Ivory hoodie, Blue Moon front and back"><span>↗</span></button>
+<div class="piece-copy"><div class="color"><i></i>Ivory　/　02</div>
+<div class="piece-name"><h3>Blue Moon</h3><strong data-price>₹999</strong></div>
+<p data-description>1 hoodie + free Chapter 01</p>
+<div class="purchase"><button data-choose="1" aria-haspopup="dialog">Add to Cart</button><button data-instant="1" aria-haspopup="dialog">Buy Now</button></div></div></article><article class="piece" data-color="Black" aria-label="Dungeon Gate">
+<button class="photo" data-look="2" aria-label="View Dungeon Gate hoodie" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="660" height="440" src="look3.webp" data-original="drop3.webp" alt="Black hoodie, Dungeon Gate front and back"><span>↗</span></button>
+<div class="piece-copy"><div class="color"><i></i>Black　/　03</div>
+<div class="piece-name"><h3>Dungeon Gate</h3><strong data-price>₹999</strong></div>
+<p data-description>1 hoodie + free Chapter 01</p>
+<div class="purchase"><button data-choose="2" aria-haspopup="dialog">Add to Cart</button><button data-instant="2" aria-haspopup="dialog">Buy Now</button></div></div></article><article class="piece" data-color="Ivory" aria-label="Awakening">
+<button class="photo" data-look="3" aria-label="View Awakening hoodie" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="660" height="440" src="look5.webp" data-original="drop5.webp" alt="Ivory hoodie, Awakening front and back"><span>↗</span></button>
+<div class="piece-copy"><div class="color"><i></i>Ivory　/　04</div>
+<div class="piece-name"><h3>Awakening</h3><strong data-price>₹999</strong></div>
+<p data-description>1 hoodie + free Chapter 01</p>
+<div class="purchase"><button data-choose="3" aria-haspopup="dialog">Add to Cart</button><button data-instant="3" aria-haspopup="dialog">Buy Now</button></div></div></article><article class="piece" data-color="Crimson" aria-label="Storm Chaser">
+<button class="photo" data-look="4" aria-label="View Storm Chaser hoodie" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="660" height="440" src="look8.webp" data-original="drop8.webp" alt="Crimson hoodie, Storm Chaser front and back"><span>↗</span></button>
+<div class="piece-copy"><div class="color"><i></i>Crimson　/　05</div>
+<div class="piece-name"><h3>Storm Chaser</h3><strong data-price>₹999</strong></div>
+<p data-description>1 hoodie + free Chapter 01</p>
+<div class="purchase"><button data-choose="4" aria-haspopup="dialog">Add to Cart</button><button data-instant="4" aria-haspopup="dialog">Buy Now</button></div></div></article><article class="piece" data-color="Ivory" aria-label="Second Shadow">
+<button class="photo" data-look="5" aria-label="View Second Shadow hoodie" aria-haspopup="dialog"><img loading="lazy" decoding="async" width="660" height="440" src="look2.webp" data-original="drop2.webp" alt="Ivory hoodie, Second Shadow front and back"><span>↗</span></button>
+<div class="piece-copy"><div class="color"><i></i>Ivory　/　06</div>
+<div class="piece-name"><h3>Second Shadow</h3><strong data-price>₹999</strong></div>
+<p data-description>1 hoodie + free Chapter 01</p>
+<div class="purchase"><button data-choose="5" aria-haspopup="dialog">Add to Cart</button><button data-instant="5" aria-haspopup="dialog">Buy Now</button></div></div></article></div>
+<dialog id="look" aria-labelledby="model">
+<header><div><small id="edition">Winter edition</small><h3 id="model"></h3></div><button id="closeLook" aria-label="Close design" autofocus>×</button></header>
+<div class="look-scroll">
+<div class="visual"><div class="product-frame"><img alt="" width="1536" height="1024"></div>
+<div class="views"><button id="prevLook" aria-label="Previous design">←</button><div role="group" aria-label="Print view"><button aria-pressed="true">Both</button><button aria-pressed="false">Front</button><button aria-pressed="false">Back</button></div><button id="nextLook" aria-label="Next design">→</button></div></div>
+<div class="selection"><form id="outfit">
+<label>Offer<select id="bundle"><option>Free manga · ₹999</option><option>Buy 1 Get 1 Free · ₹1,499</option><option>Chapter combo · ₹1,799</option></select></label>
+<p id="deal"></p>
 <label>Hoodie 1 · Preferred size<select id="sizeOne" data-size required></select></label>
-<fieldset id="second" hidden disabled><label>Hoodie 2 · Design<select id="other"></select></label><label>Preferred size<select id="sizeTwo" data-size required></select></label></fieldset>
-<small>Sizes are preferences only. Stock is not reserved.</small>
-<button type="submit" class="add-book">Add to cart</button></form></dialog></section><h2>Coming soon</h2><div class="au-next"><strong>Aura · Power of Shadow</strong><span>Chapter 02</span></div>
+<fieldset id="second" hidden disabled><label>Hoodie 2 · Design<select id="other" required></select></label><label>Hoodie 2 · Preferred size<select id="sizeTwo" data-size required></select></label></fieldset>
+<p id="availability">Checkout paused. Sizes are preferences only.</p>
+</form>
+<section id="review" hidden tabindex="-1"><small>Order summary</small><h4 id="reviewName"></h4><p id="reviewItems"></p><p>Checkout is paused. No payment taken or order placed. Save this selection to your cart for later.</p></section></div></div>
+<footer><div class="total"><span id="intent">Selection total</span><strong id="cost"></strong></div>
+<div class="purchase" id="selectActions"><button form="outfit" type="submit" value="cart">Add to Cart</button><button form="outfit" type="submit" value="buy">Buy Now</button></div>
+<div class="purchase" id="reviewActions" hidden><button id="editLook">Edit selection</button><button id="saveLook">Add to Cart</button></div></footer></dialog></section><h2>Coming soon</h2><div class="au-next"><strong>Aura · Power of Shadow</strong><span>Chapter 02</span></div>
 <div class="au-next"><strong>Aura Universe poster set</strong><span>Merchandise</span></div></main><div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="explore.html">Explore</a><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div></body></html>

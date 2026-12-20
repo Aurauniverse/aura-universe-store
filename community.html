@@ -439,7 +439,7 @@
   footer .foot-brand { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; letter-spacing: 4px; margin-bottom: 8px; color: var(--text-main); }
   footer p { color: var(--text-muted); font-size: 12px; line-height: 1.7; }
 </style>
-<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=4"><link rel="stylesheet" href="bag.css"><script src="return.js?v=4" defer></script><script src="bag.js" defer></script></head>
+<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=6"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script></head>
 <body class="legacy"><div class="au-bar" role="navigation" aria-label="Main">
 <a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura<small>Universe</small></span></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
@@ -515,10 +515,19 @@ document.getElementById('auMenu').addEventListener('click',function(e){
 
   <div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="explore.html">Explore</a><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+  <script>
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    async function request(path,body){
+      try{
+        const config={headers:{apikey:SUPABASE_KEY}};
+        if(body){config.method='POST';config.headers['Content-Type']='application/json';config.body=JSON.stringify(body)}
+        const response=await fetch(SUPABASE_URL+'/rest/v1/'+path,config);
+        if(!response.ok)throw Error('Request failed');
+        const content=await response.text();
+        return {data:content?JSON.parse(content):null,error:null}
+      }catch(error){return {error,data:null}}
+    }
 
     // XSS / HTML Sanitizer
     function escapeHTML(str) {
@@ -569,10 +578,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
     }
 
     async function loadCommunityContent() {
-      const { data, error } = await supabaseClient
-        .from('reviews_and_videos')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const { data, error } = await request('reviews_and_videos?select=*&order=created_at.desc');
 
       if (error || !data) return;
 
@@ -663,7 +669,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       const text = input.value.trim();
       if (!text) return;
 
-      const {error}=await supabaseClient.rpc('store_comment',{p_id:id,p_text:text});
+      const {error}=await request('rpc/store_comment',{p_id:id,p_text:text});
 
       if (error) {
         alert('Failed to post comment: ' + error.message);

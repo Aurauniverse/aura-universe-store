@@ -75,29 +75,89 @@ const sync=()=>{read();count();if(dialog?.open)render()};
 window.addEventListener('pageshow',sync);window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync()});sync();
 const look=q('#look');
 if(!look)return;
-const offers=all('.offers button'),looks=all('[data-look]'),form=q('#outfit'),second=q('#second');
-const opts=arr=>arr.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
-q('#other').innerHTML=opts(designs);
+const offers=all('.offers button'),looks=all('[data-look]'),form=q('#outfit'),second=q('#second'),bundle=q('#bundle');
+const photo=look.querySelector('.product-frame img'),views=all('.views [role=group] button'),filters=all('.filters button');
+const desc=['','1 hoodie + free Chapter 01','2 hoodies · No manga','2 hoodies + 1 manga'];
+let chosen=1,current=0,filter='All',reviewing=false;
+q('#other').innerHTML=designs.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
 for(const el of form.querySelectorAll('[data-size]'))el.innerHTML='<option value="">Choose size</option>'+sizes.map(s=>'<option>'+s+'</option>').join('');
-let chosen=1,current=0;
-function show(i){
- current=(i+looks.length)%looks.length;
- const btn=looks[current],img=btn.querySelector('img'),pic=look.querySelector('img');
- pic.src=img.dataset.original;pic.alt=img.alt;q('#model').textContent=designs[current];
- q('#deal').textContent=money(items[chosen][1])+' · '+items[chosen][0];
- second.hidden=second.disabled=chosen===1;
- if(!look.open){form.reset();q('#other').value=String((current+1)%looks.length);look.showModal();look.scrollTop=0}
+function pressed(group,index){group.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
+function update(){
+ pressed(offers,chosen-1);bundle.selectedIndex=chosen-1;
+ second.disabled=second.hidden=chosen===1;
+ q('#deal').textContent=desc[chosen];q('#cost').textContent=money(items[chosen][1]);
+ all('[data-price]').forEach(e=>e.textContent=money(items[chosen][1]));
+ all('[data-description]').forEach(e=>e.textContent=desc[chosen]);
+ const visible=all('.piece:not([hidden])').length;
+ q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+' · '+desc[chosen]+' · Checkout paused'
 }
-offers.forEach((b,i)=>b.onclick=()=>{chosen=i+1;offers.forEach(a=>a.setAttribute('aria-pressed',a===b));q('.drop-note').textContent=items[chosen][0]+' · Select a design below. Orders paused.'});
-looks.forEach((b,i)=>b.onclick=()=>show(i));
-q('#prevLook').onclick=()=>show(current-1);
-q('#nextLook').onclick=()=>show(current+1);
+filters.forEach((b,i)=>b.onclick=()=>{
+ filter=b.textContent;
+ pressed(filters,i);
+ all('.piece').forEach(c=>c.hidden=filter!=='All'&&c.dataset.color!==filter);
+ update()
+});
+offers.forEach((b,i)=>b.onclick=()=>{chosen=i+1;update()});
+bundle.onchange=()=>{chosen=bundle.selectedIndex+1;update()};
+function view(i){
+ pressed(views,i);photo.parentElement.dataset.side=['both','front','back'][i]
+}
+views.forEach((b,i)=>b.onclick=()=>view(i));
+function design(i){
+ current=i;
+ const img=looks[i].querySelector('img');
+ photo.src=img.dataset.original;photo.alt=img.alt;
+ q('#model').textContent=designs[i].split(' · ')[0];
+ q('#edition').textContent=designs[i].split(' · ')[1]+'  /  Print 0'+(i+1)
+}
+function cycle(dir){
+ const available=looks.filter(b=>!b.closest('.piece').hidden);
+ const next=available[(available.indexOf(looks[current])+dir+available.length)%available.length];
+ design(Number(next.dataset.look))
+}
+const edit=()=>{
+ reviewing=false;form.hidden=false;q('#review').hidden=true;
+ q('#reviewActions').hidden=true;q('#selectActions').hidden=false;
+ q('#intent').textContent='Selection total';
+ q('#prevLook').disabled=q('#nextLook').disabled=all('.piece:not([hidden])').length<2
+};
+function show(i,action){
+ form.reset();design(i);view(0);edit();update();
+ q('#other').value=String((i+1)%looks.length);
+ look.dataset.action=action;
+ q('#intent').textContent=action==='buy'?'Buy Now · Review first':action==='cart'?'Add to Cart':'Selection total';
+ look.showModal();q('.look-scroll').scrollTop=0
+}
+looks.forEach((b,i)=>b.onclick=()=>show(i,'view'));
+all('[data-choose]').forEach((b,i)=>b.onclick=()=>show(i,'cart'));
+all('[data-instant]').forEach((b,i)=>b.onclick=()=>show(i,'buy'));
+q('#prevLook').onclick=()=>cycle(-1);
+q('#nextLook').onclick=()=>cycle(1);
 q('#closeLook').onclick=()=>look.close();
-look.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)};
-form.onsubmit=e=>{
- e.preventDefault();
+look.onkeydown=e=>{
+ if(reviewing||e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowLeft')cycle(-1);
+ if(e.key==='ArrowRight')cycle(1)
+};
+function choices(){
  const picks=[[current,q('#sizeOne').value]];
  if(chosen!==1)picks.push([Number(q('#other').value),q('#sizeTwo').value]);
- look.close();add(chosen,picks)
+ return picks
 }
+function toBag(){
+ const picks=choices();look.close();add(chosen,picks)
+}
+q('#saveLook').onclick=toBag;
+q('#editLook').onclick=()=>{edit();bundle.focus()};
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(e.submitter?.value!=='buy'){toBag();return}
+ reviewing=true;
+ q('#reviewName').textContent=items[chosen][0];
+ q('#reviewItems').textContent=choices().map(([i,size])=>designs[i]+' / '+size).join('\n')+(chosen===3?'\nChapter 01 × 1':'');
+ q('#prevLook').disabled=q('#nextLook').disabled=true;
+ form.hidden=true;q('#review').hidden=false;q('#selectActions').hidden=true;q('#reviewActions').hidden=false;
+ q('#intent').textContent='Subtotal';q('#review').focus();q('#review').scrollIntoView({block:'nearest'})
+};
+update()
 })();

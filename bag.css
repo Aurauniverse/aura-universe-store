@@ -1,11 +1,11 @@
-.au-bar button.bag-open,.add-book,#outfit .add-book{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:auto;min-height:44px;border:0;background:#982125;color:#fff;border-radius:6px;cursor:pointer;font:700 14px/1.2 system-ui;padding:10px 15px;letter-spacing:0;text-transform:none}
+.au-bar button.bag-open,.add-book{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:auto;min-height:44px;border:0;background:#982125;color:#fff;border-radius:6px;cursor:pointer;font:700 14px/1.2 system-ui;padding:10px 15px;letter-spacing:0;text-transform:none}
 .au-bar .bag-open:before,.au-bar .bag-open:after{display:none}
 .bag-open span{background:white;color:#8a1621;padding:3px 6px;min-width:21px;border-radius:14px;font-size:12px}
 .au-bar .bag-open:hover,.add-book:hover{background:#301722}
-.au-info .add-book,#outfit .add-book{width:100%;min-height:50px;font-size:16px;margin-bottom:10px}
+.au-info .add-book{width:100%;min-height:50px;font-size:16px;margin-bottom:10px}
 #issue .ink-actions .add-book{background:#a7252c;color:white;border:1px solid #ff8676;gap:4px}
 #issue .ink-actions .add-book:hover{background:#b43134}
-#bag,#bag *,#outfit,#outfit *{box-sizing:border-box;letter-spacing:normal;text-transform:none;text-shadow:none}
+#bag,#bag *{box-sizing:border-box;letter-spacing:normal;text-transform:none;text-shadow:none}
 #bag{position:fixed;inset:0 0 0 auto;max-width:none;max-height:none;margin:0;width:min(100%,460px);height:100vh;height:100dvh;border:none;background:#fbf9f3;color:#1b1819;padding:0;text-align:left;font:500 15px/1.45 system-ui;overflow:hidden}
 #bag[open]{display:flex;flex-direction:column}
 #bag::backdrop{background:#15101adb}
@@ -28,12 +28,7 @@ body:has(#bag[open]),body:has(#look[open]){overflow:hidden}
 #bag footer{border-top:1px solid #d6cfc3;padding-bottom:max(14px,env(safe-area-inset-bottom))}
 #bag .subtotal{font-size:20px;border:none}
 #bag footer button{background:#302c2e;color:white;width:100%;padding:12px;opacity:1}
-#look>img{max-height:43svh}
-#outfit{margin:10px auto 0;width:min(100%,540px);display:grid;gap:10px}
-#outfit fieldset{border:none;padding:0;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin:0;min-width:0}
-#outfit fieldset[hidden]{display:none}
-#outfit label{font:600 13px system-ui;display:block;min-width:0}
-#outfit select{display:block;width:100%;font:500 16px system-ui;border:1px solid #b2a99b;border-radius:4px;color:#211b1d;background:#fff;min-height:44px;padding:6px;margin-top:4px}
-#outfit small{color:#534c43;text-align:center;font-size:13px}
 @media(max-width:760px){.au-bar button.bag-open{padding:7px 10px;gap:5px;font-size:13px}.au-bar #return-link{max-width:31vw}#issue .ink-actions .add-book{grid-column:1/-1}#bag article{gap:8px;grid-template-columns:52px 1fr auto}#bag header,#bag footer{padding-block:10px}}
 @media(max-height:540px){#bag header,#bag footer{padding-block:5px}#bag footer p{font-size:12px;margin:2px 0}#bag h2{font-size:22px}}
+
+#bag article>div{min-width:0;overflow-wrap:anywhere}#bag footer{flex:none}#bag header{flex:none}

@@ -284,7 +284,7 @@
   }
   .btn-modal-close:hover { background: #2e2e34; }
 </style>
-<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=4"><link rel="stylesheet" href="bag.css"><script src="return.js?v=4" defer></script><script src="bag.js" defer></script></head>
+<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=6"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script></head>
 <body class="legacy night"><div class="au-bar" role="navigation" aria-label="Main">
 <a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura<small>Universe</small></span></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
@@ -361,10 +361,19 @@ document.getElementById('auMenu').addEventListener('click',function(e){
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+  <script>
     const SUPABASE_URL = "https://umchemjalhahrmwvtdob.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    async function request(path,body){
+      try{
+        const config={headers:{apikey:SUPABASE_KEY}};
+        if(body){config.method='POST';config.headers['Content-Type']='application/json';config.body=JSON.stringify(body)}
+        const response=await fetch(SUPABASE_URL+'/rest/v1/'+path,config);
+        if(!response.ok)throw Error('Request failed');
+        const content=await response.text();
+        return {data:content?JSON.parse(content):null,error:null}
+      }catch(error){return {error,data:null}}
+    }
 
     let allInitiates = [];
     let selectedState = "ALL";
@@ -380,7 +389,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
     function escapeWall(value){const el=document.createElement('span');el.textContent=value;return el.innerHTML}
     async function loadWall() {
       try {
-        const {data,error}=await supabaseClient.rpc('store_hall');
+        const {data,error}=await request('rpc/store_hall',{});
 
         if (error || !data || data.length === 0) {
           countText.innerHTML = `<span>0</span> / ${MAX_CAP} Initiates Claimed`;
