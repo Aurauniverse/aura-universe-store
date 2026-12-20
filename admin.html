@@ -918,7 +918,7 @@
     <div class="login-card">
       <div class="login-eyebrow">AURA UNIVERSE STUDIO</div>
       <h1>Admin Command</h1>
-      <p class="login-sub">Sales analytics, orders, inventory, reviews, CMS &amp; backups.</p>
+      <p class="login-sub">Sign in with your store admin account. You’ll be signed out after 30 minutes of inactivity.</p>
       <input type="email" id="adminEmail" placeholder="Admin email" autocomplete="username" aria-label="Admin email">
       <input type="password" id="adminPassword" placeholder="Supabase password" autocomplete="current-password">
       <button class="btn btn-primary btn-full" id="loginBtn" style="padding:12px;">Authenticate Access</button>
@@ -1261,7 +1261,7 @@
 
             <div class="card">
               <div class="card-header">
-                <div class="card-title">Creator access &amp; referrals</div>
+                <div class="card-title">Creator access &amp; referrals</div><div style="font-size:12px;color:var(--dim)">Only share the referral publicly. Send login keys privately.</div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <input type="text" class="field-input" id="creatorSearchInput" placeholder="Creator or referral…" style="width:200px; padding:7px 10px;">
                   <button class="btn btn-sm btn-sky" id="exportCreatorsCsvBtn">📥 CSV</button>
@@ -1766,19 +1766,21 @@ CREATE TABLE IF NOT EXISTS public.announcements (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Enable RLS policies (adjust to authenticated admin if you enable Supabase Auth)
+-- Restrict all writes to the verified store administrator
+REVOKE ALL ON public.products,public.site_settings,public.announcements FROM public,anon,authenticated;
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.products,public.site_settings,public.announcements TO authenticated;
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "aura_products_all" ON public.products;
-CREATE POLICY "aura_products_all" ON public.products FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "aura_products_all" ON public.products FOR ALL TO authenticated USING ((SELECT public.store_admin())) WITH CHECK ((SELECT public.store_admin()));
 
 DROP POLICY IF EXISTS "aura_settings_all" ON public.site_settings;
-CREATE POLICY "aura_settings_all" ON public.site_settings FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "aura_settings_all" ON public.site_settings FOR ALL TO authenticated USING ((SELECT public.store_admin())) WITH CHECK ((SELECT public.store_admin()));
 
 DROP POLICY IF EXISTS "aura_announcements_all" ON public.announcements;
-CREATE POLICY "aura_announcements_all" ON public.announcements FOR ALL USING (true) WITH CHECK (true);`;
+CREATE POLICY "aura_announcements_all" ON public.announcements FOR ALL TO authenticated USING ((SELECT public.store_admin())) WITH CHECK ((SELECT public.store_admin()));`;
 
   const CMS_SNIPPET = `// Optional: index.html me Supabase client ke baad paste karein
 async function applyLiveCmsContent() {
@@ -1954,7 +1956,18 @@ async function applyLiveCmsContent() {
   const loginView = document.getElementById('loginView');
   const dashboardView = document.getElementById('dashboardView');
 
+  const idleLimit = 30 * 60 * 1000;
+  let idleTimer;
+  function watchSession(){
+    const reset=()=>{
+      clearTimeout(idleTimer);
+      idleTimer=setTimeout(()=>document.getElementById('logoutBtn').click(),idleLimit);
+    };
+    for(const event of ['pointerdown','keydown','scroll']) window.addEventListener(event,reset,{passive:true});
+    reset();
+  }
   function enterDashboard() {
+    watchSession();
     loginView.style.display = 'none';
     dashboardView.style.display = 'block';
     document.getElementById('setupSqlPre').textContent = SETUP_SQL;
@@ -1988,9 +2001,9 @@ async function applyLiveCmsContent() {
     if (e.key === 'Enter') login.click();
   });
   document.getElementById('logoutBtn').addEventListener('click', async () => {
-    await supabaseClient.auth.signOut({scope:'local'});
-    sessionStorage.removeItem('aura-studio');
-    location.reload();
+    dashboardView.style.display='none';
+    try { await supabaseClient.auth.signOut({scope:'local'}); }
+    finally { sessionStorage.removeItem('aura-studio'); location.reload(); }
   });
 
   const sidebar = document.getElementById('sidebar');
