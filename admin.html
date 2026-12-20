@@ -922,6 +922,8 @@
       <input type="email" id="adminEmail" placeholder="Admin email" autocomplete="username" aria-label="Admin email">
       <input type="password" id="adminPassword" placeholder="Supabase password" autocomplete="current-password">
       <button class="btn btn-primary btn-full" id="loginBtn" style="padding:12px;">Authenticate Access</button>
+      <button type="button" id="forgotPassword" style="padding:14px 8px;background:transparent;border:0;color:#c4b5fd;cursor:pointer;font:inherit;font-size:14px">Forgot password?</button>
+      <div id="resetStatus" role="status" style="font-size:14px;line-height:1.5;color:#d4d4df"></div>
       <div id="loginError">Access Denied: Check your admin account and password.</div>
     </div>
   </div>
@@ -2005,6 +2007,30 @@ async function applyLiveCmsContent() {
     enterDashboard();
   }
   window.addEventListener("pageshow", e => { if(e.persisted) location.reload(); });
+  const forgot = document.getElementById('forgotPassword');
+  const resetStatus = document.getElementById('resetStatus');
+  forgot.addEventListener('click', async () => {
+    const email = document.getElementById('adminEmail');
+    document.getElementById('loginError').style.display='none';
+    if (!email.value.trim() || !email.validity.valid) {
+      resetStatus.textContent = 'Enter your admin email above, then choose Forgot password?';
+      email.focus();
+      return;
+    }
+    forgot.disabled=true;
+    resetStatus.textContent='Requesting a reset link…';
+    try {
+      const {error} = await supabaseClient.auth.resetPasswordForEmail(email.value.trim(), {
+        redirectTo: 'https://aura-universe-store.aurapowerofshadow.workers.dev/reset-password'
+      });
+      if (error) throw error;
+      resetStatus.textContent='If this email is registered, check your inbox and spam for a password reset link.';
+      setTimeout(()=>{forgot.disabled=false;},60000);
+    } catch(error) {
+      resetStatus.textContent=error.status===429 ? 'Too many requests. Wait before trying again.' : 'Unable to request a reset link. Please try again later.';
+      forgot.disabled=false;
+    }
+  });
   const login = document.getElementById('loginBtn');
   login.addEventListener('click', async () => {
     login.disabled = true;
