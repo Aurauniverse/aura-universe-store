@@ -80,7 +80,7 @@ function create(){
  dialog.innerHTML='<header><h2 id="bagTitle">Your cart</h2><button type="button" aria-label="Close cart" autofocus>×</button></header><div id="bagList"></div><footer></footer>';
  document.body.append(dialog);
  dialog.querySelector('header button').onclick=()=>dialog.close();
- dialog.onclose=()=>{if(opener?.isConnected)opener.focus({preventScroll:true})};
+ dialog.onclose=()=>{if(window.auraRefreshReview)window.auraRefreshReview();if(opener?.isConnected)opener.focus({preventScroll:true})};
  dialog.addEventListener('click',e=>{
   if(e.target.closest('a'))dialog.close();
   const b=e.target.closest('[data-op]');if(!b)return;
@@ -98,18 +98,16 @@ function open(msg=''){
  q('#bagList').scrollTop=0
 }
 let promo=false;
-async function checkPayment(amount){
+function checkPayment(amount){
  const button=dialog.querySelector('footer button')
- if(!button||temporary||typeof window.fetch!=='function')return
- try{
-  const res=await fetch('https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"action":"status"}'})
-  if(!res.ok||!(await res.json()).enabled||!button.isConnected)return
-  const issue=checkLines(lines,true)
-  if(issue){button.textContent=issue;return}
-  button.textContent='Checkout · '+money(amount)
-  button.disabled=false
-  button.onclick=()=>location.assign('checkout.html'+(promo?'?coupon=AURA50':''))
- }catch{}
+ if(!button||temporary)return
+ button.disabled=false
+ button.textContent='Review checkout · '+money(amount)
+ button.onclick=()=>location.assign('checkout.html'+(promo?'?coupon=AURA50':''))
+}
+window.auraSummary=()=>{
+ read()
+ return {issue:checkLines(lines,true),lines:lines.map(({id,qty,picks})=>({name:items[id][0],qty,price:items[id][1],styles:picks.map(([i,size])=>designs[i]+' / '+size)}))}
 }
 function render(msg=''){
  const amount=total(a=>a[1]);
@@ -134,7 +132,7 @@ function render(msg=''){
   if(code!=='AURA50'||amount<1499){coupon.querySelector('output').textContent=code!=='AURA50'?'Unknown coupon. Try AURA50.':'Add '+money(1499-amount)+' more to use AURA50.';return}
   promo=true;render()
  };
- dialog.querySelector('footer').innerHTML=(lines.length?'<div class="subtotal"><b>'+(promo?'After ₹50 off':'Subtotal')+'</b><strong>'+money(amount-discount)+'</strong></div><p>'+books+' manga '+(books===1?'copy':'copies')+' · '+hoodies+' hoodie'+(hoodies===1?'':'s')+'</p><button type="button" disabled>Checkout paused</button>':'')+
+ dialog.querySelector('footer').innerHTML=(lines.length?'<div class="subtotal"><b>'+(promo?'After ₹50 off':'Subtotal')+'</b><strong>'+money(amount-discount)+'</strong></div><p>'+books+' manga '+(books===1?'copy':'copies')+' · '+hoodies+' hoodie'+(hoodies===1?'':'s')+'</p><button type="button" disabled>Review checkout</button>':'')+
  '<p aria-live="polite">'+(temporary?'Browser storage unavailable. Cart lasts on this page only.':'Saved in this browser. No order has been placed.')+'</p>'
  if(lines.length){
   const issue=checkLines(lines)
@@ -174,7 +172,7 @@ function update(){
   for(const b of all('#selectActions button'))b.disabled=!!out
   sizeOptions()
  }
- q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+' · '+desc[chosen]+' · Checkout paused'
+ q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+' · '+desc[chosen]+' · Review availability in cart'
 }
 filters.forEach((b,i)=>b.onclick=()=>{
  filter=b.textContent;

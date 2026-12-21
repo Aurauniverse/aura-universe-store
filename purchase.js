@@ -13,7 +13,36 @@
   if(!r.ok)throw Error(String(r.status))
   return r.json()
  }
- try{if(!(await post({action:'status'})).enabled)return}catch{return}
+ const state=el('availabilityNote')
+ const money=v=>'₹'+v.toLocaleString('en-IN')
+ let revision=0, original;try{original=cart()}catch{state.textContent='Allow browser storage to use your cart.';return}
+ async function availability(){
+  const version=++revision
+  el('purchase').hidden=true;el('paused').hidden=false
+  state.textContent='Checking availability…'
+  const [prices,active]=await Promise.all([window.auraPrices,post({action:'status'}).then(r=>r.enabled===true).catch(()=>null)])
+  if(version!==revision)return false
+  const list=el('cartItems');list.replaceChildren()
+  if(!prices||!window.auraSummary){state.textContent='Prices unavailable. Reload to retry. No payment was taken.';return false}
+  const summary=window.auraSummary()
+  if(!summary.lines.length){state.textContent='Your cart is empty. Choose a book or hoodie to get started.';return false}
+  let total=0
+  for(const line of summary.lines){
+   const row=document.createElement('article'), name=document.createElement('strong')
+   name.textContent=line.qty+' × '+line.name+' · '+money(line.price*line.qty);row.append(name)
+   for(const t of line.styles){const item=document.createElement('p');item.textContent=t;row.append(item)}
+   list.append(row);total+=line.price*line.qty
+  }
+  if(coupon==='AURA50'&&total>=1499){total-=50;const p=document.createElement('p');p.textContent='AURA50 · −₹50';list.append(p)}
+  const amount=document.createElement('strong');amount.textContent='Subtotal · '+money(total);list.append(amount)
+  if(!active){state.textContent=active===null?'Payment availability could not be checked. Reload to retry.':'Online payment is not available yet. Your cart is saved. No order has been placed.';return false}
+  if(summary.issue){state.textContent=summary.issue;return false}
+  if(coupon==='AURA50'&&summary.lines.reduce((a,l)=>a+l.qty*l.price,0)<1499){state.textContent='Reopen your cart to update the coupon.';return false}
+  return true
+ }
+ window.auraRefreshReview=()=>{if(cart()!==original)location.reload()}
+ window.addEventListener('storage',e=>{if(e.key==='aura.cart.v1'&&!order)window.auraRefreshReview?.()})
+ if(!await availability())return
  document.title='Checkout | Aura Universe'
  el('paused').hidden=true;el('purchase').hidden=false
  document.querySelector('main header').hidden=true
@@ -37,7 +66,7 @@
   finally{password.value='';button.disabled=false}
  }
  function done(receipt){
-  review.hidden=delivery.hidden=true
+  review.hidden=delivery.hidden=true;el('cartReview').hidden=true;window.auraRefreshReview=null
   note('Payment confirmed. Save your order ID for tracking — '+receipt)
   try{if(cart()===snapshot){localStorage.removeItem('aura.cart.v1');window.dispatchEvent(new Event('pageshow'))}}catch{}
  }
