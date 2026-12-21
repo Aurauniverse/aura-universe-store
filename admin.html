@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA UNIVERSE | Studio Admin Command Center</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Aura Studio · Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
@@ -910,18 +908,18 @@
     .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
   }
 </style>
-<link rel="stylesheet" href="releases.css"><link rel="stylesheet" href="publishing.css"></head>
+<link rel="stylesheet" href="releases.css"><link rel="stylesheet" href="publishing.css"><link rel="stylesheet" href="studio-ui.css"><script defer src="site-controls.js"></script></head>
 <body>
 
   <!-- ================= LOGIN ================= -->
   <div id="loginView">
     <div class="login-card">
       <div class="login-eyebrow">AURA UNIVERSE STUDIO</div>
-      <h1>Admin Command</h1>
+      <h1>Welcome back</h1>
       <p class="login-sub">Sign in with your store admin account. You’ll be signed out after 30 minutes of inactivity.</p>
       <input type="email" id="adminEmail" placeholder="Admin email" autocomplete="username" aria-label="Admin email">
       <input type="password" id="adminPassword" placeholder="Supabase password" autocomplete="current-password">
-      <button class="btn btn-primary btn-full" id="loginBtn" style="padding:12px;">Authenticate Access</button>
+      <button class="btn btn-primary btn-full" id="loginBtn" style="padding:12px;">Sign in to Studio</button>
       <button type="button" id="forgotPassword" style="padding:14px 8px;background:transparent;border:0;color:#c4b5fd;cursor:pointer;font:inherit;font-size:14px">Forgot password?</button>
       <div id="resetStatus" role="status" style="font-size:14px;line-height:1.5;color:#d4d4df"></div>
       <div id="loginError">Access Denied: Check your admin account and password.</div>
@@ -936,56 +934,56 @@
       <div class="sidebar-brand">
         <div>
           <div class="logo">AURA UNIVERSE</div>
-          <div class="sub">Studio Admin Suite</div>
+          <div class="sub">Studio</div>
         </div>
-        <button class="btn btn-sm menu-btn" id="closeSidebarBtn" style="border:none;">✕</button>
+        <button class="btn btn-sm menu-btn" aria-label="Close navigation" id="closeSidebarBtn" style="border:none;">✕</button>
       </div>
 
-      <nav class="sidebar-nav">
+      <input id="navFilter" class="nav-filter" type="search" placeholder="Find a tool…" aria-label="Filter dashboard tools"><nav class="sidebar-nav">
         <div class="nav-group-label">Analytics</div>
         <button class="nav-item active" data-tab="overviewTab">
-          <span class="nav-item-left">📊 <span>Sales Analytics</span></span>
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg><span>Overview</span></span>
         </button>
         <button class="nav-item" data-tab="monthlyTab">
-          <span class="nav-item-left">📅 <span>Monthly Revenue</span></span>
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg><span>Monthly Revenue</span></span>
         </button>
 
         <div class="nav-group-label">Commerce</div>
         <button class="nav-item" data-tab="ordersTab">
-          <span class="nav-item-left">📦 <span>Orders &amp; Status</span></span>
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 7l9-4 9 4v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></svg><span>Orders &amp; Status</span></span>
           <span class="nav-badge" id="navBadgeOrders">0</span>
         </button>
         <button class="nav-item" data-tab="customersTab">
-          <span class="nav-item-left">👥 <span>Customer Search</span></span>
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M4 21v-3a8 6 0 0116 0v3M16 7a4 4 0 11-8 0 4 4 0 018 0"/></svg><span>Customer Search</span></span>
           <span class="nav-badge" id="navBadgeCustomers">0</span>
         </button>
         <button class="nav-item" data-tab="inventoryTab">
-          <span class="nav-item-left">📚 <span>Product Inventory</span></span>
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 4h18v5H3zM5 9v12h14V9m-9 4h4"/></svg><span>Product Inventory</span></span>
           <span class="nav-badge" id="navBadgeLowStock" style="display:none;">!</span>
         </button>
 
-        <button class="nav-item" data-tab="paymentsTab"><span class="nav-item-left">₹ <span>Payment tests</span></span></button>
+        <button class="nav-item" data-tab="paymentsTab"><span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 5h18v14H3zM3 10h18M7 15h3"/></svg><span>Payment tests</span></span></button>
         <div class="nav-group-label">Community &amp; Growth</div>
         <button class="nav-item" data-tab="creatorsTab">
-          <span class="nav-item-left">🔑 <span>Creator Keys</span></span>
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M14 12a5 5 0 115 1l-9 9H5v-5z"/></svg><span>Creator Keys</span></span>
           <span class="nav-badge" id="navBadgeCreators">0</span>
         </button>
         <button class="nav-item" data-tab="reviewsTab">
-          <span class="nav-item-left">⭐ <span>Review Manager</span></span>
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 4h18v13H9l-6 4zM8 9h8m-8 4h4"/></svg><span>Review Manager</span></span>
           <span class="nav-badge warn" id="navBadgeReviews">0</span>
         </button>
 
         <div class="nav-group-label">Storefront &amp; System</div>
-        <button class="nav-item" data-tab="cmsTab">
-          <span class="nav-item-left">📝 <span>Website Content</span></span>
+        <button class="nav-item" data-tab="layoutTab"><span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 4h18v16H3zM3 9h18M9 9v11"/></svg><span>Website editor</span></span></button><button class="nav-item" data-tab="cmsTab" hidden style="display:none">
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 21l4-1L21 6l-3-3L4 17z"/></svg><span>Website Content</span></span>
         </button>
-        <button class="nav-item" data-tab="publishTab"><span class="nav-item-left">✦ <span>Publish · Studio</span></span></button>
-        <button class="nav-item" data-tab="announcementsTab">
-          <span class="nav-item-left">📢 <span>Legacy notices</span></span>
+        <button class="nav-item" data-tab="publishTab"><span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M12 3v18M3 12h18"/></svg><span>Publish · Studio</span></span></button>
+        <button class="nav-item" data-tab="announcementsTab" hidden style="display:none">
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M4 10v8h4l2 4h3l-2-4 9 2V5z"/></svg><span>Legacy notices</span></span>
           <span class="nav-badge" id="navBadgeAnn">0</span>
         </button>
         <button class="nav-item" data-tab="backupTab">
-          <span class="nav-item-left">💾 <span>Backup &amp; Export</span></span>
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M12 3v12l-4-4m4 4 4-4M4 16v5h16v-5"/></svg><span>Backup &amp; Export</span></span>
         </button>
       </nav>
 
@@ -999,16 +997,16 @@
     <div class="main-wrap">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="menu-btn" id="openSidebarBtn">☰</button>
+          <button class="menu-btn" aria-label="Open navigation" id="openSidebarBtn">☰</button>
           <div>
-            <div class="page-heading" id="topbarTitle">Sales Analytics</div>
-            <div class="page-sub" id="topbarSub">Real-time performance across orders, creators, and inventory</div>
+            <div class="page-heading" id="topbarTitle">Overview</div>
+            <div class="page-sub" id="topbarSub">Paid sales, orders and store activity</div>
           </div>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-sm" id="btnManualOrderTop">+ Manual Order</button>
-          <button class="btn btn-sm btn-sky" id="btnQuickExport">📥 Orders CSV</button>
-          <button class="btn btn-sm" id="refreshAllBtn">↻ Refresh</button>
+          <button class="btn btn-sm" aria-label="Add manual order" id="btnManualOrderTop">+ Manual Order</button>
+          <button class="btn btn-sm btn-sky" id="btnQuickExport">Orders CSV</button>
+          <button class="btn btn-sm" aria-label="Refresh data" id="refreshAllBtn">↻ Refresh</button>
         </div>
       </header>
 
@@ -1016,18 +1014,18 @@
 
         <!-- ================= 1. SALES ANALYTICS ================= -->
         <section class="view-panel active" id="overviewTab">
-          <div class="kpi-grid" id="overviewKpis"></div>
+          <div class="quick-links"><button class="btn" onclick="switchTab('publishTab')">+ New release</button><button class="btn" onclick="switchTab('layoutTab')">Edit website</button><button class="btn" onclick="switchTab('ordersTab')">View orders</button><a href="index.html" target="_blank" rel="noopener">Open store ↗</a></div><div class="kpi-grid" id="overviewKpis"></div>
 
           <div class="grid-2">
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">Monthly Revenue Trend</div>
-                  <div class="card-sub">Net sales excluding cancelled orders (Last 8 months)</div>
+                  <div class="card-title">Sales trend</div>
+                  <div class="card-sub">Paid orders only · Tap a bar for the exact total</div>
                 </div>
                 <button class="btn btn-sm" onclick="switchTab('monthlyTab')">Full Report →</button>
               </div>
-              <div class="bar-chart-wrap" id="overviewMonthlyChart"></div>
+              <div id="trendControls" class="graph-switch"><button class="btn" value="sales" aria-pressed="true">Sales</button><button class="btn" value="orders" aria-pressed="false">Orders</button><button class="btn" value="units" aria-pressed="false">Units</button><select id="trendRange" aria-label="Chart period"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></div><div class="bar-chart-wrap" id="overviewMonthlyChart"></div>
             </div>
 
             <div class="card">
@@ -1082,7 +1080,7 @@
               <label for="revYearSelect" style="font-size:12px; color:var(--muted);">Year:</label>
               <select id="revYearSelect" class="field-select" style="width:auto; min-width:120px;"></select>
             </div>
-            <button class="btn btn-sky btn-sm" id="exportMonthlyCsvBtn">📥 Export Monthly Revenue (.CSV)</button>
+            <button class="btn btn-sky btn-sm" id="exportMonthlyCsvBtn">Export Monthly Revenue (.CSV)</button>
           </div>
 
           <div class="kpi-grid" id="monthlyKpis"></div>
@@ -1094,7 +1092,7 @@
                 <div class="card-sub">Bars show net INR revenue (excluding Cancelled)</div>
               </div>
             </div>
-            <div class="bar-chart-wrap" id="monthlyDetailChart"></div>
+            <div class="bar-chart-wrap" aria-label="Monthly paid sales" id="monthlyDetailChart"></div>
           </div>
 
           <div class="card">
@@ -1135,7 +1133,7 @@
               <input type="checkbox" class="chk" id="selectAllOrdersChk">
               <span>Select all filtered (<span id="filteredOrdersCount">0</span>)</span>
             </label>
-            <button class="btn btn-sm btn-sky" id="exportFilteredOrdersBtn">📥 Export Filtered (.CSV)</button>
+            <button class="btn btn-sm btn-sky" id="exportFilteredOrdersBtn">Export Filtered (.CSV)</button>
           </div>
 
           <div class="pills-row" id="stateFilterPills"></div>
@@ -1156,7 +1154,7 @@
               <option value="REPEAT">Repeat Buyers (2+)</option>
               <option value="HIGH_VALUE">Top Spenders (₹500+)</option>
             </select>
-            <button class="btn btn-sm btn-sky" id="exportCustomersCsvBtn">📥 Export Customers (.CSV)</button>
+            <button class="btn btn-sm btn-sky" id="exportCustomersCsvBtn">Export Customers (.CSV)</button>
           </div>
 
           <div class="card">
@@ -1253,7 +1251,7 @@
                   <div class="card-title">Catalog &amp; Print-Run Stock</div>
                   <div class="card-sub">Sold units sync automatically with non-cancelled orders matching the edition</div>
                 </div>
-                <button class="btn btn-sm btn-sky" id="exportInventoryCsvBtn">📥 Inventory CSV</button>
+                <button class="btn btn-sm btn-sky" id="exportInventoryCsvBtn">Inventory CSV</button>
               </div>
               <div class="inv-grid" id="inventoryGrid"></div>
             </div>
@@ -1295,7 +1293,7 @@
                 <div class="card-title">Creator access &amp; referrals</div><div style="font-size:12px;color:var(--dim)">Only share the referral publicly. Send login keys privately.</div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <input type="text" class="field-input" id="creatorSearchInput" placeholder="Creator or referral…" style="width:200px; padding:7px 10px;">
-                  <button class="btn btn-sm btn-sky" id="exportCreatorsCsvBtn">📥 CSV</button>
+                  <button class="btn btn-sm btn-sky" id="exportCreatorsCsvBtn">CSV</button>
                 </div>
               </div>
               <div class="table-scroll">
@@ -1332,7 +1330,7 @@
               <option value="fan_video">Audience Videos</option>
               <option value="fan_review">Written Reviews</option>
             </select>
-            <button class="btn btn-sm btn-sky" id="exportReviewsCsvBtn">📥 Reviews CSV</button>
+            <button class="btn btn-sm btn-sky" id="exportReviewsCsvBtn">Reviews CSV</button>
           </div>
 
           <div class="pills-row" id="reviewStatusPills">
@@ -1346,7 +1344,23 @@
         </section>
 
         <!-- ================= 8. WEBSITE CONTENT MANAGEMENT (CMS) ================= -->
-        <section class="view-panel" id="cmsTab">
+        <section class="view-panel" id="layoutTab">
+<div class="card">
+<div class="card-header"><div><div class="card-title">Website editor</div><p class="card-sub">Edit the public site. Blank fields use the original copy. Visibility switches only change what visitors see on that page.</p></div>
+<button class="btn" id="layoutReload">Reload live settings</button></div>
+<fieldset id="layoutGroup" disabled>
+<div class="layout-grid"><div>
+<label for="layoutPage">Select a page</label><select class="field-select" id="layoutPage"></select>
+<div id="layoutFields"></div>
+<button class="btn" id="layoutReset">Reset this page</button>
+</div>
+<div class="layout-device"><div class="card-title">Mobile preview</div><p class="card-sub">Scroll to check your changes. Links are disabled.</p>
+<iframe title="Website preview" id="layoutPreview" sandbox="allow-same-origin allow-scripts"></iframe></div></div>
+<div class="layout-actions"><button class="btn btn-primary" id="layoutSave">Publish changes</button>
+<button class="btn" id="layoutUndo" hidden>Preview previous version</button>
+<a href="index.html" target="_blank" rel="noopener" class="btn">View website ↗</a></div>
+</fieldset>
+<output id="layoutStatus" role="status"></output></div></section><section class="view-panel" id="cmsTab"><p>Legacy settings only. To update the live site, use Website editor.</p>
           <div id="cmsBannerSlot"></div>
 
           <div class="grid-2">
@@ -1573,7 +1587,7 @@
         </section>
 
         <!-- ================= 10. BACKUP, EXPORT & DB SETUP ================= -->
-        <section class="view-panel" id="backupTab">
+        <section class="view-panel" id="backupTab"><details class="card"><summary>Legacy tools · local content only</summary><p>These older tools do not update the live website.</p><button class="btn" onclick="switchTab('cmsTab')">Old content</button> <button class="btn" onclick="switchTab('announcementsTab')">Legacy notices</button></details>
           <div class="grid-equal-2">
             <div class="card">
               <div class="card-header">
@@ -1584,12 +1598,12 @@
               </div>
 
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;">
-                <button class="btn btn-sky" onclick="exportOrdersCSV(allOrders, 'ALL_ORDERS')">📥 Orders (.CSV)</button>
-                <button class="btn btn-sky" onclick="exportMonthlyCSV()">📥 Monthly Revenue (.CSV)</button>
-                <button class="btn btn-sky" onclick="exportCustomersCSV()">📥 Customers (.CSV)</button>
-                <button class="btn btn-sky" onclick="exportCreatorsCSV()">📥 Creators (.CSV)</button>
-                <button class="btn btn-sky" onclick="exportReviewsCSV()">📥 Reviews (.CSV)</button>
-                <button class="btn btn-sky" onclick="exportInventoryCSV()">📥 Inventory (.CSV)</button>
+                <button class="btn btn-sky" onclick="exportOrdersCSV(allOrders, 'ALL_ORDERS')">Orders (.CSV)</button>
+                <button class="btn btn-sky" onclick="exportMonthlyCSV()">Monthly Revenue (.CSV)</button>
+                <button class="btn btn-sky" onclick="exportCustomersCSV()">Customers (.CSV)</button>
+                <button class="btn btn-sky" onclick="exportCreatorsCSV()">Creators (.CSV)</button>
+                <button class="btn btn-sky" onclick="exportReviewsCSV()">Reviews (.CSV)</button>
+                <button class="btn btn-sky" onclick="exportInventoryCSV()">Inventory (.CSV)</button>
               </div>
 
               <button class="btn btn-primary btn-full" id="downloadFullBackupBtn" style="padding:12px;">
@@ -1759,8 +1773,8 @@
   }
 
 
-  const ORDER_STATUSES = ['Confirmed', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
-  const STATUS_COLORS = {
+  const ORDER_STATUSES = ['Pending', 'Confirmed', 'Packed', 'Shipped', 'Delivered', 'Cancelled'];
+  const STATUS_COLORS = { Pending:'#e8bc73',
     Confirmed: '#38bdf8',
     Packed: '#a855f7',
     Shipped: '#f59e0b',
@@ -1862,15 +1876,16 @@ async function applyLiveCmsContent() {
 }`;
 
   const TAB_META = {
-    overviewTab: { title: 'Sales Analytics', sub: 'Real-time performance across orders, creators, and fulfillment' },
+    overviewTab: { title: 'Overview', sub: 'Sales, orders and store activity' },
     monthlyTab: { title: 'Monthly Revenue', sub: 'Month-over-month sales ledger, growth %, and AOV' },
-    ordersTab: { title: 'Orders & Status Dashboard', sub: 'Fulfillment pipeline, search, batch updates, and EmailJS notifications' },
+    ordersTab: { title: 'Orders', sub: 'Fulfillment pipeline, search, batch updates, and EmailJS notifications' },
     customersTab: { title: 'Customer Search & Directory', sub: 'Unified buyer profiles, repeat spend, and order history' },
     paymentsTab: {title:'Payment tests',sub:'Razorpay sandbox · No live charges'},
     inventoryTab: { title: 'Product Inventory', sub: 'Stock based on paid and confirmed orders' },
     creatorsTab: { title: 'Creator Keys & Directory', sub: 'Access keys, private invites and referral revenue' },
     reviewsTab: { title: 'Review & Submission Manager', sub: 'Moderate videos, live replays, comments, and written reviews' },
     cmsTab: { title: 'Website Content Management', sub: 'Edit storefront copy, pricing, delivery info & preview files' },
+    layoutTab: { title: 'Website editor', sub: 'Manage pages, announcements and visibility' },
     publishTab: { title: 'Publish', sub: 'Chapters, projects & announcements' },
     announcementsTab: { title: 'Announcement Publishing', sub: 'Publish, schedule, and pause top bars, notices & promos' },
     backupTab: { title: 'Backup, Export & Database Setup', sub: 'CSV exports, full JSON snapshot, restore inspector & SQL setup' }
@@ -1916,14 +1931,14 @@ async function applyLiveCmsContent() {
   }
 
   function normalizeStatus(st) {
-    const low = String(st || 'Confirmed').trim().toLowerCase();
+    const low = String(st || 'Pending').trim().toLowerCase();
     const match = ORDER_STATUSES.find(s => s.toLowerCase() === low);
-    return match || 'Confirmed';
+    return match || 'Pending';
   }
 
   function getOrderAmount(o) {
     const val = Number(o.total_amount);
-    return Number.isFinite(val) && val >= 0 ? val : 299;
+    return Number.isFinite(val) && val >= 0 ? val : 0;
   }
 
   function getOrderQty(o) {
@@ -2098,7 +2113,17 @@ async function applyLiveCmsContent() {
 
   const sidebar = document.getElementById('sidebar');
   const sidebarOverlay = document.getElementById('sidebarOverlay');
-  function closeSidebar() { sidebar.classList.remove('open'); sidebarOverlay.classList.remove('open'); }
+  const navFilter=document.getElementById('navFilter')
+  navFilter.oninput=()=>{
+    const term=navFilter.value.trim().toLowerCase()
+    document.querySelectorAll('.sidebar-nav button:not([style*="display:none"])').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(term))
+    document.querySelectorAll('.nav-group-label').forEach(n=>n.hidden=!!term)
+  }
+  navFilter.onkeydown=e=>{
+    if(e.key==='Enter')document.querySelector('.sidebar-nav button:not([hidden])')?.click()
+    if(e.key==='Escape')closeSidebar()
+  }
+  function closeSidebar() { navFilter.value='';navFilter.oninput();  sidebar.classList.remove('open'); sidebarOverlay.classList.remove('open'); }
   document.getElementById('openSidebarBtn').addEventListener('click', () => {
     sidebar.classList.add('open'); sidebarOverlay.classList.add('open');
   });
@@ -2180,8 +2205,13 @@ async function applyLiveCmsContent() {
     finally{testStart.disabled=false}
   };
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&testOrder&&document.querySelector('#paymentsTab.active'))refreshTest()});
-  let refreshPublishing;
+  let refreshPublishing, refreshLayout;
   window.switchTab = function(tabId) {
+    if(tabId==='layoutTab'){
+      if(!refreshLayout)refreshLayout=window.initLayout(supabaseClient);
+      refreshLayout();
+    }
+    window.scrollTo(0,0);
     if(tabId==='publishTab'){
       if(!refreshPublishing)refreshPublishing=window.setupPublishing(supabaseClient);
       refreshPublishing()
@@ -2409,7 +2439,7 @@ async function applyLiveCmsContent() {
 
   // ================= 1. SALES ANALYTICS (OVERVIEW) =================
   function renderOverview() {
-    const valid = allOrders.filter(o => normalizeStatus(o.order_status) !== 'Cancelled');
+    const valid = allOrders.filter(o => normalizeStatus(o.order_status) !== 'Cancelled' && isPaidOrder(o));
     const netRev = valid.reduce((s, o) => s + getOrderAmount(o), 0);
     const totalUnits = valid.reduce((s, o) => s + getOrderQty(o), 0);
     const aov = valid.length ? netRev / valid.length : 0;
@@ -2430,49 +2460,33 @@ async function applyLiveCmsContent() {
     const lastMonthRev = monthRev(prevYm);
     const deltaPct = lastMonthRev > 0 ? Math.round(((thisMonthRev - lastMonthRev) / lastMonthRev) * 100) : (thisMonthRev > 0 ? 100 : 0);
 
-    const deliveredCount = allOrders.filter(o => normalizeStatus(o.order_status) === 'Delivered').length;
-    const toDispatch = allOrders.filter(o => ['Confirmed', 'Packed'].includes(normalizeStatus(o.order_status))).length;
+    const deliveredCount = valid.filter(o => normalizeStatus(o.order_status) === 'Delivered').length;
+    const toDispatch = valid.filter(o => ['Confirmed', 'Packed'].includes(normalizeStatus(o.order_status))).length;
     const paidCount = valid.filter(isPaidOrder).length;
-    const pendingReviews = allReviews.filter(r => r.status === 'Pending').length;
-
     document.getElementById('overviewKpis').innerHTML = `
       <div class="kpi-card" style="--accent:#22c55e;">
-        <div class="kpi-label">Net Revenue</div>
+        <div class="kpi-label">Paid sales</div>
         <div class="kpi-value">${formatINR(netRev)}</div>
-        <div class="kpi-meta">${valid.length} active orders · ${allOrders.length - valid.length} cancelled</div>
+        <div class="kpi-meta">${valid.length} paid orders</div>
       </div>
       <div class="kpi-card" style="--accent:#38bdf8;">
-        <div class="kpi-label">This Month Revenue</div>
+        <div class="kpi-label">Sales this month</div>
         <div class="kpi-value">${formatINR(thisMonthRev)}</div>
-        <div class="kpi-meta"><span class="${deltaPct >= 0 ? 'kpi-up' : 'kpi-down'}">${deltaPct >= 0 ? '▲' : '▼'} ${Math.abs(deltaPct)}%</span> vs last month (${formatINR(lastMonthRev)})</div>
+        <div class="kpi-meta">${lastMonthRev ? (deltaPct > 0 ? "+" : "") + deltaPct + "% vs last month" : "No sales last month"}</div>
       </div>
       <div class="kpi-card" style="--accent:#f4f4f5;">
-        <div class="kpi-label">Units Sold / Cap</div>
+        <div class="kpi-label">Units sold</div>
         <div class="kpi-value">${totalUnits}</div>
         <div class="kpi-meta">Avg Order Value: <strong style="color:#fff;">${formatINR(aov)}</strong></div>
       </div>
       <div class="kpi-card" style="--accent:#f59e0b;">
-        <div class="kpi-label">Pending Dispatch</div>
+        <div class="kpi-label">Awaiting dispatch</div>
         <div class="kpi-value">${toDispatch}</div>
         <div class="kpi-meta">${deliveredCount} delivered · ${paidCount} paid</div>
       </div>
-      <div class="kpi-card" style="--accent:#a855f7;">
-        <div class="kpi-label">Community &amp; Reviews</div>
-        <div class="kpi-value">${allReviews.length}</div>
-        <div class="kpi-meta">${pendingReviews} pending · ${allCreators.length} creator keys</div>
-      </div>
-    `;
+      `;
 
-    // Last 8 months bar chart
-    const months = [];
-    for (let i = 7; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-      const label = d.toLocaleDateString('en-IN', { month: 'short' });
-      months.push({ label, ym, rev: monthRev(ym), isCurrent: i === 0 });
-    }
-    renderBarChart('overviewMonthlyChart', months);
-
+    drawTrend();
     // Status Donut SVG
     const statusCounts = ORDER_STATUSES.map(st => ({
       name: st,
@@ -2529,20 +2543,61 @@ async function applyLiveCmsContent() {
         </table>`;
   }
 
-  function renderBarChart(elId, data) {
-    const el = document.getElementById(elId);
-    const maxVal = Math.max(...data.map(d => d.rev), 1);
-    el.innerHTML = data.map(d => {
-      const h = d.rev > 0 ? Math.max(6, Math.round((d.rev / maxVal) * 146)) : 3;
-      return `<div class="bar-col" title="${esc(d.label)}: ${formatINR(d.rev)}">
-        <div class="bar-val">${d.rev > 0 ? '₹' + (d.rev >= 1000 ? (d.rev / 1000).toFixed(1) + 'k' : Math.round(d.rev)) : '—'}</div>
-        <div class="bar-track"><div class="bar-fill ${d.isCurrent ? 'current' : ''}" style="height:${h}px;"></div></div>
-        <div class="bar-label">${esc(d.label)}</div>
-      </div>`;
-    }).join('');
-  }
+  function renderBarChart(elId,data,metric='sales'){
+ const el=document.getElementById(elId)
+ el.replaceChildren()
+ if(!data.length){el.textContent='No orders in this period.';return}
+ const fmt=n=>metric==='sales'?formatINR(n):n+' '+(metric==='orders'?'order':'unit')+(n===1?'':'s')
+ const max=Math.max(1,...data.map(d=>d.rev))
+ const caption=document.createElement('div'),plot=document.createElement('div'),axis=document.createElement('div')
+ caption.className='au-caption';caption.setAttribute('aria-live','polite')
+ plot.className='au-plot';axis.className='au-axis'+(data.length>9?' long':'')
+ function select(index){
+  const d=data[index]
+  caption.replaceChildren()
+  const label=document.createElement('span'),value=document.createElement('b')
+  label.textContent=d.full||d.label;value.textContent=fmt(d.rev)
+  caption.append(label,value)
+  Array.from(plot.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ }
+ data.forEach((d,i)=>{
+  const button=document.createElement('button'),bar=document.createElement('i'),label=document.createElement('span')
+  button.type='button';button.title=(d.full||d.label)+' · '+fmt(d.rev)
+  button.setAttribute('aria-label',button.title)
+  button.onclick=button.onfocus=()=>select(i)
+  bar.style.height=d.rev>0?Math.max(1,93*d.rev/max)+'%':'2px'
+  if(!d.rev)bar.style.opacity='.4'
+  button.append(bar);plot.append(button)
+  label.textContent=d.label.slice(0,3);axis.append(label)
+ })
+ el.append(caption,plot,axis)
+ const selected=data.findIndex(d=>d.isCurrent)
+ select(selected<0?data.length-1:selected)
+}
+function drawTrend(){
+ const metric=document.querySelector('#trendControls [aria-pressed="true"]').value
+ const n=Number(document.getElementById('trendRange').value)
+ const now=new Date(),series=[]
+ for(let i=n-1;i>=0;i--){
+  const date=new Date(now.getFullYear(),now.getMonth()-i,1)
+  series.push({label:date.toLocaleDateString('en-IN',{month:'short'}),full:date.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),rev:0,isCurrent:!i})
+ }
+ for(const row of allOrders){
+  const date=safeDate(row.created_at)
+  if(!date||normalizeStatus(row.order_status)==='Cancelled'||!isPaidOrder(row))continue
+  const offset=(now.getFullYear()-date.getFullYear())*12+now.getMonth()-date.getMonth()
+  if(offset<0||offset>=n)continue
+  series[n-offset-1].rev+=metric==='orders'?1:metric==='units'?getOrderQty(row):getOrderAmount(row)
+ }
+ renderBarChart('overviewMonthlyChart',series,metric)
+}
+document.querySelectorAll('#trendControls button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#trendControls button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))
+ drawTrend()
+})
+document.getElementById('trendRange').onchange=drawTrend
 
-  function renderDonutChart(elId, items) {
+function renderDonutChart(elId, items) {
     const el = document.getElementById(elId);
     const total = items.reduce((s, i) => s + i.count, 0);
     const r = 56;
@@ -2619,7 +2674,7 @@ async function applyLiveCmsContent() {
       row.gross += amt;
       if (st === 'Cancelled') {
         row.cancelled++;
-      } else {
+      } else if(isPaidOrder(o)) {
         row.activeOrders++;
         row.net += amt;
         row.units += getOrderQty(o);
@@ -2655,9 +2710,9 @@ async function applyLiveCmsContent() {
 
     document.getElementById('monthlyKpis').innerHTML = `
       <div class="kpi-card" style="--accent:#22c55e;">
-        <div class="kpi-label">Selected Period Net Revenue</div>
+        <div class="kpi-label">Selected Period Paid sales</div>
         <div class="kpi-value">${formatINR(totalNet)}</div>
-        <div class="kpi-meta">${totalOrders} non-cancelled orders</div>
+        <div class="kpi-meta">${totalOrders} paid orders</div>
       </div>
       <div class="kpi-card" style="--accent:#38bdf8;">
         <div class="kpi-label">Avg Monthly Revenue</div>
@@ -2693,7 +2748,7 @@ async function applyLiveCmsContent() {
     document.getElementById('monthlyTableWrap').innerHTML = rowsDesc.length === 0
       ? '<div class="empty-state">No revenue records for this period.</div>'
       : `<table>
-          <thead><tr><th>Month</th><th>Orders</th><th>Units</th><th>Gross</th><th>Net Revenue</th><th>AOV</th><th>MoM Growth</th><th>Delivered</th><th>Cancelled</th></tr></thead>
+          <thead><tr><th>Month</th><th>Orders</th><th>Paid units</th><th>All order value</th><th>Paid sales</th><th>AOV</th><th>MoM Growth</th><th>Delivered</th><th>Cancelled</th></tr></thead>
           <tbody>
             ${rowsDesc.map(r => `<tr>
               <td><strong>${esc(r.label)}</strong></td>
@@ -3824,7 +3879,7 @@ async function applyLiveCmsContent() {
     const rows = computeMonthlyRows(yr);
     if (!rows.length) return toast('No monthly data to export.', 'warn');
     downloadCSV(`AURA_MONTHLY_REVENUE_${yr}_${dateTag()}.csv`,
-      ['Month','Total Orders','Active Orders','Units','Gross INR','Net INR','AOV INR','MoM Growth %','Delivered','Cancelled'],
+      ['Month','Total Orders','Paid orders','Paid units','All orders INR','Paid INR','AOV INR','MoM Growth %','Delivered','Cancelled'],
       rows.map(r => [r.label, r.orders, r.activeOrders, r.units, r.gross, r.net, Math.round(r.aov), r.growth === null ? '' : r.growth, r.delivered, r.cancelled])
     );
   };
