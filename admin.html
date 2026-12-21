@@ -1170,7 +1170,12 @@
             <p style="margin:10px 0 20px">Customer checkout stays paused. Test payments do not change orders, inventory or collector numbers.</p>
             <h3>1. Configure test credentials</h3>
             <p>Use the Test Mode keys in your <a style="color:var(--sky)" href="https://dashboard.razorpay.com/" target="_blank" rel="noopener noreferrer">Razorpay dashboard</a>. Save the following names in <a style="color:var(--sky)" href="https://supabase.com/dashboard/project/umchemjalhahrmwvtdob/functions/secrets" target="_blank" rel="noopener noreferrer">Supabase Secrets</a>.</p>
-            <div id="testKeys" style="margin:14px 0;font:13px/2 monospace;white-space:pre-wrap"></div>
+            <aside style="border:1px solid currentColor;border-radius:10px;padding:14px;margin:14px 0">
+<strong>Order confirmations · On hold</strong>
+<p id="heldCount" role="status">Checking pending email count…</p>
+<p>Paid orders are queued once. Nothing is sent automatically. Verify a sending domain and configure the email service before enabling delivery.</p>
+</aside>
+<div id="testKeys" style="margin:14px 0;font:13px/2 monospace;white-space:pre-wrap"></div>
             <p>Use a separate random webhook secret. In Razorpay Test Mode, subscribe to <code>payment.captured</code> using that same webhook secret and this URL.</p>
             <p style="padding:12px 0;color:var(--sky);font-size:13px;user-select:all">https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-payment-test</p>
             <button class="btn btn-sm" id="testConfig">Check configuration</button>
@@ -2088,7 +2093,17 @@ async function applyLiveCmsContent() {
     }catch{notice('Unable to read this test. Check the connection and try again.')}
     finally{testRefresh.disabled=false}
   }
+  async function refreshHeldCount(){
+    const out=document.getElementById('heldCount');
+    out.textContent='Checking pending email count…';
+    try{
+      const {data,error}=await supabaseClient.rpc('aura_confirmation_status');
+      if(error||!Number.isInteger(data))throw Error();
+      out.textContent='Pending confirmations · '+data;
+    }catch{out.textContent='Could not load the queue. Check your admin session.'}
+  }
   async function paymentConfig(){
+    refreshHeldCount();
     testStart.disabled=true;testCheck.disabled=true;
     notice('Checking test setup…');
     try{
