@@ -2146,6 +2146,12 @@ async function applyLiveCmsContent() {
   const notice=txt=>{testEl('Notice').textContent=txt};
   let testOrder=sessionStorage.getItem('aura_test_order')||'',testBus;
   let testTimer, testSeq=0, testComplete=false;
+  // Only the public test key ID and order reference cross tabs through storage.
+  // Payment signatures and the Studio session never enter this record.
+  let launchSlot;
+  function forgetLaunch(){
+    try{if(launchSlot)localStorage.removeItem(launchSlot)}catch{}
+  }
   function followTest(remaining=10){
     clearTimeout(testTimer);
     if(!remaining||testComplete)return;
@@ -2163,6 +2169,7 @@ async function applyLiveCmsContent() {
   }
   function renderTestResult(data){
     testEl('Result').textContent='Payment verification · '+(data.callback_verified?'Verified':'Pending')+'   /   Webhook · '+(data.webhook_verified?'Verified':'Pending');
+    if(data.callback_verified||data.webhook_verified)forgetLaunch();
     if(data.callback_verified){
       testLink.style.display='none';
       testComplete=!!data.webhook_verified;
@@ -2198,13 +2205,27 @@ async function applyLiveCmsContent() {
   }
   function connectTest(data,id){
       testBus?.close();testComplete=false;
+      const expires=data.expires||Date.now()+900000;
+      launchSlot='aura.launch.'+id;
+      try{
+        for(let i=localStorage.length-1;i>=0;i--){
+          const k=localStorage.key(i);
+          if(k?.startsWith('aura.launch.')&&!(JSON.parse(localStorage.getItem(k))?.expires>Date.now()))localStorage.removeItem(k);
+        }
+      }catch{}
+      try{localStorage.setItem(launchSlot,JSON.stringify({key:data.key,order:data.order,expires}))}catch{}
+      let verifying=false;
       const bus=new BroadcastChannel('aura-test-'+id);
       testBus=bus;
       bus.onmessage=async e=>{
         if(bus!==testBus||testComplete)return;
-        if(e.data?.type==='ready'){bus.postMessage({key:data.key,order:data.order});return}
-        if(e.data?.type!=='callback'||e.data.razorpay_order_id!==data.order)return;
+        if(e.data?.type==='ready'){
+          if(Date.now()<expires&&testLink.style.display==='inline-flex')bus.postMessage({key:data.key,order:data.order,expires});
+          return;
+        }
+        if(verifying||e.data?.type!=='callback'||e.data.razorpay_order_id!==data.order)return;
         try{
+          verifying=true;
           const {razorpay_payment_id,razorpay_order_id,razorpay_signature}=e.data;
           const result=await paymentRequest({action:'verify',order:data.order,razorpay_payment_id,razorpay_order_id,razorpay_signature});
           if(testOrder!==data.order||testBus!==bus)return;
@@ -2212,9 +2233,10 @@ async function applyLiveCmsContent() {
           bus.postMessage({type:'result',verified:result.callback_verified});
           notice('Test response received. Refresh verification to check webhook delivery.');
           renderTestResult(result);followTest();
-        }catch{if(testOrder===data.order&&bus===testBus){bus.postMessage({type:'result',verified:false});notice('Payment was not verified. Check test capture status in Razorpay.')}} 
+        }catch{if(testOrder===data.order&&bus===testBus){bus.postMessage({type:'result',verified:false});notice('Payment was not verified. Check test capture status in Razorpay.')}}finally{verifying=false}
       };
-      testLink.href='payment-test.html#'+id;testLink.style.display='inline-flex';
+      bus.postMessage({type:'resume'});
+      testLink.href='/payment-test?v=4#'+id;testLink.style.display='inline-flex';
       testRefresh.disabled=false;notice('Test order '+data.order+' is ready. Open the test tab.');
   }
   async function paymentConfig(){
@@ -2240,7 +2262,7 @@ async function applyLiveCmsContent() {
   testStart.onclick=async()=>{
     testStart.disabled=true;testLink.style.display='none';testEl('Result').textContent='';
     clearTimeout(testTimer);++testSeq;
-    testBus?.close();testBus=null;
+    forgetLaunch();testBus?.close();testBus=null;
     notice('Creating test order…');
     try{
       const data=await paymentRequest({action:'create'});
@@ -2252,7 +2274,7 @@ async function applyLiveCmsContent() {
     }catch(err){notice(err.message)}
     finally{testStart.disabled=false}
   };
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&testOrder&&document.querySelector('#paymentsTab.active')){refreshTest();followTest()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&testOrder&&document.querySelector('#paymentsTab.active')){testBus?.postMessage({type:'resume'});refreshTest();followTest()}});
   let refreshPublishing, refreshLayout, refreshCatalog;
   window.switchTab = function(tabId) {
     if(tabId==='layoutTab'){

@@ -7,12 +7,13 @@
 <p>Use Razorpay test details only. This simulation does not purchase a book or reserve a copy.</p>
 <p id="info" role="status">Start a new test from the admin panel.</p><button id="pay" hidden>Open test checkout</button><button id="retry" hidden>Retry verification</button><p id="help" hidden>Test Mode only. Choose Netbanking, select a bank and press Success on the mock page. Never use real banking credentials.</p></main>
 <script>
-const id=location.hash.slice(1)
-history.replaceState(null,'',location.pathname)
+const id=location.hash.slice(1)||history.state?.testId||''
+history.replaceState({testId:id},'',location.pathname+location.search)
 const info=document.getElementById('info'),button=document.getElementById('pay')
 if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
  const bus=new BroadcastChannel('aura-test-'+id)
- let launched=false,response,wait
+ let launched=false,response,wait,retryTimer,attempts=0
+ const slot='aura.launch.'+id
  const retry=document.getElementById('retry')
  function verify(){
    if(!response)return
@@ -26,10 +27,12 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
    },12000)
  }
  retry.onclick=verify
- info.textContent='Connecting to the admin panel…'
- const timeout=setTimeout(()=>{info.textContent='Connection expired. Return to the admin panel and start again.';bus.close()},30000)
- bus.onmessage=e=>{
-   const data=e.data
+
+ function receive(data){
+   if(data?.type==='resume'){
+     if(response)verify()
+     return
+   }
    if(data?.type==='result'){
      if(!response)return
      clearTimeout(wait)
@@ -39,7 +42,9 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
      return
    }
    if(launched||!/^rzp_test_[A-Za-z0-9]+$/.test(data?.key)||!/^order_[A-Za-z0-9]+$/.test(data?.order))return
-   launched=true;clearTimeout(timeout)
+   if(data.expires!=null&&!(Number.isFinite(data.expires)&&data.expires>Date.now()))return
+   launched=true;clearTimeout(retryTimer)
+   info.textContent='Loading Razorpay Test Mode…'
    const script=document.createElement('script')
    script.src='https://checkout.razorpay.com/v1/checkout.js'
    script.onerror=()=>info.textContent='Razorpay could not load. Check connectivity and start again.'
@@ -47,12 +52,16 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
      document.getElementById('help').hidden=false
      button.hidden=false;info.textContent='Test order ready. Keep the admin tab open.'
      button.onclick=()=>{
+       if(data.expires&&data.expires<=Date.now()){
+         button.hidden=true;info.textContent='This test order is over 15 minutes old. Start a fresh test in Studio.';return
+       }
        button.disabled=true
        try{new window.Razorpay({key:data.key,order_id:data.order,amount:29900,currency:'INR',name:'Aura Universe · TEST',
          description:'Chapter 1 · Test only',timeout:600,modal:{ondismiss(){button.disabled=false}},
          handler(r){
            button.hidden=true;info.textContent='Verifying with the server…'
            document.getElementById('help').hidden=true
+           try{localStorage.removeItem(slot)}catch{}
            response={type:'callback',razorpay_payment_id:r.razorpay_payment_id,razorpay_order_id:r.razorpay_order_id,razorpay_signature:r.razorpay_signature}
            verify()
          }
@@ -61,6 +70,21 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
    }
    document.head.append(script)
  }
- bus.postMessage({type:'ready'})
+ bus.onmessage=e=>receive(e.data)
+ function connect(){
+   if(launched)return
+   clearTimeout(retryTimer)
+   try{receive(JSON.parse(localStorage.getItem(slot)))}catch{}
+   if(launched)return
+   bus.postMessage({type:'ready'})
+   if(++attempts<5){
+     info.textContent='Looking for the test order…'
+     retryTimer=setTimeout(connect,1000)
+   }else{
+     info.textContent='Open Payment tests in the original Studio tab, then return here. If the order is over 15 minutes old, start a new test.'
+   }
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!launched){attempts=0;connect()}})
+ connect()
 }
 </script></body></html>
