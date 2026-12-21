@@ -124,7 +124,43 @@ el('restore').onclick=task(async()=>{
  for(const [k,v] of Object.entries(restored))if(!put(k,v))throw Error('Storage unavailable.')
  render();window.dispatchEvent(new Event('storage'));note('Profile restored. Wishlist merged.')
 })
+const historyBox=el('orderHistory'),ordersButton=el('myOrders')
+let revision=0
+function clearOrders(){
+ revision++
+ historyBox.replaceChildren()
+ historyBox.hidden=true
+ ordersButton.textContent='My orders'
+ ordersButton.setAttribute('aria-expanded','false')
+}
+window.addEventListener('pagehide',clearOrders)
+ordersButton.onclick=task(async()=>{
+ if(!historyBox.hidden){clearOrders();note('Order history hidden.');return}
+ const version=++revision
+ const {data,error}=await client.rpc('aura_reader_orders')
+ if(version!==revision)return
+ if(error||!Array.isArray(data)){note('Could not load orders. Please sign in again or use order tracking.');return}
+ historyBox.replaceChildren()
+ historyBox.hidden=false
+ ordersButton.textContent='Hide orders'
+ ordersButton.setAttribute('aria-expanded','true')
+ if(!data.length)add(historyBox,'p','No orders found for this verified email. You can still track an order with its ID and mobile number.')
+ for(const row of data){
+  const block=add(historyBox,'article','')
+  const date=new Date(row.placed_at)
+  const amount=String(row.amount??'').replaceAll(',','').trim()
+  add(block,'strong','Order '+row.receipt)
+  const summary=[]
+  if(row.placed_at&&Number.isFinite(date.getTime()))summary.push(date.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}))
+  if(/^\d+(?:\.\d{1,2})?$/.test(amount))summary.push('₹'+Number(amount).toLocaleString('en-IN'))
+  if(summary.length)add(block,'p',summary.join(' · '))
+  add(block,'p','Payment · '+(row.payment||'Awaiting update')+' / Order · '+(row.fulfilment||'Awaiting update'))
+ }
+ add(historyBox,'a','Track an order →','track.html')
+ note(data.length?'Showing up to 50 recent orders.':'Signed in.')
+})
 el('logout').onclick=task(async()=>{
+ clearOrders()
  const {error}=await (await account()).signOut({scope:'local'})
  client=null;form.reset();form.hidden=false;el('cloud').hidden=true
  note(error?'Page session cleared. Server sign-out could not be verified.':'Signed out. Local saves remain on this device.')
