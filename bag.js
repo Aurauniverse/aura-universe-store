@@ -54,6 +54,17 @@ function open(msg=''){
  q('#bagList').scrollTop=0
 }
 let promo=false;
+async function checkPayment(amount){
+ const button=dialog.querySelector('footer button')
+ if(!button||temporary||typeof window.fetch!=='function')return
+ try{
+  const res=await fetch('https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"action":"status"}'})
+  if(!res.ok||!(await res.json()).enabled||!button.isConnected)return
+  button.textContent='Checkout · '+money(amount)
+  button.disabled=false
+  button.onclick=()=>location.assign('checkout.html'+(promo?'?coupon=AURA50':''))
+ }catch{}
+}
 function render(msg=''){
  const amount=total(a=>a[1]);
  if(amount<1499)promo=false;
@@ -79,6 +90,7 @@ function render(msg=''){
  };
  dialog.querySelector('footer').innerHTML=(lines.length?'<div class="subtotal"><b>'+(promo?'After ₹50 off':'Subtotal')+'</b><strong>'+money(amount-discount)+'</strong></div><p>'+books+' manga '+(books===1?'copy':'copies')+' · '+hoodies+' hoodie'+(hoodies===1?'':'s')+'</p><button type="button" disabled>Checkout paused</button>':'')+
  '<p aria-live="polite">'+(temporary?'Browser storage unavailable. Cart lasts on this page only.':'Saved in this browser. No order has been placed.')+'</p>'
+ if(lines.length)checkPayment(amount-discount)
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-bag]')){e.preventDefault();read();open()}
