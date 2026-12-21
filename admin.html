@@ -910,7 +910,7 @@
     .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
   }
 </style>
-</head>
+<link rel="stylesheet" href="releases.css"><link rel="stylesheet" href="publishing.css"></head>
 <body>
 
   <!-- ================= LOGIN ================= -->
@@ -979,8 +979,9 @@
         <button class="nav-item" data-tab="cmsTab">
           <span class="nav-item-left">📝 <span>Website Content</span></span>
         </button>
+        <button class="nav-item" data-tab="publishTab"><span class="nav-item-left">✦ <span>Publish · Studio</span></span></button>
         <button class="nav-item" data-tab="announcementsTab">
-          <span class="nav-item-left">📢 <span>Announcements</span></span>
+          <span class="nav-item-left">📢 <span>Legacy notices</span></span>
           <span class="nav-badge" id="navBadgeAnn">0</span>
         </button>
         <button class="nav-item" data-tab="backupTab">
@@ -1453,7 +1454,39 @@
         </section>
 
         <!-- ================= 9. ANNOUNCEMENT PUBLISHING ================= -->
-        <section class="view-panel" id="announcementsTab">
+        <section class="view-panel" id="publishTab">
+<div class="press-grid">
+<div>
+<form id="pressForm" class="press-card">
+<fieldset>
+<div class="press-row"><h2 id="pressTitle">New release</h2><button type="button" id="pressNew">+ New</button></div>
+<label>Publish to<select name="kind"><option value="chapter">Manga chapter</option><option value="project">Project</option><option value="announcement">Announcement</option></select></label>
+<p id="pressRoute"></p>
+<label id="pressNumber">Chapter number<input type="number" name="chapter" min="1" max="9999" required></label>
+<label>Title<input name="headline" required maxlength="110" placeholder="Give your release a title"></label>
+<label>Description<textarea name="body" rows="4" maxlength="4000" placeholder="Write a short introduction…"></textarea></label>
+<label>Cover art · JPG, PNG or WebP up to 12 MB<input type="file" accept="image/jpeg,image/png,image/webp" name="cover"></label>
+<label hidden id="removeCover"><input type="checkbox" name="dropCover"> Remove existing cover</label>
+<label>Optional PDF · up to 50 MB<input type="file" accept="application/pdf" name="document"></label>
+<label hidden id="removeDoc"><input type="checkbox" name="dropDoc"> Remove existing PDF</label>
+<p>Published files are free to open and save. For teasers, upload only the preview pages.</p>
+<label>Optional link<input type="url" name="link" placeholder="https://" pattern="https://.+" maxlength="1000"></label>
+<label><input type="checkbox" name="featured"> Feature on homepage</label>
+<label>Publish time · local time<input type="datetime-local" name="start"></label>
+<label>Hide after · optional<input type="datetime-local" name="end"></label>
+<div class="press-row"><button type="button" id="pressPreview">Preview</button><button type="submit" value="draft" formnovalidate>Save draft</button><button type="submit" value="publish" id="pressGo">Publish</button></div>
+</fieldset>
+<output role="status" id="pressNote"></output>
+</form>
+</div>
+<div class="press-card"><div class="press-row"><h2>Library</h2><button id="pressReload">Refresh</button></div>
+<label>Find a release<input type="search" id="pressFind" placeholder="Search titles or type"></label>
+<select id="pressStatus" aria-label="Filter by status"><option>All</option><option>Draft</option><option>Scheduled</option><option>Published</option><option>Expired</option></select>
+<div id="pressList"></div></div>
+</div>
+<dialog id="pressModal"><button type="button" id="pressClose">Close preview ×</button><div id="pressCard"></div></dialog>
+</section>
+<section class="view-panel" id="announcementsTab"><p>Legacy notices are separate from the public feed. Use Publish · Studio for website announcements.</p>
           <div id="annBannerSlot"></div>
 
           <div class="grid-split-form">
@@ -1713,6 +1746,7 @@
   <!-- ================= TOASTS ================= -->
   <div class="toast-wrap" id="toastWrap"></div>
 
+<script src="releases.js"></script><script src="publishing.js"></script>
 <script>
 (() => {
   // ================= CONFIG =================
@@ -1837,6 +1871,7 @@ async function applyLiveCmsContent() {
     creatorsTab: { title: 'Creator Keys & Directory', sub: 'Access keys, private invites and referral revenue' },
     reviewsTab: { title: 'Review & Submission Manager', sub: 'Moderate videos, live replays, comments, and written reviews' },
     cmsTab: { title: 'Website Content Management', sub: 'Edit storefront copy, pricing, delivery info & preview files' },
+    publishTab: { title: 'Publish', sub: 'Chapters, projects & announcements' },
     announcementsTab: { title: 'Announcement Publishing', sub: 'Publish, schedule, and pause top bars, notices & promos' },
     backupTab: { title: 'Backup, Export & Database Setup', sub: 'CSV exports, full JSON snapshot, restore inspector & SQL setup' }
   };
@@ -2145,7 +2180,12 @@ async function applyLiveCmsContent() {
     finally{testStart.disabled=false}
   };
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&testOrder&&document.querySelector('#paymentsTab.active'))refreshTest()});
+  let refreshPublishing;
   window.switchTab = function(tabId) {
+    if(tabId==='publishTab'){
+      if(!refreshPublishing)refreshPublishing=window.setupPublishing(supabaseClient);
+      refreshPublishing()
+    }
     if(tabId==='paymentsTab')paymentConfig();
     document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
     document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
