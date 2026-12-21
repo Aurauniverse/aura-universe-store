@@ -2219,6 +2219,7 @@ async function applyLiveCmsContent() {
       testBus=bus;
       bus.onmessage=async e=>{
         if(bus!==testBus||testComplete)return;
+        if(e.data?.type==='receipt_saved'&&e.data.order===data.order){refreshTest();followTest();return}
         if(e.data?.type==='ready'){
           if(Date.now()<expires&&testLink.style.display==='inline-flex')bus.postMessage({key:data.key,order:data.order,expires});
           return;
@@ -2236,7 +2237,7 @@ async function applyLiveCmsContent() {
         }catch{if(testOrder===data.order&&bus===testBus){bus.postMessage({type:'result',verified:false});notice('Payment was not verified. Check test capture status in Razorpay.')}}finally{verifying=false}
       };
       bus.postMessage({type:'resume'});
-      testLink.href='/payment-test?v=4#'+id;testLink.style.display='inline-flex';
+      testLink.href='/payment-test?v=5#'+id;testLink.style.display='inline-flex';
       testRefresh.disabled=false;notice('Test order '+data.order+' is ready. Open the test tab.');
   }
   async function paymentConfig(){

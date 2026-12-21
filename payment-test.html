@@ -15,7 +15,31 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
  let launched=false,response,wait,retryTimer,attempts=0
  const slot='aura.launch.'+id
  const retry=document.getElementById('retry')
- function verify(){
+ let submitting=false
+ async function verify(){
+   if(!response||submitting)return
+   const receipt=response
+   submitting=true
+   retry.hidden=true
+   info.textContent='Verifying the test payment with the server…'
+   try{
+     const res=await fetch('https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-payment-test',{
+       method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',keepalive:true,
+       body:JSON.stringify({...receipt,order:receipt.razorpay_order_id,action:'checkout_receipt'}),
+       signal:AbortSignal.timeout(16000)
+     })
+     if(res.ok){
+       const state=await res.json()
+       if(state.callback_verified===true){
+         clearTimeout(wait)
+         response=null
+         retry.hidden=true
+         info.textContent=state.webhook_verified?'Both checks passed. Return to Studio.':'Test payment verified. Return to Studio to check webhook delivery. Do not pay again.'
+         bus.postMessage({type:'receipt_saved',order:receipt.razorpay_order_id})
+         return
+       }
+     }
+   }catch{}finally{submitting=false}
    if(!response)return
    retry.hidden=true
    info.textContent='Checking with Studio. Switch back to the admin tab to finish verification.'
@@ -62,6 +86,7 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
            button.hidden=true;info.textContent='Verifying with the server…'
            document.getElementById('help').hidden=true
            try{localStorage.removeItem(slot)}catch{}
+           if(r.razorpay_order_id!==data.order){info.textContent='Order mismatch. Check this payment in Studio.';return}
            response={type:'callback',razorpay_payment_id:r.razorpay_payment_id,razorpay_order_id:r.razorpay_order_id,razorpay_signature:r.razorpay_signature}
            verify()
          }
