@@ -1,0 +1,12 @@
+# Deploy the storefront only, never the repository history or build metadata.
+.git
+.git/**
+**/.git/**
+.github/**
+.wrangler/**
+node_modules/**
+wrangler.toml
+.env
+.env.*
+.dev.vars*
+.assetsignore
