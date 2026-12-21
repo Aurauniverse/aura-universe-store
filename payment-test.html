@@ -5,7 +5,7 @@
 <style>*{box-sizing:border-box}body{background:#131314;color:#f8f6ef;font:16px/1.6 system-ui,sans-serif;display:grid;min-height:95vh;place-items:center;margin:0}main{width:min(90%,450px);padding:24px 8px}small{font-weight:bold;color:#ffc488;letter-spacing:2px}h1{font:700 42px Georgia,serif;line-height:1.1;margin:20px 0}p{color:#ceced3}button{padding:15px 22px;border:0;border-radius:6px;font:700 16px system-ui;background:#faf7f0;color:#151515;cursor:pointer}button:disabled{opacity:.6}</style>
 </head><body><main><small>AURA STUDIO · TEST ONLY</small><h1>₹299 test checkout</h1>
 <p>Use Razorpay test details only. This simulation does not purchase a book or reserve a copy.</p>
-<p id="info" role="status">Start a new test from the admin panel.</p><button id="pay" hidden>Open test checkout</button><button id="retry" hidden>Retry verification</button><p id="help" hidden>Test Mode only. Choose Netbanking, select a bank and press Success on the mock page. Never use real banking credentials.</p></main>
+<p id="info" role="status">Start a new test from the admin panel.</p><button id="pay" hidden>Open test checkout</button><button id="retry" hidden>Retry verification</button><p id="help" hidden>Test Mode only. Choose Netbanking, select a bank and press Success on the mock page. Never use real banking credentials.</p><button id="progress" hidden>Check payment status</button></main>
 <script>
 const id=location.hash.slice(1)||history.state?.testId||''
 history.replaceState({testId:id},'',location.pathname+location.search)
@@ -15,6 +15,50 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
  let launched=false,response,wait,retryTimer,attempts=0
  const slot='aura.launch.'+id
  const retry=document.getElementById('retry')
+ const progress=document.getElementById('progress')
+ let tracking,checking=false,poll,remaining=0,captured=false,complete=false,checkout,closeTimer
+ function message(text){
+   button.hidden=true
+   document.getElementById('help').hidden=true
+   info.textContent=text
+ }
+ function confirmFlags(flags){
+   if(complete||(!flags.callback_verified&&!flags.webhook_verified))return
+   captured=true
+   complete=!!(flags.callback_verified&&flags.webhook_verified)
+   if(complete||flags.callback_verified){response=null;retry.hidden=true;clearTimeout(wait)}
+   message(complete?'Both checks passed. Test payment confirmed. Return to Studio.':flags.webhook_verified?'₹299 test payment captured. Checkout signature pending. Do not pay again.':'Test payment verified. Waiting for the webhook. Do not pay again.')
+   if(complete){clearTimeout(poll);progress.hidden=true}
+   if(!closeTimer&&checkout)closeTimer=setTimeout(()=>{try{checkout.close()}catch{}},6000)
+   bus.postMessage({type:'receipt_saved',order:tracking.order})
+ }
+ async function checkStatus(){
+   if(!tracking||checking||complete)return
+   clearTimeout(poll)
+   checking=true;progress.disabled=true
+   try{
+     if(!tracking.ticket){bus.postMessage({type:'receipt_saved',order:tracking.order});return}
+     const {until,proof}=tracking.ticket
+     const r=await fetch('https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-payment-test',{
+       method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
+       body:JSON.stringify({action:'test_progress',order:tracking.order,until,proof}),signal:AbortSignal.timeout(10000)})
+     if(!r.ok)throw Error()
+     const flags=await r.json()
+     if(flags.webhook_verified||flags.callback_verified)confirmFlags(flags)
+     else if(!captured&&!response)message('Waiting for Razorpay confirmation. If you paid, do not pay again.')
+   }catch{if(!captured&&!response)message('Could not check payment. Return to Studio and refresh verification. Do not pay again.')}
+   finally{
+     checking=false;progress.disabled=false
+     if(!complete&&remaining-->0)poll=setTimeout(checkStatus,4000)
+   }
+ }
+ function resume(){
+   if(!tracking||complete)return
+   remaining=10;progress.hidden=false;checkStatus()
+ }
+ progress.onclick=resume
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()})
+ if(window.addEventListener)for(const event of ['pageshow','focus'])window.addEventListener(event,resume)
  let submitting=false
  async function verify(){
    if(!response||submitting)return
@@ -34,13 +78,14 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
          clearTimeout(wait)
          response=null
          retry.hidden=true
+         confirmFlags(state)
          info.textContent=state.webhook_verified?'Both checks passed. Return to Studio.':'Test payment verified. Return to Studio to check webhook delivery. Do not pay again.'
          bus.postMessage({type:'receipt_saved',order:receipt.razorpay_order_id})
          return
        }
      }
    }catch{}finally{submitting=false}
-   if(!response)return
+   if(!response||complete)return
    retry.hidden=true
    info.textContent='Checking with Studio. Switch back to the admin tab to finish verification.'
    bus.postMessage(response)
@@ -66,8 +111,11 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
      return
    }
    if(launched||!/^rzp_test_[A-Za-z0-9]+$/.test(data?.key)||!/^order_[A-Za-z0-9]+$/.test(data?.order))return
-   if(data.expires!=null&&!(Number.isFinite(data.expires)&&data.expires>Date.now()))return
+   if(!data.started&&data.expires!=null&&!(Number.isFinite(data.expires)&&data.expires>Date.now()))return
    launched=true;clearTimeout(retryTimer)
+   if(data.started===true){
+     tracking=data;message('Checking your previous test payment…');resume();return
+   }
    info.textContent='Loading Razorpay Test Mode…'
    const script=document.createElement('script')
    script.src='https://checkout.razorpay.com/v1/checkout.js'
@@ -80,8 +128,11 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
          button.hidden=true;info.textContent='This test order is over 15 minutes old. Start a fresh test in Studio.';return
        }
        button.disabled=true
-       try{new window.Razorpay({key:data.key,order_id:data.order,amount:29900,currency:'INR',name:'Aura Universe · TEST',
-         description:'Chapter 1 · Test only',timeout:600,modal:{ondismiss(){button.disabled=false}},
+       tracking={key:data.key,order:data.order,expires:data.expires,ticket:data.ticket,started:true}
+       try{sessionStorage.setItem(slot,JSON.stringify(tracking))}catch{}
+       message('Waiting for Razorpay confirmation. Do not pay again.')
+       try{checkout=new window.Razorpay({key:data.key,order_id:data.order,amount:29900,currency:'INR',name:'Aura Universe · TEST',
+         description:'Chapter 1 · Test only',timeout:600,modal:{ondismiss(){resume()}},
          handler(r){
            button.hidden=true;info.textContent='Verifying with the server…'
            document.getElementById('help').hidden=true
@@ -90,7 +141,7 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
            response={type:'callback',razorpay_payment_id:r.razorpay_payment_id,razorpay_order_id:r.razorpay_order_id,razorpay_signature:r.razorpay_signature}
            verify()
          }
-       }).open()}catch{button.disabled=false;info.textContent='Checkout could not open. Check the connection and retry.'}
+       });checkout.open();remaining=15;poll=setTimeout(checkStatus,3000)}catch{tracking=null;try{sessionStorage.removeItem(slot)}catch{}button.hidden=false;button.disabled=false;info.textContent='Checkout could not open. Check the connection and retry.'}
      }
    }
    document.head.append(script)
@@ -99,6 +150,8 @@ if(/^[a-f0-9-]{36}$/.test(id)&&'BroadcastChannel' in window){
  function connect(){
    if(launched)return
    clearTimeout(retryTimer)
+   try{const started=JSON.parse(sessionStorage.getItem(slot));if(started?.started&&started?.ticket?.until>Date.now())receive(started)}catch{}
+   if(launched)return
    try{receive(JSON.parse(localStorage.getItem(slot)))}catch{}
    if(launched)return
    bus.postMessage({type:'ready'})

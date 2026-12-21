@@ -54,6 +54,15 @@
    const r=await post({email:email.value.trim(),password:password.value},'/auth/v1/token?grant_type=password')
    if(!r.access_token||!r.user?.email_confirmed_at)throw Error()
    token=r.access_token
+   pendingKey='aura.pending.'+r.user.id
+   try{
+     const saved=JSON.parse(sessionStorage.getItem(pendingKey))
+     if(/^order_[A-Za-z0-9]+$/.test(saved?.order)&&Date.now()-saved.started<86400000){
+       order={order:saved.order};snapshot=saved.snapshot;started=saved.started;waiting=true
+       login.hidden=true;delivery.hidden=true;review.hidden=true
+       note('Checking your earlier payment…');resume();return
+     }
+   }catch{}
    try{
     const rewards=await post({},'/rest/v1/rpc/aura_rewards')
     if(rewards.balance>0){
@@ -65,7 +74,59 @@
   }catch{note('Check your sign-in details and confirm your email before ordering.')}
   finally{password.value='';button.disabled=false}
  }
+ const check=el('checkReceipt'),cancelled=el('cancelledOrder')
+ let pendingKey,waiting=false,finished=false,checking=false,timer,remaining=0,widget,received=false
+ function remember(){
+   try{sessionStorage.setItem(pendingKey,JSON.stringify({order:order.order,snapshot,started}))}catch{}
+ }
+ async function lookup(inspect=false){
+   if(!waiting||finished||checking)return
+   clearTimeout(timer)
+   checking=true;check.disabled=true
+   try{
+     const state=await post({action:'receipt',order:order.order,inspect:inspect===true})
+     if(finished)return
+     if(state.receipt){done(state.receipt);return}
+     if(state.unpaid===true&&!received){
+       cancelled.hidden=false
+       note('No successful payment was found. Only reset checkout if you cancelled and no money was deducted.')
+       return
+     }
+     if(inspect===true)cancelled.hidden=true
+     note('Waiting for payment confirmation. If money was deducted, do not pay again. Order reference: '+order.order)
+   }catch{if(!finished)note('Unable to check payment. Do not pay again. Check My orders or share this reference with support: '+order.order)}
+   finally{
+     checking=false;check.disabled=false
+     if(waiting&&!finished&&remaining-->0)timer=setTimeout(lookup,4500)
+   }
+ }
+ function resume(){
+   if(!waiting||finished)return
+   check.hidden=false;remaining=9;lookup()
+ }
+ check.onclick=()=>lookup(true)
+ cancelled.onclick=async()=>{
+   if(!waiting||finished||received)return
+   cancelled.disabled=true
+   try{
+     const state=await post({action:'receipt',order:order.order,inspect:true})
+     if(finished||received)return
+     if(state.receipt)return done(state.receipt)
+     if(state.unpaid===true){
+       sessionStorage.removeItem(pendingKey)
+       waiting=false;clearTimeout(timer);location.reload();return
+     }
+     cancelled.hidden=true;resume()
+   }catch{note('Status unavailable. Do not pay again. Please check My orders.')}
+   finally{cancelled.disabled=false}
+ }
+ for(const e of ['pageshow','focus'])window.addEventListener(e,resume)
+ window.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()})
  function done(receipt){
+  if(finished)return
+  finished=true;waiting=false;cancelled.hidden=true;check.hidden=true;clearTimeout(timer)
+  try{sessionStorage.removeItem(pendingKey)}catch{}
+  if(widget&&!received)try{widget.close()}catch{}
   review.hidden=delivery.hidden=true;el('cartReview').hidden=true;window.auraRefreshReview=null
   note('Payment confirmed. Save your order ID for tracking — '+receipt)
   try{if(cart()===snapshot){localStorage.removeItem('aura.cart.v1');window.dispatchEvent(new Event('pageshow'))}}catch{}
@@ -114,9 +175,10 @@
     script.onload=resolve;script.onerror=reject;script.src='https://checkout.razorpay.com/v1/checkout.js';document.head.append(script)
    })
    if(snapshot!==cart()||Date.now()-started>1080000){unlock();edit.click();note('Your cart changed or the reservation expired. Review again.');return}
-   new window.Razorpay({key:order.key,order_id:order.order,amount:order.amount,currency:'INR',name:'Aura Universe',timeout:Math.max(1,Math.floor((started+1140000-Date.now())/1000)),
-    modal:{ondismiss:unlock},handler:async result=>{
-     submitted=true;review.hidden=true
+   widget=new window.Razorpay({key:order.key,order_id:order.order,amount:order.amount,currency:'INR',name:'Aura Universe',timeout:Math.max(1,Math.floor((started+1140000-Date.now())/1000)),
+    modal:{ondismiss:()=>{if(!finished)resume()}},handler:async result=>{
+     if(finished)return
+     received=true;cancelled.hidden=true;submitted=true;review.hidden=true
      note('Verifying payment. Please do not pay again.')
      for(const delay of [0,2000,5000]){
       if(delay)await new Promise(resolve=>setTimeout(resolve,delay))
@@ -125,8 +187,13 @@
        if(r.receipt)return done(r.receipt)
       }catch{}
      }
-     note('Confirmation pending. Do not pay again. Check My orders or contact support with payment ID '+result.razorpay_payment_id)
-    }}).open()
-  }catch{unlock();note('Could not open Razorpay. Please check your connection.')}
+     if(finished)return
+     resume();note('Confirmation pending. Do not pay again. Check My orders or contact support with payment ID '+result.razorpay_payment_id)
+    }})
+   waiting=true;review.hidden=true;remember()
+   note('Waiting for Razorpay confirmation. Do not pay again.')
+   widget.open()
+   if(!finished){remaining=15;timer=setTimeout(lookup,4000)}
+  }catch{if(waiting){resume();return}unlock();note('Could not open Razorpay. Please check your connection.')}
  }
 })()

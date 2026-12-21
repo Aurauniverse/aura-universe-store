@@ -2146,7 +2146,7 @@ async function applyLiveCmsContent() {
   const notice=txt=>{testEl('Notice').textContent=txt};
   let testOrder=sessionStorage.getItem('aura_test_order')||'',testBus;
   let testTimer, testSeq=0, testComplete=false;
-  // Only the public test key ID and order reference cross tabs through storage.
+  // Share only the public test key, order reference and time-limited status ticket.
   // Payment signatures and the Studio session never enter this record.
   let launchSlot;
   function forgetLaunch(){
@@ -2180,7 +2180,7 @@ async function applyLiveCmsContent() {
       }else notice('Payment verified. Do not pay again. Waiting for payment.captured from the Test Mode webhook. If it stays pending, check the test URL and secret above.');
     }else if(data.webhook_verified){
       testLink.style.display='none';
-      notice('Webhook received. Return to the test tab to retry verification. Do not pay again.');
+      notice('Test payment captured. Checkout signature pending. Do not pay again.');
     }else if(testLink.style.display==='inline-flex')notice('Order '+testOrder+' · Open the test tab to continue. Only use Test Mode.');
     else notice('No confirmation yet. Start a new test if the previous tab is no longer available.');
   }
@@ -2213,7 +2213,7 @@ async function applyLiveCmsContent() {
           if(k?.startsWith('aura.launch.')&&!(JSON.parse(localStorage.getItem(k))?.expires>Date.now()))localStorage.removeItem(k);
         }
       }catch{}
-      try{localStorage.setItem(launchSlot,JSON.stringify({key:data.key,order:data.order,expires}))}catch{}
+      try{localStorage.setItem(launchSlot,JSON.stringify({key:data.key,order:data.order,ticket:data.ticket,expires}))}catch{}
       let verifying=false;
       const bus=new BroadcastChannel('aura-test-'+id);
       testBus=bus;
@@ -2221,7 +2221,7 @@ async function applyLiveCmsContent() {
         if(bus!==testBus||testComplete)return;
         if(e.data?.type==='receipt_saved'&&e.data.order===data.order){refreshTest();followTest();return}
         if(e.data?.type==='ready'){
-          if(Date.now()<expires&&testLink.style.display==='inline-flex')bus.postMessage({key:data.key,order:data.order,expires});
+          if(Date.now()<expires&&testLink.style.display==='inline-flex')bus.postMessage({key:data.key,order:data.order,ticket:data.ticket,expires});
           return;
         }
         if(verifying||e.data?.type!=='callback'||e.data.razorpay_order_id!==data.order)return;
@@ -2237,7 +2237,7 @@ async function applyLiveCmsContent() {
         }catch{if(testOrder===data.order&&bus===testBus){bus.postMessage({type:'result',verified:false});notice('Payment was not verified. Check test capture status in Razorpay.')}}finally{verifying=false}
       };
       bus.postMessage({type:'resume'});
-      testLink.href='/payment-test?v=5#'+id;testLink.style.display='inline-flex';
+      testLink.href='/payment-test?v=6#'+id;testLink.style.display='inline-flex';
       testRefresh.disabled=false;notice('Test order '+data.order+' is ready. Open the test tab.');
   }
   async function paymentConfig(){
@@ -2270,7 +2270,7 @@ async function applyLiveCmsContent() {
       if(!/^rzp_test_[A-Za-z0-9]+$/.test(data.key)||!/^order_[A-Za-z0-9]+$/.test(data.order))throw Error('Only Razorpay Test Mode is supported.');
       testOrder=data.order;sessionStorage.setItem('aura_test_order',testOrder);
       const id=crypto.randomUUID();
-      sessionStorage.setItem('aura_test_resume',JSON.stringify({key:data.key,order:data.order,id,expires:Date.now()+900000}));
+      sessionStorage.setItem('aura_test_resume',JSON.stringify({key:data.key,order:data.order,ticket:data.ticket,id,expires:Date.now()+900000}));
       connectTest(data,id);
     }catch(err){notice(err.message)}
     finally{testStart.disabled=false}
