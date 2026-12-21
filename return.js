@@ -1,5 +1,5 @@
 (()=>{
- const links={index:'Home',catalogue:'Shop',characters:'Characters',immortals:'The First 100',community:'Community',unboxing:'Unboxings',policies:'Policies',product:'Chapter 01',track:'Tracking',contact:'Contact',careers:'Careers',submit:'Submission',checkout:'Order update',explore:'Explore',hope:'Void Run',valley:'The valley'};
+ const links={club:'Fan Club',index:'Home',catalogue:'Shop',characters:'Characters',immortals:'The First 100',community:'Community',unboxing:'Unboxings',policies:'Policies',product:'Chapter 01',track:'Tracking',contact:'Contact',careers:'Careers',submit:'Submission',checkout:'Order update',explore:'Explore',hope:'Void Run',valley:'The valley'};
  const id=url=>url.pathname.split('/').pop().replace(/\.html$/,'')||'index';
  const page=id(location),back=document.querySelector('#return-link'),key='aura.next';
  const current=()=>page+location.hash;

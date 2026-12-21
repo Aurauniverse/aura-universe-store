@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline • Aura Universe</title><style>body{background:#161219;color:#fff8ef;text-align:center;font:16px/1.5 system-ui;margin:30px auto;width:min(92%,550px)}a{color:#ffb2a2}img{width:100%}</style></head><body><header class="au-bar"><h1>AURA UNIVERSE</h1></header><p>Offline • Saved preview pages appear below.</p><footer class="au-foot"><a href="/">Try reconnecting →</a></footer><main></main><script>
+caches.open('aura-reading-1').then(async cache=>{
+ for(let page=1;page<=4;page++){
+ const url='/read'+page+'.webp'
+ if(await cache.match(url)){const img=new Image();img.alt='Chapter 01 • Page '+page;img.src=url;document.querySelector('main').append(img)}
+ }
+})
+</script></body></html>

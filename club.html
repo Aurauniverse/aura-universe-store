@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<link rel="preload" as="font" href="dm-700.woff" type="font/woff" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan Club | Aura Universe</title>
+<meta name="description" content="Explore the first print edition of Aura, an original Indian dark fantasy manga by Yuvraj Singh. Chapter 1, 80 pages, in English.">
+<meta property="og:image" content="https://aura-universe-store.aurapowerofshadow.workers.dev/cover.jpg">
+<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=5" defer></script><script src="bag.js?v=9" defer></script><link rel="manifest" href="aura.webmanifest"><link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script><script src="club.js" defer></script></head><body><div class="au-bar" role="navigation" aria-label="Main">
+<a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura</span> <small>Universe</small></a>
+<a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
+<a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
+<a class="au-wide" href="explore.html">Explore</a><button class="bag-open" type="button" data-bag aria-haspopup="dialog">Cart <span>0</span></button><a class="au-track" href="track.html">Track order</a>
+<button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
+</div>
+<dialog id="auMenu" class="au-drawer" aria-label="Site menu">
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="club.html#search">Search Aura</a><a href="club.html">Fan Club &amp; account</a><a href="club.html#wishlist">Wishlist ♡</a><a href="explore.html">Explore Universe</a><a href="catalogue.html#hoodies">Official merchandise</a><a href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a><div class="settings"><button type="button" data-theme-toggle>Dark mode</button><button type="button" data-lang>हिन्दी</button></div></dialog>
+<script>
+document.getElementById('auMenu').addEventListener('click',function(e){
+  if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
+});
+</script>
+<main id="club">
+<header><div class="au-label">AURA UNIVERSE　 /　 READER ACCESS</div><h1>Fan Club</h1><p id="welcome">Your corner of the Aura Universe.</p><nav><a href="#wishlist">Wishlist</a><a href="#account">Account</a><a href="explore.html#identity">Your Aura ID ↗</a></nav></header>
+<section id="search"><label>Search Aura<input id="finder" type="search" placeholder="Try Uno, black hoodie, order…" autocomplete="off"></label><div id="found" aria-live="polite"></div></section>
+<div class="club-grid">
+<section id="wishlist"><div class="au-label">Your collection</div><h2>Wishlist</h2><div id="saved"></div><a href="catalogue.html#hoodies">Browse the collection →</a></section>
+<section><div class="au-label">Chapter 01</div><h2>Reading room</h2><a id="resume" href="index.html#preview">Read the first four pages →</a><a href="characters.html#compare">Compare powers</a><a href="explore.html#awakening">Find your element</a><a href="explore.html#votes">Weekly character vote</a><a href="immortals.html">First 100 • Founding readers</a></section>
+<section id="account"><div class="au-label">Reader account</div><h2>Keep your place</h2><p>Save your wishlist, nickname, quiz result and reading progress across devices.</p>
+<form id="member"><label>Email<input name="email" required type="email" autocomplete="email"></label><label>Password<input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+<button value="login">Sign in</button> <button class="light" value="signup">Create account</button></form>
+<div id="cloud" hidden><button id="backup">Save to account</button> <button id="restore">Restore saves</button> <button id="logout" class="light">Sign out</button></div>
+<p id="authNote" role="status">Optional. You can browse as a guest. Sign-in lasts on this page only.</p><a href="policies.html#privacy">Privacy</a></section>
+<section id="updates"><div class="au-label">Release watch</div><h2>Chapter 02</h2><p id="release">Release date to be announced.</p><button id="watch">Follow Chapter 02</button><p>Get a notice on your next visit when a release date is announced.</p><a href="track.html">Track an existing order →</a><button id="install" class="light">Install Aura</button><p id="installNote" role="status"></p></section>
+<section id="walls"><div class="au-label">Studio artwork</div><h2>Wallpapers</h2><div class="walls"><a href="sky.webp" download="Aura-Sky.webp"><img src="sky.webp" loading="lazy" alt="">Sky ↓</a><a href="hope-valley.webp" download="Aura-Valley.webp"><img src="hope-valley.webp" loading="lazy" alt="">Valley ↓</a></div><button id="share">Share a reader invite</button><p id="shareNote" role="status">Give a friend the Rooftops wallpaper with your invite link.</p><a hidden id="gift" href="roofs.webp" download="Aura-Rooftops.webp">Your invite bonus • Download Rooftops ↓</a></section>
+<section id="gallery"><div class="au-label">Community</div><h2>Fan art &amp; photo reviews</h2><div id="galleryItems"></div><p>Submit your own artwork or book photo for studio review. Include your public pen name and permission to feature it. Hide shipping labels and personal information.</p><a href="mailto:aurapowerofshadow@gmail.com?subject=Aura%20fan%20art%20submission">Submit fan art ↗</a><a href="mailto:aurapowerofshadow@gmail.com?subject=Aura%20photo%20review">Send a photo review ↗</a><a href="community.html">Read community reviews</a></section>
+</div></main>
+<div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="club.html">Fan Club</a><a href="explore.html">Explore</a><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div></body></html>

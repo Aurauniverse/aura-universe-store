@@ -53,7 +53,12 @@ function open(msg=''){
  if(!dialog.open)dialog.showModal();
  q('#bagList').scrollTop=0
 }
+let promo=false;
 function render(msg=''){
+ const amount=total(a=>a[1]);
+ if(amount<1499)promo=false;
+ const discount=promo?50:0;
+ const promoForm='<form class="coupon"><label>Coupon · ₹50 off ₹1,499+<input maxlength="16" name="promo" placeholder="AURA50" '+(promo?'value="AURA50" readonly':'')+'></label><button>'+(promo?'Remove':'Apply')+'</button><output role="status">'+(promo?'AURA50 applied · You save ₹50':'Preview only while checkout is paused.')+'</output></form>';
  const books=total(a=>a[3]),hoodies=total(a=>a[2]);
  const extra=lines.some(r=>r.id===0)&&lines.some(r=>r.id===1||r.id===3);
  const controls=(i,op,label,content,disabled=false)=>'<button type="button" data-row="'+i+'" data-op="'+op+'" aria-label="'+label+' '+items[lines[i].id][0]+'" '+(disabled?'disabled':'')+'>'+content+'</button>';
@@ -63,8 +68,16 @@ function render(msg=''){
  return '<article><img alt="" src="'+image+'"><div><strong>'+name+'</strong><p>'+(id?picks.map(([a,b])=>designs[a]+' / '+b).join('<br>')+(id===3?'<br>Includes 1 manga':''):'English · 80 pages')+'</p><div class="qty">'+controls(i,'-1','Decrease','−',qty===1)+'<b>'+qty+'</b>'+controls(i,'1','Increase','+',qty===999)+controls(i,'remove','Remove','Remove')+'</div></div><strong>'+money(price*qty)+'</strong></article>'
  }).join(''):'<h3>Your cart is empty</h3><p>Add the print edition or choose a hoodie from the winter collection.</p>')+
  (extra?'<p class="advice">Your bundle includes Chapter 01. The separate manga is an extra paid copy.</p>':'')+
- '<div class="shopmore"><a href="catalogue.html#hoodies">Browse hoodies →</a><a href="product.html">View manga →</a></div>';
- dialog.querySelector('footer').innerHTML=(lines.length?'<div class="subtotal"><b>Subtotal</b><strong>'+money(total(a=>a[1]))+'</strong></div><p>'+books+' manga '+(books===1?'copy':'copies')+' · '+hoodies+' hoodie'+(hoodies===1?'':'s')+'</p><button type="button" disabled>Checkout paused</button>':'')+
+ (lines.length?promoForm:'')+'<div class="shopmore"><a href="catalogue.html#hoodies">Browse hoodies →</a><a href="product.html">View manga →</a></div>';
+ const coupon=q('#bagList .coupon');
+ if(lines.length&&coupon)coupon.onsubmit=e=>{
+  e.preventDefault();
+  if(promo){promo=false;render();return}
+  const code=coupon.elements.promo.value.trim().toUpperCase();
+  if(code!=='AURA50'||amount<1499){coupon.querySelector('output').textContent=code!=='AURA50'?'Unknown coupon. Try AURA50.':'Add '+money(1499-amount)+' more to use AURA50.';return}
+  promo=true;render()
+ };
+ dialog.querySelector('footer').innerHTML=(lines.length?'<div class="subtotal"><b>'+(promo?'After ₹50 off':'Subtotal')+'</b><strong>'+money(amount-discount)+'</strong></div><p>'+books+' manga '+(books===1?'copy':'copies')+' · '+hoodies+' hoodie'+(hoodies===1?'':'s')+'</p><button type="button" disabled>Checkout paused</button>':'')+
  '<p aria-live="polite">'+(temporary?'Browser storage unavailable. Cart lasts on this page only.':'Saved in this browser. No order has been placed.')+'</p>'
 }
 document.addEventListener('click',e=>{

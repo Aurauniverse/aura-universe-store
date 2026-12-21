@@ -1104,7 +1104,7 @@ body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden
 .void-text a{display:inline-flex;gap:20px;align-items:center;min-height:44px;margin-top:14px;text-decoration:none;border-bottom:1px solid;font:650 15px system-ui;color:white}
 @media(max-width:740px){.void-spread{grid-template-columns:1fr}.void-art{min-height:0;aspect-ratio:1.7;background-position:right 9%;mask-image:linear-gradient(black 75%,transparent)}
 .void-text{padding:14px 6% 36px}.void-text p{font-size:16px}.edition-note{column-gap:6px}}
-</style><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=4" defer></script><script src="bag.js?v=6" defer></script><link rel="stylesheet" href="posters.css"><script defer src="posters.js"></script></head>
+</style><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=5" defer></script><script src="bag.js?v=9" defer></script><link rel="stylesheet" href="posters.css"><script defer src="posters.js"></script><link rel="manifest" href="aura.webmanifest"><link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script></head>
 <body>
 
 <div class="au-bar" role="navigation" aria-label="Main">
@@ -1115,7 +1115,7 @@ body:has(.cinema-modal-backdrop.active),body:has(.nav-menu.open){overflow:hidden
 <button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="auMenu" onclick="document.getElementById('auMenu').showModal()"></button>
 </div>
 <dialog id="auMenu" class="au-drawer" aria-label="Site menu">
-<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="explore.html">Explore Universe</a><a href="catalogue.html#hoodies">Official merchandise</a><a aria-current="page" href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a></dialog>
+<button type="button" aria-label="Close menu" onclick="this.closest('dialog').close()" autofocus>×</button><a href="club.html#search">Search Aura</a><a href="club.html">Fan Club &amp; account</a><a href="club.html#wishlist">Wishlist ♡</a><a href="explore.html">Explore Universe</a><a href="catalogue.html#hoodies">Official merchandise</a><a aria-current="page" href="index.html">Home</a><a href="catalogue.html">Shop</a><a href="characters.html">Characters</a><a href="immortals.html">The First 100</a><a href="unboxing.html">Manga unboxings</a><a href="community.html">Fan reviews</a><a href="submit.html">Submit a review</a><a href="track.html">Track order</a><a href="careers.html">Join Aura</a><a href="policies.html">Shipping &amp; policies</a><a href="contact.html">Contact</a><div class="settings"><button type="button" data-theme-toggle>Dark mode</button><button type="button" data-lang>हिन्दी</button></div></dialog>
 <script>
 document.getElementById('auMenu').addEventListener('click',function(e){
   if(e.target.closest('a') || e.clientX < this.getBoundingClientRect().left) this.close();
@@ -1158,7 +1158,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       <a href="characters.html">Meet the characters <span aria-hidden="true">→</span></a></div>
     </div>
     <!-- 3. Creator Videos First, Comments Below -->
-    <section class="tone-a" id="creators">
+    <a class="fan-call" href="club.html"><b>Fan Club</b> Wishlist, wallpapers &amp; Aura ID →</a><section class="tone-a" id="creators">
       <div class="section-eyebrow">Reader reviews &amp; videos</div>
       <div class="section-title">From the community</div>
       <p class="section-subtitle">See what readers found in the first chapter.</p>
@@ -1183,7 +1183,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
       </div>
     </section>
 
-    </main><div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="explore.html">Explore</a><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div>
+    </main><div class="au-foot" role="contentinfo"><small>© 2026 Aura Universe · Yuvraj Singh</small><div><a href="club.html">Fan Club</a><a href="explore.html">Explore</a><a href="catalogue.html">Shop</a><a href="track.html">Track order</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#privacy">Privacy</a><a href="contact.html">Contact</a></div></div>
   <div class="cinema-modal-backdrop" id="cinemaModalBackdrop" onclick="closeCinemaTheater(event)">
     <div class="cinema-theater-box" id="cinemaTheaterBox">
       <div class="cinema-modal-header">
@@ -1594,6 +1594,8 @@ document.getElementById('auMenu').addEventListener('click',function(e){
     };
 
     renderMangaPreviewGrid();
+    const deepPage=Number(new URLSearchParams(location.search).get('read'));
+    if(Number.isInteger(deepPage)&&deepPage>=1&&deepPage<=4)openMangaPreview(deepPage-1);
     const thumbs=document.querySelectorAll('[data-thumb]');
     if('IntersectionObserver' in window){
       const images=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const img=entry.target;images.unobserve(img);img.src=img.dataset.thumb}},{rootMargin:'230px'});

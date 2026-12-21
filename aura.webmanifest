@@ -1,0 +1,1 @@
+{"name":"Aura Universe","short_name":"Aura","id":"/","start_url":"/","scope":"/","display":"standalone","background_color":"#15141a","theme_color":"#811e29","icons":[{"src":"/reader-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}],"shortcuts":[{"name":"My wishlist","url":"/club#wishlist"},{"name":"Shop","url":"/catalogue"}]}

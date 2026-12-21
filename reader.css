@@ -1,0 +1,61 @@
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}html{scroll-behavior:auto}}
+#club,.parcel{width:min(92%,1040px);margin:28px auto 64px;text-align:left;color:#201d20}
+#club *,.parcel *{box-sizing:border-box}
+#club [hidden]{display:none!important}
+#club header{background:linear-gradient(100deg,#130f18 15%,#381222d4 55%,#230a1638),url(sky.webp) center 44%/cover;border-radius:18px;color:white;padding:clamp(22px,5vw,58px)}
+#club header .au-label{color:#ffbdb2;letter-spacing:.14em;font-size:11px}
+#club h1{font-size:clamp(48px,8vw,92px);line-height:1;letter-spacing:-.065em;margin:16px 0}
+#club nav,.settings{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#club nav a{border:1px solid #fff6;padding:10px 14px;border-radius:24px;color:white;text-decoration:none;font-weight:700;font-size:14px}
+.club-grid,.versus,.walls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#club section,.parcel{padding:clamp(16px,3vw,30px);background:#fffefa;border:1px solid #29201c24;border-radius:15px;scroll-margin-top:96px;overflow-wrap:anywhere}
+#club #search{margin:16px 0}
+#club h2,.parcel h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.045em;line-height:1.1;margin:8px 0 18px;text-transform:none}
+#club section p,.parcel p,.measure p{font-size:15px;line-height:1.6;margin:10px 0;color:#574f50}
+#club section a,.parcel a{display:block;color:#90202a;font-weight:700;text-decoration:none;padding:10px 0}
+#club a:hover,.parcel a:hover{text-decoration:underline}
+#club label,.parcel label{font-size:14px;font-weight:700;display:block;flex:1}
+#club input,.parcel input,.parcel select,#bag .coupon input{display:block;width:100%;font-size:16px;padding:12px;border:1px solid #b6aea5;background:white;color:#1b1819;border-radius:7px;margin:6px 0 10px;min-height:46px}
+#club button,.parcel button,.settings button,#bag .coupon button,.savepick{width:auto;margin:4px 0;background:#95202a;color:white;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;border:0;border-radius:7px;padding:10px 15px;line-height:1.35;text-transform:none;letter-spacing:0}
+#club button.light,.settings button,.savepick,#club .pick button{color:#8f1521;background:#f6ece5}
+#club button:disabled{opacity:.55}
+#club img{width:100%;display:block;border-radius:7px}
+#club .pick{display:grid;grid-template-columns:68px 1fr 44px;gap:10px;align-items:center;border-bottom:1px solid #31242325;padding:8px 0}
+#club .pick img{height:58px;object-fit:contain}
+#club .pick button{font-size:21px;padding:0}
+.fan-call{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;background:#20151b;color:#fff3df;padding:22px 15px;text-align:center;font-size:15px;text-decoration:none}
+.fan-call b{color:#ffb2a3}
+.savepick{width:100%;margin:0 0 10px}
+.piece .savepick{margin:0;border-radius:0;background:#fffaf4}
+.savepick[aria-pressed=true]{color:#921324;background:#ffe1dc}
+.measure{padding:10px 0;color:#6d1521;font-size:14px}
+.measure summary{cursor:pointer;font-weight:bold}
+#pinForm,#bag .coupon{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+#pinForm input,#bag .coupon input{margin-bottom:4px}
+#bag .coupon{padding:10px 0}
+#bag .coupon label{flex:1;min-width:120px;font-size:13px}
+#bag .coupon button{flex-shrink:0}
+#bag .coupon output{width:100%;font-size:13px;color:#79242a}
+#compare{margin:18px auto 34px}
+.versus strong{display:block;line-height:1.4}
+.piece{scroll-margin-top:98px}
+.piece:target,#club section:target{outline:2px solid #a42125;outline-offset:2px}
+@media(max-width:680px){.club-grid{grid-template-columns:minmax(0,1fr)}.versus{gap:10px}.versus p{font-size:13px}.versus select{padding:6px;font-size:13px}#club header{background-position:60% 45%}}
+html.midnight{background:#121117;color-scheme:dark;--paper:#15141a;--ink:#f8f1eb;--bg:#15141a;--bg-alt:#1d1b23;--card:#23212b;--text-main:#fff8f0;--text-muted:#cdc6c3;--line:#453c42;--edge:#ffffff26;--accent:#ffacaa}
+.midnight body,.midnight main,.midnight .au-bar,.midnight .au-drawer,.midnight .au-foot,.midnight #club,.midnight .tone-b,.midnight .tone-a,.midnight #preview,.midnight #creators,.midnight #hoodies{background:#15141a!important;color:#f8f1eb!important}
+.midnight :is(#club section,.parcel,.piece,.creator-video-card,.creator-info-box,.creator-comment-card,.video-card,.meta-bar,.fan-card,.au-next,.explore section,#bag,#look,#look header,#look footer,#bag footer,#bag header,.manga-preview-card,.preview-page-meta,.contact-card,.result-card){background:#24212a!important;color:#fff6ef!important;border-color:#ffffff26!important}
+.midnight :is(.au-bar a.au-mark,.au-info,.au-info h1,.section-title,.page-title,.piece-name,.piece-name h3,.creator-name,.creator-quote,.meta-author,#model,#bag h2,#bag strong,.subtotal,.au-shop h2,.au-shop h1){color:#fff6ef!important}
+.midnight :is(.au-label,.au-mark small,#return-link,.section-eyebrow,.au-status,.measure,.color,.au-info a:not(.au-cta),.parcel a,#club section a,#bag .coupon output,.shopmore a,.explore a:not(.au-feature)){color:#ffb5aa!important}
+.midnight :is(#club section p,.parcel p,.piece p,#bag p,#look p,.section-subtitle,.au-info p,.drop-note,.drop-intro p){color:#dfd5ce!important}
+.midnight :is(.au-bar,.au-drawer) button:not(.bag-open){color:white}
+.midnight .settings button{background:#58343c}
+.midnight .drop-link{background:#2a2126;color:white}
+.midnight .drop-link small{color:#ffb5aa}
+.midnight #bag :is(button:not(:disabled),small),.midnight #look :is(label,summary,h3),.midnight .piece strong,.midnight .piece h3{color:#f9f0e5!important}
+.midnight #club input,.midnight .parcel input,.midnight .parcel select,.midnight #bag input{color-scheme:light}
+.midnight :is(#club,.parcel) :is(input,select)::placeholder{color:#686261}
+.midnight :is(.au-info,.au-shop,main,.au-drawer) a.savepick{color:#981e28}
+.midnight .au-info .au-cta{background:#982125;color:white}
+.midnight #look .views button,.midnight #look .selection select,.midnight #look .purchase button:first-child{color-scheme:light}
+.au-drawer .settings button{padding:7px 12px;margin:0}
