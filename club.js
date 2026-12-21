@@ -108,6 +108,20 @@ form.onsubmit=task(async e=>{
  if(!data.session){note('Check your email for confirmation, then sign in here.');return}
  form.hidden=true;el('cloud').hidden=false;note('Signed in. Save replaces the account copy. Restore merges your wishlist and loads your reader profile.')
 })
+el('friendLink').onclick=task(async()=>{
+ const {data,error}=await client.rpc('aura_rewards')
+ if(error||!/^AU[A-F0-9]{32}$/.test(data?.code)){note('Confirm your account email, then try again.');return}
+ const url=new URL('/?friend='+data.code,location.href).href
+ el('friendOutput').value=url
+ el('friendPanel').hidden=false
+ el('friendBalance').textContent=data.balance+' available × ₹200 off'
+ note('Referral details updated.')
+})
+el('friendCopy').onclick=async()=>{
+ const input=el('friendOutput')
+ try{await navigator.clipboard.writeText(input.value);note('Your referral link was copied.')}
+ catch{input.focus();input.select();note('Select Copy to share your link.')}
+}
 el('backup').onclick=task(async()=>{
  const auth=await account()
  const state=profile({wishlist:saved(),nickname:get('nickname'),element:get('element'),page:get('page')})
@@ -162,7 +176,7 @@ ordersButton.onclick=task(async()=>{
 el('logout').onclick=task(async()=>{
  clearOrders()
  const {error}=await (await account()).signOut({scope:'local'})
- client=null;form.reset();form.hidden=false;el('cloud').hidden=true
+ el('friendPanel').hidden=true;el('friendOutput').value='';el('friendBalance').textContent='';client=null;form.reset();form.hidden=false;el('cloud').hidden=true
  note(error?'Page session cleared. Server sign-out could not be verified.':'Signed out. Local saves remain on this device.')
 })
 })()

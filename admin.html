@@ -908,7 +908,7 @@
     .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
   }
 </style>
-<link rel="stylesheet" href="releases.css"><link rel="stylesheet" href="publishing.css"><link rel="stylesheet" href="studio-ui.css"><script defer src="site-controls.js"></script></head>
+<link rel="stylesheet" href="releases.css"><link rel="stylesheet" href="publishing.css"><link rel="stylesheet" href="studio-ui.css"><script defer src="site-controls.js"></script><style>#catalogTab [hidden]{display:none!important}#stockList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:16px;margin-top:20px}#stockList article{display:grid;grid-template-columns:84px 1fr;gap:15px;align-items:center;background:var(--card);padding:18px;border-radius:16px;border:1px solid var(--line-soft)}#stockList img{width:84px;height:78px;object-fit:contain;border-radius:8px;background:#24252a}#stockList small{display:block;color:var(--muted);margin-top:5px}#stockList .variantButtons{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}#stockEdit{margin-top:15px;scroll-margin-top:110px}#stockEdit label{display:block;margin:15px 0}#stockEdit input{margin-top:6px}#catalogTab output,#stockNet{color:var(--mint);font-size:14px}</style></head>
 <body>
 
   <!-- ================= LOGIN ================= -->
@@ -957,9 +957,9 @@
           <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M4 21v-3a8 6 0 0116 0v3M16 7a4 4 0 11-8 0 4 4 0 018 0"/></svg><span>Customer Search</span></span>
           <span class="nav-badge" id="navBadgeCustomers">0</span>
         </button>
-        <button class="nav-item" data-tab="inventoryTab">
-          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 4h18v5H3zM5 9v12h14V9m-9 4h4"/></svg><span>Product Inventory</span></span>
-          <span class="nav-badge" id="navBadgeLowStock" style="display:none;">!</span>
+        <button class="nav-item" data-tab="catalogTab">
+          <span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 4h18v5H3zM5 9v12h14V9m-9 4h4"/></svg><span>Products &amp; stock</span></span>
+          <span class="nav-badge" id="navBadgeLowStock" hidden style="display:none;">!</span>
         </button>
 
         <button class="nav-item" data-tab="paymentsTab"><span class="nav-item-left"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65"><path d="M3 5h18v14H3zM3 10h18M7 15h3"/></svg><span>Payment tests</span></span></button>
@@ -1189,7 +1189,17 @@
             <p id="testNotice" role="status"></p><p id="testResult" style="margin-top:10px;font-weight:600" aria-live="polite"></p>
           </div>
         </section>
-        <section class="view-panel" id="inventoryTab">
+        <section class="view-panel" id="catalogTab">
+<div class="card"><div class="card-header"><div><h2 class="card-title">Products &amp; stock</h2><p class="card-sub" id="stockSummary"></p></div><button id="stockReload" class="btn">Refresh</button></div>
+<p class="card-sub">Set the manga count, offer limits and physical size counts before taking payments. Unset items can be saved in the cart but cannot be purchased. Offers share the same hoodie stock. Checkout holds stock for 20 minutes.</p>
+<div class="form-row-2" style="margin:16px 0"><input id="stockSearch" type="search" aria-label="Find a product" class="field-input" placeholder="Search designs or products"><select class="field-select" id="stockKind" aria-label="Filter inventory"><option value="">All products</option><option value="offers">Bundle offers</option><option value="designs">Hoodies</option><option value="low">Low or sold out</option><option value="unset">Not set</option></select></div>
+<output id="stockMessage" role="status"></output></div>
+<form hidden class="card" id="stockEdit"><h2 id="stockName" class="card-title"></h2><p class="card-sub" id="stockInfo"></p>
+<div class="form-row-2" id="offerFields"><label>Base price ₹<input name="base" class="field-input" type="number" min="1" max="99999"></label><label>Discount %<input name="off" class="field-input" type="number" required min="0" max="90"></label></div>
+<p id="stockNet"></p><label>Remaining stock including holds<input name="units" class="field-input" type="number" min="0" max="1000000" required placeholder="Enter actual quantity"></label>
+<label><input name="enabled" type="checkbox"> Available for sale</label>
+<div class="quick-links"><button id="stockSave" class="btn btn-primary">Save changes</button><button type="button" id="stockCancel" class="btn">Close</button></div><output id="stockResult" role="status"></output></form>
+<div id="stockList"></div></section><section class="view-panel" id="inventoryTab"><p>Legacy inventory · not linked to the live store</p>
           <div id="inventoryBannerSlot"></div>
           <p id="inventorySync" role="status" style="color:var(--muted);margin-bottom:16px;font-size:13px"></p>
           <div class="kpi-grid" id="inventoryKpis"></div>
@@ -1587,7 +1597,7 @@
         </section>
 
         <!-- ================= 10. BACKUP, EXPORT & DB SETUP ================= -->
-        <section class="view-panel" id="backupTab"><details class="card"><summary>Legacy tools · local content only</summary><p>These older tools do not update the live website.</p><button class="btn" onclick="switchTab('cmsTab')">Old content</button> <button class="btn" onclick="switchTab('announcementsTab')">Legacy notices</button></details>
+        <section class="view-panel" id="backupTab"><details class="card"><summary>Legacy tools · local content only</summary><button class="btn" onclick="switchTab('inventoryTab')">Old inventory</button><p>These older tools do not update the live website.</p><button class="btn" onclick="switchTab('cmsTab')">Old content</button> <button class="btn" onclick="switchTab('announcementsTab')">Legacy notices</button></details>
           <div class="grid-equal-2">
             <div class="card">
               <div class="card-header">
@@ -1760,7 +1770,7 @@
   <!-- ================= TOASTS ================= -->
   <div class="toast-wrap" id="toastWrap"></div>
 
-<script src="releases.js"></script><script src="publishing.js"></script>
+<script src="releases.js"></script><script src="stock.js"></script><script src="publishing.js"></script>
 <script>
 (() => {
   // ================= CONFIG =================
@@ -1881,6 +1891,7 @@ async function applyLiveCmsContent() {
     ordersTab: { title: 'Orders', sub: 'Fulfillment pipeline, search, batch updates, and EmailJS notifications' },
     customersTab: { title: 'Customer Search & Directory', sub: 'Unified buyer profiles, repeat spend, and order history' },
     paymentsTab: {title:'Payment tests',sub:'Razorpay sandbox · No live charges'},
+    catalogTab: {title:'Products & stock',sub:'Store prices, discounts and size availability'},
     inventoryTab: { title: 'Product Inventory', sub: 'Stock based on paid and confirmed orders' },
     creatorsTab: { title: 'Creator Keys & Directory', sub: 'Access keys, private invites and referral revenue' },
     reviewsTab: { title: 'Review & Submission Manager', sub: 'Moderate videos, live replays, comments, and written reviews' },
@@ -2205,7 +2216,7 @@ async function applyLiveCmsContent() {
     finally{testStart.disabled=false}
   };
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&testOrder&&document.querySelector('#paymentsTab.active'))refreshTest()});
-  let refreshPublishing, refreshLayout;
+  let refreshPublishing, refreshLayout, refreshCatalog;
   window.switchTab = function(tabId) {
     if(tabId==='layoutTab'){
       if(!refreshLayout)refreshLayout=window.initLayout(supabaseClient);
@@ -2224,6 +2235,7 @@ async function applyLiveCmsContent() {
     document.getElementById('topbarSub').textContent = meta.sub;
     closeSidebar();
     if(tabId==='inventoryTab') syncInventory();
+    if(tabId==='catalogTab'){refreshCatalog??=window.stockStudio(supabaseClient);refreshCatalog()}
   };
 
   document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
@@ -2232,6 +2244,7 @@ async function applyLiveCmsContent() {
 
   document.getElementById('refreshAllBtn').addEventListener('click', () => {
     toast('Syncing latest data...');
+    if(document.querySelector('#catalogTab.active'))refreshCatalog?.();
     bootDashboard();
   });
 

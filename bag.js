@@ -9,6 +9,48 @@ const items=[
 ];
 const designs=['Broken Mask · Crimson','Blue Moon · Ivory','Dungeon Gate · Black','Awakening · Ivory','Storm Chaser · Crimson','Second Shadow · Ivory'];
 const photos=[7,6,3,5,8,2],sizes=['S','M','L','XL','XXL'];
+let inventory=null,updateStockView=()=>{}
+function blocked(sku){const a=inventory?.[sku];return a&&(!a.active||a.available===0)}
+function checkLines(cart,strict=false){
+ if(!inventory)return strict?'Stock could not be verified. Reload and try again.':''
+ const need={}
+ const plus=(k,n)=>need[k]=(need[k]||0)+n
+ for(const {id,qty,picks} of cart){
+  if(blocked('p'+id))return 'This offer or book is unavailable. Change your cart.'
+  plus('p'+id,qty)
+  if(id===1||id===3)plus('p0',qty)
+  for(const [i,size] of picks)plus('h'+i+'-'+size,qty)
+ }
+ for(const [k,n] of Object.entries(need)){
+  const a=inventory[k]
+  if(!a||k!=='p0'&&!a.active||a.available!=null&&a.available<n||strict&&a.available==null)return 'Not enough stock for this selection. Check the size and quantity.'
+ }
+ return ''
+}
+function priceText(i){const a=inventory['p'+i];return money(items[i][1])+(a.discount?' · '+a.discount+'% off':'')}
+async function loadStock(){
+ const res=await fetch('https://umchemjalhahrmwvtdob.supabase.co/rest/v1/rpc/aura_availability',{method:'POST',headers:{apikey:'sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx','Content-Type':'application/json'},body:'{}',cache:'no-store'})
+ if(!res.ok)throw Error()
+ const data=await res.json()
+ if(data.length!==34)throw Error()
+ inventory=Object.fromEntries(data.map(row=>[row.sku,row]))
+ items.forEach((v,i)=>{const a=inventory['p'+i];v[1]=Math.round(a.price*(100-a.discount)/100)})
+ all('[data-book]').forEach(b=>{b.disabled=!!blocked('p0');b.textContent=b.disabled?'Unavailable':'Add to cart · '+priceText(0)})
+ all('.au-price,.edition-note strong').forEach(b=>{if(b.firstChild)b.firstChild.textContent=priceText(0)+' '})
+ for(const e of all('.drop-alert,.drop-link b,.jump-drop,main header div')){
+  for(const n of e.childNodes)if(n.nodeType===3)n.textContent=n.textContent.replace(/₹999/g,money(items[1][1])).replace(/₹299/g,money(items[0][1]))
+ }
+ updateStockView()
+ if(dialog?.open)render()
+ return items.map(v=>v[1])
+}
+if(typeof window.fetch==='function'){
+ window.auraPrices=loadStock().catch(()=>null)
+ try{
+  const code=new URLSearchParams(location.search).get('friend')?.toUpperCase()
+  if(/^AU[A-F0-9]{32}$/.test(code))localStorage.setItem('aura.friend.v1',JSON.stringify({code,until:Date.now()+2592000000}))
+ }catch{}
+}
 let temporary=false,lines=[],dialog,opener;
 function read(){
  if(temporary)return;
@@ -26,6 +68,8 @@ function write(){
 }
 function add(id,picks=[]){
  read();
+ const issue=checkLines([...lines,{id,picks,qty:1}])
+ if(issue){open(issue);return}
  const found=lines.find(l=>l.id===id&&JSON.stringify(l.picks)===JSON.stringify(picks));
  if(found&&found.qty===999){open('Quantity limit reached.');return}
  if(found)found.qty++;else lines.push({id,picks,qty:1});
@@ -60,6 +104,8 @@ async function checkPayment(amount){
  try{
   const res=await fetch('https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"action":"status"}'})
   if(!res.ok||!(await res.json()).enabled||!button.isConnected)return
+  const issue=checkLines(lines,true)
+  if(issue){button.textContent=issue;return}
   button.textContent='Checkout · '+money(amount)
   button.disabled=false
   button.onclick=()=>location.assign('checkout.html'+(promo?'?coupon=AURA50':''))
@@ -69,7 +115,7 @@ function render(msg=''){
  const amount=total(a=>a[1]);
  if(amount<1499)promo=false;
  const discount=promo?50:0;
- const promoForm='<form class="coupon"><label>Coupon · ₹50 off ₹1,499+<input maxlength="16" name="promo" placeholder="AURA50" '+(promo?'value="AURA50" readonly':'')+'></label><button>'+(promo?'Remove':'Apply')+'</button><output role="status">'+(promo?'AURA50 applied · You save ₹50':'Preview only while checkout is paused.')+'</output></form>';
+ const promoForm='<form class="coupon"><label>Coupon · ₹50 off ₹1,499+<input maxlength="16" name="promo" placeholder="AURA50" '+(promo?'value="AURA50" readonly':'')+'></label><button>'+(promo?'Remove':'Apply')+'</button><output role="status">'+(promo?'AURA50 applied · You save ₹50':'One coupon per order.')+'</output></form>';
  const books=total(a=>a[3]),hoodies=total(a=>a[2]);
  const extra=lines.some(r=>r.id===0)&&lines.some(r=>r.id===1||r.id===3);
  const controls=(i,op,label,content,disabled=false)=>'<button type="button" data-row="'+i+'" data-op="'+op+'" aria-label="'+label+' '+items[lines[i].id][0]+'" '+(disabled?'disabled':'')+'>'+content+'</button>';
@@ -90,7 +136,11 @@ function render(msg=''){
  };
  dialog.querySelector('footer').innerHTML=(lines.length?'<div class="subtotal"><b>'+(promo?'After ₹50 off':'Subtotal')+'</b><strong>'+money(amount-discount)+'</strong></div><p>'+books+' manga '+(books===1?'copy':'copies')+' · '+hoodies+' hoodie'+(hoodies===1?'':'s')+'</p><button type="button" disabled>Checkout paused</button>':'')+
  '<p aria-live="polite">'+(temporary?'Browser storage unavailable. Cart lasts on this page only.':'Saved in this browser. No order has been placed.')+'</p>'
- if(lines.length)checkPayment(amount-discount)
+ if(lines.length){
+  const issue=checkLines(lines)
+  if(issue)dialog.querySelector('footer button').textContent=issue
+  else checkPayment(amount-discount)
+ }
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-bag]')){e.preventDefault();read();open()}
@@ -114,6 +164,16 @@ function update(){
  all('[data-price]').forEach(e=>e.textContent=money(items[chosen][1]));
  all('[data-description]').forEach(e=>e.textContent=desc[chosen]);
  const visible=all('.piece:not([hidden])').length;
+ if(inventory){
+  const out=blocked('p'+chosen)||chosen!==2&&inventory.p0.available===0
+  all('.piece').forEach((node,i)=>{
+    const unavailable=out||sizes.every(size=>blocked('h'+i+'-'+size))
+    node.querySelectorAll('[data-choose],[data-instant]').forEach(b=>b.disabled=!!unavailable)
+    node.querySelector('[data-price]').textContent=unavailable?'Unavailable':priceText(chosen)
+  })
+  for(const b of all('#selectActions button'))b.disabled=!!out
+  sizeOptions()
+ }
  q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+' · '+desc[chosen]+' · Checkout paused'
 }
 filters.forEach((b,i)=>b.onclick=()=>{
@@ -128,8 +188,32 @@ function view(i){
  pressed(views,i);photo.parentElement.dataset.side=['both','front','back'][i]
 }
 views.forEach((b,i)=>b.onclick=()=>view(i));
+function sizeOptions(){
+ if(!inventory)return
+ for(const [id,i] of [['sizeOne',current],['sizeTwo',Number(q('#other').value)]]){
+  const el=q('#'+id)
+  sizes.forEach((size,n)=>{
+   const option=el.options[n+1]
+   option.disabled=!!blocked('h'+i+'-'+size)
+   option.textContent=size+(option.disabled?' · unavailable':'')
+   if(option.disabled&&option.selected)el.selectedIndex=0
+  })
+ }
+}
+q('#other').onchange=sizeOptions
+updateStockView=()=>{
+ offers.forEach((button,i)=>{
+  const off=blocked('p'+(i+1))||i!==1&&inventory.p0.available===0
+  button.querySelector('strong').textContent=off?'Unavailable':priceText(i+1)
+  button.disabled=!!off
+  bundle.options[i].disabled=!!off
+  bundle.options[i].textContent=items[i+1][0]+' · '+priceText(i+1)
+ })
+ if(offers[chosen-1].disabled)chosen=Math.max(1,offers.findIndex(b=>!b.disabled)+1)
+ update()
+}
 function design(i){
- current=i;
+ current=i;sizeOptions();
  const img=looks[i].querySelector('img');
  photo.src=img.dataset.original;photo.alt=img.alt;
  q('#model').textContent=designs[i].split(' · ')[0];
@@ -148,7 +232,7 @@ const edit=()=>{
 };
 function show(i,action){
  form.reset();design(i);view(0);edit();update();
- q('#other').value=String((i+1)%looks.length);
+ q('#other').value=String((i+1)%looks.length);sizeOptions();
  look.dataset.action=action;
  q('#intent').textContent=action==='buy'?'Buy Now · Review first':action==='cart'?'Add to Cart':'Selection total';
  look.showModal();q('.look-scroll').scrollTop=0

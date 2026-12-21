@@ -4,11 +4,11 @@
  const note=s=>el('payNote').textContent=s
  const cart=()=>localStorage.getItem('aura.cart.v1')
  const coupon=new URLSearchParams(location.search).get('coupon')||''
- let token,order,snapshot,request,last
+ let token,order,snapshot,request,last,started
  async function post(body,path='/functions/v1/aura-checkout'){
   const headers={'Content-Type':'application/json'}
   if(token)headers.Authorization='Bearer '+token
-  if(path.startsWith('/auth/'))headers.apikey='sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx'
+  if(!path.includes('/functions/'))headers.apikey='sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx'
   const r=await fetch(base+path,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(18000)})
   if(!r.ok)throw Error(String(r.status))
   return r.json()
@@ -24,7 +24,15 @@
   try{
    const r=await post({email:email.value.trim(),password:password.value},'/auth/v1/token?grant_type=password')
    if(!r.access_token||!r.user?.email_confirmed_at)throw Error()
-   token=r.access_token;login.hidden=true;delivery.hidden=false;note('Delivery within India · up to 20 packs per order.')
+   token=r.access_token
+   try{
+    const rewards=await post({},'/rest/v1/rpc/aura_rewards')
+    if(rewards.balance>0){
+     el('rewardOption').hidden=false
+     el('rewardInfo').textContent='Use ₹200 reward ('+rewards.balance+' available) · replaces AURA50'
+    }
+   }catch{}
+   login.hidden=true;delivery.hidden=false;note('Delivery within India · up to 20 packs per order.')
   }catch{note('Check your sign-in details and confirm your email before ordering.')}
   finally{password.value='';button.disabled=false}
  }
@@ -42,10 +50,20 @@
    const lines=JSON.parse(snapshot)
    if(!lines?.length){note('Your cart is empty. Add an item first.');return}
    const shipping=Object.fromEntries(new FormData(delivery))
-   const expected=100*(lines.reduce((n,l)=>n+[299,999,1499,1799][l.id]*l.qty,0)-(coupon==='AURA50'?50:0))
-   const body={action:'create',lines,shipping,expected,coupon}
+   const prices=await window.auraPrices
+   if(!prices){note('Prices unavailable. Reload this page.');return}
+   const subtotal=lines.reduce((n,l)=>n+prices[l.id]*l.qty,0)
+   const reward=el('redeemReward').checked
+   if(reward&&subtotal<=200){note('Rewards require a subtotal over ₹200.');return}
+   const expected=100*(subtotal-(reward?200:coupon==='AURA50'?50:0))
+   const body={action:'create',lines,shipping,expected,coupon:reward?'FRIEND200':coupon}
+   try{
+    const via=JSON.parse(localStorage.getItem('aura.friend.v1')||'null')
+    if(via?.until>Date.now())body.friend=via.code
+    body.creator=localStorage.getItem('aura_referred_by')||''
+   }catch{}
    const fingerprint=JSON.stringify(body)
-   if(last!==fingerprint){request=crypto.randomUUID();last=fingerprint}
+   if(last!==fingerprint||Date.now()-started>1080000){started=Date.now();request=crypto.randomUUID();last=fingerprint}
    order=await post({...body,request})
    if(order.receipt)return done(order.receipt)
    if(order.amount!==expected||!order.order)throw Error()
@@ -53,7 +71,7 @@
    el('destination').textContent=Object.values(shipping).join(' · ')
    pay.textContent='Pay ₹'+(order.amount/100).toLocaleString('en-IN')+' with Razorpay'
    delivery.hidden=true;review.hidden=false;note('Delivery included. Check your items and address before paying.')
-  }catch(err){note(err.message==='400'?'Check your cart, coupon, address and quantity (maximum 20 packs).':'Checkout unavailable. Check your account or try again later.')}
+  }catch(err){note(err.message==='409'?'Stock or rewards have changed. Check your cart and available rewards.':err.message==='400'?'Check your cart, coupon, address and quantity (maximum 20 packs).':'Checkout unavailable. Check your account or try again later.')}
   finally{button.disabled=false}
  }
  edit.onclick=()=>{review.hidden=true;delivery.hidden=false;note('')}
@@ -66,8 +84,8 @@
     const script=document.createElement('script')
     script.onload=resolve;script.onerror=reject;script.src='https://checkout.razorpay.com/v1/checkout.js';document.head.append(script)
    })
-   if(snapshot!==cart()){unlock();edit.click();note('Your cart changed. Review again.');return}
-   new window.Razorpay({key:order.key,order_id:order.order,amount:order.amount,currency:'INR',name:'Aura Universe',
+   if(snapshot!==cart()||Date.now()-started>1080000){unlock();edit.click();note('Your cart changed or the reservation expired. Review again.');return}
+   new window.Razorpay({key:order.key,order_id:order.order,amount:order.amount,currency:'INR',name:'Aura Universe',timeout:Math.max(1,Math.floor((started+1140000-Date.now())/1000)),
     modal:{ondismiss:unlock},handler:async result=>{
      submitted=true;review.hidden=true
      note('Verifying payment. Please do not pay again.')
