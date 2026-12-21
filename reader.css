@@ -59,3 +59,13 @@ html.midnight{background:#121117;color-scheme:dark;--paper:#15141a;--ink:#f8f1eb
 .midnight .au-info .au-cta{background:#982125;color:white}
 .midnight #look .views button,.midnight #look .selection select,.midnight #look .purchase button:first-child{color-scheme:light}
 .au-drawer .settings button{padding:7px 12px;margin:0}
+#hoodies .piece .savepick{background:#fff9f3;color:#821f29;padding:9px 10px;font-size:14px}
+#hoodies .piece .savepick[aria-pressed=true]{background:#f5d8d8}
+.midnight #hoodies .offers button:not([aria-pressed=true]),.midnight #look .views [role=group] button:not([aria-pressed=true]),.midnight #look select,.midnight .photo span{color:#211d22}
+.midnight #hoodies .offers button:not([aria-pressed=true]){background:#f5ede8}
+.midnight #look small,.midnight #hoodies .drop-intro .au-label{color:#ffb5aa}
+.midnight #hoodies .purchase button:first-child{border-color:#efe6e699}
+.midnight #bag :is(input,select){color:#222}
+.midnight #bag .advice{background:#44222c}
+#auMenu .settings{order:-1;display:flex}
+#auMenu{overflow-y:auto;overscroll-behavior:contain}

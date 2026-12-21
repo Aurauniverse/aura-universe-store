@@ -101,9 +101,9 @@ function task(fn){
 }
 form.onsubmit=task(async e=>{
  const create=e.submitter?.value==='signup',auth=await account()
- const credentials={email:form.elements.email.value.trim(),password:form.elements.password.value}
+ const credentials={email:el('memberEmail').value.trim(),password:el('memberPassword').value}
  const {data,error}=create?await auth.signUp(credentials):await auth.signInWithPassword(credentials)
- form.elements.password.value=''
+ el('memberPassword').value=''
  if(error)throw error
  if(!data.session){note('Check your email for confirmation, then sign in here.');return}
  form.hidden=true;el('cloud').hidden=false;note('Signed in. Save replaces the account copy. Restore merges your wishlist and loads your reader profile.')

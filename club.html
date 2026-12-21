@@ -4,7 +4,7 @@
 <title>Fan Club | Aura Universe</title>
 <meta name="description" content="Explore the first print edition of Aura, an original Indian dark fantasy manga by Yuvraj Singh. Chapter 1, 80 pages, in English.">
 <meta property="og:image" content="https://aura-universe-store.aurapowerofshadow.workers.dev/cover.jpg">
-<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=5" defer></script><script src="bag.js?v=9" defer></script><link rel="manifest" href="aura.webmanifest"><link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script><script src="club.js" defer></script></head><body><div class="au-bar" role="navigation" aria-label="Main">
+<link rel="stylesheet" href="edition.css?v=1"><link rel="stylesheet" href="story.css?v=7"><link rel="stylesheet" href="bag.css?v=6"><script src="return.js?v=5" defer></script><script src="bag.js?v=9" defer></script><link rel="manifest" href="aura.webmanifest"><link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script><script src="club.js?v=2" defer></script></head><body><div class="au-bar" role="navigation" aria-label="Main">
 <a href="index.html" id="return-link">← Home</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura</span> <small>Universe</small></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
 <a class="au-wide" href="catalogue.html">Shop</a><a class="au-wide" href="community.html">Community</a>
@@ -25,7 +25,7 @@ document.getElementById('auMenu').addEventListener('click',function(e){
 <section id="wishlist"><div class="au-label">Your collection</div><h2>Wishlist</h2><div id="saved"></div><a href="catalogue.html#hoodies">Browse the collection →</a></section>
 <section><div class="au-label">Chapter 01</div><h2>Reading room</h2><a id="resume" href="index.html#preview">Read the first four pages →</a><a href="characters.html#compare">Compare powers</a><a href="explore.html#awakening">Find your element</a><a href="explore.html#votes">Weekly character vote</a><a href="immortals.html">First 100 • Founding readers</a></section>
 <section id="account"><div class="au-label">Reader account</div><h2>Keep your place</h2><p>Save your wishlist, nickname, quiz result and reading progress across devices.</p>
-<form id="member"><label>Email<input name="email" required type="email" autocomplete="email"></label><label>Password<input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+<form id="member" method="post" onsubmit="return false"><label>Email<input id="memberEmail" required type="email" autocomplete="email"></label><label>Password<input id="memberPassword" type="password" minlength="8" required autocomplete="current-password"></label>
 <button value="login">Sign in</button> <button class="light" value="signup">Create account</button></form>
 <div id="cloud" hidden><button id="backup">Save to account</button> <button id="restore">Restore saves</button> <button id="logout" class="light">Sign out</button></div>
 <p id="authNote" role="status">Optional. You can browse as a guest. Sign-in lasts on this page only.</p><a href="policies.html#privacy">Privacy</a></section>
