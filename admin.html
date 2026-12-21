@@ -1174,13 +1174,13 @@
 <p id="heldCount" role="status">Checking pending email count…</p>
 <p>Paid orders are queued once. Nothing is sent automatically. Verify a sending domain and configure the email service before enabling delivery.</p>
 </aside>
-<div id="testKeys" style="margin:14px 0;font:13px/2 monospace;white-space:pre-wrap"></div>
+<div id="testKeys" style="overflow-wrap:anywhere;margin:14px 0;font:13px/2 monospace;white-space:pre-wrap"></div>
             <p>Use a separate random webhook secret. In Razorpay Test Mode, subscribe to <code>payment.captured</code> using that same webhook secret and this URL.</p>
-            <p style="padding:12px 0;color:var(--sky);font-size:13px;user-select:all">https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-payment-test</p>
+            <p style="overflow-wrap:anywhere;padding:12px 0;color:var(--sky);font-size:13px;user-select:all">https://umchemjalhahrmwvtdob.supabase.co/functions/v1/aura-payment-test</p>
             <button class="btn btn-sm" id="testConfig">Check configuration</button>
             <hr style="margin:22px 0;opacity:.2">
             <h3>2. Verify a ₹299 test payment</h3>
-            <p>Keep this tab open. Use only test payment details in the new tab.</p>
+            <p>Keep Studio open. In the test tab, check for Test Mode, select Netbanking and choose Success on the mock bank page. Return here to see both checks. Never enter real banking details.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
               <button class="btn btn-primary" id="testStart" disabled>Create test order</button>
               <a class="btn" id="testLaunch" target="_blank" rel="noopener noreferrer" style="display:none">Open test tab ↗</a>
@@ -2145,6 +2145,17 @@ async function applyLiveCmsContent() {
   const testStart=testEl('Start'),testCheck=testEl('Config'),testLink=testEl('Launch'),testRefresh=testEl('Refresh');
   const notice=txt=>{testEl('Notice').textContent=txt};
   let testOrder=sessionStorage.getItem('aura_test_order')||'',testBus;
+  let testTimer, testSeq=0, testComplete=false;
+  function followTest(remaining=10){
+    clearTimeout(testTimer);
+    if(!remaining||testComplete)return;
+    const order=testOrder;
+    testTimer=setTimeout(async()=>{
+      if(order!==testOrder||testComplete||document.hidden||!document.querySelector('#paymentsTab.active'))return;
+      await refreshTest();
+      if(order===testOrder)followTest(remaining-1);
+    },4000);
+  }
   async function paymentRequest(body){
     const {data,error}=await supabaseClient.functions.invoke('aura-payment-test',{body});
     if(error||!data)throw new Error('Test service unavailable. Check the test configuration and your admin session.');
@@ -2152,16 +2163,28 @@ async function applyLiveCmsContent() {
   }
   function renderTestResult(data){
     testEl('Result').textContent='Payment verification · '+(data.callback_verified?'Verified':'Pending')+'   /   Webhook · '+(data.webhook_verified?'Verified':'Pending');
-    if(data.callback_verified&&data.webhook_verified)notice('Both checks passed for '+testOrder+'. Public checkout is still paused.');
+    if(data.callback_verified){
+      testLink.style.display='none';
+      testComplete=!!data.webhook_verified;
+      if(testComplete){
+        clearTimeout(testTimer);
+        sessionStorage.removeItem('aura_test_resume');
+        notice('Both checks passed for '+testOrder+'. Live checkout has a separate activation switch.');
+      }else notice('Payment verified. Do not pay again. Waiting for payment.captured from the Test Mode webhook. If it stays pending, check the test URL and secret above.');
+    }else if(data.webhook_verified){
+      testLink.style.display='none';
+      notice('Webhook received. Return to the test tab to retry verification. Do not pay again.');
+    }else if(testLink.style.display==='inline-flex')notice('Order '+testOrder+' · Open the test tab to continue. Only use Test Mode.');
+    else notice('No confirmation yet. Start a new test if the previous tab is no longer available.');
   }
   async function refreshTest(){
     if(!testOrder)return;
-    const current=testOrder;
+    const current=testOrder, seq=++testSeq;
     testRefresh.disabled=true;
     try{
       const data=await paymentRequest({action:'status',order:current});
-      if(current===testOrder)renderTestResult(data);
-    }catch{notice('Unable to read this test. Check the connection and try again.')}
+      if(seq===testSeq&&current===testOrder)renderTestResult(data);
+    }catch{if(seq===testSeq)notice('Unable to read this test. Check the connection and try again.')}
     finally{testRefresh.disabled=false}
   }
   async function refreshHeldCount(){
@@ -2173,6 +2196,27 @@ async function applyLiveCmsContent() {
       out.textContent='Pending confirmations · '+data;
     }catch{out.textContent='Could not load the queue. Check your admin session.'}
   }
+  function connectTest(data,id){
+      testBus?.close();testComplete=false;
+      const bus=new BroadcastChannel('aura-test-'+id);
+      testBus=bus;
+      bus.onmessage=async e=>{
+        if(bus!==testBus||testComplete)return;
+        if(e.data?.type==='ready'){bus.postMessage({key:data.key,order:data.order});return}
+        if(e.data?.type!=='callback'||e.data.razorpay_order_id!==data.order)return;
+        try{
+          const {razorpay_payment_id,razorpay_order_id,razorpay_signature}=e.data;
+          const result=await paymentRequest({action:'verify',order:data.order,razorpay_payment_id,razorpay_order_id,razorpay_signature});
+          if(testOrder!==data.order||testBus!==bus)return;
+          ++testSeq;
+          bus.postMessage({type:'result',verified:result.callback_verified});
+          notice('Test response received. Refresh verification to check webhook delivery.');
+          renderTestResult(result);followTest();
+        }catch{if(testOrder===data.order&&bus===testBus){bus.postMessage({type:'result',verified:false});notice('Payment was not verified. Check test capture status in Razorpay.')}} 
+      };
+      testLink.href='payment-test.html#'+id;testLink.style.display='inline-flex';
+      testRefresh.disabled=false;notice('Test order '+data.order+' is ready. Open the test tab.');
+  }
   async function paymentConfig(){
     refreshHeldCount();
     testStart.disabled=true;testCheck.disabled=true;
@@ -2182,7 +2226,12 @@ async function applyLiveCmsContent() {
       testEl('Keys').textContent=['KEY_ID','KEY_SECRET','WEBHOOK_SECRET'].map((k,i)=>'RAZORPAY_TEST_'+k+'   '+([data.key,data.secret,data.webhook][i]?'✓ Set':'· Missing or invalid')).join('\n');
       testStart.disabled=!data.ready||!('BroadcastChannel' in window);
       notice(!data.ready?'Finish setup and check again.':testStart.disabled?'Use a current browser with tab messaging.':'Keys configured. A successful test is still required.');
-      if(testOrder&&data.ready)await refreshTest();
+      if(testOrder&&data.ready){
+        let saved;
+        try{saved=JSON.parse(sessionStorage.getItem('aura_test_resume'))}catch{}
+        if(!testBus&&!testStart.disabled&&saved?.order===testOrder&&saved.expires>Date.now()&&/^rzp_test_[A-Za-z0-9]+$/.test(saved.key)&&/^[a-f0-9-]{36}$/.test(saved.id))connectTest(saved,saved.id);
+        await refreshTest();
+      }
     }catch(err){notice(err.message)}
     finally{testCheck.disabled=false}
   }
@@ -2190,32 +2239,20 @@ async function applyLiveCmsContent() {
   testRefresh.onclick=refreshTest;
   testStart.onclick=async()=>{
     testStart.disabled=true;testLink.style.display='none';testEl('Result').textContent='';
-    testBus?.close();
+    clearTimeout(testTimer);++testSeq;
+    testBus?.close();testBus=null;
     notice('Creating test order…');
     try{
       const data=await paymentRequest({action:'create'});
       if(!/^rzp_test_[A-Za-z0-9]+$/.test(data.key)||!/^order_[A-Za-z0-9]+$/.test(data.order))throw Error('Only Razorpay Test Mode is supported.');
       testOrder=data.order;sessionStorage.setItem('aura_test_order',testOrder);
-      const id=crypto.randomUUID(),bus=new BroadcastChannel('aura-test-'+id);
-      testBus=bus;
-      bus.onmessage=async e=>{
-        if(e.data?.type==='ready'){bus.postMessage({key:data.key,order:data.order});return}
-        if(e.data?.type!=='callback'||e.data.razorpay_order_id!==data.order)return;
-        try{
-          const {razorpay_payment_id,razorpay_order_id,razorpay_signature}=e.data;
-          const result=await paymentRequest({action:'verify',order:data.order,razorpay_payment_id,razorpay_order_id,razorpay_signature});
-          if(testOrder!==data.order)return;
-          bus.postMessage({type:'result',verified:result.callback_verified});
-          notice('Test response received. Refresh verification to check webhook delivery.');
-          renderTestResult(result);
-        }catch{if(testOrder===data.order){bus.postMessage({type:'result',verified:false});notice('Payment was not verified. Check test capture status in Razorpay.')}} 
-      };
-      testLink.href='payment-test.html#'+id;testLink.style.display='inline-flex';
-      testRefresh.disabled=false;notice('Test order '+data.order+' is ready. Open the test tab.');
+      const id=crypto.randomUUID();
+      sessionStorage.setItem('aura_test_resume',JSON.stringify({key:data.key,order:data.order,id,expires:Date.now()+900000}));
+      connectTest(data,id);
     }catch(err){notice(err.message)}
     finally{testStart.disabled=false}
   };
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&testOrder&&document.querySelector('#paymentsTab.active'))refreshTest()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&testOrder&&document.querySelector('#paymentsTab.active')){refreshTest();followTest()}});
   let refreshPublishing, refreshLayout, refreshCatalog;
   window.switchTab = function(tabId) {
     if(tabId==='layoutTab'){
