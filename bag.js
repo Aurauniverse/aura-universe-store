@@ -155,11 +155,34 @@ let chosen=1,current=0,filter='All',reviewing=false;
 q('#other').innerHTML=designs.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('');
 for(const el of form.querySelectorAll('[data-size]'))el.innerHTML='<option value="">Choose size</option>'+sizes.map(s=>'<option>'+s+'</option>').join('');
 function pressed(group,index){group.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))}
+function showPrice(node,id,off=false){
+ node.replaceChildren()
+ if(off||!inventory){
+  node.textContent=off?'Unavailable':'…'
+  return
+ }
+ const {price,discount}=inventory['p'+id]
+ const current=document.createElement('b')
+ current.textContent=money(items[id][1])
+ node.append(current)
+ if(discount>0){
+  const old=document.createElement('del'),saving=document.createElement('em')
+  old.textContent=money(price)
+  old.setAttribute('aria-label','Original price '+money(price))
+  saving.textContent=discount+'% OFF'
+  node.append(old,saving)
+ }
+}
+const sides=all('.print-toggle button')
+sides.forEach((button,index)=>button.onclick=()=>{
+ pressed(sides,index)
+ q('.looks').classList.toggle('front',index===1)
+})
 function update(){
  pressed(offers,chosen-1);bundle.selectedIndex=chosen-1;
  second.disabled=second.hidden=chosen===1;
- q('#deal').textContent=desc[chosen];q('#cost').textContent=money(items[chosen][1]);
- all('[data-price]').forEach(e=>e.textContent=money(items[chosen][1]));
+ q('#deal').textContent=desc[chosen];showPrice(q('#cost'),chosen);
+
  all('[data-description]').forEach(e=>e.textContent=desc[chosen]);
  const visible=all('.piece:not([hidden])').length;
  if(inventory){
@@ -167,12 +190,12 @@ function update(){
   all('.piece').forEach((node,i)=>{
     const unavailable=out||sizes.every(size=>blocked('h'+i+'-'+size))
     node.querySelectorAll('[data-choose],[data-instant]').forEach(b=>b.disabled=!!unavailable)
-    node.querySelector('[data-price]').textContent=unavailable?'Unavailable':priceText(chosen)
+    showPrice(node.querySelector('[data-price]'),chosen,unavailable)
   })
   for(const b of all('#selectActions button'))b.disabled=!!out
   sizeOptions()
  }
- q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+' · '+desc[chosen]+' · Review availability in cart'
+ if(inventory)q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+ ' · '+desc[chosen]
 }
 filters.forEach((b,i)=>b.onclick=()=>{
  filter=b.textContent;
@@ -202,7 +225,7 @@ q('#other').onchange=sizeOptions
 updateStockView=()=>{
  offers.forEach((button,i)=>{
   const off=blocked('p'+(i+1))||i!==1&&inventory.p0.available===0
-  button.querySelector('strong').textContent=off?'Unavailable':priceText(i+1)
+  showPrice(button.querySelector('strong'),i+1,off)
   button.disabled=!!off
   bundle.options[i].disabled=!!off
   bundle.options[i].textContent=items[i+1][0]+' · '+priceText(i+1)
@@ -267,4 +290,10 @@ form.onsubmit=e=>{
  q('#intent').textContent='Subtotal';q('#review').focus();q('#review').scrollIntoView({block:'nearest'})
 };
 update()
+window.auraPrices?.then(prices=>{
+ if(prices)return
+ q('.drop-note').textContent='Prices unavailable. Reload to try again.'
+ all('#hoodies [data-price],.offers strong,#cost').forEach(node=>node.textContent='Unavailable')
+ all('#hoodies .purchase button,.offers button').forEach(button=>button.disabled=true)
+})
 })();
