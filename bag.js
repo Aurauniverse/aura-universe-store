@@ -45,7 +45,7 @@ async function loadStock(){
  return items.map(v=>v[1])
 }
 if(typeof window.fetch==='function'){
- window.auraPrices=loadStock().catch(()=>null)
+ window.auraPrices=loadStock().catch(()=>{if(dialog?.open)render();return null})
  try{
   const code=new URLSearchParams(location.search).get('friend')?.toUpperCase()
   if(/^AU[A-F0-9]{32}$/.test(code))localStorage.setItem('aura.friend.v1',JSON.stringify({code,until:Date.now()+2592000000}))
@@ -77,7 +77,7 @@ function add(id,picks=[]){
 }
 function create(){
  dialog=document.createElement('dialog');dialog.id='bag';dialog.setAttribute('aria-labelledby','bagTitle');
- dialog.innerHTML='<header><h2 id="bagTitle">Your cart</h2><button type="button" aria-label="Close cart" autofocus>×</button></header><div id="bagList"></div><footer></footer>';
+ dialog.innerHTML='<header><h2 id="bagTitle">Your cart <span id="bagCount"></span></h2><button type="button" aria-label="Close cart" autofocus>×</button></header><div id="bagList"></div><footer></footer>';
  document.body.append(dialog);
  dialog.querySelector('header button').onclick=()=>dialog.close();
  dialog.onclose=()=>{if(window.auraRefreshReview)window.auraRefreshReview();if(opener?.isConnected)opener.focus({preventScroll:true})};
@@ -97,45 +97,91 @@ function open(msg=''){
  if(!dialog.open)dialog.showModal();
  q('#bagList').scrollTop=0
 }
-let promo=false;
+const checkoutPage=/\/checkout(?:\.html)?$/.test(location.pathname)
+let promo=checkoutPage&&new URLSearchParams(location.search).get('coupon')==='AURA50'
+function setPromo(enabled){
+ promo=enabled
+ if(checkoutPage){
+  const url=new URL(location.href)
+  if(enabled)url.searchParams.set('coupon','AURA50')
+  else url.searchParams.delete('coupon')
+  history.replaceState(history.state,'',url)
+ }
+ render()
+}
 function checkPayment(amount){
  const button=dialog.querySelector('footer button')
  if(!button||temporary)return
  button.disabled=false
- button.textContent='Review checkout · '+money(amount)
+ button.textContent='Checkout  ·  '+money(amount)+'   →'
  button.onclick=()=>location.assign('checkout.html'+(promo?'?coupon=AURA50':''))
+}
+// Both views use the same validated cart lines and catalogue prices.
+function cartLine({id,qty,picks}){
+ const [name,price]=items[id]
+ const styles=picks.map(([i,size])=>designs[i]+' / '+size)
+ if(id===3)styles.push('Includes Chapter 01')
+ if(!id)styles.push('English · 80 pages')
+ const image=id?'look'+photos[picks[0][0]]+'.webp':'jacket-s.webp'
+ const original=inventory?.['p'+id].price??price
+ return {name,price,original,qty,styles,image}
+}
+function productRow(line,actions){
+ const {name,price,original,qty,styles,image}=line
+ const before=original>price?'<del>'+money(original*qty)+'</del>':''
+ return `<article class="cartItem">
+  <img alt="" src="${image}">
+  <div><strong>${name}</strong><p>${styles.join('<br>')}</p></div>
+  <div class="itemPrice"><strong>${inventory?money(price*qty):'…'}</strong>${before}</div>
+  ${actions||'<span class="itemQty">Qty '+qty+'</span>'}
+ </article>`
+}
+function bill(rows,code){
+ const mrp=rows.reduce((n,l)=>n+l.original*l.qty,0)
+ const amount=rows.reduce((n,l)=>n+l.price*l.qty,0)
+ const off=code==='FRIEND200'?200:code==='AURA50'&&amount>=1499?50:0
+ const row=(label,value,cls='')=>'<div class="'+cls+'"><span>'+label+'</span><b>'+value+'</b></div>'
+ return '<div class="bill">'+row('Items total',money(mrp))+
+  (mrp>amount?row('Product discount','−'+money(mrp-amount),'saving'):'')+
+  (off?row(off===200?'Referral reward':'AURA50','−'+money(off),'saving'):'')+
+  row('Delivery','Included','included')+row('Total',money(amount-off),'grand')+'</div>'
 }
 window.auraSummary=()=>{
  read()
- return {issue:checkLines(lines,true),lines:lines.map(({id,qty,picks})=>({name:items[id][0],qty,price:items[id][1],styles:picks.map(([i,size])=>designs[i]+' / '+size)}))}
+ const rows=lines.map(cartLine)
+ return {issue:checkLines(lines,true),lines:rows,render:(list,code)=>{
+  list.innerHTML=rows.map(line=>productRow(line)).join('')+bill(rows,code)
+ }}
 }
 function render(msg=''){
  const amount=total(a=>a[1]);
- if(amount<1499)promo=false;
+ if(inventory&&amount<1499&&promo){setPromo(false);return}
  const discount=promo?50:0;
- const promoForm='<form class="coupon"><label>Coupon · ₹50 off ₹1,499+<input maxlength="16" name="promo" placeholder="AURA50" '+(promo?'value="AURA50" readonly':'')+'></label><button>'+(promo?'Remove':'Apply')+'</button><output role="status">'+(promo?'AURA50 applied · You save ₹50':'One coupon per order.')+'</output></form>';
- const books=total(a=>a[3]),hoodies=total(a=>a[2]);
+ const promoForm='<form class="coupon"><label>Coupon code<input maxlength="16" name="promo" placeholder="Enter code" value="AURA50" '+(promo?'readonly':'')+'></label><button>'+(promo?'Remove':'Apply')+'</button><output role="status">'+(promo?'AURA50 applied · You save ₹50':'Save ₹50 on orders of ₹1,499 or more.')+'</output></form>';
+ q('#bagCount').textContent=total(()=>1)
  const extra=lines.some(r=>r.id===0)&&lines.some(r=>r.id===1||r.id===3);
  const controls=(i,op,label,content,disabled=false)=>'<button type="button" data-row="'+i+'" data-op="'+op+'" aria-label="'+label+' '+items[lines[i].id][0]+'" '+(disabled?'disabled':'')+'>'+content+'</button>';
- q('#bagList').innerHTML=(msg?'<small role="status">'+msg+'</small>':'')+(lines.length?lines.map(({id,qty,picks},i)=>{
- const [name,price]=items[id];
- const image=id?'look'+photos[picks[0][0]]+'.webp':'jacket-s.webp';
- return '<article><img alt="" src="'+image+'"><div><strong>'+name+'</strong><p>'+(id?picks.map(([a,b])=>designs[a]+' / '+b).join('<br>')+(id===3?'<br>Includes 1 manga':''):'English · 80 pages')+'</p><div class="qty">'+controls(i,'-1','Decrease','−',qty===1)+'<b>'+qty+'</b>'+controls(i,'1','Increase','+',qty===999)+controls(i,'remove','Remove','Remove')+'</div></div><strong>'+money(price*qty)+'</strong></article>'
- }).join(''):'<h3>Your cart is empty</h3><p>Add the print edition or choose a hoodie from the winter collection.</p>')+
+ q('#bagList').innerHTML=(msg?'<small role="status">'+msg+'</small>':'')+(lines.length?lines.map((line,i)=>{
+ const {qty}=line
+ const actions='<div class="qty">'+controls(i,'-1','Decrease','−',qty===1)+'<b>'+qty+'</b>'+controls(i,'1','Increase','+',qty===999)+controls(i,'remove','Remove','Remove')+'</div>'
+ return productRow(cartLine(line),actions)
+ }).join(''):'<div class="emptyCart"><svg viewBox="0 0 64 64" width="68" height="68" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19h40l4 38H8z"/><path d="M23 25V15a9 9 0 0 1 18 0v10M25 37l7 10 7-10"/></svg><h3>Your cart is empty</h3><p>Explore the hoodies or start with Chapter 01.</p></div>')+
  (extra?'<p class="advice">Your bundle includes Chapter 01. The separate manga is an extra paid copy.</p>':'')+
- (lines.length?promoForm:'')+'<div class="shopmore"><a href="catalogue.html#hoodies">Browse hoodies →</a><a href="product.html">View manga →</a></div>';
+ (lines.length?promoForm+(inventory?bill(lines.map(cartLine),promo?'AURA50':''):''):'')+'<div class="shopmore"><a href="catalogue.html#hoodies">Browse hoodies →</a><a href="product.html">View manga →</a></div>';
  const coupon=q('#bagList .coupon');
  if(lines.length&&coupon)coupon.onsubmit=e=>{
   e.preventDefault();
-  if(promo){promo=false;render();return}
+  if(promo){setPromo(false);return}
   const code=coupon.elements.promo.value.trim().toUpperCase();
   if(code!=='AURA50'||amount<1499){coupon.querySelector('output').textContent=code!=='AURA50'?'Unknown coupon. Try AURA50.':'Add '+money(1499-amount)+' more to use AURA50.';return}
-  promo=true;render()
+  setPromo(true)
  };
- dialog.querySelector('footer').innerHTML=(lines.length?'<div class="subtotal"><b>'+(promo?'After ₹50 off':'Subtotal')+'</b><strong>'+money(amount-discount)+'</strong></div><p>'+books+' manga '+(books===1?'copy':'copies')+' · '+hoodies+' hoodie'+(hoodies===1?'':'s')+'</p><button type="button" disabled>Review checkout</button>':'')+
- '<p aria-live="polite">'+(temporary?'Browser storage unavailable. Cart lasts on this page only.':'Saved in this browser. No order has been placed.')+'</p>'
+ const foot=dialog.querySelector('footer')
+ foot.hidden=!lines.length&&!temporary
+ foot.innerHTML=(lines.length?'<button type="button" disabled>Checking prices…</button>':'')+
+ '<p aria-live="polite">'+(temporary?'Browser storage unavailable. Cart lasts on this page only.':'Delivery included · No account needed')+'</p>'
  if(lines.length){
-  const issue=checkLines(lines)
+  const issue=checkLines(lines,true)
   if(issue)dialog.querySelector('footer button').textContent=issue
   else checkPayment(amount-discount)
  }

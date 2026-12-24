@@ -27,32 +27,35 @@
   if(!prices||!window.auraSummary){state.textContent='Prices unavailable. Reload to retry. No payment was taken.';return false}
   const summary=window.auraSummary()
   if(!summary.lines.length){state.textContent='Your cart is empty. Choose a book or hoodie to get started.';return false}
-  let total=0
-  for(const line of summary.lines){
-   const row=document.createElement('article'), name=document.createElement('strong')
-   name.textContent=line.qty+' × '+line.name+' · '+money(line.price*line.qty);row.append(name)
-   for(const t of line.styles){const item=document.createElement('p');item.textContent=t;row.append(item)}
-   list.append(row);total+=line.price*line.qty
+  const refreshBill=()=>{
+   summary.render(list,el('redeemReward').checked?'FRIEND200':coupon)
+   delivery.querySelector('button').textContent='Review order · '+list.querySelector('.grand b').textContent+'  →'
   }
-  if(coupon==='AURA50'&&total>=1499){total-=50;const p=document.createElement('p');p.textContent='AURA50 · −₹50';list.append(p)}
-  const amount=document.createElement('strong');amount.textContent='Subtotal · '+money(total);list.append(amount)
+  el('redeemReward').onchange=refreshBill
+  refreshBill()
   if(!active){state.textContent=active===null?'Payment availability could not be checked. Reload to retry.':'Online payment is not available yet. Your cart is saved. No order has been placed.';return false}
   if(summary.issue){state.textContent=summary.issue;return false}
   if(coupon==='AURA50'&&summary.lines.reduce((a,l)=>a+l.qty*l.price,0)<1499){state.textContent='Reopen your cart to update the coupon.';return false}
   return true
  }
- window.auraRefreshReview=()=>{if(cart()!==original)location.reload()}
+ window.auraRefreshReview=()=>{if(cart()!==original||(new URLSearchParams(location.search).get('coupon')||'')!==coupon)location.reload()}
  window.addEventListener('storage',e=>{if(e.key==='aura.cart.v1'&&!order)window.auraRefreshReview?.()})
  if(!await availability())return
  document.title='Checkout | Aura Universe'
  el('paused').hidden=true;el('purchase').hidden=false
- document.querySelector('main header').hidden=true
+ const title=el('stepTitle')
+ function step(label){
+  title.textContent=label
+  title.focus({preventScroll:true})
+  title.scrollIntoView({block:'start'})
+ }
  const mode=el('switchMode')
  const guestLabel=mode.textContent
  mode.onclick=()=>{
   login.hidden=!login.hidden
   delivery.hidden=!login.hidden
   mode.textContent=login.hidden?guestLabel:'Continue as guest'
+  title.textContent=login.hidden?'Delivery details':'Member sign in'
   login.reset()
   note('')
  }
@@ -62,7 +65,7 @@
      if(/^order_[A-Za-z0-9]+$/.test(saved?.order)&&Date.now()-saved.started<86400000){
        order={order:saved.order};snapshot=saved.snapshot;started=saved.started;waiting=true
        mode.hidden=true;login.hidden=true;delivery.hidden=true;review.hidden=true
-       note('Checking your earlier payment…');resume();return true
+       title.textContent='Payment status';note('Checking your earlier payment…');resume();return true
      }
    }catch{}
  }
@@ -84,7 +87,7 @@
      el('rewardInfo').textContent='Use ₹200 reward ('+rewards.balance+' available) · replaces AURA50'
     }
    }catch{}
-   login.hidden=true;delivery.hidden=false;note('Delivery within India · up to 20 packs per order.')
+   login.hidden=true;delivery.hidden=false;title.textContent='Delivery details';note('')
   }catch{note('Check your sign-in details and confirm your email before ordering.')}
   finally{password.value='';mode.disabled=button.disabled=false}
  }
@@ -142,6 +145,7 @@
   try{sessionStorage.removeItem(pendingKey)}catch{}
   if(widget&&!received)try{widget.close()}catch{}
   mode.hidden=review.hidden=delivery.hidden=true;el('cartReview').hidden=true;window.auraRefreshReview=null
+  step('Order confirmed')
   note('Payment confirmed. Save your order ID for tracking — '+receipt)
   try{if(cart()===snapshot){localStorage.removeItem('aura.cart.v1');window.dispatchEvent(new Event('pageshow'))}}catch{}
  }
@@ -172,13 +176,13 @@
    if(order.receipt)return done(order.receipt)
    if(order.amount!==expected||!order.order)throw Error()
    el('orderContents').textContent=order.summary
-   el('destination').textContent=Object.values(shipping).join(' · ')
+   el('destination').textContent=[shipping.name,shipping.phone,shipping.address,shipping.city+', '+shipping.state+' – '+shipping.pin].join('\n')
    pay.textContent='Pay ₹'+(order.amount/100).toLocaleString('en-IN')+' with Razorpay'
-   mode.hidden=delivery.hidden=true;review.hidden=false;note('Delivery included. Check your items and address before paying.')
+   mode.hidden=delivery.hidden=true;review.hidden=false;step('Review & pay');note('Delivery included. Check your address before paying.')
   }catch(err){note(err.message==='409'?'Stock or rewards have changed. Check your cart and available rewards.':err.message==='400'?'Check your cart, coupon, address and quantity (maximum 20 packs).':'Checkout unavailable. Please try again later.')}
   finally{mode.disabled=button.disabled=false}
  }
- edit.onclick=()=>{mode.hidden=!!token;review.hidden=true;delivery.hidden=false;note('')}
+ edit.onclick=()=>{mode.hidden=!!token;review.hidden=true;delivery.hidden=false;step('Delivery details');note('')}
  pay.onclick=async()=>{
   pay.disabled=edit.disabled=true
   let submitted=false
@@ -204,7 +208,7 @@
      if(finished)return
      resume();note('Confirmation pending. Do not pay again. Contact support with payment ID '+result.razorpay_payment_id)
     }})
-   waiting=true;review.hidden=true;remember()
+   waiting=true;review.hidden=true;remember();step('Payment status')
    note('Waiting for Razorpay confirmation. Do not pay again.')
    widget.open()
    if(!finished){remaining=15;timer=setTimeout(lookup,4000)}
@@ -220,7 +224,7 @@
   }
   if(!restore()){
    delivery.hidden=false
-   note('Guest checkout · Delivery within India · up to 20 packs per order.')
+   note('No account needed · Delivery within India')
   }
  }catch{
   mode.click()
