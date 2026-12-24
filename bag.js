@@ -8,7 +8,8 @@ const items=[
  ['Chapter combo',1799,2,1]
 ];
 const designs=['Broken Mask · Crimson','Blue Moon · Ivory','Dungeon Gate · Black','Awakening · Ivory','Storm Chaser · Crimson','Second Shadow · Ivory','Eclipse · Black','Frost Fang · Navy','Night Flight · Olive','Ash Dragon · Grey','Scarlet Bloom · Ivory'];
-const photos=[7,6,3,5,8,2,21,22,23,24,25],sizes=['S','M','L','XL','XXL'];
+const printImage=i=>i===10?'look25.webp':'aura-print-'+(i+1)+'.webp'
+const sizes=['S','M','L','XL','XXL'];
 let inventory=null,updateStockView=()=>{}
 function blocked(sku){const a=inventory?.[sku];return !!inventory&&(!a||!a.active||a.available===0)}
 function checkLines(cart,strict=false){
@@ -16,6 +17,7 @@ function checkLines(cart,strict=false){
  const need={}
  const plus=(k,n)=>need[k]=(need[k]||0)+n
  for(const {id,qty,picks} of cart){
+  if(id&&picks.some(([i,s])=>!inventory['h'+i+'-'+s]?.active))return 'A hoodie in your cart is paused. Remove it to continue.'
   if(blocked('p'+id))return 'This offer or book is unavailable. Change your cart.'
   plus('p'+id,qty)
   if(id===1||id===3)plus('p0',qty)
@@ -122,7 +124,7 @@ function cartLine({id,qty,picks}){
  const styles=picks.map(([i,size])=>designs[i]+' / '+size)
  if(id===3)styles.push('Includes Chapter 01')
  if(!id)styles.push('English · 80 pages')
- const image=id?'look'+photos[picks[0][0]]+'.webp':'jacket-s.webp'
+ const image=id?printImage(picks[0][0]):'jacket-s.webp'
  const original=inventory?.['p'+id].price??price
  return {name,price,original,qty,styles,image}
 }
@@ -220,30 +222,29 @@ function showPrice(node,id,off=false){
  }
 }
 const sides=all('.print-toggle button')
-let gridView=1,photoIndex=1
-const modelImage=i=>'aura-fit-'+(i+1)+'.webp'
-const coming=i=>i>=6&&sizes.every(s=>!inventory?.['h'+i+'-'+s]?.active)
+let gridView=2,photoIndex=2
+const modelImage=i=>i===10?'aura-fit-11.webp':'aura-street-'+(i+1)+'.webp'
+const coming=i=>sizes.every(s=>!inventory?.['h'+i+'-'+s]?.active)
 const sold=i=>sizes.every(s=>blocked('h'+i+'-'+s))
 const preview=i=>sold(i)||coming(i)
 const status=i=>coming(i)?'Coming soon':'Sold out'
-looks.forEach(button=>{const img=button.querySelector('img');img.dataset.flat=img.getAttribute('src')})
 sides.forEach((button,index)=>button.onclick=()=>{
- gridView=[1,0,3][index]
+ gridView=[2,3,0,1][index]
  looks.forEach((button,i)=>{
   const img=button.querySelector('img')
-  img.src=index===2?modelImage(i):img.dataset.flat
-  img.alt=designs[i]+(index===2?' · AI model preview':index?' · back':' · front')
+  img.src=gridView>=2?modelImage(i):img.dataset.flat
+  img.alt=designs[i]+' · '+(gridView>=2?'AI model preview · ':'')+(gridView%2?'back':'front')
  })
  pressed(sides,index)
- q('.looks').classList.toggle('front',index===1)
- q('.looks').classList.toggle('onModel',index===2)
+ q('.looks').classList.toggle('front',gridView%2===0)
+ q('.looks').classList.toggle('onModel',gridView>=2)
 })
 function update(){
  pressed(offers,chosen-1);bundle.selectedIndex=chosen-1;
  second.disabled=second.hidden=chosen===1;
  q('#deal').textContent=desc[chosen];showPrice(q('#cost'),chosen);
 
- all('[data-description]').forEach(e=>e.textContent=desc[chosen]);
+ all('[data-description]').forEach((e,i)=>e.textContent=coming(i)?'Coming soon · Tap image to preview':desc[chosen]);
  const visible=all('.piece:not([hidden])').length;
  if(inventory){
   const out=blocked('p'+chosen)||chosen!==2&&inventory.p0.available===0
@@ -260,7 +261,9 @@ function update(){
   sizeOptions()
   syncPreview()
  }
- if(inventory)q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+ ' · '+desc[chosen]
+ const upcoming=looks.every((_,i)=>coming(i))
+ q('.offers').hidden=upcoming
+ q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+(upcoming?' · Coming soon · Tap a photo to explore': ' · '+desc[chosen])
 }
 filters.forEach((b,i)=>b.onclick=()=>{
  filter=i===0?'All':b.textContent;
@@ -272,15 +275,14 @@ offers.forEach((b,i)=>b.onclick=()=>{chosen=i+1;update()});
 bundle.onchange=()=>{chosen=bundle.selectedIndex+1;update()};
 function view(i){
  photoIndex=i
- photo.parentElement.classList.toggle('square',current>=6&&i<2)
- photo.parentElement.classList.toggle('wide',(current===8||current===9)&&i<2)
+ photo.parentElement.classList.toggle('square',current===10&&i<2)
  pressed(views,i)
  const img=looks[current].querySelector('img')
  photo.parentElement.dataset.side=i%2?'back':'front'
  photo.src=i>=2?modelImage(current):img.dataset.original
  const label=views[i].getAttribute('aria-label')
  photo.alt=designs[current]+' · '+label
- q('#photoCaption').textContent=label+ (i>=2||current>=6?' · AI preview. Print and fit may vary.':'')
+ q('#photoCaption').textContent=label+' · AI preview. Print and fit may vary.'
 }
 views.forEach((b,i)=>b.onclick=()=>view(i))
 let swipeX,swipeY
@@ -324,7 +326,7 @@ function design(i){
  current=i;sizeOptions();
  const img=looks[i].querySelector('img');
  views.forEach((button,n)=>{
-  button.classList.toggle('flatThumb',n<2&&i>=6)
+  button.classList.toggle('flatThumb',n<2&&i===10)
   button.querySelector('img').src=n>=2?modelImage(i):img.dataset.flat
  })
  view(photoIndex)
@@ -352,8 +354,8 @@ function show(i,action){
  look.showModal();q('.look-scroll').scrollTop=0
 }
 looks.forEach((b,i)=>b.onclick=()=>show(i,'view'));
-all('[data-choose]').forEach((b,i)=>b.onclick=()=>show(i,'cart'));
-all('[data-instant]').forEach((b,i)=>b.onclick=()=>show(i,'buy'));
+all('[data-choose]').forEach(b=>b.onclick=()=>show(Number(b.dataset.choose),'cart'));
+all('[data-instant]').forEach(b=>b.onclick=()=>show(Number(b.dataset.instant),'buy'));
 q('#prevLook').onclick=()=>cycle(-1);
 q('#nextLook').onclick=()=>cycle(1);
 q('#closeLook').onclick=()=>look.close();

@@ -153,11 +153,19 @@
  #look .views [role=group] button{width:min(11vw,43px)}
 }
 
-#hoodies .looks:not(.onModel) .newDrop .photo{aspect-ratio:540/512}
-#hoodies .looks:not(.onModel) :is(#design-9,#design-10) .photo{aspect-ratio:586/512}
+#hoodies .looks:not(.onModel) #design-11 .photo{aspect-ratio:540/512}
 #look .product-frame.square{aspect-ratio:540/512;width:min(100%,51dvh)}
-#look .product-frame.wide{aspect-ratio:586/512}
 #look .views [role=group] .flatThumb img{object-fit:contain;background:#ded3c8}
 #hoodies .looks.onModel .photo:before{content:"AI preview";position:absolute;bottom:7px;left:7px;background:#141116c9;color:#fff;padding:4px 8px;font:600 11px system-ui;border-radius:4px;z-index:1}
 #hoodies .piece .savepick{z-index:2}
 @media(max-width:760px){#look .product-frame.square{width:min(100%,36svh)}}
+
+#hoodies .print-toggle{max-width:100%;flex-wrap:wrap;border-radius:20px}
+@media(max-width:480px){#hoodies .print-toggle button{padding:10px 9px;font-size:12px}}
+
+#hoodies .looks .photo{border-radius:6px}
+#look:has(#selectActions[hidden] + #reviewActions[hidden]){width:min(100% - 18px,560px)}
+#look .look-scroll:has(#outfit[hidden] + #review[hidden]){padding:12px 16px}
+#look .look-scroll:has(#outfit[hidden] + #review[hidden]) .product-frame:not(.square){width:min(100%,42dvh)}
+#look .look-scroll:has(#outfit[hidden] + #review[hidden]) .product-frame.square{width:min(100%,49dvh)}
+#look footer:has(#selectActions[hidden] + #reviewActions[hidden]) .total{justify-content:space-between}

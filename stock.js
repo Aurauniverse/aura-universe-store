@@ -2,7 +2,7 @@ window.stockStudio=client=>{
  const host=document.getElementById('catalogTab'),$=s=>host.querySelector(s)
  const fmt=n=>'₹'+n.toLocaleString('en-IN'),net=r=>Math.round(r.price*(100-r.discount)/100)
  const status=r=>!r.active?'Paused':r.stock==null?'Not set':r.available<=0?'Sold out':r.available<=5?'Low stock':'In stock'
- const covers=['jacket-s','look7','look6','look3','look5','look8','look2','look21','look22','look23','look24','look25']
+ const covers=['jacket-s',...Array.from({length:10},(_,i)=>'aura-print-'+(i+1)),'look25']
  const labels=['Manga · shared with bundles','1 hoodie + 1 manga','2 hoodies, no manga','2 hoodies + 1 manga']
  let rows=[],edit=null,dirty=false,busy=false
  const list=$('#stockList'),form=$('#stockEdit'),msg=$('#stockMessage')
@@ -19,7 +19,7 @@ window.stockStudio=client=>{
    if(group==='offers'&&(hood||!id)||group==='designs'&&!hood||group==='low'&&!parts.some(r=>r.available!=null&&r.available<=5)||group==='unset'&&!parts.some(r=>r.stock==null))continue
    if(!(entry.label+' '+(hood?'hoodie':labels[id])).toLowerCase().includes(term))continue
    const block=document.createElement('article'),head=document.createElement('div')
-   const img=document.createElement('img');img.src=(hood?covers[id+1]:id?'look7':'jacket-s')+'.webp';img.loading='lazy';img.alt=''
+   const img=document.createElement('img');img.src=(hood?covers[id+1]:id?'aura-print-1':'jacket-s')+'.webp';img.loading='lazy';img.alt=''
    const title=document.createElement('strong'),sub=document.createElement('small')
    title.textContent=entry.label
    sub.textContent=hood?'Hoodie · prices set by offer':labels[id]+' · '+fmt(net(entry))+(entry.discount?' ('+entry.discount+'% off)':'')
@@ -53,7 +53,7 @@ window.stockStudio=client=>{
   edit=r;dirty=false;form.hidden=false;$('#stockName').textContent=r.label+(r.price==null?' / '+r.sku.split('-')[1]:'')
   $('#offerFields').hidden=r.price==null
   x.base.required=r.price!=null;x.base.value=r.price??'';x.off.value=r.discount;x.units.value=r.stock??'';x.enabled.checked=r.active
-  $('#stockInfo').textContent=(r.stock==null?'Stock not set':r.available+' available · '+Math.max(0,r.stock-r.available)+' held')+(r.sku==='p0'?' · All manga copies share this count.':r.price?' · Offer limit in addition to physical stock.':' · Physical pieces of this size.')
+  $('#stockInfo').textContent=(r.stock==null?'Stock not set':r.available+' available · '+Math.max(0,r.stock-r.available)+' held')+(r.sku==='p0'?' · All manga copies share this count.':r.price?' · Offer limit in addition to physical stock.':' · Verify the count for this print and size before enabling sales.')
   $('#stockResult').textContent='';showPrice();form.scrollIntoView({block:'start'})
  }
  form.oninput=()=>{dirty=true;showPrice()}
