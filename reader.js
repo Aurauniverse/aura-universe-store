@@ -2,7 +2,7 @@
 'use strict'
 const get=(k,d=null)=>{try{return JSON.parse(localStorage.getItem('aura.'+k))??d}catch{return d}}
 function put(k,v){try{localStorage.setItem('aura.'+k,JSON.stringify(v));return true}catch{return false}}
-const products=['Chapter 01 · Power of Shadow','Broken Mask · Crimson','Blue Moon · Ivory','Dungeon Gate · Black','Awakening · Ivory','Storm Chaser · Crimson','Second Shadow · Ivory']
+const products=['Chapter 01 · Power of Shadow','Broken Mask · Crimson','Blue Moon · Ivory','Dungeon Gate · Black','Awakening · Ivory','Storm Chaser · Crimson','Second Shadow · Ivory','Eclipse · Black','Frost Fang · Navy','Night Flight · Olive','Ash Dragon · Grey','Scarlet Bloom · Ivory']
 const valid=v=>Array.isArray(v)?[...new Set(v.filter(i=>Number.isInteger(i)&&products[i]))]:[]
 const saved=()=>valid(get('wishlist',[]))
 const path=i=>i?'catalogue.html#design-'+i:'product.html'

@@ -51,15 +51,14 @@
 #look button:disabled{opacity:.35;cursor:default}
 #look #closeLook,#look .views>button{flex:0 0 44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:22px;line-height:1}
 .look-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;padding:20px;align-items:start}
-.product-frame{aspect-ratio:3/2;overflow:hidden;background:#d8ccc4;border-radius:7px}
-.product-frame img{display:block;width:100%;height:100%;object-fit:contain}
-.product-frame:not([data-side=both]){aspect-ratio:1/1;max-height:42dvh;width:100%}
-.product-frame:not([data-side=both]) img{width:200%;max-width:none}
-.product-frame[data-side=back] img{transform:translateX(-50%)}
+.product-frame{overflow:hidden;background:#d8ccc4;border-radius:8px;aspect-ratio:3/4;margin:auto;width:min(100%,37dvh)}
+.product-frame img,#look .views [role=group] img{display:block;width:200%;max-width:none;height:100%;touch-action:pan-y}
+.product-frame[data-side=back] img,#look .views [role=group] button:nth-child(even) img{transform:translateX(-50%)}
 .views{margin-top:10px;gap:5px}
-.views [role=group]{display:flex;background:#f1eee7;border-radius:22px;padding:2px}
-#look .views [role=group] button{padding:6px 12px;font-size:13px;font-weight:650;border-radius:22px;min-height:40px}
-#look .views [aria-pressed=true]{background:#262022;color:white}
+.views [role=group]{display:flex;gap:6px;justify-content:center}
+#look .views [role=group] button{width:clamp(34px,11vw,50px);aspect-ratio:3/4;overflow:hidden;border-radius:5px;border:2px solid transparent;padding:0}
+#look .views [role=group] button[aria-pressed=true]{border-color:var(--wine);outline:1px solid var(--wine)}
+#photoCaption{text-align:center;font-size:12px;margin-top:7px}
 #look label{display:block;font-weight:650;font-size:14px}
 #look select{display:block;font-size:16px;border:1px solid #c6bdb4;border-radius:6px;background:white;width:100%;max-width:100%;height:46px;padding:0 8px;margin-top:5px}
 #look fieldset{margin:0;padding:0;border:0}
@@ -104,15 +103,15 @@
  #look{width:min(520px,calc(100% - 16px));max-height:calc(100dvh - 18px);border-radius:12px}
  #look header,#look footer{padding:10px 14px}#look h3{font-size:23px}
  .look-scroll{display:block;padding:12px 14px}
- .visual{max-width:100%}.product-frame{width:100%;max-height:28svh}
+ .visual{max-width:100%}.product-frame{width:min(100%,26svh)}
  .views{margin:6px 0 12px}
  #look footer{display:block;padding-bottom:max(10px,env(safe-area-inset-bottom))}
  .total{justify-content:space-between;margin-bottom:6px}.total strong{font-size:20px}
- #look .views [role=group] button{padding:6px 9px}
+ 
 }
 
 @media(max-width:365px){
- #look .views [role=group] button{padding:4px 6px;font-size:12px}
+ 
  #hoodies .filters button{padding:9px 8px}
  #look footer,#look header,.look-scroll{padding-inline:10px}
  #hoodies .purchase button{font-size:13px}
@@ -122,7 +121,7 @@
  #look header,#look footer{padding-block:4px}
  #look h3{font-size:19px}.total{margin:0}.total strong{font-size:17px}
  #look footer{display:grid;grid-template-columns:1fr 1.8fr;gap:6px}
- .product-frame{max-height:55dvh}
+ .product-frame{width:min(100%,36dvh)}
 }
 #look[open]{max-width:calc(100vw - 16px);max-width:calc(100dvw - 16px)}
 #look .look-scroll{scroll-padding:12px}
@@ -131,6 +130,34 @@
 #look[data-action=cart] #selectActions button:last-child{background:white;color:#961f29}
 #look .selection{overflow-wrap:anywhere}
 #look #review:focus{outline:none}
-#look .product-frame:not([data-side=both]){max-width:32dvh;aspect-ratio:3/4;margin:auto}
-@media(max-width:330px){#look .views>button{flex-basis:36px;height:40px}#look .views [role=group] button{padding-inline:4px}}
+
+@media(max-width:330px){#look .views>button{flex-basis:36px;height:40px}}
 @media(max-width:480px) and (max-height:480px){#look footer{display:block}}
+
+[data-color=Navy] i{background:#18233d}
+[data-color=Olive] i{background:#535834}
+[data-color=Grey] i{background:#aaa}
+#hoodies .newDrop .photo:after{content:"NEW";position:absolute;left:8px;top:9px;background:#211d22;color:white;font:700 10px/1.3 system-ui;letter-spacing:.09em;border-radius:3px;padding:5px 8px}
+#look .look-scroll:has(#outfit[hidden] + #review[hidden]){grid-template-columns:1fr}
+#look .look-scroll:has(#outfit[hidden] + #review[hidden]) .visual{width:min(100%,470px);margin:auto}
+#look .look-scroll:has(#outfit[hidden] + #review[hidden]) .selection{display:none}
+#look footer:has(#selectActions[hidden] + #reviewActions[hidden]){display:block}
+@media(max-width:760px){
+ .drop-intro{flex-wrap:wrap;gap:12px}
+ #hoodies .print-toggle button{padding:9px 11px}
+ .filters{overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}
+ .filters button{flex:none}
+ #look .views{gap:4px}
+ #look .views>button{flex-basis:34px;height:36px}
+ #look .views [role=group]{gap:3px}
+ #look .views [role=group] button{width:min(11vw,43px)}
+}
+
+#hoodies .looks:not(.onModel) .newDrop .photo{aspect-ratio:540/512}
+#hoodies .looks:not(.onModel) :is(#design-9,#design-10) .photo{aspect-ratio:586/512}
+#look .product-frame.square{aspect-ratio:540/512;width:min(100%,51dvh)}
+#look .product-frame.wide{aspect-ratio:586/512}
+#look .views [role=group] .flatThumb img{object-fit:contain;background:#ded3c8}
+#hoodies .looks.onModel .photo:before{content:"AI preview";position:absolute;bottom:7px;left:7px;background:#141116c9;color:#fff;padding:4px 8px;font:600 11px system-ui;border-radius:4px;z-index:1}
+#hoodies .piece .savepick{z-index:2}
+@media(max-width:760px){#look .product-frame.square{width:min(100%,36svh)}}

@@ -7,10 +7,10 @@ const items=[
  ['Buy 1 get 1 free',1499,2,0],
  ['Chapter combo',1799,2,1]
 ];
-const designs=['Broken Mask · Crimson','Blue Moon · Ivory','Dungeon Gate · Black','Awakening · Ivory','Storm Chaser · Crimson','Second Shadow · Ivory'];
-const photos=[7,6,3,5,8,2],sizes=['S','M','L','XL','XXL'];
+const designs=['Broken Mask · Crimson','Blue Moon · Ivory','Dungeon Gate · Black','Awakening · Ivory','Storm Chaser · Crimson','Second Shadow · Ivory','Eclipse · Black','Frost Fang · Navy','Night Flight · Olive','Ash Dragon · Grey','Scarlet Bloom · Ivory'];
+const photos=[7,6,3,5,8,2,21,22,23,24,25],sizes=['S','M','L','XL','XXL'];
 let inventory=null,updateStockView=()=>{}
-function blocked(sku){const a=inventory?.[sku];return a&&(!a.active||a.available===0)}
+function blocked(sku){const a=inventory?.[sku];return !!inventory&&(!a||!a.active||a.available===0)}
 function checkLines(cart,strict=false){
  if(!inventory)return strict?'Stock could not be verified. Reload and try again.':''
  const need={}
@@ -32,7 +32,7 @@ async function loadStock(){
  const res=await fetch('https://umchemjalhahrmwvtdob.supabase.co/rest/v1/rpc/aura_availability',{method:'POST',headers:{apikey:'sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx','Content-Type':'application/json'},body:'{}',cache:'no-store'})
  if(!res.ok)throw Error()
  const data=await res.json()
- if(data.length!==34)throw Error()
+ if(!Array.isArray(data)||!items.every((_,i)=>data.some(r=>r.sku==='p'+i)))throw Error()
  inventory=Object.fromEntries(data.map(row=>[row.sku,row]))
  items.forEach((v,i)=>{const a=inventory['p'+i];v[1]=Math.round(a.price*(100-a.discount)/100)})
  all('[data-book]').forEach(b=>{b.disabled=!!blocked('p0');b.textContent=b.disabled?'Unavailable':'Add to cart · '+priceText(0)})
@@ -220,9 +220,23 @@ function showPrice(node,id,off=false){
  }
 }
 const sides=all('.print-toggle button')
+let gridView=1,photoIndex=1
+const modelImage=i=>'aura-fit-'+(i+1)+'.webp'
+const coming=i=>i>=6&&sizes.every(s=>!inventory?.['h'+i+'-'+s]?.active)
+const sold=i=>sizes.every(s=>blocked('h'+i+'-'+s))
+const preview=i=>sold(i)||coming(i)
+const status=i=>coming(i)?'Coming soon':'Sold out'
+looks.forEach(button=>{const img=button.querySelector('img');img.dataset.flat=img.getAttribute('src')})
 sides.forEach((button,index)=>button.onclick=()=>{
+ gridView=[1,0,3][index]
+ looks.forEach((button,i)=>{
+  const img=button.querySelector('img')
+  img.src=index===2?modelImage(i):img.dataset.flat
+  img.alt=designs[i]+(index===2?' · AI model preview':index?' · back':' · front')
+ })
  pressed(sides,index)
  q('.looks').classList.toggle('front',index===1)
+ q('.looks').classList.toggle('onModel',index===2)
 })
 function update(){
  pressed(offers,chosen-1);bundle.selectedIndex=chosen-1;
@@ -234,17 +248,22 @@ function update(){
  if(inventory){
   const out=blocked('p'+chosen)||chosen!==2&&inventory.p0.available===0
   all('.piece').forEach((node,i)=>{
-    const unavailable=out||sizes.every(size=>blocked('h'+i+'-'+size))
+    const unavailable=out||preview(i)
+    node.querySelector('.purchase').hidden=preview(i)
+    node.querySelector('[data-description]').textContent=preview(i)?status(i)+' · Tap image to preview':desc[chosen]
     node.querySelectorAll('[data-choose],[data-instant]').forEach(b=>b.disabled=!!unavailable)
-    showPrice(node.querySelector('[data-price]'),chosen,unavailable)
+    showPrice(node.querySelector('[data-price]'),chosen,out)
   })
   for(const b of all('#selectActions button'))b.disabled=!!out
+  Array.from(q('#other').options).forEach((option,i)=>option.disabled=preview(i))
+  if(q('#other').selectedOptions[0]?.disabled)q('#other').selectedIndex=looks.findIndex((_,n)=>!preview(n))
   sizeOptions()
+  syncPreview()
  }
  if(inventory)q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+ ' · '+desc[chosen]
 }
 filters.forEach((b,i)=>b.onclick=()=>{
- filter=b.textContent;
+ filter=i===0?'All':b.textContent;
  pressed(filters,i);
  all('.piece').forEach(c=>c.hidden=filter!=='All'&&c.dataset.color!==filter);
  update()
@@ -252,9 +271,31 @@ filters.forEach((b,i)=>b.onclick=()=>{
 offers.forEach((b,i)=>b.onclick=()=>{chosen=i+1;update()});
 bundle.onchange=()=>{chosen=bundle.selectedIndex+1;update()};
 function view(i){
- pressed(views,i);photo.parentElement.dataset.side=['both','front','back'][i]
+ photoIndex=i
+ photo.parentElement.classList.toggle('square',current>=6&&i<2)
+ photo.parentElement.classList.toggle('wide',(current===8||current===9)&&i<2)
+ pressed(views,i)
+ const img=looks[current].querySelector('img')
+ photo.parentElement.dataset.side=i%2?'back':'front'
+ photo.src=i>=2?modelImage(current):img.dataset.original
+ const label=views[i].getAttribute('aria-label')
+ photo.alt=designs[current]+' · '+label
+ q('#photoCaption').textContent=label+ (i>=2||current>=6?' · AI preview. Print and fit may vary.':'')
 }
-views.forEach((b,i)=>b.onclick=()=>view(i));
+views.forEach((b,i)=>b.onclick=()=>view(i))
+let swipeX,swipeY
+photo.ontouchstart=e=>{swipeX=e.touches[0].clientX;swipeY=e.touches[0].clientY}
+photo.ontouchend=e=>{
+ const dx=e.changedTouches[0].clientX-swipeX
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-swipeY))view((photoIndex+(dx<0?1:3))%4)
+}
+function syncPreview(){
+ if(reviewing)return
+ const only=preview(current)
+ form.hidden=only
+ q('#selectActions').hidden=only
+ q('#intent').textContent=only?status(current):look.dataset.action==='cart'?'Add to Cart':look.dataset.action==='buy'?'Buy Now · Review first':'Selection total'
+}
 function sizeOptions(){
  if(!inventory)return
  for(const [id,i] of [['sizeOne',current],['sizeTwo',Number(q('#other').value)]]){
@@ -282,9 +323,14 @@ updateStockView=()=>{
 function design(i){
  current=i;sizeOptions();
  const img=looks[i].querySelector('img');
- photo.src=img.dataset.original;photo.alt=img.alt;
+ views.forEach((button,n)=>{
+  button.classList.toggle('flatThumb',n<2&&i>=6)
+  button.querySelector('img').src=n>=2?modelImage(i):img.dataset.flat
+ })
+ view(photoIndex)
+ syncPreview()
  q('#model').textContent=designs[i].split(' · ')[0];
- q('#edition').textContent=designs[i].split(' · ')[1]+'  /  Print 0'+(i+1)
+ q('#edition').textContent=designs[i].split(' · ')[1]+'  /  Print '+String(i+1).padStart(2,'0')
 }
 function cycle(dir){
  const available=looks.filter(b=>!b.closest('.piece').hidden);
@@ -298,10 +344,11 @@ const edit=()=>{
  q('#prevLook').disabled=q('#nextLook').disabled=all('.piece:not([hidden])').length<2
 };
 function show(i,action){
- form.reset();design(i);view(0);edit();update();
- q('#other').value=String((i+1)%looks.length);sizeOptions();
+ form.reset();edit();photoIndex=gridView;design(i);update();
+ const alternate=looks.findIndex((_,n)=>n!==i&&!preview(n))
+ q('#other').value=String(alternate<0?i:alternate);sizeOptions();
  look.dataset.action=action;
- q('#intent').textContent=action==='buy'?'Buy Now · Review first':action==='cart'?'Add to Cart':'Selection total';
+ syncPreview()
  look.showModal();q('.look-scroll').scrollTop=0
 }
 looks.forEach((b,i)=>b.onclick=()=>show(i,'view'));
@@ -321,12 +368,14 @@ function choices(){
  return picks
 }
 function toBag(){
+ if(preview(current))return
  const picks=choices();look.close();add(chosen,picks)
 }
 q('#saveLook').onclick=toBag;
 q('#editLook').onclick=()=>{edit();bundle.focus()};
 form.onsubmit=e=>{
  e.preventDefault();
+ if(preview(current))return
  if(e.submitter?.value!=='buy'){toBag();return}
  reviewing=true;
  q('#reviewName').textContent=items[chosen][0];

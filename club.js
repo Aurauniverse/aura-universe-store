@@ -36,7 +36,7 @@ function render(){
  if(!ids.length)add(box,'p','Tap ♡ on a book or hoodie to keep it here.')
  for(const i of ids){
   const row=add(box,'div','');row.className='pick'
-  const img=add(row,'img','');img.alt='';img.loading='lazy';img.src=i?'look'+[7,6,3,5,8,2][i-1]+'.webp':'jacket-s.webp'
+  const img=add(row,'img','');img.alt='';img.loading='lazy';img.src=i?'look'+[7,6,3,5,8,2,21,22,23,24,25][i-1]+'.webp':'jacket-s.webp'
   add(row,'a',products[i],path(i))
   const b=add(row,'button','×');b.setAttribute('aria-label','Remove '+products[i]);b.onclick=()=>toggle(i)
  }
