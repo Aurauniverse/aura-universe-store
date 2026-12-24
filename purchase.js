@@ -4,9 +4,10 @@
  const note=s=>el('payNote').textContent=s
  const cart=()=>localStorage.getItem('aura.cart.v1')
  const coupon=new URLSearchParams(location.search).get('coupon')||''
- let token,order,snapshot,request,last,started
+ let guest,token,order,snapshot,request,last,started
  async function post(body,path='/functions/v1/aura-checkout'){
   const headers={'Content-Type':'application/json'}
+  if(guest&&!token&&path==='/functions/v1/aura-checkout')body={...body,guest}
   if(token)headers.Authorization='Bearer '+token
   if(!path.includes('/functions/'))headers.apikey='sb_publishable_8HNB-RMShfh32SQNvTqKGw_sivGNgtx'
   const r=await fetch(base+path,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(18000)})
@@ -46,23 +47,36 @@
  document.title='Checkout | Aura Universe'
  el('paused').hidden=true;el('purchase').hidden=false
  document.querySelector('main header').hidden=true
+ const mode=el('switchMode')
+ const guestLabel=mode.textContent
+ mode.onclick=()=>{
+  login.hidden=!login.hidden
+  delivery.hidden=!login.hidden
+  mode.textContent=login.hidden?guestLabel:'Continue as guest'
+  login.reset()
+  note('')
+ }
+ function restore(){
+   try{
+     const saved=JSON.parse(sessionStorage.getItem(pendingKey))
+     if(/^order_[A-Za-z0-9]+$/.test(saved?.order)&&Date.now()-saved.started<86400000){
+       order={order:saved.order};snapshot=saved.snapshot;started=saved.started;waiting=true
+       mode.hidden=true;login.hidden=true;delivery.hidden=true;review.hidden=true
+       note('Checking your earlier payment…');resume();return true
+     }
+   }catch{}
+ }
  login.onsubmit=async e=>{
   e.preventDefault()
   const [email,password,button]=login.elements
-  button.disabled=true;note('Signing in…')
+  mode.disabled=button.disabled=true;note('Signing in…')
   try{
    const r=await post({email:email.value.trim(),password:password.value},'/auth/v1/token?grant_type=password')
    if(!r.access_token||!r.user?.email_confirmed_at)throw Error()
    token=r.access_token
    pendingKey='aura.pending.'+r.user.id
-   try{
-     const saved=JSON.parse(sessionStorage.getItem(pendingKey))
-     if(/^order_[A-Za-z0-9]+$/.test(saved?.order)&&Date.now()-saved.started<86400000){
-       order={order:saved.order};snapshot=saved.snapshot;started=saved.started;waiting=true
-       login.hidden=true;delivery.hidden=true;review.hidden=true
-       note('Checking your earlier payment…');resume();return
-     }
-   }catch{}
+   mode.hidden=true
+   if(restore())return
    try{
     const rewards=await post({},'/rest/v1/rpc/aura_rewards')
     if(rewards.balance>0){
@@ -72,7 +86,7 @@
    }catch{}
    login.hidden=true;delivery.hidden=false;note('Delivery within India · up to 20 packs per order.')
   }catch{note('Check your sign-in details and confirm your email before ordering.')}
-  finally{password.value='';button.disabled=false}
+  finally{password.value='';mode.disabled=button.disabled=false}
  }
  const check=el('checkReceipt'),cancelled=el('cancelledOrder')
  let pendingKey,waiting=false,finished=false,checking=false,timer,remaining=0,widget,received=false
@@ -94,7 +108,7 @@
      }
      if(inspect===true)cancelled.hidden=true
      note('Waiting for payment confirmation. If money was deducted, do not pay again. Order reference: '+order.order)
-   }catch{if(!finished)note('Unable to check payment. Do not pay again. Check My orders or share this reference with support: '+order.order)}
+   }catch{if(!finished)note('Unable to check payment. Do not pay again. Share this reference with support: '+order.order)}
    finally{
      checking=false;check.disabled=false
      if(waiting&&!finished&&remaining-->0)timer=setTimeout(lookup,4500)
@@ -117,7 +131,7 @@
        waiting=false;clearTimeout(timer);location.reload();return
      }
      cancelled.hidden=true;resume()
-   }catch{note('Status unavailable. Do not pay again. Please check My orders.')}
+   }catch{note('Status unavailable. Do not pay again. Contact support with reference '+order.order+'')}
    finally{cancelled.disabled=false}
  }
  for(const e of ['pageshow','focus'])window.addEventListener(e,resume)
@@ -127,14 +141,14 @@
   finished=true;waiting=false;cancelled.hidden=true;check.hidden=true;clearTimeout(timer)
   try{sessionStorage.removeItem(pendingKey)}catch{}
   if(widget&&!received)try{widget.close()}catch{}
-  review.hidden=delivery.hidden=true;el('cartReview').hidden=true;window.auraRefreshReview=null
+  mode.hidden=review.hidden=delivery.hidden=true;el('cartReview').hidden=true;window.auraRefreshReview=null
   note('Payment confirmed. Save your order ID for tracking — '+receipt)
   try{if(cart()===snapshot){localStorage.removeItem('aura.cart.v1');window.dispatchEvent(new Event('pageshow'))}}catch{}
  }
  delivery.onsubmit=async e=>{
   e.preventDefault()
   const button=delivery.querySelector('button')
-  button.disabled=true;note('Checking your cart…')
+  mode.disabled=button.disabled=true;note('Checking your cart…')
   try{
    snapshot=cart()
    const lines=JSON.parse(snapshot)
@@ -160,11 +174,11 @@
    el('orderContents').textContent=order.summary
    el('destination').textContent=Object.values(shipping).join(' · ')
    pay.textContent='Pay ₹'+(order.amount/100).toLocaleString('en-IN')+' with Razorpay'
-   delivery.hidden=true;review.hidden=false;note('Delivery included. Check your items and address before paying.')
-  }catch(err){note(err.message==='409'?'Stock or rewards have changed. Check your cart and available rewards.':err.message==='400'?'Check your cart, coupon, address and quantity (maximum 20 packs).':'Checkout unavailable. Check your account or try again later.')}
-  finally{button.disabled=false}
+   mode.hidden=delivery.hidden=true;review.hidden=false;note('Delivery included. Check your items and address before paying.')
+  }catch(err){note(err.message==='409'?'Stock or rewards have changed. Check your cart and available rewards.':err.message==='400'?'Check your cart, coupon, address and quantity (maximum 20 packs).':'Checkout unavailable. Please try again later.')}
+  finally{mode.disabled=button.disabled=false}
  }
- edit.onclick=()=>{review.hidden=true;delivery.hidden=false;note('')}
+ edit.onclick=()=>{mode.hidden=!!token;review.hidden=true;delivery.hidden=false;note('')}
  pay.onclick=async()=>{
   pay.disabled=edit.disabled=true
   let submitted=false
@@ -188,12 +202,29 @@
       }catch{}
      }
      if(finished)return
-     resume();note('Confirmation pending. Do not pay again. Check My orders or contact support with payment ID '+result.razorpay_payment_id)
+     resume();note('Confirmation pending. Do not pay again. Contact support with payment ID '+result.razorpay_payment_id)
     }})
    waiting=true;review.hidden=true;remember()
    note('Waiting for Razorpay confirmation. Do not pay again.')
    widget.open()
    if(!finished){remaining=15;timer=setTimeout(lookup,4000)}
   }catch{if(waiting){resume();return}unlock();note('Could not open Razorpay. Please check your connection.')}
+ }
+ pendingKey='aura.pending.guest'
+ mode.hidden=false
+ try{
+  guest=sessionStorage.getItem('aura.checkout.guest')
+  if(!guest){
+   guest=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')
+   sessionStorage.setItem('aura.checkout.guest',guest)
+  }
+  if(!restore()){
+   delivery.hidden=false
+   note('Guest checkout · Delivery within India · up to 20 packs per order.')
+  }
+ }catch{
+  mode.click()
+  mode.hidden=true
+  note('Allow session storage for guest checkout or sign in to continue.')
  }
 })()

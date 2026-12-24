@@ -6,7 +6,7 @@ main header[hidden]{display:none}#purchase{overflow-wrap:anywhere}#purchase labe
 #purchase input,#purchase button{padding:13px 15px;width:100%;font:inherit;border:1px solid #aaa;border-radius:8px;display:block;background:white;color:#17131a}
 #purchase button[hidden]{display:none!important}#purchase button{background:#9a202a;color:white;border:none;cursor:pointer;font-weight:700;margin-top:14px}
 #purchase button:disabled{opacity:.65}#purchase [hidden]{display:none}#purchase output{display:block;margin-top:16px}
-</style><script defer src="purchase.js?v=4"></script><style>main>header{display:none!important}#cartReview{overflow-wrap:anywhere}#cartReview button{font:inherit;background:#242021;color:white;border:none;border-radius:7px;padding:12px 16px;margin-right:10px}#cartItems article{padding:14px 0;border-bottom:1px solid #bbb6ac}#cartItems p{margin:6px 0}#cartItems>strong{display:block;font-size:21px;padding:18px 0}#availabilityNote{border-left:3px solid #9b2929;padding:12px;background:#eae4db}#purchase h1{font-size:24px}</style></head>
+</style><script defer src="purchase.js?v=5"></script><style>main>header{display:none!important}#cartReview{overflow-wrap:anywhere}#cartReview button{font:inherit;background:#242021;color:white;border:none;border-radius:7px;padding:12px 16px;margin-right:10px}#cartItems article{padding:14px 0;border-bottom:1px solid #bbb6ac}#cartItems p{margin:6px 0}#cartItems>strong{display:block;font-size:21px;padding:18px 0}#availabilityNote{border-left:3px solid #9b2929;padding:12px;background:#eae4db}#purchase h1{font-size:24px}</style></head>
 <body><div class="au-bar" role="navigation" aria-label="Main">
 <a href="product.html" id="return-link">← Chapter 01</a><a class="au-mark" href="index.html" aria-label="Aura Universe"><span>Aura</span> <small>Universe</small></a>
 <a class="au-wide" href="index.html#preview">Read</a><a class="au-wide" href="characters.html">Characters</a>
@@ -25,7 +25,8 @@ document.getElementById('auMenu').addEventListener('click',function(e){
 </div>
 <section hidden id="purchase">
 <h1>Delivery &amp; payment</h1>
-<form id="loginOrder" method="post" onsubmit="return false">
+<button type="button" id="switchMode" hidden style="background:transparent;color:inherit;text-decoration:underline;text-align:left;padding:8px 0">Sign in for rewards (optional)</button>
+<form hidden id="loginOrder" method="post" onsubmit="return false">
 <p>Sign in with your verified Aura account. <a href="club.html#account">Create an account</a></p>
 <label>Email<input type="email" required autocomplete="email"></label>
 <label>Password<input type="password" required autocomplete="current-password"></label>
