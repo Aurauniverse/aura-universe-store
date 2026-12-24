@@ -7,8 +7,8 @@ const items=[
  ['Buy 1 get 1 free',1499,2,0],
  ['Chapter combo',1799,2,1]
 ];
-const designs=['Broken Mask · Crimson','Blue Moon · Ivory','Dungeon Gate · Black','Awakening · Ivory','Storm Chaser · Crimson','Second Shadow · Ivory','Eclipse · Black','Frost Fang · Navy','Night Flight · Olive','Ash Dragon · Grey','Scarlet Bloom · Ivory'];
-const printImage=i=>i===10?'look25.webp':'aura-print-'+(i+1)+'.webp'
+const designs=['Broken Mask · Crimson','Blue Moon · Ivory','Dungeon Gate · Black','Awakening · Ivory','Storm Chaser · Crimson','Second Shadow · Ivory'];
+const printImage=i=>'look'+[7,6,3,5,8,2][i]+'.webp'
 const sizes=['S','M','L','XL','XXL'];
 let inventory=null,updateStockView=()=>{}
 function blocked(sku){const a=inventory?.[sku];return !!inventory&&(!a||!a.active||a.available===0)}
@@ -222,22 +222,15 @@ function showPrice(node,id,off=false){
  }
 }
 const sides=all('.print-toggle button')
-let gridView=2,photoIndex=2
-const modelImage=i=>i===10?'aura-fit-11.webp':'aura-street-'+(i+1)+'.webp'
+let gridView=0,photoIndex=0
 const coming=i=>sizes.every(s=>!inventory?.['h'+i+'-'+s]?.active)
 const sold=i=>sizes.every(s=>blocked('h'+i+'-'+s))
 const preview=i=>sold(i)||coming(i)
 const status=i=>coming(i)?'Coming soon':'Sold out'
 sides.forEach((button,index)=>button.onclick=()=>{
- gridView=[2,3,0,1][index]
- looks.forEach((button,i)=>{
-  const img=button.querySelector('img')
-  img.src=gridView>=2?modelImage(i):img.dataset.flat
-  img.alt=designs[i]+' · '+(gridView>=2?'AI model preview · ':'')+(gridView%2?'back':'front')
- })
+ gridView=index===1?1:2
  pressed(sides,index)
- q('.looks').classList.toggle('front',gridView%2===0)
- q('.looks').classList.toggle('onModel',gridView>=2)
+ q('.looks').classList.toggle('front',index===1)
 })
 function update(){
  pressed(offers,chosen-1);bundle.selectedIndex=chosen-1;
@@ -275,21 +268,15 @@ offers.forEach((b,i)=>b.onclick=()=>{chosen=i+1;update()});
 bundle.onchange=()=>{chosen=bundle.selectedIndex+1;update()};
 function view(i){
  photoIndex=i
- photo.parentElement.classList.toggle('square',current===10&&i<2)
  pressed(views,i)
- const img=looks[current].querySelector('img')
- photo.parentElement.dataset.side=i%2?'back':'front'
- photo.src=i>=2?modelImage(current):img.dataset.original
- const label=views[i].getAttribute('aria-label')
- photo.alt=designs[current]+' · '+label
- q('#photoCaption').textContent=label+' · AI preview. Print and fit may vary.'
+ photo.parentElement.dataset.side=['both','front','back'][i]
 }
 views.forEach((b,i)=>b.onclick=()=>view(i))
 let swipeX,swipeY
 photo.ontouchstart=e=>{swipeX=e.touches[0].clientX;swipeY=e.touches[0].clientY}
 photo.ontouchend=e=>{
  const dx=e.changedTouches[0].clientX-swipeX
- if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-swipeY))view((photoIndex+(dx<0?1:3))%4)
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-swipeY))view((photoIndex+(dx<0?1:2))%3)
 }
 function syncPreview(){
  if(reviewing)return
@@ -325,10 +312,8 @@ updateStockView=()=>{
 function design(i){
  current=i;sizeOptions();
  const img=looks[i].querySelector('img');
- views.forEach((button,n)=>{
-  button.classList.toggle('flatThumb',n<2&&i===10)
-  button.querySelector('img').src=n>=2?modelImage(i):img.dataset.flat
- })
+ photo.src=img.dataset.original
+ photo.alt=img.alt
  view(photoIndex)
  syncPreview()
  q('#model').textContent=designs[i].split(' · ')[0];

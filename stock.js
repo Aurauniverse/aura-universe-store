@@ -2,7 +2,7 @@ window.stockStudio=client=>{
  const host=document.getElementById('catalogTab'),$=s=>host.querySelector(s)
  const fmt=n=>'₹'+n.toLocaleString('en-IN'),net=r=>Math.round(r.price*(100-r.discount)/100)
  const status=r=>!r.active?'Paused':r.stock==null?'Not set':r.available<=0?'Sold out':r.available<=5?'Low stock':'In stock'
- const covers=['jacket-s',...Array.from({length:10},(_,i)=>'aura-print-'+(i+1)),'look25']
+ const covers=['jacket-s','look7','look6','look3','look5','look8','look2']
  const labels=['Manga · shared with bundles','1 hoodie + 1 manga','2 hoodies, no manga','2 hoodies + 1 manga']
  let rows=[],edit=null,dirty=false,busy=false
  const list=$('#stockList'),form=$('#stockEdit'),msg=$('#stockMessage')
@@ -10,7 +10,7 @@ window.stockStudio=client=>{
  function render(){
   const group=$('#stockKind').value,term=$('#stockSearch').value.trim().toLowerCase()
   const low=rows.filter(r=>r.active&&r.available!=null&&r.available<=5).length
-  $('#stockSummary').textContent='1 manga · 11 designs · 3 offers    /    '+low+' low or sold out · '+rows.filter(r=>r.stock==null).length+' not set'
+  $('#stockSummary').textContent='1 manga · 6 designs · 3 offers    /    '+low+' low or sold out · '+rows.filter(r=>r.stock==null).length+' not set'
   const entries=[...rows.filter(r=>r.price!=null),...Array.from({length:covers.length-1},(_,i)=>rows.find(r=>r.sku==='h'+i+'-S'))].filter(Boolean)
   list.replaceChildren()
   for(const entry of entries){
@@ -19,7 +19,7 @@ window.stockStudio=client=>{
    if(group==='offers'&&(hood||!id)||group==='designs'&&!hood||group==='low'&&!parts.some(r=>r.available!=null&&r.available<=5)||group==='unset'&&!parts.some(r=>r.stock==null))continue
    if(!(entry.label+' '+(hood?'hoodie':labels[id])).toLowerCase().includes(term))continue
    const block=document.createElement('article'),head=document.createElement('div')
-   const img=document.createElement('img');img.src=(hood?covers[id+1]:id?'aura-print-1':'jacket-s')+'.webp';img.loading='lazy';img.alt=''
+   const img=document.createElement('img');img.src=(hood?covers[id+1]:id?'look7':'jacket-s')+'.webp';img.loading='lazy';img.alt=''
    const title=document.createElement('strong'),sub=document.createElement('small')
    title.textContent=entry.label
    sub.textContent=hood?'Hoodie · prices set by offer':labels[id]+' · '+fmt(net(entry))+(entry.discount?' ('+entry.discount+'% off)':'')
@@ -41,7 +41,7 @@ window.stockStudio=client=>{
   try{
    const {data,error}=await client.rpc('aura_availability')
    if(error||!Array.isArray(data)||!data.length)throw Error()
-   rows=data;render();note('Updated '+new Date().toLocaleTimeString())
+   rows=data.filter(r=>!r.sku.startsWith('h')||/^h[0-5]-/.test(r.sku));render();note('Updated '+new Date().toLocaleTimeString())
   }catch{note('Unable to refresh stock. Check your connection.')}
  }
  const x=form.elements
