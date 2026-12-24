@@ -22,7 +22,7 @@
 #hoodies .piece .savepick{position:absolute;z-index:1;top:8px;right:8px;width:38px;height:38px;min-height:38px;border-radius:50%;padding:0;background:#fffefbea;font-size:0;color:#231e20}
 #hoodies .piece .savepick:before{content:"♡";font:25px/1 Arial,sans-serif}
 #hoodies .savepick[aria-pressed=true]:before{content:"♥";color:#99172b}
-#hoodies .photo{display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:#e6dfd8}
+#hoodies .photo{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:#e6dfd8}
 #hoodies .photo img{display:block;width:200%;max-width:none;height:100%;transform:translateX(-50%)}
 #hoodies .front .photo img{transform:none}
 .piece-copy{padding:14px 0 0;display:flex;flex-direction:column;flex:1}
