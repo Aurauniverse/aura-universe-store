@@ -226,7 +226,7 @@ let gridView=0,photoIndex=0
 const coming=i=>sizes.every(s=>!inventory?.['h'+i+'-'+s]?.active)
 const sold=i=>sizes.every(s=>blocked('h'+i+'-'+s))
 const preview=i=>sold(i)||coming(i)
-const status=i=>coming(i)?'Coming soon':'Sold out'
+const status=i=>coming(i)?'Unavailable':'Sold out'
 sides.forEach((button,index)=>button.onclick=()=>{
  gridView=index===1?1:2
  pressed(sides,index)
@@ -237,7 +237,7 @@ function update(){
  second.disabled=second.hidden=chosen===1;
  q('#deal').textContent=desc[chosen];showPrice(q('#cost'),chosen);
 
- all('[data-description]').forEach((e,i)=>e.textContent=coming(i)?'Coming soon · Tap image to preview':desc[chosen]);
+ all('[data-description]').forEach((e,i)=>e.textContent=coming(i)?'Check availability':desc[chosen]);
  const visible=all('.piece:not([hidden])').length;
  if(inventory){
   const out=blocked('p'+chosen)||chosen!==2&&inventory.p0.available===0
@@ -256,7 +256,7 @@ function update(){
  }
  const upcoming=looks.every((_,i)=>coming(i))
  q('.offers').hidden=upcoming
- q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+(upcoming?' · Coming soon · Tap a photo to explore': ' · '+desc[chosen])
+ q('.drop-note').textContent=visible+' design'+(visible===1?'':'s')+(upcoming?' · Tap a photo to explore': ' · '+desc[chosen])
 }
 filters.forEach((b,i)=>b.onclick=()=>{
  filter=i===0?'All':b.textContent;
